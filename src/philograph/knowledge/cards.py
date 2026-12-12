@@ -32,6 +32,9 @@ events.define(
     "info",
     "Отдана карточка сущности",
     required=("entity_id", "type", "sections", "rows", "layout", "empty", "inferred", "polity"),
+    # Соблюдение настройки видно в журнале: при выключенной генерации в карточке нет
+    # сгенерированных строк и описания (honor-generation-off-in-cards).
+    optional=("generation",),
 )
 events.define(
     "knowledge.card.description", "info", "Описание карточки", required=("entity_id", "result")
@@ -76,6 +79,16 @@ class Template:
     sections: tuple[Section, ...]
     where: bool = True  # «Где читать»
     other: bool = True  # «Другие связи»
+
+
+@dataclass(frozen=True)
+class Action:
+    """Действие карточки: переход на карту (`graph`) или раскрытие раздела (`section`)."""
+
+    code: str
+    title: str
+    kind: str = "graph"  # graph | section
+    target: str | None = None  # код рецепта или раздела; None — карта с выбранной сущностью
 
 
 def _s(code, title, relations=(), direction="out", display="list", visible=5, **kw) -> Section:
@@ -263,6 +276,32 @@ SECTIONS: dict[str, list[tuple[str, str, tuple[str, ...], str]]] = {
     ]
     for code, t in TEMPLATES.items()
 }
+
+# Действия по типу (refine-card-controls, «Разделы карточки по типу»): одна таблица на тип.
+# Типов без своей строки — рецепты графа, подходящие типу (``recipes_for``).
+ACTIONS: dict[str, tuple[Action, ...]] = {
+    # У места нет осмысленных рецептов: карта с выбранным местом и его жители.
+    "place": (
+        Action("map", "На карте"),
+        Action("residents", "Кто здесь жил", "section", "residents"),
+    ),
+}
+
+
+def actions_for(
+    etype: str, recipes: list[dict[str, Any]], sections: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Действия карточки по данным: у места — карта и жители, у остальных — рецепты графа.
+
+    Действие-раздел показывается, только если раздел не пуст: «Кто здесь жил» без жителей
+    вёл бы в никуда.
+    """
+    if etype in ACTIONS:
+        present = {s["code"] for s in sections}
+        chosen = [a for a in ACTIONS[etype] if a.target is None or a.target in present]
+    else:
+        chosen = [Action(r["code"], r["title"], "graph", r["code"]) for r in recipes]
+    return [{"code": a.code, "title": a.title, "kind": a.kind, "target": a.target} for a in chosen]
 
 
 def mark_of(status: str, consensus: str | None) -> str:
@@ -481,6 +520,11 @@ class Cards:
         etype = entity["type"]
         template = TEMPLATES.get(etype, DEFAULT_TEMPLATE)
         statements = self.statements.about(entity_id, attributed_to=attributed_to)
+        if not generation:
+            # Выключенная генерация (reader-settings «Связь настроек»): в карточке не остаётся
+            # ни описания моделью, ни строк моделью — ни прямых, ни через них выведенных,
+            # ни частей сводки. Отсекаем источник, и все счётчики сходятся с ответом.
+            statements = [s for s in statements if s["status"] != "generated"]
         works_cache: dict[str, list[dict[str, Any]]] = {}
 
         def work_statements(work_id: str) -> list[dict[str, Any]]:
@@ -535,7 +579,7 @@ class Cards:
         description = next(
             (s for s in statements if s["type"] == "description" and s["direction"] == "out"), None
         )
-        myths = self._misconceptions(entity_id, closed)
+        myths = self._misconceptions(entity_id, closed, generation)
         if myths:
             sections.append(
                 {
@@ -576,6 +620,7 @@ class Cards:
             if self.mentions and template.where
             else []
         )
+        recipes = recipes_for(self.registry, etype)
         result = {
             "id": entity_id,
             "type": etype,
@@ -593,7 +638,8 @@ class Cards:
             and attributed_to is None,
             "sections": sections,
             "where_to_read": where[:10],
-            "recipes": recipes_for(self.registry, etype),
+            "recipes": recipes,
+            "actions": actions_for(etype, recipes, sections),
             "layout": template.layout,
             "summary": summary,
             "geo": geo,
@@ -610,6 +656,7 @@ class Cards:
             empty=empty,
             inferred=sum(1 for r in rows_all if r["inferred"]),
             polity=polity,
+            generation=generation,
         )
         return result
 
@@ -794,13 +841,15 @@ class Cards:
         return rows
 
     def _misconceptions(
-        self, entity_id: str, closed: frozenset[str] = frozenset()
+        self, entity_id: str, closed: frozenset[str] = frozenset(), generation: bool = True
     ) -> list[dict[str, Any]]:
         """Отвергнутые утверждения с атрибуцией «распространённое мнение»."""
         rows = []
         for s in self.statements.about(entity_id, include_deprecated=True, derived=False):
             if s["rank"] != "deprecated":
                 continue
+            if not generation and s["status"] == "generated":
+                continue  # выключенная генерация: строк модели в карточке нет
             if any(
                 a["who_kind"] == "common" and a["stance"] == "asserts" for a in s["attributions"]
             ):

@@ -45,6 +45,9 @@ type Card = {
     count: number;
   }[];
   recipes: { code: string; title: string }[];
+  // Действия по типу — данные сервера (refine-card-controls); в окне показывается первое
+  // действие-переход (у места — «На карте»).
+  actions?: { code: string; title: string; kind?: "graph" | "section"; target?: string | null }[];
 };
 
 type Props = {
@@ -132,14 +135,15 @@ function twoSentences(text: string): string {
 }
 
 // До двух утверждений: сначала проверенные, затем по источникам, затем остальные;
-// сгенерированные — только если других нет. Выведенные строки — не утверждения, их нет.
-function topStatements(card: Card): Row[] {
+// сгенерированные — только если других нет и генерация включена. Выведенные строки — не
+// утверждения, их нет.
+function topStatements(card: Card, generation: boolean): Row[] {
   const rows = card.sections.flatMap((s) => s.rows).filter((r) => !r.inferred);
   const by = (pred: (r: Row) => boolean) => rows.filter(pred);
   const verified = by((r) => r.status === "verified");
   const sourced = by((r) => r.status !== "verified" && r.evidence.length > 0);
   const rest = by((r) => r.status !== "verified" && r.evidence.length === 0 && !r.generated);
-  const generated = by((r) => r.generated);
+  const generated = generation ? by((r) => r.generated) : [];
   const ordered = [...verified, ...sourced, ...rest];
   return (ordered.length ? ordered : generated).slice(0, 2);
 }
@@ -398,9 +402,20 @@ export function CardPopup({ entityId, anchor, line = 0, name, keyboard, x, y, on
 
   const family = familyOf(card?.type);
   const typeName = pick(t.family, card?.type);
-  const descriptionText = description?.text;
-  const statements = card ? topStatements(card) : [];
-  const firstRecipe = card?.recipes[0];
+  // При выключенной генерации сгенерированное описание не показывается даже как страховка.
+  const descriptionText =
+    description && (scope.generation || !description.generated) ? description.text : undefined;
+  const statements = card ? topStatements(card, scope.generation) : [];
+  const firstAction =
+    card?.actions?.find((a) => (a.kind ?? "graph") === "graph") ??
+    (card?.recipes[0]
+      ? {
+          code: card.recipes[0].code,
+          title: card.recipes[0].title,
+          kind: "graph" as const,
+          target: card.recipes[0].code,
+        }
+      : undefined);
   const waitingName = top.name?.trim();
 
   return (
@@ -533,16 +548,25 @@ export function CardPopup({ entityId, anchor, line = 0, name, keyboard, x, y, on
                 {t.card.open}
               </button>
             )}
-            {firstRecipe && (
+            {firstAction && (
               <button
-                className="pg-btn pg-btn--ghost pg-btn--sm card-recipe"
+                className={[
+                  "pg-btn pg-btn--ghost pg-btn--sm",
+                  (firstAction.kind ?? "graph") === "graph" ? "card-recipe" : "card-action",
+                ].join(" ")}
+                data-card-action={firstAction.code}
                 onClick={() => {
                   onClose();
-                  navigate(`/graph/${current}?recipe=${firstRecipe.code}`);
+                  navigate(
+                    firstAction.target
+                      ? `/graph/${current}?recipe=${firstAction.target}`
+                      : `/graph/${current}`,
+                  );
                 }}
               >
                 <Icon name="graph" small />
-                {recipeTitle(t, firstRecipe.code, firstRecipe.title)}
+                {t.card.actions[firstAction.code as keyof typeof t.card.actions] ??
+                  recipeTitle(t, firstAction.code, firstAction.title)}
               </button>
             )}
           </div>

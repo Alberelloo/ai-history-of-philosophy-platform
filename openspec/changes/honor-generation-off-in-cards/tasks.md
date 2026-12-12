@@ -6,25 +6,25 @@
 
 ## 1. Предложение (разработчик)
 
-- [ ] 1.1 `proposal.md`, `design.md` («Выбор решения»), дельты `specs/reader-settings/` (MODIFIED «Связь настроек») и `specs/entity-cards/` (MODIFIED «Описание моделью»), `tasks.md`, `progress.md`
-- [ ] 1.2 Самопроверка дельты: каждый пункт C12 — требование или сценарий; инвариант API («нет `generated`-полей/строк») и инвариант DOM («нет меток `generated`») сформулированы нормативно
+- [x] 1.1 `proposal.md`, `design.md` («Выбор решения»), дельты `specs/reader-settings/` (MODIFIED «Связь настроек») и `specs/entity-cards/` (MODIFIED «Описание моделью»), `tasks.md`, `progress.md`
+- [x] 1.2 Самопроверка дельты: каждый пункт C12 — требование или сценарий; инвариант API («нет `generated`-полей/строк») и инвариант DOM («нет меток `generated`») сформулированы нормативно
 
 ## 2. Сервер (разработчик)
 
-- [ ] 2.1 `src/philograph/knowledge/cards.py`: при `generation=false` сгенерированные утверждения не попадают в набор строк (разделы, выводы, «К кому относится», заблуждения), `description = null`, `description_pending = false`
-- [ ] 2.2 `src/philograph/knowledge/cards.py`: `legend`, `empty`, `sections`, `rows`, `inferred` и событие `knowledge.card.served` (`generation`, `rows`) считаются по отфильтрованным данным; сводка персоны без сгенерированных частей (`years_row = null`, если годы — сгенерированное утверждение)
-- [ ] 2.3 Серверные тесты `tests/knowledge/test_card_generation_off.py`: сценарий «Генерация выключена» и инвариант «в ответе нет `generated`-полей и строк» на всех типах
+- [x] 2.1 `src/philograph/knowledge/cards.py`: при `generation=false` сгенерированные утверждения не попадают в набор строк (разделы, выводы, «К кому относится», заблуждения), `description = null`, `description_pending = false`
+- [x] 2.2 `src/philograph/knowledge/cards.py`: `legend`, `empty`, `sections`, `rows`, `inferred` и событие `knowledge.card.served` (`generation`, `rows`) считаются по отфильтрованным данным; сводка персоны без сгенерированных частей (`years_row = null`, если годы — сгенерированное утверждение)
+- [x] 2.3 Серверные тесты `tests/knowledge/test_card_generation_off.py`: сценарий «Генерация выключена» и инвариант «в ответе нет `generated`-полей и строк» на всех типах
 
 ## 3. Клиент (разработчик)
 
-- [ ] 3.1 `web/src/FullCard.tsx`: при выключенной генерации `generated` не показывается в легенде и не рисуется сгенерированное описание (страховка к серверу)
-- [ ] 3.2 `web/src/CardPopup.tsx`: окно у упоминания не показывает сгенерированное описание при выключенной генерации
-- [ ] 3.3 Браузерный инвариант `tests/web/test_card_generation_off.py`: в карточке нет `[data-mark=generated]`, `[data-legend=generated]`, `[data-unverified=true]`
+- [x] 3.1 `web/src/FullCard.tsx`: при выключенной генерации `generated` не показывается в легенде и не рисуется сгенерированное описание (страховка к серверу)
+- [x] 3.2 `web/src/CardPopup.tsx`: окно у упоминания не показывает сгенерированное описание при выключенной генерации
+- [x] 3.3 Браузерный инвариант `tests/web/test_card_generation_off.py`: в карточке нет `[data-mark=generated]`, `[data-legend=generated]`, `[data-unverified=true]`
 
 ## 4. Проверки и приёмка
 
-- [ ] 4.1 Точечные прогоны: `pytest -q tests/knowledge/test_card_generation_off.py tests/web/test_card_generation_off.py` с TMP/TEMP в `.tmp/pwtmp`
-- [ ] 4.2 `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py`
-- [ ] 4.3 `cd web && npm run build`
+- [x] 4.1 Точечные прогоны: `pytest -q tests/knowledge/test_card_generation_off.py tests/web/test_card_generation_off.py` с TMP/TEMP в `.tmp/pwtmp`
+- [x] 4.2 `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py`
+- [x] 4.3 `cd web && npm run build`
 - [ ] 4.4 Коммиты `wip(honor-generation-off-in-cards): …`
 - [ ] 4.5 Вердикт судьи потока — вне этой сессии
