@@ -42,8 +42,9 @@ export type PolityLayer = { year: number; valid_from: number; valid_to: number; 
 export type PolityResult = { kind: "ok"; layer: PolityLayer } | { kind: "unavailable" } | { kind: "error" };
 
 // pending — первого ответа ещё нет (рисуется современная карта, глобус aria-busy);
-// historical — нарисован layer; modern — слоя нет (503 или ошибка, error — пометка).
-export type PolityState = { mode: "pending" | "historical" | "modern"; layer: PolityLayer | null; error: boolean };
+// historical — нарисован layer; modern — слоя нет (503 или ошибка, error — пометка,
+// unavailable — артефакт не собран: заметный бейдж и «Повторить», а не молчание).
+export type PolityState = { mode: "pending" | "historical" | "modern"; layer: PolityLayer | null; error: boolean; unavailable: boolean };
 
 export type PolityFetch = (year: number, signal?: AbortSignal) => Promise<PolityResult>;
 
@@ -90,7 +91,7 @@ export class PolityStore {
   private unavailable = false;
   private errorYear: number | null = null;
   private listeners = new Set<(s: PolityState) => void>();
-  state: PolityState = { mode: "pending", layer: null, error: false };
+  state: PolityState = { mode: "pending", layer: null, error: false, unavailable: false };
 
   constructor(
     private readonly fetcher: PolityFetch = fetchPolities,
@@ -108,7 +109,7 @@ export class PolityStore {
 
   private set(next: PolityState): void {
     const s = this.state;
-    if (s.mode === next.mode && s.layer === next.layer && s.error === next.error) return;
+    if (s.mode === next.mode && s.layer === next.layer && s.error === next.error && s.unavailable === next.unavailable) return;
     this.state = next;
     for (const fn of this.listeners) fn(next);
   }
@@ -132,9 +133,19 @@ export class PolityStore {
     this.wanted = year;
     if (this.unavailable) return;
     const hit = this.find(year);
-    if (hit) return this.set({ mode: "historical", layer: hit, error: false });
+    if (hit) return this.set({ mode: "historical", layer: hit, error: false, unavailable: false });
     if (this.inflight || this.errorYear === year) return;
     void this.start(year);
+  }
+
+  // «Повторить» после 503: снимает запрет и снова просит текущий год. Ошибка сети этим же
+  // путём повторяется для года, который уже пробовали.
+  retry(): void {
+    this.unavailable = false;
+    this.errorYear = null;
+    // Пока ответа нет, снова «ждём слой»: бейдж снят, современная карта на месте.
+    this.set({ mode: "pending", layer: null, error: false, unavailable: false });
+    if (this.wanted != null) this.request(this.wanted);
   }
 
   // Ответ на запрос в пути дойдёт и закэшируется, но слушателей уже нет.
@@ -149,16 +160,16 @@ export class PolityStore {
     const wanted = this.wanted ?? year;
     if (res.kind === "unavailable") {
       this.unavailable = true;
-      return this.set({ mode: "modern", layer: null, error: false });
+      return this.set({ mode: "modern", layer: null, error: false, unavailable: true });
     }
     if (res.kind === "error") {
       this.errorYear = year;
       if (wanted !== year) return this.request(wanted);
-      return this.set({ mode: "modern", layer: null, error: true });
+      return this.set({ mode: "modern", layer: null, error: true, unavailable: false });
     }
     this.errorYear = null;
     this.remember(res.layer);
-    if (covers(res.layer, wanted)) return this.set({ mode: "historical", layer: res.layer, error: false });
+    if (covers(res.layer, wanted)) return this.set({ mode: "historical", layer: res.layer, error: false, unavailable: false });
     this.request(wanted); // ответ устарел: не рисуется, текущий год — следующим запросом
   }
 }
