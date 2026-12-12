@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useT } from "../i18n";
 import { Icon, Seg } from "../ui";
-import { DEFAULT_OPTIONS, timeScale } from "./layout";
+import { layoutOptions, timeScale } from "./layout";
 import type { MapPerson } from "./types";
 
 // Обзорная шкала под осью: весь период раздела, плотность жизней и рамка окна времени.
@@ -50,7 +50,7 @@ export function Overview({
   const [drag, setDrag] = useState<Drag | null>(null);
   // Пока тянут — рамка рисуется по локальному окну, фильтр обновляется с каждым шагом.
   const [A0, A1] = range;
-  const s = timeScale(range, DEFAULT_OPTIONS.plotLeft, width - DEFAULT_OPTIONS.plotRightPad);
+  const s = timeScale(range, layoutOptions(width).plotLeft, width - layoutOptions(width).plotRightPad);
   const [from, to] = win;
   const oy = 16;
 
@@ -175,7 +175,7 @@ export function Overview({
         <g key={y}>
           <line className="map-overview__rail" x1={s.x(y)} x2={s.x(y)} y1={oy - 3} y2={oy + 3} />
           <text className="map-overview__year" x={s.x(y)} y={oy + 17} textAnchor="middle">
-            {y}
+            {t.map.year(y)}
           </text>
         </g>
       ))}
