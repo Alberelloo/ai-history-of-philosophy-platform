@@ -31,13 +31,14 @@ import { emptyFilter, type Filter, type MapData, type MapState } from "./types";
 
 export type BuildState = {
   running: boolean;
+  started: boolean; // достройку запускали: нужен результат, даже если связей не прибавилось
   added: number; // связей, добавленных на карту из потока
   notice: string | null; // уведомление потока (код extension или текст сервера)
   extension: string | null;
   problem: { kind: string; message?: string; suggestions: { code: string; title: string }[] } | null;
 };
 
-export const idleBuild = (): BuildState => ({ running: false, added: 0, notice: null, extension: null, problem: null });
+export const idleBuild = (): BuildState => ({ running: false, started: false, added: 0, notice: null, extension: null, problem: null });
 
 export type LinkView = { id: string; edge: GEdge | null; status: "loading" | "ready" | "missing" };
 
@@ -56,6 +57,10 @@ type Props = {
   onCloseLink: () => void;
   build: BuildState;
   onBuild: (recipe?: string) => void;
+  onCancelBuild: () => void;
+  // Режим рецепта: шапка и «Сбросить режим» (explain-recipe-mode).
+  recipe: string | null;
+  onResetRecipe: () => void;
   generation: boolean;
   onEnableGeneration: () => void;
   onOpenCard: (id: string, title: string) => void;
@@ -692,7 +697,26 @@ function Selected(props: Props) {
           {build.running ? t.graph.extending : t.map.build}
         </button>
       </div>
-      {build.added > 0 && <p className="map-selected__note">{t.map.added(build.added)}</p>}
+      {build.running && (
+        <div className="map-build" role="status" data-build-state="running">
+          <p className="map-selected__note">{t.graph.extending}</p>
+          <p className="map-selected__note muted">{t.map.buildSaved}</p>
+          <button type="button" className="pg-btn pg-btn--ghost pg-btn--sm" onClick={props.onCancelBuild}>
+            {t.map.buildCancel}
+          </button>
+        </div>
+      )}
+      {!build.running && build.added > 0 && (
+        <p className="map-selected__note" data-build-state="added">
+          {t.map.added(build.added)}
+        </p>
+      )}
+      {!build.running && build.started && build.added === 0 && !build.problem && !notice && (
+        <div className="map-selected__note" data-build-state="nothing" role="status">
+          <p>{t.map.buildNothing}</p>
+          <p className="muted">{t.map.buildNothingHint}</p>
+        </div>
+      )}
       {notice && (
         <div className="pg-notice pg-notice--stacked map-selected__notice" role="status">
           <Icon name="info" />
@@ -835,7 +859,7 @@ function Filters({ data, vis, state, onState }: Props) {
   const c = useMemo(() => countsOf(data, vis, f), [data, vis, f]);
   const set = (patch: Partial<Filter>) => onState({ filter: { ...f, ...patch } });
   const groupsOf = (kind: string) => data.groups.filter((g) => g.kind === kind);
-  const groupFacet = (kind: "direction" | "school", title: string) => {
+  const groupFacet = (kind: "direction" | "school", title: string, hint?: string) => {
     const gs = groupsOf(kind);
     if (!gs.length) return null;
     const n = gs.filter((g) => f.groups.includes(g.id)).length;
@@ -850,6 +874,7 @@ function Filters({ data, vis, state, onState }: Props) {
             onChange={(on) => set({ groups: toggle(f.groups, g.id, on) })}
           />
         ))}
+        {hint && <p className="map-facet__hint">{hint}</p>}
       </Facet>
     );
   };
@@ -933,15 +958,24 @@ function Filters({ data, vis, state, onState }: Props) {
         <p className="map-facet__hint">{t.map.timeHint}</p>
       </Facet>
       {epochFacet()}
-      {groupFacet("direction", t.map.facets.direction)}
-      {groupFacet("school", t.map.facets.school)}
-      {listFacet("roles", t.map.facets.role, t.onto.values.person_role, c.roles)}
-      {listFacet("kinds", t.map.facets.kind, t.map.kinds, c.kinds)}
-      {listFacet("ekinds", t.map.facets.events, t.onto.values.event_kind, c.ekinds)}
-      <Facet {...facet(t.map.facets.links)} value={f.verified ? t.map.verifiedShort : undefined}>
-        <Check label={t.map.onlyVerified} count={c.verified} checked={f.verified} onChange={(on) => set({ verified: on })} />
-        <p className="map-facet__hint">{t.map.verifiedHint}</p>
-      </Facet>
+      <div className="map-facet-pair" data-pair="groups">
+        <p className="map-facet-pair__label">{t.map.facets.groups}</p>
+        {groupFacet("direction", t.map.facets.direction, t.map.facets.directionHint)}
+        {groupFacet("school", t.map.facets.school, t.map.facets.schoolHint)}
+      </div>
+      <div className="map-facet-pair" data-pair="kinds">
+        <p className="map-facet-pair__label">{t.map.facets.kinds}</p>
+        {listFacet("roles", t.map.facets.role, t.onto.values.person_role, c.roles)}
+        {listFacet("kinds", t.map.facets.kind, t.map.kinds, c.kinds)}
+        {listFacet("ekinds", t.map.facets.events, t.onto.values.event_kind, c.ekinds)}
+      </div>
+      <div className="map-facet-pair" data-pair="links">
+        <p className="map-facet-pair__label">{t.map.facets.linksGroup}</p>
+        <Facet {...facet(t.map.facets.links)} value={f.verified ? t.map.verifiedShort : undefined}>
+          <Check label={t.map.onlyVerified} count={c.verified} checked={f.verified} onChange={(on) => set({ verified: on })} />
+          <p className="map-facet__hint">{t.map.verifiedHint}</p>
+        </Facet>
+      </div>
     </>
   );
 }
