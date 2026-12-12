@@ -59,9 +59,12 @@ def test_first_run_notice_choice_and_once(browser, stack):
     aside(page)  # переключатель слева: раскрытая от наведения панель перекрыла бы его
     assert "внешний провайдер" in notice.inner_text()
     assert notice.locator(".ungrounded").get_by_role("img", name="Сгенерировано").count() == 1
-    generation = notice.get_by_label("Генерация без опоры на источники")
-    assert generation.is_checked() and not notice.get_by_label("Только по источникам").is_checked()
-    generation.uncheck()
+    generation = notice.get_by_role("button", name="С генерацией без опоры")
+    sources_only = notice.get_by_role("button", name="Только по источникам")
+    assert generation.get_attribute("aria-pressed") == "true"
+    assert sources_only.get_attribute("aria-pressed") == "false"
+    sources_only.click()
+    assert sources_only.get_attribute("aria-pressed") == "true"
     notice.get_by_role("button", name="Понятно").click()
     assert page.get_by_role("region", name=NOTICE).count() == 0
     via_sidebar(page, "Настройки")

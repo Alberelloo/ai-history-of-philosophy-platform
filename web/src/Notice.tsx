@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useT } from "./i18n";
 import { setScope, useScope } from "./scope";
 import { storage, useStored } from "./storage";
-import { Generated, Icon, Switch } from "./ui";
+import { Generated, Icon, Seg, Switch } from "./ui";
 
 // Уведомление при первом входе: как помечено сгенерированное и кто обрабатывает вопросы.
 // Версия меняется при существенном изменении текста (например, смене провайдера моделей) —
 // тогда уведомление показывается снова.
-export const NOTICE_VERSION = "2026-11";
+export const NOTICE_VERSION = "2026-12";
 const ATTENTION = "philograph:notice-attention";
 
 export function useNoticeAccepted(): boolean {
@@ -19,27 +19,35 @@ export function requestNotice(): void {
   window.dispatchEvent(new Event(ATTENTION));
 }
 
-export function NoticeText() {
+export function NoticeText({ withExample = true }: { withExample?: boolean }) {
   const t = useT();
   // Пример пометки не рвётся между строками, и точка после него не уходит на следующую строку.
   const punct = /^[.,;:!?…]*/.exec(t.notice.markedAfter)?.[0] ?? "";
+  // В компактном уведомлении пример уже показан выше, чтобы не дублировать разметку.
+  const after = t.notice.markedAfter.replace(/^[.,;:!?…]\s*/, "");
   return (
     <div className="notice-text">
       <p>{t.notice.about}</p>
-      <p>
-        {t.notice.markedBefore}{" "}
-        <span className="pg-nowrap notice-example-wrap">
-          <Generated className="card-description ungrounded notice-example">{t.notice.example}</Generated>
-          {punct}
-        </span>
-        {t.notice.markedAfter.slice(punct.length)}
-      </p>
+      {withExample ? (
+        <p>
+          {t.notice.markedBefore}{" "}
+          <span className="pg-nowrap notice-example-wrap">
+            <Generated className="card-description ungrounded notice-example">{t.notice.example}</Generated>
+            {punct}
+          </span>
+          {t.notice.markedAfter.slice(punct.length)}
+        </p>
+      ) : (
+        <p>{after}</p>
+      )}
       <p>{t.notice.generationOn}</p>
       <p>{t.notice.provider}</p>
     </div>
   );
 }
 
+// Полный выбор параметров генерации для экрана настроек. В уведомлении — один компактный
+// контрол режима: два переключателя подряд читались как две независимые настройки одного и того же.
 export function GenerationSettings() {
   const t = useT();
   const scope = useScope();
@@ -61,11 +69,23 @@ export function GenerationSettings() {
   );
 }
 
+type Mode = "generation" | "sources";
+
 export function FirstRunNotice() {
   const t = useT();
   const accepted = useNoticeAccepted();
+  const scope = useScope();
   const [attention, setAttention] = useState(false);
   const box = useRef<HTMLElement>(null);
+  const punct = /^[.,;:!?…]*/.exec(t.notice.markedAfter)?.[0] ?? "";
+  // Один контрол вместо двух: выбор пишет те же поля настроек, что и переключатели.
+  const mode: Mode = scope.sourcesOnly ? "sources" : "generation";
+  const setMode = (value: Mode) =>
+    setScope(
+      value === "sources"
+        ? { generation: false, sourcesOnly: true }
+        : { generation: true, sourcesOnly: false },
+    );
 
   useEffect(() => {
     const show = () => {
@@ -98,8 +118,29 @@ export function FirstRunNotice() {
       <Icon name="info" />
       <div className="first-run__body">
         <h2 className="first-run__title">{t.notice.title}</h2>
-        <NoticeText />
-        <GenerationSettings />
+        <p>
+          {t.notice.markedShort}{" "}
+          <span className="pg-nowrap notice-example-wrap">
+            <Generated className="card-description ungrounded notice-example">
+              {t.notice.example}
+            </Generated>
+            {punct}
+          </span>{" "}
+          {t.notice.providerShort}
+        </p>
+        <Seg<Mode>
+          label={t.notice.mode}
+          value={mode}
+          onChange={setMode}
+          items={[
+            { value: "generation", label: t.notice.modeGeneration },
+            { value: "sources", label: t.notice.sourcesOnly },
+          ]}
+        />
+        <details className="first-run__more">
+          <summary>{t.notice.more}</summary>
+          <NoticeText withExample={false} />
+        </details>
       </div>
       <button className="pg-btn pg-btn--ghost pg-btn--sm" onClick={accept}>
         {t.notice.accept}

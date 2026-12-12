@@ -64,7 +64,7 @@ def via_sidebar(page, name: str) -> None:
 
 # Версия уведомления при первом входе (web/src/Notice.tsx). Браузерные сценарии, кроме самих
 # сценариев уведомления, идут от читателя, который его уже закрыл.
-NOTICE_VERSION = "2026-11"
+NOTICE_VERSION = "2026-12"
 STORAGE_KEY = "philograph:v3"
 _ACCEPTED = f"""
 if (!localStorage.getItem("{STORAGE_KEY}")) {{
