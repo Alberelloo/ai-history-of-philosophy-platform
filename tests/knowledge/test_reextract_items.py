@@ -138,7 +138,8 @@ def test_soft_schema_in_request(stand, events):
     assert collect_keys(schema, "enum") == []  # перечней нет ни на каком уровне
     assert schema["required"] == ["statements"]
     item = schema["properties"]["statements"]["items"]
-    assert sorted(item["required"]) == sorted(["subject", "type", "object", "paragraph", "quote"])
+    assert sorted(item["required"]) == sorted(["subject", "object", "paragraph", "quote"])
+    assert "proposed_type" in item["properties"]  # новый тип без ложного enum
     # у полей элемента нет типов
     for spec in item["properties"].values():
         assert "type" not in spec
