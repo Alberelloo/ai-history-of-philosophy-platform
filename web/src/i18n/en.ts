@@ -155,6 +155,11 @@ export const en: Catalog = {
     showAnswer: "Show the answer",
     fromBook: (book: string) => `From the book “${book}”`,
     fromBookChapter: (book: string, chapter: string) => `From the book “${book}”, chapter “${chapter}”`,
+    // Answer scope on the section page.
+    scopeAll: "Answers come from the whole library. The toggle in the panel narrows them to the open book.",
+    scopeBookOpen: "Answers come from the open book.",
+    scopeHelpOpen: "The “Selected textbook only” toggle narrows answers to the open book.",
+    scopeNoBook: "Answers come from the whole library. Open a book to narrow the answers to it.",
   },
   family: {
     person: "Person",
@@ -279,6 +284,10 @@ export const en: Catalog = {
     notInTextbook: "Not in my textbook",
     inTextbook: "in the textbook",
     notInTextbookMark: "not in the textbook",
+    // Toggle scope: the open book is named and the effect is explained.
+    areaAll: "Scope: all library sources",
+    areaOpenBook: "Scope: the open book",
+    affects: "Affects cards, the graph and assistant answers.",
   },
   card: {
     label: "Card",
@@ -831,6 +840,21 @@ export const en: Catalog = {
     epoch: "Epoch",
     allEpochs: "All epochs",
     scope: "Section",
+    // Source filter label and groups named by their composition.
+    sourceLabel: "Source",
+    groupNames: {
+      ideas: "Concepts, doctrines, positions",
+      term: "Terms",
+    },
+    groupHints: {
+      ideas: "Concept, conception, doctrine, problem, position, argument",
+      term: "A term is a word from a source; a concept is a unit of the ontology",
+    },
+    epochsMore: (n: number) => `and ${n} more`,
+    // Original language of the title.
+    original: (code: string) => `original: ${code.toUpperCase()}`,
+    originalOf: (name: string, code: string) =>
+      `${name}: the title in its original language, ${code.toUpperCase()}`,
     allSources: "All sources",
     restricted: "not available in your region",
     sortLabel: "Sort",
@@ -899,7 +923,17 @@ export const en: Catalog = {
     generationSection: "Assistant answers",
     generationNote:
       "Without generation the graph is not extended by the model, cards show no model descriptions, and the assistant shows only what the sources confirm.",
+    // Explicit explanation that the two settings are independent.
+    modesIndependent:
+      "The two settings are independent. “Generation” enables the model in cards, the graph and answers; “from sources only” narrows assistant answers to what is confirmed. With generation off, the assistant answers from sources only anyway.",
+    modesSummary: (generation: boolean, sourcesOnly: boolean) =>
+      `Now: generation is ${generation ? "on" : "off"}, assistant answers ${
+        sourcesOnly || !generation ? "come from sources only" : "may rely on the model"
+      }.`,
     sources: "Answer sources",
+    defaultScope: "Default scope",
+    defaultScopeLead: "Which sources cards, the graph and the assistant rely on.",
+    defaultScopeLabel: "Scope",
     sourcesLead: "Which sources the graph, cards and assistant rely on.",
     sourcesLabel: "Rely on",
     allSources: "All sources",

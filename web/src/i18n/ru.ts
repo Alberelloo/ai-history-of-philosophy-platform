@@ -169,6 +169,11 @@ export const ru = {
     showAnswer: "Показать ответ",
     fromBook: (book: string) => `Из книги «${book}»`,
     fromBookChapter: (book: string, chapter: string) => `Из книги «${book}», глава «${chapter}»`,
+    // Область ответа на странице раздела (fix-assistant-textbook-scope).
+    scopeAll: "Ответы — по всей библиотеке. Переключатель в панели ограничит их открытой книгой.",
+    scopeBookOpen: "Ответы — по открытой книге.",
+    scopeHelpOpen: "Переключатель «Только выбранный учебник» ограничивает ответы открытой книгой.",
+    scopeNoBook: "Ответы — по всей библиотеке. Откройте книгу, чтобы ограничить ответы ею.",
   },
   family: {
     person: "Персона",
@@ -293,6 +298,10 @@ export const ru = {
     notInTextbook: "Нет в моём учебнике",
     inTextbook: "есть в учебнике",
     notInTextbookMark: "нет в учебнике",
+    // Область переключателя: открытая книга названа, влияние объяснено (fix-assistant-textbook-scope).
+    areaAll: "Область: все источники библиотеки",
+    areaOpenBook: "Область: открытая книга",
+    affects: "Влияет на карточки, граф и ответы ассистента.",
   },
   card: {
     label: "Карточка",
@@ -857,6 +866,21 @@ export const ru = {
     epoch: "Эпоха",
     allEpochs: "Все эпохи",
     scope: "Раздел",
+    // Подпись фильтра по источнику и группы по составу (improve-reference-filters).
+    sourceLabel: "Источник",
+    groupNames: {
+      ideas: "Понятия, учения, позиции",
+      term: "Термины",
+    },
+    groupHints: {
+      ideas: "Понятие, концепция, учение, проблема, позиция, аргумент",
+      term: "Термин — слово из источника; понятие — единица онтологии",
+    },
+    epochsMore: (n: number) => `и ещё ${n}`,
+    // Язык оригинала названия (complete-en-localization).
+    original: (code: string) => `оригинал: ${code.toUpperCase()}`,
+    originalOf: (name: string, code: string) =>
+      `${name}: название на языке оригинала, ${code.toUpperCase()}`,
     allSources: "Все источники",
     restricted: "недоступен в регионе",
     sortLabel: "Сортировка",
@@ -925,7 +949,17 @@ export const ru = {
     generationSection: "Ответы ассистента",
     generationNote:
       "Без генерации граф не достраивается моделью, карточки показываются без описаний модели, а ассистент показывает только то, что подтверждено источниками.",
+    // Явное пояснение ортогональности режимов (clarify-settings-modes).
+    modesIndependent:
+      "Две настройки независимы. «Генерация» включает модель в карточках, графе и ответах; «только по источникам» сужает ответы ассистента до подтверждённого. Если выключить генерацию, ассистент и так отвечает только по источникам.",
+    modesSummary: (generation: boolean, sourcesOnly: boolean) =>
+      `Сейчас: генерация ${generation ? "включена" : "выключена"}, ответы ассистента ${
+        sourcesOnly || !generation ? "только по источникам" : "могут опираться на модель"
+      }.`,
     sources: "Источники ответов",
+    defaultScope: "Область по умолчанию",
+    defaultScopeLead: "На какие источники опираются карточки, граф и ассистент.",
+    defaultScopeLabel: "Область",
     sourcesLead: "На какие источники опираются граф, карточки и ассистент.",
     sourcesLabel: "Опираться на",
     allSources: "Все источники",
