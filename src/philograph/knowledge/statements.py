@@ -455,7 +455,32 @@ class Statements:
         new: bool = False,
     ) -> None:
         with self.engine.begin() as conn:
+            # Перекрывающиеся окна извлечения приносят тот же факт повторно: одинаковые
+            # подтверждение и атрибуция не пишутся второй раз.
+            known_attr = {
+                (row.who_kind, row.who, row.stance, row.place)
+                for row in conn.execute(
+                    select(
+                        t.attributions.c.who_kind,
+                        t.attributions.c.who,
+                        t.attributions.c.stance,
+                        t.attributions.c.place,
+                    ).where(t.attributions.c.statement_id == statement_id)
+                )
+            }
+            known_ev = {
+                (row.paragraph_id, row.quote)
+                for row in conn.execute(
+                    select(t.evidence.c.paragraph_id, t.evidence.c.quote).where(
+                        t.evidence.c.statement_id == statement_id
+                    )
+                )
+            }
             for a in attributions:
+                key = (a.who_kind, a.who, a.stance, a.place)
+                if key in known_attr:
+                    continue
+                known_attr.add(key)
                 conn.execute(
                     t.attributions.insert().values(
                         statement_id=statement_id,
@@ -468,6 +493,10 @@ class Statements:
                     )
                 )
             for ev in evidence:
+                key = (ev.paragraph_id, ev.quote)
+                if key in known_ev:
+                    continue
+                known_ev.add(key)
                 conn.execute(
                     t.evidence.insert().values(
                         statement_id=statement_id,

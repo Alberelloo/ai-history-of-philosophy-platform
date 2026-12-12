@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import os
-import threading
 from dataclasses import dataclass
 from pathlib import Path
 
 from sqlalchemy import text
 
 from philograph import __version__
-from philograph.knowledge import schema
+from philograph.knowledge import schema, worker
 from philograph.knowledge.app import build_app, library_paragraphs, subscribe
 from philograph.knowledge.assist import AssistantKnowledge
 from philograph.knowledge.cards import Cards
@@ -160,10 +159,7 @@ def components(env: dict[str, str]) -> Components:
 if os.environ.get("PHILOGRAPH_KNOWLEDGE_SERVICE"):
     events.configure(sinks=[events.json_sink()])
     _c = components(dict(os.environ))
-    _stop = threading.Event()
-    threading.Thread(
-        target=_c.queue.serve, args=(_stop,), daemon=True, name="knowledge-queue"
-    ).start()
+    _thread, _stop = worker.start(_c.queue)
     app = build_app(
         _c.statements,
         _c.health,
