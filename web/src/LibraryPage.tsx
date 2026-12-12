@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api, SourceItem, SourceList, RestrictedSourceItem } from "./api";
 import { navigate } from "./App";
 import { pick, useT } from "./i18n";
-import { rememberSources } from "./sources";
+import { authorAliases, rememberSources } from "./sources";
 import { storage } from "./storage";
 import { FilterMenu, Icon, Seg } from "./ui";
 
@@ -21,18 +21,46 @@ export function LibraryPage() {
   const [data, setData] = useState<SourceList | null>(null);
   const [allLanguages, setAllLanguages] = useState<string[]>([]);
   const [openLicense, setOpenLicense] = useState<string | null>(null);
+  // Написание, по которому нашлись книги, когда обычный поиск был пуст (варианты имени автора).
+  const [aliasName, setAliasName] = useState<string | null>(null);
+  const [aliasChecked, setAliasChecked] = useState(false);
   const current = storage.currentSource();
   const notSet = t.library.notSet;
   const languageName = (code: string) => pick(t.library.languages, code) ?? code;
 
   useEffect(() => {
     let cancelled = false;
-    api.sources({ kinds, languages, query }).then((result) => {
+    const load = async () => {
+      let result = await api.sources({ kinds, languages, query });
       if (cancelled) return;
+      let used: string | null = null;
+      if (result.sources.length === 0 && query.trim()) {
+        // Обычный поиск пуст: онтология знает другие написания имени автора («Юм» → «David Hume»).
+        const variants = await authorAliases(query);
+        if (cancelled) return;
+        const merged = new Map<string, SourceItem | RestrictedSourceItem>();
+        for (const variant of variants) {
+          const found = await api.sources({ kinds, languages, query: variant });
+          if (cancelled) return;
+          if (found.sources.length && used === null) used = variant;
+          found.sources.forEach((s) => merged.set(s.id, s));
+        }
+        if (merged.size) {
+          result = {
+            ...result,
+            sources: [...merged.values()].sort((a, b) =>
+              a.title.localeCompare(b.title, "ru"),
+            ),
+          };
+        }
+      }
       rememberSources(result.sources);
       setData(result);
       setAllLanguages(result.languages);
-    });
+      setAliasName(used);
+      setAliasChecked(result.sources.length === 0 && query.trim() !== "");
+    };
+    void load();
     return () => {
       cancelled = true;
     };
@@ -52,8 +80,7 @@ export function LibraryPage() {
   // Порядок — представление уже полученного списка: API отбирает, клиент показывает.
   const shown = useMemo(() => {
     const list = [...(data?.sources ?? [])];
-    const byTitle = (a: { title: string }, b: { title: string }) =>
-      a.title.localeCompare(b.title, "ru");
+    const byTitle = (a: { title: string }, b: { title: string }) => a.title.localeCompare(b.title, "ru");
     list.sort((a, b) => {
       if (sort === "author") {
         return (a.authors[0] ?? "").localeCompare(b.authors[0] ?? "", "ru") || byTitle(a, b);
@@ -177,11 +204,22 @@ export function LibraryPage() {
       {data && data.sources.length === 0 && (
         <div className="pg-notice empty" role="status">
           <Icon name="info" />
-          <div>{t.library.empty}</div>
+          <div>
+            <p>{t.library.empty}</p>
+            {aliasChecked && query.trim() !== "" && (
+              <p className="pg-field__hint">{t.library.aliasHint}</p>
+            )}
+          </div>
           <button className="pg-btn pg-btn--ghost pg-btn--sm" onClick={reset}>
             {t.library.reset}
           </button>
         </div>
+      )}
+
+      {aliasName && (
+        <p className="pg-field__hint" role="status">
+          {t.library.aliasFound(aliasName)}
+        </p>
       )}
 
       <ul className="sources">
