@@ -105,6 +105,18 @@ async function nearestPlace(
   return typeof first === "string" ? { chapterId: first, path: `/read/${sourceId}/${first}` } : null;
 }
 
+// Первый пункт оглавления с настоящей главой: обход в глубину, в порядке документа. Пункт без
+// главы (часть книги, название, обложка) главой не считается — иначе читатель попадал бы на
+// не-главу и получал 404 (LIB-01).
+export function firstChapterId(items: TocItem[]): string | null {
+  for (const item of items) {
+    if (item.chapter_id) return item.chapter_id;
+    const nested = firstChapterId(item.children);
+    if (nested) return nested;
+  }
+  return null;
+}
+
 // Текст с отметками страниц, знаками сносок и упоминаниями сущностей на своих местах.
 function renderText(
   text: string,
@@ -236,9 +248,13 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
   const [previousUnavailable, setPreviousUnavailable] = useState(false);
   const [relocated, setRelocated] = useState<Relocated | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
-  const [selection, setSelection] = useState<{ text: string; paragraphs: string[]; top: number } | null>(
-    null,
-  );
+  const [selection, setSelection] = useState<{
+    text: string;
+    paragraphs: string[];
+    top: number;
+    left: number;
+    below: boolean;
+  } | null>(null);
   const [mentions, setMentions] = useState<Record<string, Mention[]>>({});
   const [card, setCard] = useState<OpenCard | null>(null);
   // Повторный щелчок по тому же упоминанию закрывает окно (4.2).
@@ -264,6 +280,21 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
   const anchorRef = useRef(anchor);
   anchorRef.current = anchor;
   const [tocOpen, setTocOpen] = useState(false);
+  // Слой оглавления ставится по прямоугольнику кнопки, которая его открыла, и не перекрывает её;
+  // по Esc, щелчку вне слоя и повторному нажатию фокус возвращается на эту кнопку (READ-02).
+  const tocTrigger = useRef<HTMLElement | null>(null);
+  const tocLayer = useRef<HTMLDivElement>(null);
+  const [tocPos, setTocPos] = useState<{ top: number; left: number } | null>(null);
+  // Глава выбрана автоматически при открытии книги: ссылки и сохранённого места не было, поэтому
+  // уведомление о переселении было бы ложным (LIB-01).
+  const autoChoice = useRef<string | null>(null);
+  // Отметка «Скопировано» живёт 1,5 с: подсказка кнопки и живая область говорят об успехе, а не
+  // висят до конца чтения.
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(null), 1500);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
   const layout = useReaderLayout(panel !== null);
   const mentionsView = useStored((s) => s.mentions);
   const [noteActive, setNoteActive] = useState<string | null>(null);
@@ -290,6 +321,59 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
   const collapsePanel = () => {
     if (panel) setPanel({ ...panel, stripExpanded: false });
   };
+  // Слой оглавления: встаёт под кнопкой, которая его открыла, и закрывается по Esc, щелчку вне
+  // слоя, повторному нажатию и кнопке закрытия; фокус возвращается на кнопку (READ-02).
+  const openToc = (trigger: HTMLElement | null) => {
+    tocTrigger.current = trigger;
+    const rect = trigger?.getBoundingClientRect();
+    // Слой встаёт под кнопкой и не перекрывает её; по горизонтали — по левому краю кнопки, но не
+    // уже восьми пикселей от края окна.
+    setTocPos(
+      rect ? { top: Math.round(rect.bottom + 8), left: Math.round(Math.max(8, rect.left)) } : null,
+    );
+    setTocOpen(true);
+  };
+  const closeToc = (restoreFocus = true) => {
+    setTocOpen(false);
+    const trigger = tocTrigger.current;
+    if (restoreFocus && trigger?.isConnected) {
+      window.requestAnimationFrame(() => trigger.focus({ preventScroll: true }));
+    }
+  };
+  const toggleToc = (trigger: HTMLElement | null) => {
+    if (tocOpen) closeToc();
+    else openToc(trigger);
+  };
+
+  useEffect(() => {
+    if (!tocOpen) return;
+    // Фокус — на текущем пункте оглавления, иначе на первом.
+    const layer = tocLayer.current;
+    const target =
+      layer?.querySelector<HTMLElement>('a[aria-current="page"]') ?? layer?.querySelector<HTMLElement>("a");
+    target?.focus({ preventScroll: true });
+  }, [tocOpen]);
+
+  useEffect(() => {
+    if (!tocOpen) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (tocLayer.current?.contains(target) || tocTrigger.current?.contains(target)) return;
+      closeToc(true);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      closeToc(true);
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      document.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tocOpen]);
   // Панель остаётся открытой при переходе в другую главу/книгу: диалог следует за книгой.
   useEffect(() => {
     const top = panel?.stack[panel.stack.length - 1];
@@ -331,7 +415,20 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
           if (part.toString().trim()) ids.add(el.dataset.paragraph!);
         });
         const rect = range.getBoundingClientRect();
-        setSelection({ text, paragraphs: [...ids], top: rect.bottom + window.scrollY });
+        // Панель встаёт над первой строкой выделения (reader-panels.md 7.2) и не накрывает
+        // следующий абзац; если сверху нет места — под последней строкой.
+        const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 || r.height > 0);
+        const first = rects[0] ?? rect;
+        const top = Math.min(...(rects.length ? rects.map((r) => r.top) : [rect.top]));
+        const bottom = Math.max(...(rects.length ? rects.map((r) => r.bottom) : [rect.bottom]));
+        const below = top - 48 < 16;
+        setSelection({
+          text,
+          paragraphs: [...ids],
+          top: below ? bottom + window.scrollY + 8 : top + window.scrollY - 8,
+          left: first.left + first.width / 2,
+          below,
+        });
       }, 120);
     };
     document.addEventListener("mouseup", onUp);
@@ -378,9 +475,12 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
         setToc(items);
         if (chapterId) return;
         const saved = storage.position(sourceId);
-        const first = items.find((i) => i.chapter_id)?.chapter_id ?? items[0]?.id;
+        const first = firstChapterId(items);
         if (saved) replace(`/read/${sourceId}/${saved.chapterId}${saved.paragraphId ? `#p-${saved.paragraphId}` : ""}`);
-        else if (first) replace(`/read/${sourceId}/${first}`);
+        else if (first) {
+          autoChoice.current = first;
+          replace(`/read/${sourceId}/${first}`);
+        } else setProblem({ kind: "chapter_not_found" });
       })
       .catch((e: ApiError) => {
         if (!cancelled) setProblem({ kind: e.kind, text: e.message });
@@ -404,6 +504,7 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
           replace(`/read/${sourceId}/${result.chapter_id}#s-${result.anchor}`);
           return;
         }
+        if (autoChoice.current === chapterId) autoChoice.current = null;
         setChapter(result);
       })
       .catch(async (e: ApiError) => {
@@ -412,17 +513,20 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
           setProblem({ kind: e.kind, text: e.message });
           return;
         }
+        const auto = autoChoice.current === chapterId;
+        autoChoice.current = null;
         const saved = storage.position(sourceId);
         const reason = saved?.chapterId === chapterId ? "saved" : "link";
         const linked = anchorRef.current.startsWith("p-") ? anchorRef.current.slice(2) : undefined;
-        const paragraphId = linked ?? (reason === "saved" ? saved?.paragraphId : undefined);
+        const paragraphId = auto ? undefined : linked ?? (reason === "saved" ? saved?.paragraphId : undefined);
         const place = await nearestPlace(sourceId, paragraphId, e.details.first_chapter_id);
         if (cancelled) return;
         if (!place) {
           setProblem({ kind: e.kind, text: e.message });
           return;
         }
-        setRelocated({ chapterId: place.chapterId, reason });
+        // Автовыбор не был ни ссылкой, ни сохранённым местом: сообщать о «переселении» не о чем.
+        if (!auto) setRelocated({ chapterId: place.chapterId, reason });
         replace(place.path);
       });
     return () => {
@@ -534,28 +638,40 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
     <div className="rail">
       <button
         type="button"
-        className="pg-btn pg-btn--ghost pg-btn--icon"
+        className="pg-btn pg-btn--ghost pg-btn--icon rail__action"
         aria-expanded={tocOpen}
         aria-controls="reader-toc-layer"
         aria-label={t.reader.toc}
         title={t.reader.toc}
-        onClick={() => setTocOpen((v) => !v)}
+        onClick={(e) => toggleToc(e.currentTarget)}
       >
         <Icon name="index" />
+        {/* Подпись видна без наведения: на 1024 полоса иначе остаётся одними значками (READ-01). */}
+        <span className="rail__label" aria-hidden="true">
+          {t.reader.toc}
+        </span>
       </button>
       <button
         type="button"
-        className="pg-btn pg-btn--ghost pg-btn--icon"
+        className="pg-btn pg-btn--ghost pg-btn--icon rail__action"
         aria-label={t.reader.assistant}
         title={t.reader.assistant}
         onClick={() => openAssistant(null)}
       >
         <Icon name="chat" />
+        <span className="rail__label" aria-hidden="true">
+          {t.reader.assistant}
+        </span>
       </button>
     </div>
   );
   return (
     <div className="reader" data-layout={layout.mode} style={readerStyle}>
+      {/* Подтверждение копирования ссылки: живая область, чтобы читалка сказала «Скопировано»
+          (READ-05). Текст появляется на 1,5 с и снимается. */}
+      <p className="visually-hidden" role="status" aria-live="polite">
+        {copied ? t.reader.copied : ""}
+      </p>
       {(layout.mode === "K1" || layout.mode === "K2") && tocNav}
       {layout.mode === "K3" && rail}
       {selection && (
@@ -563,7 +679,8 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
           className="selection-toolbar pg-popover"
           role="toolbar"
           aria-label={t.reader.selectionActions}
-          style={{ top: selection.top + 8 }}
+          data-below={selection.below || undefined}
+          style={{ top: selection.top, left: selection.left }}
           onMouseDown={(e) => e.preventDefault()}
         >
           <button
@@ -583,7 +700,7 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
           <button
             className="pg-btn pg-btn--ghost pg-btn--icon pg-btn--sm"
             aria-label={t.reader.copyLink}
-            title={t.reader.copyLink}
+            title={copied === selection.paragraphs[0] ? t.reader.copied : t.reader.copyLink}
             onClick={() => {
               const id = selection.paragraphs[0];
               if (id) copyLink(id, () => setCopied(id));
@@ -638,7 +755,13 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
           </div>
         )}
         {layout.mode === "K4" && (
-          <button type="button" className="pg-btn pg-btn--ghost pg-btn--sm toc-open" onClick={() => setTocOpen(true)}>
+          <button
+            type="button"
+            className="pg-btn pg-btn--ghost pg-btn--sm toc-open"
+            aria-expanded={tocOpen}
+            aria-controls="reader-toc-layer"
+            onClick={(e) => toggleToc(e.currentTarget)}
+          >
             <Icon name="index" small />
             {t.reader.toc}
           </button>
@@ -727,13 +850,34 @@ export function ReaderPage({ sourceId, chapterId, anchor, panel, setPanel }: Pro
       {layout.mode === "K1" && <MarginCol items={fieldItems(chapter)} noteActive={noteActive} onActive={setNoteActive} />}
       {tocOpen && (
         <div
+          ref={tocLayer}
           id="reader-toc-layer"
           className="toc-layer pg-popover"
           role="dialog"
           aria-modal="false"
           aria-label={t.reader.toc}
+          data-toc-overlay=""
+          style={tocPos ?? undefined}
         >
-          <Toc items={toc} sourceId={sourceId} current={chapter.chapter_id} section={tocSection} onNavigate={() => setTocOpen(false)} />
+          <div className="toc-layer__head">
+            <p className="toc-layer__title">{t.reader.toc}</p>
+            <button
+              type="button"
+              className="pg-btn pg-btn--ghost pg-btn--icon pg-btn--sm toc-layer__close"
+              aria-label={t.reader.tocClose}
+              title={t.reader.tocClose}
+              onClick={() => closeToc()}
+            >
+              <Icon name="close" small />
+            </button>
+          </div>
+          <Toc
+            items={toc}
+            sourceId={sourceId}
+            current={chapter.chapter_id}
+            section={tocSection}
+            onNavigate={() => setTocOpen(false)}
+          />
         </div>
       )}
     </div>
