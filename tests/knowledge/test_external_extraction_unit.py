@@ -65,7 +65,7 @@ def test_task_lines(stand, version, events):
     assert "holds" in head["relations"] and "person" in head["entity_types"]
     second = fragments[1]
     assert second["fragment"] == 2 and second["paragraph_ids"] == ids[1:3]
-    assert second["passages"].startswith(f"[1] {TEXTS[1]}")
+    assert second["passages"].startswith(f"[P1] {TEXTS[1]}")
 
 
 def test_export_file(stand, version, tmp_path, events):

@@ -35,7 +35,7 @@ def sent_windows(stand) -> list[list[int]]:
     """Номера абзацев (с 1), которые ушли модели по каждому запросу, в порядке запросов."""
     result = []
     for body in stand.llm_transport.bodies:
-        found = re.findall(r"^\[(\d+)\] ", body["data"]["passages"], flags=re.MULTILINE)
+        found = re.findall(r"^\[P(\d+)\] ", body["data"]["passages"], flags=re.MULTILINE)
         result.append([int(n) for n in found])
     return result
 

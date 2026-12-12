@@ -124,8 +124,8 @@ def test_export_task(stand, tmp_path, events, capsys):
     second = fragments[1]
     assert second["kind"] == "fragment" and second["fragment"] == 2
     assert second["paragraph_ids"] == ids[1:3]  # абзацы 2 и 3
-    assert second["passages"].startswith(f"[1] {TEXTS[1]}")
-    assert second["passages"] == f"[1] {TEXTS[1]}\n\n[2] {TEXTS[2]}"
+    assert second["passages"].startswith(f"[P1] {TEXTS[1]}")
+    assert second["passages"] == f"[P1] {TEXTS[1]}\n\n[P2] {TEXTS[2]}"
     assert {"language", "section"} <= set(second)
     assert [f["fragment"] for f in fragments] == [1, 2, 3, 4]
     assert [f["paragraph_ids"] for f in fragments] == [ids[0:2], ids[1:3], ids[2:4], ids[3:5]]

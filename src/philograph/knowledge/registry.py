@@ -341,7 +341,10 @@ class OntologyRegistry:
                     "type": "array",
                     "items": {
                         "type": "object",
-                        "required": ["subject", "type", "object", "paragraph", "quote"],
+                        # ``type`` необязателен, если задан ``proposed_type``: новый тип
+                        # выражается без ложного кода из перечня.
+                        "required": ["subject", "object", "paragraph", "quote"],
+                        "anyOf": [{"required": ["type"]}, {"required": ["proposed_type"]}],
                         "properties": {
                             "subject": {"type": "string"},
                             "type": {"enum": relations},
@@ -351,6 +354,7 @@ class OntologyRegistry:
                             "quote": {"type": "string"},
                             "stance": {"enum": ["asserts", "disputes", "mentions"]},
                             "attributed_to": {"type": "string"},
+                            "proposed_type": {"type": "string"},
                         },
                     },
                 }

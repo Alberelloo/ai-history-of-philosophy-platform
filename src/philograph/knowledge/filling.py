@@ -81,7 +81,8 @@ EXTRACT_ROLE = "strong"
 EXTRACT_TIMEOUT = 1200.0  # таймаут вызова, если шлюз не сообщил бюджет роли
 TIMEOUT_MARGIN = 30.0  # запас сверх бюджета шлюза на все попытки
 STANCES = ("asserts", "disputes", "mentions")
-REQUIRED = ("subject", "type", "object", "paragraph", "quote")
+# Обязательные поля элемента: ``type`` не обязателен, если модель предложила ``proposed_type``.
+REQUIRED = ("subject", "object", "paragraph", "quote")
 FAILURE_LIMIT = 500
 _DIGITS = re.compile(r"[0-9]+")  # только ASCII: str.isdigit пропускает «²», а int() — нет
 # Wikidata: только простые факты. Влияние (P737) не берём: там нет обоснований.
@@ -310,7 +311,7 @@ class Filling:
         types = sorted(self.registry.entity_types())
         item["subject_type"] = {"enum": types}
         item["object_type"] = {"enum": types}
-        item["proposed_type"] = {"type": "string"}
+        # ``proposed_type`` уже в схеме реестра: один контракт для шлюза и внешнего извлекателя.
         schema["properties"]["entities"] = _entities_schema(types)  # необязательный массив
         return schema
 
@@ -363,7 +364,8 @@ class Filling:
     def prompt_data(self, window: list[dict[str, Any]], schema: dict[str, Any]) -> dict[str, str]:
         """Данные шаблона ``ontology.extract`` для фрагмента — одни для шлюза и задания
         внешнего извлекателя."""
-        passages = "\n\n".join(f"[{i + 1}] {p['text']}" for i, p in enumerate(window))
+        # Маркер абзаца ``[P<n>]`` отличим от знака сноски ``[n]`` в тексте источника.
+        passages = "\n\n".join(f"[P{i + 1}] {p['text']}" for i, p in enumerate(window))
         langs = Counter(p["lang"] for p in window if p.get("lang")).most_common(1)
         types = schema["properties"]["statements"]["items"]["properties"]["subject_type"]["enum"]
         return {
@@ -598,11 +600,21 @@ class Filling:
             raise _Skip("элемент не объект", codes.SCHEMA_ITEM)
         clean = {k: v for k, v in item.items() if v is not None}
         # Пустое название — не вид поля, а отказ правил названий (``entity:empty``).
-        for key in ("subject", "type", "object", "quote"):
+        for key in ("subject", "object", "quote"):
             if not isinstance(clean.get(key), str):
                 raise _Skip(f"поле {key}: нужна строка", codes.SCHEMA_ITEM)
-        if not clean["type"].strip():
+        # ``type`` необязателен, если модель предложила ``proposed_type``: ложный код из
+        # перечня не нужен, чтобы выразить новый тип.
+        code = clean.get("type")
+        if code is not None and (not isinstance(code, str) or not code.strip()):
             raise _Skip("поле type: пустой код связи", codes.SCHEMA_ITEM)
+        if code is None:
+            if (
+                not isinstance(clean.get("proposed_type"), str)
+                or not clean["proposed_type"].strip()
+            ):
+                raise _Skip("поле type: нужна строка", codes.SCHEMA_ITEM)
+            clean["type"] = INFLUENCE
         number = clean.get("paragraph")
         if isinstance(number, str) and _DIGITS.fullmatch(number.strip()):
             number = int(number.strip())
@@ -654,12 +666,21 @@ class Filling:
         subject = self._resolve(item["subject"], item.get("subject_type"), resolved, index)
         obj = self._resolve(item["object"], item.get("object_type"), resolved, index)
         relation = item["type"]
-        if item.get("proposed_type"):
-            self.registry.propose(
-                "relation", {"code": item["proposed_type"], "example": item.get("quote", "")}
-            )
-            relation = INFLUENCE
-        relation = self._fit(relation, subject, obj)
+        proposed = item.get("proposed_type")
+        if proposed and proposed != relation:
+            try:
+                self.registry.relation(proposed)  # уже есть в реестре — предлагать нечего
+            except RegistryError:
+                self.registry.propose(
+                    "relation", {"code": proposed, "example": item.get("quote", "")}
+                )
+        try:
+            relation = self._fit(relation, subject, obj)
+        except _Skip:
+            # Переданный тип не подошёл концам: с предложением нового типа берём общий.
+            if not proposed:
+                raise
+            relation = self._fit(INFLUENCE, subject, obj)
         attributions = [Attribution("source", data["source_id"], stance="asserts")]
         if item.get("attributed_to"):
             author = self._resolve(item["attributed_to"], "person", resolved, index)
