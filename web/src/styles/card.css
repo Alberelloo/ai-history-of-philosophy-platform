@@ -196,3 +196,38 @@
   width: 1.125rem;
   margin: 0;
 }
+
+/* ---------- Действия, фильтр и компактная заглушка (refine-card-controls) ---------- */
+
+/* Заглушка портрета без подтверждённых изображений: строка, а не кадр 4:5 над именем. */
+.card-portrait-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 2.75rem;
+  margin: 0 0 var(--space-2);
+  color: var(--ink-3);
+}
+
+.card-portrait-empty__label {
+  font: var(--type-ui-caption);
+  letter-spacing: var(--type-ui-caption-tracking);
+}
+
+/* Пояснение под переключателем: это фильтр строк, а не статус строки. */
+.card-scope__hint {
+  margin: 0;
+  color: var(--ink-3);
+  font: var(--type-ui-caption);
+  letter-spacing: var(--type-ui-caption-tracking);
+}
+
+/* Фильтр скрыл все строки: честное сообщение вместо пустого тела карточки. */
+.card-filtered-empty {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: var(--type-ui-body-sm);
+}

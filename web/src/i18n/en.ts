@@ -340,6 +340,10 @@ export const en: Catalog = {
     emptyTitle: "Little is known about this yet.",
     emptyWhere: "See below where to read about it.",
     emptyAsk: "Details will appear as the knowledge base grows. You can ask the assistant.",
+    filterMissing: "Show only what is not in the textbook",
+    filterMissingHint: "Row filter: keeps links that are not in the selected textbook.",
+    filterEmpty: "Every row of this card is in the selected textbook.",
+    actions: { map: "On the map", residents: "Who lived here" },
   },
   assistant: {
     label: "Assistant",
