@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { openCardInPanel } from "../FullCard";
-import { useT } from "../i18n";
+import { pick, useT } from "../i18n";
 import { ScopeToggle, setScope, useScope } from "../scope";
 import { storage, useStored } from "../storage";
 import { Icon, Seg, Switch } from "../ui";
@@ -54,6 +54,13 @@ const INFLUENCE = new Set([
 
 const EMPTY: MapData = { range: [0, 1], truncated: false, limit: 0, people: [], works: [], events: [], eras: [], groups: [], links: [], undated: [] };
 
+// «Без места» на глобусе группируется по видам: люди и события (GLOBE-04).
+function unplacedOf(ids: string[], vis: { people: { id: string }[]; events: { id: string }[] }) {
+  const people = new Set(vis.people.map((p) => p.id));
+  const events = new Set(vis.events.map((e) => e.id));
+  return { people: ids.filter((id) => people.has(id)), events: ids.filter((id) => events.has(id)) };
+}
+
 // Нижний предел высоты карты: в окне 1024×576 карта и панель помещаются без прокрутки страницы.
 const MIN_HEIGHT = 300;
 // Глобус под шапкой в две строки (1024×576) с рядом года: круг уже мельче, без прокрутки.
@@ -68,6 +75,10 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
   const onlyTextbook = scope.onlyTextbook && Boolean(textbook);
   const fixture = query.get("fixture");
   const recipeParam = query.get("recipe");
+  // Режим рецепта (explain-recipe-mode): заголовок, пояснение и «Сбросить режим» без правки адреса
+  // вручную. Переход из карточки задаёт рецепт адресом; сброс убирает параметр.
+  const [recipe, setRecipe] = useState<string | null>(recipeParam);
+  useEffect(() => setRecipe(recipeParam), [recipeParam]);
   const [fromAssistant, setFromAssistant] = useState(query.get("via") === "assistant");
   const [state, setState] = useState<MapState>(() => {
     // Ссылка ассистента поиска не несёт: дописанный в неё текст в поле поиска не показываем.
@@ -79,6 +90,7 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
   const edges = useRef(new Map<string, GEdge>());
   const [link, setLink] = useState<LinkView | null>(null);
   const [build, setBuild] = useState<BuildState>(idleBuild);
+  const buildAbort = useRef<AbortController | null>(null);
   const panelCollapsed = useStored((s) => s.mapPanelCollapsed === true);
   const measure = useMemo(() => canvasMeasure(), []);
   const [fontsVersion, setFontsVersion] = useState(0);
@@ -199,6 +211,8 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
   const year = clampYear(state.t ?? defaultYear(gvis?.people ?? vis.people, selPerson, win), win);
   const winRef = useRef(win);
   winRef.current = win;
+  const yearRef = useRef(year);
+  yearRef.current = year;
   const setYear = useCallback((y: number) => setState((s) => ({ ...s, t: clampYear(y, winRef.current) })), []);
   const playback = usePlayback(win, year, setYear, reduced);
   const model = geo.status === "ok" && geo.data ? geoModel(geo.data) : null;
@@ -243,7 +257,7 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
         year,
         status: geo.status,
         scene,
-        unplaced: model && gvis ? model.unplaced.filter((id) => gvis.people.some((p) => p.id === id) || gvis.events.some((e) => e.id === id)) : [],
+        unplaced: model && gvis ? unplacedOf(model.unplaced, gvis) : { people: [], events: [] },
         place: placeSel,
         noPlace: Boolean(model && found && found.type !== "era" && found.type !== "group" && !model.byEntity.has(found.obj.id)),
         country: countryOf ? country : null,
@@ -265,12 +279,12 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
     const q = new URLSearchParams(toQuery({ ...state, sel: null }));
     if (fromAssistant) q.set("via", "assistant");
     if (fixture) q.set("fixture", fixture);
-    if (recipeParam) q.set("recipe", recipeParam);
+    if (recipe) q.set("recipe", recipe);
     const text = q.toString().replace(/%2C/gi, ",");
     const path = state.sel ? `/graph/${encodeURIComponent(state.sel)}` : "/graph";
     const next = `${path}${text ? `?${text}` : ""}`;
     if (window.location.pathname + window.location.search !== next) window.history.replaceState(window.history.state, "", next);
-  }, [state, fixture, recipeParam, fromAssistant, playback.playing]);
+  }, [state, fixture, recipe, fromAssistant, playback.playing]);
 
   // Ширина — по контейнеру карты (сворачивание панели, окно); высота — до низа окна.
   const remeasure = useCallback(() => {
@@ -317,7 +331,14 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
     setLink(null);
     setBuild(idleBuild());
     if (resetFilter) setFromAssistant(false);
-    setState((s) => ({ ...s, sel: id, ...(resetFilter ? { filter: { ...s.filter, from: undefined, to: undefined, groups: [], roles: [], kinds: [], ekinds: [], epochs: [] } } : {}) }));
+    setState((s) => ({
+      ...s,
+      sel: id,
+      // На глобусе выбор с медальона не меняет год молча: год года T закрепляется, и подсказка,
+      // панель «Где в <год> году» и шкала остаются согласованы (fix-globe-person-year-sync).
+      ...(id && globeRef.current ? { t: yearRef.current } : {}),
+      ...(resetFilter ? { filter: { ...s.filter, from: undefined, to: undefined, groups: [], roles: [], kinds: [], ekinds: [], epochs: [] } } : {}),
+    }));
   }, []);
 
   // Esc снимает выбор связи, затем выбор сущности.
@@ -374,9 +395,9 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
   const runBuild = useCallback(
     async (override?: string) => {
       if (!found) return;
-      const recipe =
+      const code =
         override ??
-        recipeParam ??
+        recipe ??
         (found.type === "person" || (found.type === "work" && found.obj.kind !== "work") ? "genesis" : "context");
       const people = index(data).people;
       const add = (list: GEdge[]) => {
@@ -400,14 +421,18 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
           return next.length ? [...old, ...next] : old;
         });
       };
-      setBuild({ ...idleBuild(), running: true });
+      buildAbort.current?.abort();
+      const ctl = new AbortController();
+      buildAbort.current = ctl;
+      setBuild({ ...idleBuild(), started: true, running: true });
       try {
         const response = await fetch(`${KNOWLEDGE_API}/graph/build`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: ctl.signal,
           body: JSON.stringify({
             entity_id: found.obj.id,
-            recipe,
+            recipe: code,
             depth: null,
             textbook: textbook ?? null,
             only_textbook: onlyTextbook,
@@ -437,12 +462,23 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
           }
         }
         setBuild((b) => ({ ...b, running: false }));
-      } catch {
+      } catch (e) {
+        // Отмена читателем — не ошибка: состояние возвращается к исходному.
+        if ((e as { name?: string }).name === "AbortError") return setBuild(idleBuild());
         setBuild((b) => ({ ...b, running: false, problem: { kind: "service_down", suggestions: [] } }));
+      } finally {
+        if (buildAbort.current === ctl) buildAbort.current = null;
       }
     },
-    [found, recipeParam, data, textbook, onlyTextbook, scope.generation],
+    [found, recipe, data, textbook, onlyTextbook, scope.generation],
   );
+
+  // Отмена достройки: запрос обрывается, уже полученные связи остаются на карте.
+  const cancelBuild = useCallback(() => {
+    buildAbort.current?.abort();
+    buildAbort.current = null;
+    setBuild(idleBuild());
+  }, []);
 
   // Смена вида: выбор, поиск, фильтры и окно остаются; проигрывание останавливается.
   function switchView(v: MapView) {
@@ -460,6 +496,17 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
     (load.status === "ok" && (!data.range || (!data.people.length && !data.works.length && !data.events.length && !data.eras.length)));
   const title = found ? found.obj.label : t.map.title;
   const ready = load.status === "ok" && !empty;
+  // Заголовок режима рецепта: название из реестра, направление — по коду рецепта.
+  const recipeTitle = recipe ? (pick(t.onto.recipes, recipe) ?? recipe) : "";
+  const recipeDirection = recipe ? (t.map.recipe.direction[recipe] ?? "") : "";
+  const recipeHint = recipe ? t.map.recipe.hint[recipe] : undefined;
+
+  // Переход из карточки: карточка открыта справа, поэтому панель карты сворачивается —
+  // карточка и панель не перекрывают друг друга и карту.
+  useEffect(() => {
+    if (!recipe) return;
+    if (window.document.querySelector(".side-panel")) storage.setMapPanelCollapsed(true);
+  }, [recipe]);
 
   return (
     <main className="page map-page">
@@ -483,7 +530,21 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
               </div>
             </div>
             <div className="map-head__tools">
-              <ScopeToggle textbook={textbook} />
+              {/* Область карты без открытой книги: подсказка у обёртки объясняет, почему disabled. */}
+              <span className="map-scope" title={textbook ? undefined : t.map.scopeNoBook}>
+                <ScopeToggle textbook={textbook} />
+              </span>
+              <button
+                type="button"
+                className="pg-btn pg-btn--ghost pg-btn--sm map-wide"
+                aria-pressed={panelCollapsed}
+                aria-label={panelCollapsed ? t.map.narrow : t.map.wide}
+                title={panelCollapsed ? t.map.narrow : t.map.wideHint}
+                onClick={() => storage.setMapPanelCollapsed(!panelCollapsed)}
+              >
+                <Icon name="expand" small />
+                <span className="map-wide__label">{panelCollapsed ? t.map.narrow : t.map.wide}</span>
+              </button>
               <Switch label={t.graph.extend} checked={scope.generation} onChange={(value) => setScope({ generation: value })} />
               {!globe && (
                 <button type="button" className="pg-btn pg-btn--ghost pg-btn--sm" onClick={download} disabled={!ready}>
@@ -520,6 +581,27 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
               <p>{t.map.empty}</p>
               <p className="muted">{t.map.emptyHint}</p>
             </div>
+          )}
+          {recipe && ready && !globe && (
+            <section className="map-recipe" role="status" aria-label={t.map.recipe.reset}>
+              <div className="map-recipe__text">
+                <p className="map-recipe__title">
+                  <Icon name="graph" small />
+                  {t.map.recipe.header(recipeTitle, recipeDirection)}
+                </p>
+                {recipeHint && <p className="map-recipe__hint">{recipeHint}</p>}
+              </div>
+              <button
+                type="button"
+                className="pg-btn pg-btn--ghost pg-btn--sm"
+                onClick={() => {
+                  setRecipe(null);
+                  setFromAssistant(false);
+                }}
+              >
+                {t.map.recipe.reset}
+              </button>
+            </section>
           )}
           {ready && (
             <div className={panelCollapsed ? "map-workspace is-panel-collapsed" : "map-workspace"}>
@@ -620,6 +702,12 @@ export function MapPage({ entityId, query }: { entityId?: string; query: URLSear
                 onCloseLink={() => setLink(null)}
                 build={build}
                 onBuild={runBuild}
+                onCancelBuild={cancelBuild}
+                recipe={recipe}
+                onResetRecipe={() => {
+                  setRecipe(null);
+                  setFromAssistant(false);
+                }}
                 generation={scope.generation}
                 onEnableGeneration={() => setScope({ generation: true })}
                 onOpenCard={(id, label) => openCardInPanel(id, label)}
