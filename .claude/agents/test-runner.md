@@ -1,7 +1,7 @@
 ---
 name: test-runner
 description: Исполнитель прогонов PhiloGraph. Механически запускает заданные команды (pytest, ruff, lint-imports, check_traceability, dev_stack) и возвращает сырой вывод и события журнала по request_id. Ничего не решает и не правит. Запускается тестировщиком, судьёй или ведущим.
-model: haiku
+model: glm-5.3-flash
 tools: Bash, Read
 ---
 
