@@ -5,6 +5,11 @@ providers:
     kind: openai_compatible
     base_url: https://api.deepseek.com
     api_key_env: DEEPSEEK_API_KEY
+  # Z.ai GLM: извлечение онтологии на умной модели (роль strong).
+  glm:
+    kind: openai_compatible
+    base_url: https://api.z.ai/api/paas/v4
+    api_key_env: GLM_API_KEY
   # Прокси эмбеддингов LiteLLM (self-hosted): наш код ходит в один /embeddings,
   # а модель/провайдера/ключи/бюджеты переключаешь в конфиге LiteLLM.
   # base_url: локально — http://localhost:4000, в docker — http://litellm:4000 (см. compose.litellm.yaml).
@@ -18,11 +23,10 @@ providers:
 roles:
   fast: {provider: deepseek, model: deepseek-flash, max_output_tokens: 200, timeout_seconds: 10}
   main: {provider: deepseek, model: deepseek-flash, max_output_tokens: 8000, timeout_seconds: 60}
-  strong: {provider: deepseek, model: deepseek-v4-pro, max_output_tokens: 8000, timeout_seconds: 120}
-  # По умолчанию — заглушка без ключей. Для реальных эмбеддингов переключи на:
-  #   embeddings: {provider: litellm, model: jina-v3, dimensions: 1024, timeout_seconds: 60}
-  # (см. docs/architecture/embeddings.md; модель и размерность — из конфига LiteLLM).
-  embeddings: {provider: litellm, model: jina-v3, dimensions: 1024, timeout_seconds: 60}
+  strong: {provider: glm, model: glm-5.4, max_output_tokens: 8000, timeout_seconds: 120}
+  # Стенд: заглушка без ключей (вне Docker нет LiteLLM-прокси). Для реальных эмбеддингов
+  # переключи на litellm/jina-v3 (см. docs/architecture/embeddings.md).
+  embeddings: {provider: embeddings-stub, model: stub-embeddings}
 
 prices:
   deepseek-flash:
@@ -35,6 +39,10 @@ prices:
     input_cache_hit: 0.10
     output: 4.00
     night: {start_minute: 990, end_minute: 30, multiplier: 0.5}
+  glm-5.4:
+    input_cache_miss: 0.6
+    input_cache_hit: 0.06
+    output: 2.2
   stub-embeddings:
     input_cache_miss: 0.0
     input_cache_hit: 0.0
