@@ -356,6 +356,10 @@ def test_unplaced_counter(knowledge_context, knowledge_stack, events):
     counter.click()
     listed = page.locator(".geo-list__unplaced")
     expect(listed.get_by_role("button", name="Христиан Вольф")).to_be_visible()
+    # Группировка по видам и пояснение «нет координат» (GLOBE-04).
+    expect(page.locator("[data-geo-unplaced-people]")).to_have_count(1)
+    expect(listed.locator(".geo-list__unplaced-hint")).to_have_text("нет координат места")
+    expect(listed.locator("h3", has_text="Люди")).to_be_visible()
     listed.get_by_role("button", name="Христиан Вольф").click()
     expect(page.get_by_role("complementary", name="Карточка")).to_contain_text("Христиан Вольф")
     assert geo_built(events, response).get("unplaced") == 1
@@ -1057,4 +1061,25 @@ def test_layer_error(knowledge_context, knowledge_stack, events):
     assert w["kant"] in persons(page)
     assert len(events.of(GEO_BUILT)) == 1
     geo_built(events, info.value)
+    errors(page)
+
+
+@req(GEO, "Без места по видам и закрытие подсказки", scenario="Без места по видам")
+def test_unplaced_groups_people_and_events(knowledge_context, knowledge_stack, events):
+    """Без места: человек и событие — в разных группах, счётчик общий, журнал прежний."""
+    world = knowledge_stack.world
+    world.person("Христиан Вольф", "1679", "1754")
+    world.thing("event", "Событие без места", "1740")
+    page, response = open_globe(knowledge_context, knowledge_stack, "/graph?view=globe&t=1740")
+    counter = page.locator("[data-geo-unplaced]")
+    expect(counter).to_have_text("2 без места")
+    counter.click()
+    people = page.locator("[data-geo-unplaced-people]")
+    ev = page.locator("[data-geo-unplaced-events]")
+    expect(people).to_have_count(1)
+    expect(ev).to_have_count(1)
+    expect(people.locator("h3")).to_have_text("Люди")
+    expect(ev.locator("h3")).to_have_text("События")
+    expect(page.locator(".geo-list__unplaced-hint")).to_have_text("нет координат места")
+    assert geo_built(events, response).get("unplaced") == 2
     errors(page)

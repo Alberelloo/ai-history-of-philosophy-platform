@@ -49,6 +49,7 @@ from .geo_helpers import (
 
 req = pytest.mark.req
 GEO = "geo-timeline"
+VD = "visual-design"
 VIEW = "Вид «Глобус» на карте раздела"
 ROT = "Вращение и масштаб глобуса"
 YEAR = "Год и проигрывание"
@@ -754,3 +755,88 @@ def test_hidden_tab_pauses(knowledge_context, knowledge_stack, events):
     expect(play_button(page)).to_have_text("Играть")
     assert year(page) == at
     geo_built(events, response)
+
+
+# --- S4: масштаб на виду и год при выборе (аудит 2026-12-12) -------------------------------
+
+SCALE = "Масштаб глобуса на виду"
+
+
+@req(GEO, SCALE, scenario="Масштаб на виду")
+@req(VD, "Масштаб на листе глобуса", scenario="Блок масштаба")
+def test_scale_visible_and_buttons(knowledge_context, knowledge_stack, events):
+    kant_world(knowledge_stack.world)
+    page, response = open_globe(
+        knowledge_context, knowledge_stack, "/graph?view=globe&t=1760", width=1366, height=768
+    )
+    scale = page.locator("[data-geo-scale]")
+    expect(scale).to_have_text(f"Масштаб ×{zoom(page)}")
+    zoom_in = page.get_by_role("button", name="Приблизить")
+    zoom_out = page.get_by_role("button", name="Отдалить")
+    expect(zoom_in).to_be_visible()
+    expect(zoom_out).to_be_visible()
+    before = float(zoom(page))
+    zoom_in.click()
+    assert float(zoom(page)) > before
+    expect(scale).to_have_text(f"Масштаб ×{zoom(page)}")
+    geo_built(events, response)
+    errors(page)
+
+
+@req(GEO, SCALE, scenario="Весь глобус")
+def test_whole_globe_button(knowledge_context, knowledge_stack, events):
+    kant_world(knowledge_stack.world)
+    page, response = open_globe(
+        knowledge_context, knowledge_stack, "/graph?view=globe&t=1760", width=1024, height=576
+    )
+    page.get_by_role("button", name="Весь глобус").click()
+    expect(globe(page)).to_have_attribute("data-zoom", "1")
+    sc = scene(page)
+    # Круг глобуса и обод целиком в кадре вида, страница не прокручивается.
+    assert sc["cx"] - sc["R"] >= 0 and sc["cx"] + sc["R"] <= sc["w"] + 0.5, sc
+    assert sc["cy"] - sc["R"] >= 0 and sc["cy"] + sc["R"] <= sc["h"] + 0.5, sc
+    assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
+    geo_built(events, response)
+    errors(page)
+
+
+@req(GEO, SCALE, scenario="Площадь вида")
+def test_globe_stage_takes_available_width(knowledge_context, knowledge_stack, events):
+    kant_world(knowledge_stack.world)
+    page, response = open_globe(
+        knowledge_context, knowledge_stack, "/graph?view=globe&t=1760", width=1024, height=576
+    )
+    stage = page.locator(".geo-stage").bounding_box()
+    chart = page.locator(".map-chart").bounding_box()
+    assert abs(stage["width"] - chart["width"]) <= 2, (stage, chart)
+    assert page.evaluate("document.documentElement.scrollHeight") <= 576
+    assert page.evaluate("document.documentElement.scrollWidth") <= 1024
+    geo_built(events, response)
+    errors(page)
+
+
+@req(GEO, "Год и выбор на глобусе", scenario="Клик по медальону")
+def test_click_medal_keeps_year_and_syncs_panel(knowledge_context, knowledge_stack, events):
+    from .geo_helpers import CITIES  # noqa: F401
+
+    g = Geo(knowledge_stack.world)
+    d = knowledge_stack.world.person("Рене Декарт", "1596", "1650")
+    la = g.place("Ла-Э", 46.2, -1.2)
+    ams = g.place("Амстердам", 52.37, 4.9)
+    sthlm = g.place("Стокгольм", 59.33, 18.07)
+    g.lived(d, la, "birth", "1596")
+    g.lived(d, ams, "activity", "1628–1649")
+    g.lived(d, sthlm, "death", "1650")
+    page, response = open_globe(
+        knowledge_context, knowledge_stack, "/graph?view=globe&t=1685", width=1366, height=768
+    )
+    medal = page.locator(f"[data-geo-person='{d}'][data-hidden='false']")
+    expect(medal).to_be_visible()
+    kept = year(page)
+    medal.click()
+    expect(globe(page)).to_have_attribute("data-year", str(kept))
+    expect(page.locator("[data-geo-where-place]")).to_have_text("Стокгольм")
+    expect(page.locator("[data-geo-where-country]")).to_have_text("Швеция")
+    assert page.locator("[data-geo-tip]").count() == 0
+    geo_built(events, response)
+    errors(page)
