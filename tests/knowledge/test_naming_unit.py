@@ -34,7 +34,7 @@ def test_rules_load_from_package_data():
     rules = naming.load_rules()
     assert rules.exempt == {"source"}
     assert rules.limits_for("concept").max_words == 6
-    assert rules.limits_for("work").max_chars == 160
+    assert rules.limits_for("work").max_chars == 200  # рамочный тип: предел descriptive
     assert normalize("your Lordship") in rules.stopwords
 
 
@@ -42,7 +42,8 @@ def test_rules_load_from_package_data():
     ("path", "value"),
     [
         (("limits", "default", "max_words"), 0),
-        (("limits", "work", "max_chars"), "12"),
+        (("descriptive", "max_words"), 0),
+        (("descriptive", "types"), "work"),
         (("person", "patterns"), ["(unclosed"]),
         (("stopwords",), "some"),
         (("version",), 2),
@@ -116,8 +117,8 @@ def test_is_russian(text, russian):
         ("concept", "a b c d e f g", "sentence"),
         ("concept", "x" * 80, None),
         ("concept", "x" * 81, "sentence"),
-        ("work", " ".join(["Слово"] * 12), None),
-        ("work", " ".join(["Слово"] * 13), "sentence"),
+        ("work", " ".join(["Слово"] * 16), None),
+        ("work", " ".join(["Слово"] * 17), "sentence"),
         ("person", "the author of An Inquiry into the Human Mind", "sentence"),
         ("person", "The author of the Treatise", "not_a_name"),
         ("person", "Author of Leviathan", "not_a_name"),

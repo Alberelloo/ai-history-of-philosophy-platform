@@ -46,8 +46,8 @@ LANG_SCRIPTS = {  # п. 5
 }
 WHITESPACE = {" ", "\t", "\n", " ", " "}  # «пробельные символы» (str.split), О23
 REASONS = ("empty", "number", "sentence", "not_a_name", "stopword")
-LONG_TYPES = {"work", "event", "idea_event", "phenomenon"}
-LIMITS = {"default": (6, 80), "long": (12, 160)}
+LONG_TYPES = {"work", "event", "idea_event", "phenomenon", "group"}
+LIMITS = {"default": (6, 80), "long": (16, 200)}
 PARTICLES = {"de", "d", "van", "von", "ibn", "al", "де", "д", "фон", "ван", "ибн", "аль"}
 JOINERS = {"-", "'", "’"}
 

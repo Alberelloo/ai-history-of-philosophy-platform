@@ -21,8 +21,8 @@ from hypothesis import strategies as st
 # --- данные из спецификации ----------------------------------------------------------------
 
 DEFAULT_LIMIT = (6, 80)
-LONG_LIMIT_TYPES = ("work", "event", "idea_event", "phenomenon")
-LONG_LIMIT = (12, 160)
+LONG_LIMIT_TYPES = ("work", "event", "idea_event", "phenomenon", "group")
+LONG_LIMIT = (16, 200)
 PERSON = "person"
 # Типы реестра, к которым применяется правило названий (``source`` — вне правила).
 CHECKED_TYPES = (

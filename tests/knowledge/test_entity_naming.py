@@ -443,7 +443,7 @@ def test_no_latin_name_has_ru(onto, events, text, is_ru):
             {"name": "Слепота", "type": "concept", "en": "blind mathematics"},
             {("ru", "Слепота", "primary"), ("en", "blind mathematics", "variant")},
         ),
-        # предел слов типа: 8 слов — sentence у понятия, годно у произведения (предел 12)
+        # предел слов типа: 8 слов — sentence у понятия, годно у произведения (предел 16)
         (
             {
                 "name": "Treatise",
@@ -855,10 +855,10 @@ BOUNDARY_EXAMPLES = [
     (("concept", "Один Два Три Четыре Пять Шесть Семь"), "sentence"),
     (("concept", "Б" * 80), None),
     (("concept", "В" * 81), "sentence"),
-    (("work", " ".join(["Слово"] * 12)), None),
-    (("work", " ".join(["Слово"] * 13)), "sentence"),
-    (("event", "Г" * 160), None),
-    (("event", "Д" * 161), "sentence"),
+    (("work", " ".join(["Слово"] * 16)), None),
+    (("work", " ".join(["Слово"] * 17)), "sentence"),
+    (("event", "Г" * 200), None),
+    (("event", "Д" * 201), "sentence"),
     (("person", "your Lordship"), "not_a_name"),
     (("person", "Your Lordship"), "stopword"),
     (("concept", "your lordship"), "stopword"),
@@ -911,10 +911,12 @@ BOUNDARY_EXAMPLES = [
     (("term", "- - - - - - -"), "empty"),
     (("person", "a b c d e f g"), "sentence"),
     # пределы остальных типов и слова по любому пробельному
-    (("idea_event", " ".join(["Слово"] * 12)), None),
-    (("idea_event", " ".join(["Слово"] * 13)), "sentence"),
-    (("phenomenon", "Ж" * 160), None),
-    (("phenomenon", "Ж" * 161), "sentence"),
+    (("idea_event", " ".join(["Слово"] * 16)), None),
+    (("idea_event", " ".join(["Слово"] * 17)), "sentence"),
+    (("phenomenon", "Ж" * 200), None),
+    (("phenomenon", "Ж" * 201), "sentence"),
+    (("group", " ".join(["Слово"] * 8)), None),
+    (("group", " ".join(["Слово"] * 17)), "sentence"),
     (("place", " ".join(["Слово"] * 7)), "sentence"),
     (("concept", "Один\tДва\nТри Четыре Пять Шесть Семь"), "sentence"),
     (("concept", "Тот кто чувствуе\u0308т"), "stopword"),

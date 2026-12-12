@@ -70,6 +70,8 @@ class Limits:
 class Rules:
     exempt: frozenset[str]
     limits: dict[str, Limits]
+    descriptive_types: frozenset[str]
+    descriptive_limits: Limits
     person_types: frozenset[str]
     particles: frozenset[str]
     patterns: tuple[re.Pattern[str], ...]
@@ -77,6 +79,8 @@ class Rules:
     stopwords: frozenset[str]
 
     def limits_for(self, type_: str) -> Limits:
+        if type_ in self.descriptive_types:
+            return self.descriptive_limits
         return self.limits.get(type_, self.limits["default"])
 
 
@@ -110,6 +114,9 @@ def parse_rules(data: Any) -> Rules:
     person = data.get("person")
     if not isinstance(person, dict):
         raise RulesError("person: нужен словарь")
+    descriptive = data.get("descriptive")
+    if not isinstance(descriptive, dict):
+        raise RulesError("descriptive: нужен словарь")
     patterns = []
     for raw in _strings(person.get("patterns"), "person.patterns"):
         try:
@@ -119,6 +126,11 @@ def parse_rules(data: Any) -> Rules:
     return Rules(
         exempt=frozenset(_strings(data.get("exempt") or [], "exempt")),
         limits=limits,
+        descriptive_types=frozenset(_strings(descriptive.get("types"), "descriptive.types")),
+        descriptive_limits=Limits(
+            _positive(descriptive.get("max_words"), "descriptive.max_words"),
+            _positive(descriptive.get("max_chars"), "descriptive.max_chars"),
+        ),
         person_types=frozenset(_strings(person.get("types"), "person.types")),
         particles=frozenset(
             p.lower() for p in _strings(person.get("particles"), "person.particles")

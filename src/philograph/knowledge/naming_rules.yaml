@@ -9,10 +9,13 @@ exempt: [source]
 # Пределы длины: слов (str.split) и знаков (кодовых точек) — причина `sentence`.
 limits:
   default: {max_words: 6, max_chars: 80}
-  work: {max_words: 12, max_chars: 160}
-  event: {max_words: 12, max_chars: 160}
-  idea_event: {max_words: 12, max_chars: 160}
-  phenomenon: {max_words: 12, max_chars: 160}
+
+# Рамочные сущности (рукопись, беседа, список действующих лиц): описательное имя допустимо.
+# Типы из этого раздела берут предел отсюда, а не из `limits`.
+descriptive:
+  types: [work, event, idea_event, phenomenon, group]
+  max_words: 16
+  max_chars: 200
 
 # Причина `not_a_name` — только для этих типов.
 person:
