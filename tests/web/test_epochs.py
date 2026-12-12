@@ -735,7 +735,7 @@ def test_context_block(knowledge_context, knowledge_stack, events):
     )
     [row] = glorious.locator(".epochs-context__link").all()
     assert flat(row.inner_text()).startswith(
-        "Политическая философия Локка · политический · по источникам · ¶"
+        "Политическая философия Локка · политический · По источникам · ¶"
     ), row.inner_text()
     assert row.get_attribute("data-unverified") == "false"
     assert row.locator(".epochs-context__evidence").get_attribute("href") == f"/p/{w['p_1']}"
@@ -819,7 +819,7 @@ def test_context_closed_source(knowledge_context, knowledge_stack, events):
     page, response = open_context(knowledge_context, knowledge_stack, w["enl"])
     row = page.locator(f".epochs-context__link[data-statement='{link}']")
     expect(row).to_have_count(1)
-    expect(row.locator(".pg-status")).to_have_text("по источникам")
+    expect(row.locator(".pg-status")).to_have_text("По источникам")
     assert row.locator(".epochs-context__evidence").count() == 0
     assert "¶" not in row.inner_text()
     body = response.text()
@@ -968,7 +968,7 @@ def test_generated_link_marked_on_page(knowledge_context, knowledge_stack, event
     page, response = open_context(knowledge_context, knowledge_stack, w["enl"])
     row = page.locator(f".epochs-context__link[data-statement='{generated}']")
     expect(row).to_have_attribute("data-unverified", "true")
-    expect(row.locator(".pg-status")).to_have_text("не проверено")
+    expect(row.locator(".pg-status")).to_have_text("Сгенерировано")
     [api] = {e["id"]: e for e in response.json()["events"]}[w["newton"]]["stimulated"]
     assert api["generated"] is True and api["status"] == "generated"
     assert event_of(events, response, SERVED)["generated_links"] == 1
@@ -999,7 +999,7 @@ def test_every_generated_row_marked(knowledge_context, knowledge_stack, events):
     for sid in generated:
         row = page.locator(f".epochs-context__link[data-statement='{sid}']")
         expect(row).to_have_attribute("data-unverified", "true")
-        expect(row).to_contain_text("не проверено")
+        expect(row).to_contain_text("Сгенерировано")
     marked = page.locator(".epochs-context__link[data-unverified='true']").count()
     assert marked == 4
     # «Только проверенные» — пометок нет, события на месте, адрес verified=1.
@@ -1072,7 +1072,7 @@ def test_extend_context(knowledge_context, knowledge_stack, events):
     )
     expect(row).to_have_attribute("data-unverified", "true")
     expect(row.locator(".epochs-context__mechanism")).to_have_text("механизм не указан")
-    expect(row).to_contain_text("не проверено")
+    expect(row).to_contain_text("Сгенерировано")
     assert len(knowledge_stack.model.calls) == 1
     [extended] = events.of("knowledge.graph.extended")
     assert extended["recipe"] == "context" and extended["entity_id"] == w["glorious"]

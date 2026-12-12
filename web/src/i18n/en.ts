@@ -3,6 +3,17 @@ import type { Catalog } from "./ru";
 
 // Английский каталог: те же ключи, что в ru.ts. Нейтральное «you», без восклицаний.
 
+// Один набор текстов шкалы пометок (unify-knowledge-status-legend): см. ru.ts.
+const STATUS_LEGEND: Record<"verified" | "sourced" | "generated" | "disputed", string> = {
+  verified: "confirmed by a person after checking sources",
+  sourced: "found in sources, not checked by a person",
+  generated: "added by the model, not checked",
+  disputed: "sources disagree",
+};
+const ONLY_VERIFIED: string = "Verified only";
+const ONLY_VERIFIED_HINT: string =
+  "Hides generated links only. “From sources” links stay: they are found in sources but not confirmed by a person.";
+
 export const en: Catalog = {
   onto: ontology,
   app: {
@@ -117,6 +128,20 @@ export const en: Catalog = {
     contradiction: "Contradicts sources",
     rejected: "Rejected",
     ungrounded: "Not grounded in sources",
+    legend: STATUS_LEGEND,
+    legendLabel: "Knowledge mark scale",
+    helpLink: "How to read the marks",
+    onlyVerified: ONLY_VERIFIED,
+    onlyVerifiedHint: ONLY_VERIFIED_HINT,
+    help: {
+      title: "How to read the marks",
+      lead:
+        "Four marks show where knowledge comes from and how far it can be trusted. They are the same in cards, the reference, the map and the epoch context.",
+      principle:
+        "The model proposes, the code verifies: generated knowledge does not become verified without a person.",
+      onlyVerifiedTitle: "The “Verified only” filter",
+      back: "Back to the library",
+    },
   },
   assistantPage: {
     subtitle:
@@ -297,12 +322,7 @@ export const en: Catalog = {
       conception_of: "Concept",
     },
     legendLabel: "Legend",
-    legend: {
-      verified: "confirmed by a person",
-      sourced: "found in sources",
-      generated: "added by the model, not checked",
-      disputed: "sources disagree",
-    },
+    legend: STATUS_LEGEND,
     emptyTitle: "Little is known about this yet.",
     emptyWhere: "See below where to read about it.",
     emptyAsk: "Details will appear as the knowledge base grows. You can ask the assistant.",
@@ -559,8 +579,8 @@ export const en: Catalog = {
     to: "to",
     timeHint: "or drag the “Time window” frame below the axis",
     verifiedShort: "verified",
-    onlyVerified: "Only human-verified",
-    verifiedHint: "Model-completed links are dashed",
+    onlyVerified: ONLY_VERIFIED,
+    verifiedHint: ONLY_VERIFIED_HINT,
     legend: {
       life: "lifespan",
       influence: "influence",
@@ -667,7 +687,8 @@ export const en: Catalog = {
     inEpoch: (label: string) => `Epoch “${label}”`,
     context: {
       title: "Context of the epoch",
-      verifiedOnly: "Verified only",
+      verifiedOnly: ONLY_VERIFIED,
+      verifiedHint: ONLY_VERIFIED_HINT,
       kindsLabel: "Event kinds",
       all: "All",
       kinds: {
@@ -682,8 +703,8 @@ export const en: Catalog = {
       },
       stimulated: "stimulated",
       noMechanism: "mechanism not specified",
-      unverified: "not verified",
-      status: { verified: "verified", sourced: "by sources" },
+      unverified: "Generated",
+      status: { verified: "Verified", sourced: "From sources" },
       pending: "saving",
       extend: "Extend context",
       extending: "Extending…",

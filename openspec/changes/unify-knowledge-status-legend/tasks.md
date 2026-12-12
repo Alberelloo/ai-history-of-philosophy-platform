@@ -1,6 +1,6 @@
 # Tasks
 
-Ветка `claude/unify-knowledge-status-legend` от свежего `main` + коммит аудита (источник изменения). Поток S0, изменение C01. Аудит: `docs/audit/product-audit-2026-12-12.md`, §6 C01, §7.2–7.3.
+Ветка `claude/unify-knowledge-status-legend` от линии продукта с аудитом (источник изменения). Поток S0, изменение C01. Аудит: `docs/audit/product-audit-2026-12-12.md`, §6 C01, §7.2–7.3.
 
 Ограничения S0: правятся только `web/src/ui.tsx`, `web/src/api.ts`, `web/src/App.tsx`, `web/src/layout.ts`, `web/src/i18n/ru.ts`, `web/src/i18n/en.ts`, `web/src/styles/components.css`, `web/src/styles/tokens.css`, `src/philograph/knowledge/statements.py`. Экраны S1–S6 не трогаются: они встраивают компонент в своих изменениях. `layout.ts` и `statements.py` в этом изменении не меняются (шкала сервера уже едина).
 
@@ -11,28 +11,28 @@
 
 ## 2. Контракт и компонент (разработчик)
 
-- [ ] 2.1 `web/src/api.ts`: `KNOWLEDGE_MARKS`, `KnowledgeMark` — единый порядок `verified, sourced, generated, disputed`
-- [ ] 2.2 `web/src/ui.tsx`: `StatusLegend` (`[data-status-legend]`, пункты `[data-mark]`, ссылка `[data-status-help-link]`), `StatusHelp` (`[data-status-help]`, правило, фильтр), `StatusMark` — каноническое название статуса без локальных подписей
-- [ ] 2.3 `web/src/App.tsx`: маршрут `/help/marks` — одна справка
-- [ ] 2.4 `web/src/i18n/ru.ts`, `en.ts`: один объект описаний; `card.legend` и `status.legend` — один объект; «Только проверенные» и подпись фильтра одинаковы в карте и контексте; контекст показывает канонические названия
-- [ ] 2.5 `web/src/styles/components.css`: классы `pg-status-legend*`, `pg-status-help*`; цвета — только токены. `tokens.css` не меняется (новых токенов нет)
-- [ ] 2.6 `cd web && npm run build`
+- [x] 2.1 `web/src/api.ts`: `KNOWLEDGE_MARKS`, `KnowledgeMark` — единый порядок `verified, sourced, generated, disputed`
+- [x] 2.2 `web/src/ui.tsx`: `StatusLegend` (`[data-status-legend]`, пункты `[data-mark]`, ссылка `[data-status-help-link]`), `StatusHelp` (`[data-status-help]`, правило, фильтр), `StatusMark` — каноническое название статуса без локальных подписей
+- [x] 2.3 `web/src/App.tsx`: маршрут `/help/marks` — одна справка
+- [x] 2.4 `web/src/i18n/ru.ts`, `en.ts`: один объект описаний; `card.legend` и `status.legend` — один объект; «Только проверенные» и подпись фильтра одинаковы в карте и контексте; контекст показывает канонические названия
+- [x] 2.5 `web/src/styles/components.css`: классы `pg-status-legend*`, `pg-status-help*`; цвета — только токены. `tokens.css` не меняется (новых токенов нет)
+- [x] 2.6 `cd web && npm run build`
 
 ## 3. Тесты (разработчик/тестировщик)
 
-- [ ] 3.1 `tests/web/test_status_legend.py`: справка `/help/marks` — один `[data-status-help]`, одна `[data-status-legend]`, ровно 4 пункта в порядке шкалы, канонические названия и описания; правило «модель предлагает — код проверяет»; подпись фильтра «Только проверенные»; нет второй легенды
-- [ ] 3.2 Инвариант «один набор текстов»: описания пометок в легенде карточки совпадают с описаниями в справке (карточка на стенде знаний, все четыре отметки)
-- [ ] 3.3 EN: та же справка на английском без русских подписей
-- [ ] 3.4 Обновить ожидания `tests/web/test_epochs.py`, где статус контекста стал каноническим («По источникам», «Сгенерировано»); логику фильтра не менять
-- [ ] 3.5 `pytest -q tests/web/test_status_legend.py tests/web/test_epochs.py tests/web/test_card_content.py tests/web/test_map.py`
+- [x] 3.1 `tests/web/test_status_legend.py`: справка `/help/marks` — один `[data-status-help]`, одна `[data-status-legend]`, ровно 4 пункта в порядке шкалы, канонические названия и описания; правило «модель предлагает — код проверяет»; подпись фильтра «Только проверенные»; нет второй легенды
+- [x] 3.2 Инвариант «один набор текстов»: описания пометок в легенде карточки совпадают с описаниями в справке (карточка на стенде знаний, все четыре отметки)
+- [x] 3.3 EN: та же справка на английском без русских подписей
+- [x] 3.4 Обновить ожидания `tests/web/test_epochs.py`, где статус контекста стал каноническим («По источникам», «Сгенерировано»); логику фильтра не менять
+- [x] 3.5 `pytest -q tests/web/test_status_legend.py tests/web/test_epochs.py tests/web/test_card_content.py tests/web/test_map.py` — 126 passed
 
 ## 4. Проверки (разработчик)
 
-- [ ] 4.1 `ruff check .`, `ruff format --check .`
-- [ ] 4.2 `lint-imports`
-- [ ] 4.3 `python scripts/check_traceability.py` (новое требование `visual-design` покрыто маркером)
-- [ ] 4.4 `cd web && npm run build`
-- [ ] 4.5 `python scripts/visual_check.py` для `/help/marks` (1024×576, обе темы) — если стенд доступен; иначе отметить в `progress.md`
+- [x] 4.1 `ruff check .`, `ruff format --check .`
+- [x] 4.2 `lint-imports`
+- [x] 4.3 `python scripts/check_traceability.py` (новое требование `visual-design` покрыто маркером) — 441 из 441
+- [x] 4.4 `cd web && npm run build`
+- [x] 4.5 `/help/marks` на 1024×576 в обеих темах: снимки в `qa/`, горизонтальной прокрутки нет. Полный `scripts/visual_check.py` не запускался: новых снимков экранов продукта нет, обновление эталонов — у владельца
 
 ## 5. Потребители (вне S0)
 
@@ -44,5 +44,5 @@
 ## 6. Ревью, тесты, судья
 
 - [ ] 6.1 Ревью диффа: нет копий текстов, нет локальных легенд в S0-файлах, нет новых токенов, `StatusMark` не принимает локальный текст
-- [ ] 6.2 `verification.md` с сырыми результатами прогонов
+- [x] 6.2 `verification.md` с сырыми результатами прогонов
 - [ ] 6.3 Вердикт судьи; PR остаётся draft до «принято»

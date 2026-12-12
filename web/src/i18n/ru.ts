@@ -14,6 +14,18 @@ function plural(n: number, one: string, few: string, many: string): string {
   return many;
 }
 
+// Один набор текстов шкалы пометок (unify-knowledge-status-legend): на него ссылаются легенда
+// карточки, карта, контекст эпохи и справка /help/marks. Других формулировок статусов нет.
+const STATUS_LEGEND: Record<"verified" | "sourced" | "generated" | "disputed", string> = {
+  verified: "подтверждено человеком после проверки источников",
+  sourced: "есть в источниках, человек не проверял",
+  generated: "достроено моделью, не проверено",
+  disputed: "источники расходятся",
+};
+const ONLY_VERIFIED: string = "Только проверенные";
+const ONLY_VERIFIED_HINT: string =
+  "Скрывает только сгенерированное. Связи «по источникам» остаются: они найдены в источниках, но человек их не подтверждал.";
+
 export const ru = {
   onto: ontology,
   app: {
@@ -129,6 +141,21 @@ export const ru = {
     contradiction: "Противоречит источникам",
     rejected: "Отклонено",
     ungrounded: "Без опоры на источники",
+    // Шкала и справка (unify-knowledge-status-legend): один набор текстов на весь продукт.
+    legend: STATUS_LEGEND,
+    legendLabel: "Шкала пометок знания",
+    helpLink: "Как читать пометки",
+    onlyVerified: ONLY_VERIFIED,
+    onlyVerifiedHint: ONLY_VERIFIED_HINT,
+    help: {
+      title: "Как читать пометки",
+      lead:
+        "Четыре пометки показывают, откуда взялось знание и насколько ему можно верить. Они одинаковы в карточках, справочнике, на карте и в контексте эпохи.",
+      principle:
+        "Модель предлагает — код проверяет: сгенерированное не становится проверенным без человека.",
+      onlyVerifiedTitle: "Фильтр «Только проверенные»",
+      back: "К библиотеке",
+    },
   },
   assistantPage: {
     subtitle:
@@ -309,12 +336,7 @@ export const ru = {
       conception_of: "Понятие",
     },
     legendLabel: "Условные знаки",
-    legend: {
-      verified: "подтвердил человек",
-      sourced: "есть в источниках",
-      generated: "достроила модель, не проверено",
-      disputed: "источники расходятся",
-    },
+    legend: STATUS_LEGEND,
     emptyTitle: "Об этом пока известно мало.",
     emptyWhere: "Ниже — где об этом читать.",
     emptyAsk: "Сведения появятся, когда база знаний пополнится. Можно спросить ассистента.",
@@ -573,8 +595,8 @@ export const ru = {
     to: "по",
     timeHint: "или рамка «Окно времени» под шкалой",
     verifiedShort: "проверенные",
-    onlyVerified: "Только проверенные человеком",
-    verifiedHint: "Достроенные моделью — пунктиром",
+    onlyVerified: ONLY_VERIFIED,
+    verifiedHint: ONLY_VERIFIED_HINT,
     legend: {
       life: "годы жизни",
       influence: "влияние",
@@ -685,7 +707,8 @@ export const ru = {
     // Блок «Контекст эпохи» (epoch-context): события по видам и что они стимулировали.
     context: {
       title: "Контекст эпохи",
-      verifiedOnly: "Только проверенные",
+      verifiedOnly: ONLY_VERIFIED,
+      verifiedHint: ONLY_VERIFIED_HINT,
       kindsLabel: "Виды событий",
       all: "Все",
       kinds: {
@@ -700,8 +723,8 @@ export const ru = {
       },
       stimulated: "стимулировало",
       noMechanism: "механизм не указан",
-      unverified: "не проверено",
-      status: { verified: "проверено", sourced: "по источникам" },
+      unverified: "Сгенерировано",
+      status: { verified: "Проверено", sourced: "По источникам" },
       pending: "сохраняется",
       extend: "Достроить контекст",
       extending: "Достраиваем…",

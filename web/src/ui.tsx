@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { KNOWLEDGE_MARKS, type KnowledgeMark } from "./api";
 import { useT } from "./i18n";
 
 // Обёртки над компонентами дизайн-системы (docs/design/system/components.css, классы pg-*).
@@ -313,7 +314,7 @@ export function Generated({ children, className, label }: { children: ReactNode;
   );
 }
 
-type Status = "verified" | "sourced" | "generated" | "disputed" | "contradiction";
+type Status = KnowledgeMark | "contradiction";
 const STATUS_ICON: Record<Status, IconName> = {
   verified: "check",
   sourced: "book",
@@ -322,7 +323,17 @@ const STATUS_ICON: Record<Status, IconName> = {
   contradiction: "warning",
 };
 
-export function StatusMark({ status, children, iconOnly }: { status: Status; children?: ReactNode; iconOnly?: boolean }) {
+// Одна метка статуса: значок и каноническое название из общего набора текстов. Текст нельзя
+// переопределить на месте — иначе экран вернёт свою формулировку и шкала снова разойдётся.
+// ``children`` оставлен в типе для прежних вызовов, но не используется.
+export function StatusMark({
+  status,
+  iconOnly,
+}: {
+  status: Status;
+  children?: ReactNode;
+  iconOnly?: boolean;
+}) {
   const t = useT();
   const name = t.status[status];
   const classes = ["pg-status"];
@@ -331,10 +342,74 @@ export function StatusMark({ status, children, iconOnly }: { status: Status; chi
   if (status === "contradiction") classes.push("pg-status--contradiction");
   if (iconOnly) classes.push("pg-status--icon-only");
   return (
-    <span className={classes.join(" ")} title={iconOnly ? name : undefined} role={iconOnly ? "img" : undefined} aria-label={iconOnly ? name : undefined}>
+    <span
+      className={classes.join(" ")}
+      title={iconOnly ? name : undefined}
+      role={iconOnly ? "img" : undefined}
+      aria-label={iconOnly ? name : undefined}
+    >
       <Icon name={STATUS_ICON[status]} small />
-      {!iconOnly && (children ?? name)}
+      {!iconOnly && name}
     </span>
+  );
+}
+
+// Единая легенда шкалы (unify-knowledge-status-legend): один компонент для карточки,
+// справочника, карты и контекста эпохи. Набор можно сузить до встретившихся отметок, но
+// порядок всегда порядок шкалы. Ссылка ведёт на единственную справку /help/marks.
+export function StatusLegend({
+  marks = KNOWLEDGE_MARKS,
+  help = true,
+  className,
+}: {
+  marks?: readonly KnowledgeMark[];
+  help?: boolean;
+  className?: string;
+}) {
+  const t = useT();
+  const shown = KNOWLEDGE_MARKS.filter((mark) => marks.includes(mark));
+  return (
+    <div className={["pg-status-legend-block", className ?? ""].filter(Boolean).join(" ")}>
+      <ul className="pg-status-legend" data-status-legend="" aria-label={t.status.legendLabel}>
+        {shown.map((mark) => (
+          <li key={mark} className="pg-status-legend__item" data-mark={mark}>
+            <span className="pg-status-legend__mark" aria-hidden="true">
+              <Icon name={STATUS_ICON[mark]} small />
+            </span>
+            <span className="pg-status-legend__label">{t.status[mark]}</span>
+            <span className="pg-status-legend__hint">{t.status.legend[mark]}</span>
+          </li>
+        ))}
+      </ul>
+      {help && (
+        <a className="pg-status-legend__help" data-status-help-link="" href="/help/marks">
+          {t.status.helpLink}
+        </a>
+      )}
+    </div>
+  );
+}
+
+// Единственная справка «Как читать пометки» (адрес /help/marks). Показывает шкалу целиком,
+// правило «модель предлагает — код проверяет» и смысл фильтра «Только проверенные».
+export function StatusHelp() {
+  const t = useT();
+  return (
+    <section className="pg-status-help" data-status-help="">
+      <header className="page-header">
+        <h1 className="page-title">{t.status.help.title}</h1>
+        <p className="page-lead">{t.status.help.lead}</p>
+      </header>
+      <StatusLegend help={false} />
+      <p className="pg-status-help__principle" data-status-help-principle="">
+        <Icon name="info" small /> {t.status.help.principle}
+      </p>
+      <h2 className="section-title">{t.status.help.onlyVerifiedTitle}</h2>
+      <p data-status-help-only-verified="">{t.status.onlyVerifiedHint}</p>
+      <p className="pg-status-help__back">
+        <a href="/">{t.status.help.back}</a>
+      </p>
+    </section>
   );
 }
 
