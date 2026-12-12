@@ -144,8 +144,8 @@ def test_soft_schema_does_not_require_type(onto, engine_for, clock):
 
 
 @req(EX, OUTPUT, scenario="Новый тип без ложного enum")
-def test_proposed_type_without_type_is_stored(passed, onto, events):
-    passed.extract(
+def test_proposed_type_without_type_is_stored(stand, onto, events):
+    stand.extract(
         ["Знаю: это сын сунийца Евфрония."],
         {
             "statements": [
@@ -165,7 +165,7 @@ def test_proposed_type_without_type_is_stored(passed, onto, events):
             ],
         },
     )
-    [statement] = passed.statements()
+    [statement] = stand.statements()
     assert statement["type"] == "influenced_by"
     proposals = [p for p in onto.registry.proposals() if p["payload"].get("code") == "sibling_of"]
     assert proposals and proposals[0]["kind"] == "relation"
