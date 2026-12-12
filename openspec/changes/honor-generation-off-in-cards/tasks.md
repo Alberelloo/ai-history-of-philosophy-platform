@@ -26,5 +26,5 @@
 - [x] 4.1 Точечные прогоны: `pytest -q tests/knowledge/test_card_generation_off.py tests/web/test_card_generation_off.py` с TMP/TEMP в `.tmp/pwtmp`
 - [x] 4.2 `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py`
 - [x] 4.3 `cd web && npm run build`
-- [ ] 4.4 Коммиты `wip(honor-generation-off-in-cards): …`
+- [x] 4.4 Коммиты `wip(honor-generation-off-in-cards): …`
 - [ ] 4.5 Вердикт судьи потока — вне этой сессии

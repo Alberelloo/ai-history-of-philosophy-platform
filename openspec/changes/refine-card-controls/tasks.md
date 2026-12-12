@@ -32,5 +32,5 @@
 
 - [x] 5.1 `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py`
 - [x] 5.2 `cd web && npm run build`
-- [ ] 5.3 Коммиты `wip(refine-card-controls): …`
+- [x] 5.3 Коммиты `wip(refine-card-controls): …`
 - [ ] 5.4 Вердикт судьи потока — вне этой сессии
