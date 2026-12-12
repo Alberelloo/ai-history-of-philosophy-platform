@@ -49,6 +49,8 @@ export type CatalogItem = {
   id: string;
   type: string;
   label: string;
+  /** Язык показанного названия: если он не совпадает с языком интерфейса — это оригинал. */
+  label_lang: string | null;
   matched_name: string | null;
   dates: { from: number; to: number; precision: string; original: string } | null;
   epochs: { id: string; label: string; basis: "explicit" | "dates" }[];

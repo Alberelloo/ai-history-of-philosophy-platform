@@ -216,6 +216,17 @@
   font: var(--type-ui-body-sm);
 }
 
+/* Название без перевода: честно помечено как язык оригинала. */
+.reference-item__lang {
+  flex: none;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  color: var(--ink-3);
+  font: var(--type-ui-caption);
+  text-transform: none;
+}
+
 .reference-item__meta {
   color: var(--ink-2);
   font: var(--type-ui-body-sm);
@@ -233,7 +244,8 @@
 .reference-item__text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  /* Всегда одна строка: высота записи не скачет от длины описания (REF-05). */
+  -webkit-line-clamp: 1;
   overflow: hidden;
   min-width: 0;
 }
@@ -321,25 +333,11 @@
     margin-bottom: var(--space-4);
   }
 
+  /* Чипы групп переносятся на новую строку: прокрутки и обрезанных подписей нет. */
   .reference__types-row {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    overflow-x: visible;
   }
 
-  .reference__types-row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .reference__scroll {
-    display: inline-flex;
-  }
-
-  .reference-item__text {
-    -webkit-line-clamp: 1;
-  }
-
-  .reference-item__map-text {
-    display: none;
-  }
+  /* Действие «На карте» остаётся подписанным и на узком экране. */
 }
