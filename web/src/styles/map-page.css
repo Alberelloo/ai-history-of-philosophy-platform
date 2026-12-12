@@ -1197,3 +1197,106 @@ html:has(.map-page) {
 .map-panel .map-via__reset {
   margin-left: calc(-1 * var(--space-2));
 }
+
+/* ---------- узкая карта (fit-map-at-1024) ---------- */
+/* Подписи линз уже левого поля: на узкой карте поле под линзы меньше. */
+.map-canvas.is-compact .map-lenses {
+  width: 6.25rem;
+}
+
+.map-canvas.is-compact .map-lens {
+  letter-spacing: 0.06em;
+}
+
+/* «Карта на всю ширину»: сворачивает правую панель из шапки. На узком окне — только значок:
+   шапка не переносится на вторую строку и не отнимает высоту у карты. */
+.map-wide[aria-pressed="true"] {
+  color: var(--m-ink);
+}
+
+@media (max-width: 1279px) {
+  .map-wide__label {
+    display: none;
+  }
+}
+
+/* Область карты без открытой книги: подсказка у обёртки, сам переключатель неактивен. */
+.map-scope {
+  display: inline-flex;
+  cursor: help;
+}
+
+/* ---------- режим рецепта (explain-recipe-mode) ---------- */
+.map-recipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-2);
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--m-rule-soft);
+  border-left: 3px solid var(--m-ink-2);
+  border-radius: 4px;
+  background: var(--m-paper);
+  color: var(--m-ink);
+}
+
+.map-recipe__text {
+  min-width: 0;
+}
+
+.map-recipe__title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font: 600 0.8125rem var(--font-ui);
+}
+
+.map-recipe__hint {
+  margin: 0.125rem 0 0;
+  color: var(--m-ink-2);
+  font-size: 0.75rem;
+}
+
+/* ---------- фильтры: пары и пояснения (clarify-map-filters) ---------- */
+.map-facet-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--m-rule-soft);
+}
+
+.map-facet-pair__label {
+  margin: 0;
+  color: var(--m-ink-3);
+  font: 600 0.625rem/0.875rem var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* В тесной панели подписи групп уступают место фильтрам: пары разделены линией и остаются
+   различимыми, а панель помещается без прокрутки. */
+@media (max-width: 1279px) {
+  .map-facet-pair__label {
+    display: none;
+  }
+
+  /* В тесной панели фильтры — сетка в две колонки: обёртка группы не должна становиться
+     отдельной строкой во всю ширину, иначе раскрытые фильтры не помещаются. */
+  .map-facet-pair {
+    display: contents;
+  }
+}
+
+/* Достройка: «Отменить» рядом с состоянием и пояснение о сохранении (add-graph-build-feedback). */
+.map-build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.25rem;
+}

@@ -998,6 +998,10 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                   const isStreaming = turn.status === "streaming" && live.has(turn.id);
                   const st = isStreaming ? live.get(turn.id)?.stage : undefined;
                   const otherChapter = mode === "book" && turn.chapterId && currentChapter && turn.chapterId !== currentChapter;
+                  // Список источников и нумерация ссылок в тексте строятся из одного индекса:
+                  // повторные ссылки на тот же абзац получают тот же номер (show-answer-sources).
+                  const sourcesOfTurn = answerSources(turn);
+                  const numberOf = new Map(sourcesOfTurn.map((s) => [s.paragraphId, s.n]));
                   return (
                     <li key={turn.id} className="turn" id={`turn-${turn.id}`}>
                       {otherChapter && (
@@ -1098,7 +1102,7 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                                       openCitation(c, mode === "book" ? sourceId : undefined);
                                     }}
                                   >
-                                    {k + 1}
+                                    {numberOf.get(c.paragraph_id) ?? k + 1}
                                   </a>
                                 ) : c.entity_id ? (
                                   // Утверждение со ссылкой на сущность (5.4): карточка ложится на стек
@@ -1123,6 +1127,45 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                         })}
                         {turn.status === "stopped" && <span className="status-mark pg-status">{t.assistant.stopped}</span>}
                       </div>
+                      {!isStreaming && sourcesOfTurn.length > 0 && (
+                        <section
+                          className="answer-sources"
+                          aria-label={t.assistant.sourcesTitle}
+                          data-sources-count={sourcesOfTurn.length}
+                        >
+                          <h3 className="answer-sources__title">{t.assistant.sourcesTitle}</h3>
+                          <p
+                            className="answer-sources__count muted"
+                            data-found={Math.max(turn.stats?.found ?? 0, sourcesOfTurn.length)}
+                            data-used={sourcesOfTurn.length}
+                          >
+                            {t.assistant.sourcesCount(
+                              Math.max(turn.stats?.found ?? 0, sourcesOfTurn.length),
+                              sourcesOfTurn.length,
+                            )}
+                          </p>
+                          <ol className="answer-sources__list">
+                            {sourcesOfTurn.map((source) => (
+                              <li key={source.paragraphId} className="answer-sources__item" data-paragraph={source.paragraphId}>
+                                <a
+                                  className="answer-sources__link"
+                                  href={source.href}
+                                  title={citationTitle(t, source.citation)}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    openCitation(source.citation, mode === "book" ? sourceId : undefined);
+                                  }}
+                                >
+                                  <span className="answer-sources__num num">{source.n}</span>
+                                  <span className="answer-sources__book">{source.book}</span>
+                                  {source.chapter && <span className="answer-sources__chapter">{source.chapter}</span>}
+                                  {source.snippet && <span className="answer-sources__snippet">{source.snippet}</span>}
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
+                        </section>
+                      )}
                       {turn.handoff && !turn.handoff.choice && !isStreaming && (
                         <div className="handoff-block">
                           <p>{turn.handoff.reason === "broader" ? t.assistant.handoff.broader : t.assistant.handoff.outside}</p>
@@ -1310,6 +1353,7 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                   </div>
                   <blockquote className="selection-context">
                     {fragmentCut ?? fragment.text}
+                    {fragmentCut ? "… " : ""}
                     {fragmentCut && (
                       <>
                         {" "}
@@ -1377,9 +1421,44 @@ function statementName(title: string): string {
   return title.split(" — ")[0].trim() || title;
 }
 
+// Фрагмент абзаца в списке источников (show-answer-sources): обрезка по границе слова с «…»,
+// чтобы не обрывать слово посередине (READ-08).
+function cutSource(text: string, limit: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= limit) return clean;
+  const space = clean.slice(0, limit + 1).lastIndexOf(" ");
+  return `${clean.slice(0, space > 0 ? space : limit).trimEnd()}…`;
+}
+
+// Источники ответа: один абзац — одна строка, даже если на него ссылаются несколько фрагментов
+// ответа. Номер строки — тот же, что у ссылки в тексте ответа.
+type AnswerSource = { n: number; paragraphId: string; citation: Citation; book: string; chapter: string; snippet: string; href: string };
+
+function answerSources(turn: Turn): AnswerSource[] {
+  const rows: AnswerSource[] = [];
+  const byParagraph = new Map<string, AnswerSource>();
+  turn.fragments.forEach((f) => {
+    f.citations.forEach((c) => {
+      if (!c.paragraph_id || c.kind === "statement" || byParagraph.has(c.paragraph_id)) return;
+      const row: AnswerSource = {
+        n: rows.length + 1,
+        paragraphId: c.paragraph_id,
+        citation: c,
+        book: c.source_title || c.title || c.source_id,
+        chapter: c.chapter_title || "",
+        snippet: c.paragraph_start ? cutSource(c.paragraph_start, 160) : "",
+        href: c.chapter_id ? `/read/${c.source_id}/${c.chapter_id}#p-${c.paragraph_id}` : `/p/${c.paragraph_id}`,
+      };
+      rows.push(row);
+      byParagraph.set(c.paragraph_id, row);
+    });
+  });
+  return rows;
+}
+
 function citationTitle(t: Catalog, c: Citation): string {
   const head = [c.source_title, c.chapter_title].filter(Boolean).join(", ");
-  const start = c.paragraph_start ? `${c.paragraph_start}${c.paragraph_start.length >= 120 ? "…" : ""}` : "";
+  const start = c.paragraph_start ? cutSource(c.paragraph_start, 120) : "";
   const text = [head, start].filter(Boolean).join(" — ");
   return text || c.title || t.assistant.citationFallback;
 }
@@ -1426,7 +1505,7 @@ function StageSummary({ t, turn }: { t: Catalog; turn: Turn }) {
   let text: string;
   if (turn.status === "stopped") text = t.assistant.stoppedAt(stage, stats.seconds);
   else if (turn.status === "error") text = t.assistant.brokenAt(stage, stats.seconds);
-  else text = t.assistant.summary(stats.seconds, stats.found);
+  else text = t.assistant.summary(stats.seconds);
   return (
     <p className={turn.status === "error" ? "assistant__summary is-broken" : "assistant__summary"}>
       {turn.status === "error" && <Icon name="warning" small />}

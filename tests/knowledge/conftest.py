@@ -175,17 +175,20 @@ def svc(onto, clock) -> CatalogService:
 
 
 def _allowed_hosts() -> set[str]:
-    """Хосты базы тестов (PostgreSQL в CI): к ним соединение разрешено, к остальным — нет."""
+    """Локальные хосты всегда разрешены (серверы стенда), плюс хост базы тестов (PostgreSQL в CI).
+
+    Без ``PHILOGRAPH_TEST_DATABASE_URL`` (локальный запуск на SQLite) стенд поднимает фейковый
+    шлюз на ``127.0.0.1`` — соединение с ним не сетевой выход, а часть теста.
+    """
     import os
     from urllib.parse import urlsplit
 
+    allowed = {"localhost", "127.0.0.1", "::1"}
     url = os.environ.get("PHILOGRAPH_TEST_DATABASE_URL", "")
     host = urlsplit(url).hostname if "://" in url else None
-    if not host:
-        return set()
-    if host == "localhost":
-        return {"localhost", "127.0.0.1", "::1"}
-    return {host}
+    if host:
+        allowed.add(host)
+    return allowed
 
 
 class NetworkForbidden(AssertionError):

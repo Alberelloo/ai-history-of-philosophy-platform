@@ -18,8 +18,12 @@ const LIVE: Partial<Record<SoonCode, string>> = {
 // Боковая панель навигации (docs/design/system/components/Sidebar.md): свёрнута до значков,
 // раскрывается при наведении или фокусе поверх содержимого, закрепляется и тогда сдвигает его.
 
-// С какой ширины окна закрепление действует: уже — колонка текста стала бы уже 60 знаков.
-export const PIN_MEDIA = "(min-width: 1280px)";
+// С какой ширины окна закрепление доступно: с 1024. На 1024–1279 закрепление держит панель
+// раскрытой поверх содержимого (сдвиг там невозможен: колонка текста стала бы уже 62ch);
+// с 1280 закреплённая панель сдвигает содержимое (label-navigation-at-1024, READ-01).
+export const PIN_MEDIA = "(min-width: 1024px)";
+// С какой ширины закрепление сдвигает содержимое.
+const SHIFT_MEDIA = "(min-width: 1280px)";
 const KIND_ICON: Record<string, IconName> = { textbook: "book", primary: "quill", reference: "bookmark" };
 
 function useMedia(query: string): boolean {
@@ -60,7 +64,9 @@ function Item({ href, icon, label, current, soon, title, count }: ItemProps) {
       href={href}
       onClick={go(href)}
       aria-current={current ? "page" : undefined}
-      title={title}
+      // Подпись видна и в свёрнутой панели: постоянная подсказка, а не только текст рядом со
+      // значком, который в свёрнутом состоянии скрыт (READ-01).
+      title={title ?? label}
     >
       <span className="sidebar__icon">
         <Icon name={icon} />
@@ -85,12 +91,14 @@ export function Sidebar({ active, sourceId, panelOpen }: { active: string; sourc
   const pinnedChoice = useStored((s) => s.sidebarPinned);
   const open = useStored((s) => s.openSources);
   const current = useStored((s) => s.currentSource);
-  const wide = useMedia(PIN_MEDIA);
+  const canPin = useMedia(PIN_MEDIA);
+  const shift = useMedia(SHIFT_MEDIA);
   // Временное сворачивание (2.2): закреплённая навигация + открытая панель не помещаются на
   // ширине 1280–1471px — навигация сворачивается до 56px, пока панель открыта; выбор сохраняется.
   const roomy = useMedia("(min-width: 1472px)");
-  const blocked = wide && panelOpen && !roomy;
-  const pinned = pinnedChoice && wide && !blocked;
+  // Причина временного сворачивания — нехватка места при сдвиге содержимого: только с 1280.
+  const blocked = shift && panelOpen && !roomy;
+  const pinned = pinnedChoice && canPin && !blocked;
   const [hover, setHover] = useState(false);
   const [focused, setFocused] = useState(false);
   // Esc свернул панель: она не раскроется снова, пока указатель или фокус не уйдут и не вернутся.
@@ -104,10 +112,11 @@ export function Sidebar({ active, sourceId, panelOpen }: { active: string; sourc
 
   // Отступ содержимого — по фактическому состоянию панели (с учётом временного сворачивания):
   // при временном сворачивании содержимое сдвигается только на 56px, как у свёрнутой панели.
+  // С 1024 закрепление без сдвига: панель раскрыта поверх, содержимое не двигается.
   useEffect(() => {
-    if (pinned) document.documentElement.dataset.sidebar = "pinned";
+    if (pinned && shift) document.documentElement.dataset.sidebar = "pinned";
     else delete document.documentElement.dataset.sidebar;
-  }, [pinned]);
+  }, [pinned, shift]);
 
   // Раскрывает только фокус с клавиатуры: после щелчка мышью фокус остаётся на пункте, и панель
   // не должна висеть поверх текста, когда указатель ушёл.
@@ -192,6 +201,7 @@ export function Sidebar({ active, sourceId, panelOpen }: { active: string; sourc
                     className="sidebar__item sidebar__item--book"
                     href={`/read/${id}`}
                     onClick={go(`/read/${id}`)}
+                    title={book.title}
                     aria-current={reading ? "page" : id === current ? "true" : undefined}
                   >
                     <span className="sidebar__icon" role="img" aria-label={pick(t.library.kinds, book.kind)}>
@@ -278,8 +288,16 @@ export function Sidebar({ active, sourceId, panelOpen }: { active: string; sourc
             className="pg-btn pg-btn--ghost sidebar__item sidebar__pin"
             aria-pressed={pinnedChoice}
             aria-disabled={blocked || undefined}
-            disabled={!wide}
-            title={blocked ? t.reader.pinBlocked : wide ? undefined : t.sidebar.pinNarrow}
+            disabled={!canPin}
+            title={
+              blocked
+                ? t.reader.pinBlocked
+                : !canPin
+                  ? t.sidebar.pinNarrow
+                  : shift
+                    ? t.sidebar.pin
+                    : t.reader.pinOverlayHint
+            }
             onClick={() => {
               if (blocked) return;
               storage.setSidebarPinned(!pinnedChoice);

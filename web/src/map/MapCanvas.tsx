@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, type KeyboardEvent, type MouseEvent, type MutableRefObject, type ReactNode } from "react";
 import { useT } from "../i18n";
 import { Icon, monogram } from "../ui";
-import { layout, type MapLayout, type Measure } from "./layout";
+import { layout, COMPACT_WIDTH, type MapLayout, type Measure } from "./layout";
 import type { Related, Visible } from "./model";
 import { toggleLens, STRATA, type MapData, type Stratum } from "./types";
 import { composeSvg } from "./exportSvg";
@@ -124,7 +124,7 @@ export function MapCanvas(props: Props) {
   const last = STRATA.filter((k) => !collapsed.includes(k)).length <= 1;
 
   return (
-    <div className="map-canvas" onClick={onClick} onKeyDown={onKeyDown} data-dense={L.dense ? "true" : "false"}>
+    <div className={width < COMPACT_WIDTH ? "map-canvas is-compact" : "map-canvas"} onClick={onClick} onKeyDown={onKeyDown} data-dense={L.dense ? "true" : "false"}>
       {/* Линзы — у своих страт, в левом поле */}
       <div className="map-lenses" role="group" aria-label={t.map.lenses}>
         {STRATA.map((k) => {
@@ -490,17 +490,21 @@ function Threads({ L, data, linkSel }: { L: MapLayout; data: MapData; linkSel: s
       {/* Цели нажатия поверх линий: широкий прозрачный штрих */}
       {L.threads.map((x) => {
         const meta = links.get(x.linkId);
-        const name = meta ? t.map.aria.link(label(meta.subject), label(meta.object), x.dashed) : x.linkId;
+        // Тип связи — в подсказке при наведении и в подписи для чтения экрана (MAP-07).
+        const type = meta ? (t.map.linkTypes[meta.type] ?? meta.type) : "";
+        const name = meta ? `${label(meta.subject)} — ${type}: ${label(meta.object)}` : x.linkId;
+        const aria = meta ? `${t.map.aria.link(label(meta.subject), label(meta.object), x.dashed)} (${type})` : x.linkId;
         return (
           <path
             key={`hit-${x.linkId}`}
             className="map-thread-hit"
             d={x.d}
             data-link={x.linkId}
+            data-link-type={meta?.type}
             role="button"
             tabIndex={0}
             aria-pressed={linkSel === x.linkId}
-            aria-label={name}
+            aria-label={aria}
           >
             <title>{name}</title>
           </path>
@@ -601,6 +605,7 @@ export function WorkIcon({ kind, x, iy, cy }: { kind: string; x: number; iy: num
 /* ---------- ось ---------- */
 
 function Axis({ L }: { L: MapLayout }) {
+  const t = useT();
   const ay = L.axisY;
   return (
     <g className="map-axis">
@@ -611,7 +616,7 @@ function Axis({ L }: { L: MapLayout }) {
           <g key={y}>
             <line className="map-axis__line" x1={x} x2={x} y1={ay} y2={ay + 6} />
             <text className="map-axis__year" x={x} y={ay + 24} textAnchor="middle" style={{ font: L.fonts.axisYear }}>
-              {y}
+              {t.map.year(y)}
             </text>
           </g>
         );

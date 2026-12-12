@@ -73,9 +73,18 @@ const IV: [number, number][] = [
   store.request(1650);
   await s.release();
   store.request(1750);
-  test("503 — современная карта без пометки, запросов больше нет", () => {
-    eq(store.state, { mode: "modern", layer: null, error: false });
+  test("503 — современная карта с заметным бейджем, запросов больше нет", () => {
+    eq(store.state, { mode: "modern", layer: null, error: false, unavailable: true });
     eq(s.calls, [1650]);
+  });
+  store.retry();
+  test("«Повторить» после 503 снова просит текущий год", () => {
+    eq(s.calls, [1650, 1750]);
+    eq(store.state.unavailable, false);
+  });
+  await s.release();
+  test("повтор после 503 снова даёт бейдж", () => {
+    eq(store.state, { mode: "modern", layer: null, error: false, unavailable: true });
   });
 }
 
@@ -84,7 +93,7 @@ const IV: [number, number][] = [
   const store = new PolityStore(s.fetcher);
   store.request(1650);
   await s.release();
-  test("ошибка — современная карта с пометкой", () => eq(store.state, { mode: "modern", layer: null, error: true }));
+  test("ошибка — современная карта с пометкой", () => eq(store.state, { mode: "modern", layer: null, error: true, unavailable: false }));
   store.request(1650);
   test("тот же год повторно не спрашивается", () => eq(s.calls, [1650]));
   store.request(1700);

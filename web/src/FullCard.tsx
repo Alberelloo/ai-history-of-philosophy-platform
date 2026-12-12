@@ -3,7 +3,7 @@ import { navigate } from "./App";
 import { pick, recipeTitle, relationTitle, sectionTitle, useT, whoLabel } from "./i18n";
 import { ScopeToggle, useScope } from "./scope";
 import { storage } from "./storage";
-import { familyOf, Icon, type LifeDates, PortraitGallery, Switch, type PortraitItem } from "./ui";
+import { familyOf, Icon, type LifeDates, Portrait, PortraitGallery, Switch, type PortraitItem } from "./ui";
 
 // Полная карточка в правой панели (redesign-entity-cards; reader-panels.md, 4.5–4.6). Шаблон
 // задаёт сервер (`layout`): у персоны шапка — имя и строка сводки (роль, место, государство,
@@ -64,6 +64,9 @@ type Card = {
     first_paragraph_id?: string | null;
   }[];
   recipes: { code: string; title: string }[];
+  // Действия по типу — данные сервера (refine-card-controls): `graph` — переход на карту,
+  // `section` — раскрыть раздел карточки. Клиент не добавляет своих действий.
+  actions?: { code: string; title: string; kind?: "graph" | "section"; target?: string | null }[];
   layout?: "person" | "entity" | "epoch";
   summary?: {
     roles: Row[];
@@ -257,11 +260,25 @@ function CardRow({
   );
 }
 
+// Подпись действия: «На карте» и «Кто здесь жил» — из общего набора текстов, рецепты — по коду.
+function actionTitle(t: T, action: { code: string; title: string; kind?: string }): string {
+  const own = (t.card.actions as Record<string, string>)[action.code];
+  if (own) return own;
+  return action.kind === "graph" ? recipeTitle(t, action.code, action.title) : action.title;
+}
+
 // Раздел по виду показа: инфобокс (подпись — значение), список или строка через запятую;
-// сверх `visible` строк — «Показать все (N)».
-function CardSection({ section }: { section: Section }) {
+// сверх `visible` строк — «Показать все (N)». `expand` — действие «Кто здесь жил»:
+// раскрывает раздел целиком и прокручивает его в видимую область.
+function CardSection({ section, expand }: { section: Section; expand?: number }) {
   const t = useT();
   const [all, setAll] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (expand === undefined) return;
+    setAll(true);
+    ref.current?.scrollIntoView({ block: "nearest" });
+  }, [expand]);
   const limit = section.visible ?? null;
   const more = limit !== null && section.rows.length > limit;
   const rows = more && !all ? section.rows.slice(0, limit) : section.rows;
@@ -301,7 +318,7 @@ function CardSection({ section }: { section: Section }) {
     );
   }
   return (
-    <section className="card-section" data-section={section.code} data-display={display}>
+    <section className="card-section" data-section={section.code} data-display={display} ref={ref}>
       <h4>
         {sectionTitle(t, section.code, section.title)}
         {section.inferred && (
@@ -500,7 +517,9 @@ export function FullCard({
   const [card, setCard] = useState<Card | null>(null);
   const [problem, setProblem] = useState<"not_found" | "failed" | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [notInTextbook, setNotInTextbook] = useState(false);
+  const [missingOnly, setMissingOnly] = useState(false);
+  // Действие-раздел: код раздела и номер нажатия (повторное нажатие снова раскрывает).
+  const [openSection, setOpenSection] = useState<{ code: string; n: number } | null>(null);
   const [descOpen, setDescOpen] = useState(false);
   const scope = useScope();
   const textbook = storage.currentSource();
@@ -538,11 +557,16 @@ export function FullCard({
   const family = familyOf(card?.type);
   const typeName = pick(t.family, card?.type);
   const person = card?.layout === "person";
-  // «Нет в моём учебнике» не оставляет пустых разделов.
-  const sections = (card?.sections ?? [])
-    .map((s) => ({ ...s, rows: notInTextbook ? s.rows.filter((r) => r.in_textbook === false) : s.rows }))
+  const allSections = card?.sections ?? [];
+  // «Показывать только то, чего нет в учебнике» — фильтр строк на клиенте: ответ, `empty`,
+  // описание и «Где читать» он не меняет (refine-card-controls, «Пустые разделы»).
+  const sections = allSections
+    .map((s) => ({ ...s, rows: missingOnly ? s.rows.filter((r) => r.in_textbook === false) : s.rows }))
     .filter((s) => s.rows.length > 0);
-  const legend = card?.legend ?? [];
+  const filteredEmpty = missingOnly && allSections.length > 0 && sections.length === 0;
+  // Легенда — из ответа; при выключенной генерации `generated` не показываем даже если пришёл.
+  const legend = (card?.legend ?? []).filter((m) => scope.generation || m !== "generated");
+  const actions = card?.actions ?? [];
 
   return (
     <>
@@ -593,9 +617,17 @@ export function FullCard({
         )}
         {card && (
           <>
-            {family === "people" && card.type === "person" && (
-              <PortraitGallery portraits={card.portraits ?? []} name={card.title} />
-            )}
+            {family === "people" && card.type === "person" &&
+              ((card.portraits?.length ?? 0) > 0 ? (
+                <PortraitGallery portraits={card.portraits ?? []} name={card.title} />
+              ) : (
+                // Компактная заглушка (refine-card-controls): монограмма и подпись в строку,
+                // а не кадр 4:5 над именем — на 1024 имя остаётся на экране.
+                <div className="card-portrait-empty" data-card-portrait="empty">
+                  <Portrait name={card.title} size={40} />
+                  <span className="card-portrait-empty__label">{t.card.noImages}</span>
+                </div>
+              ))}
             <div className="pg-entity-head">
               {!person && <span />}
               <div>
@@ -617,11 +649,16 @@ export function FullCard({
             <div className="card-scope">
               <ScopeToggle textbook={textbook} />
               {textbook && !onlyTextbook && (
-                <Switch label={t.scope.notInTextbook} checked={notInTextbook} onChange={setNotInTextbook} />
+                <>
+                  <Switch label={t.card.filterMissing} checked={missingOnly} onChange={setMissingOnly} />
+                  <p className="card-scope__hint" data-card-filter-hint="">
+                    {t.card.filterMissingHint}
+                  </p>
+                </>
               )}
             </div>
             {legend.length > 0 && <Legend marks={legend} />}
-            {card.description && (
+            {card.description && (scope.generation || !card.description.generated) && (
               <p className="pg-desc card-description" data-unverified={card.description.generated ? "true" : undefined}>
                 {value(t, card.description)}
                 {card.description.generated && (
@@ -638,8 +675,17 @@ export function FullCard({
                 </p>
               </div>
             )}
+            {filteredEmpty && (
+              <p className="card-filtered-empty" data-card-filtered-empty="">
+                {t.card.filterEmpty}
+              </p>
+            )}
             {sections.map((section) => (
-              <CardSection key={section.code} section={section} />
+              <CardSection
+                key={section.code}
+                section={section}
+                expand={openSection?.code === section.code ? openSection.n : undefined}
+              />
             ))}
             {card.where_to_read.length > 0 && (
               <section className="card-section" data-section="where">
@@ -662,16 +708,27 @@ export function FullCard({
                 </ul>
               </section>
             )}
-            {card.recipes.length > 0 && (
-              <section className="card-section pg-popover__actions" data-section="graph">
-                {card.recipes.map((r) => (
+            {actions.length > 0 && (
+              <section className="card-section pg-popover__actions" data-section="graph" data-card-actions="">
+                {actions.map((a) => (
                   <button
-                    key={r.code}
-                    className="pg-btn pg-btn--secondary pg-btn--sm card-recipe"
-                    onClick={() => navigate(`/graph/${card.id}?recipe=${r.code}`)}
+                    key={a.code}
+                    data-card-action={a.code}
+                    className={
+                      a.kind === "section"
+                        ? "pg-btn pg-btn--ghost pg-btn--sm card-action"
+                        : "pg-btn pg-btn--secondary pg-btn--sm card-recipe"
+                    }
+                    onClick={() => {
+                      if (a.kind === "section") {
+                        setOpenSection({ code: a.target ?? a.code, n: Date.now() });
+                        return;
+                      }
+                      navigate(`/graph/${card.id}${a.target ? `?recipe=${a.target}` : ""}`);
+                    }}
                   >
-                    <Icon name="graph" small />
-                    {recipeTitle(t, r.code, r.title)}
+                    <Icon name={a.kind === "section" ? "expand" : "graph"} small />
+                    {actionTitle(t, a)}
                   </button>
                 ))}
               </section>

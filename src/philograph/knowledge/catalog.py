@@ -227,6 +227,7 @@ class CatalogIndex:
             )
         self.records = records
         self._labels: dict[str, tuple[dict[str, str], dict[str, str]]] = {}
+        self._label_langs: dict[str, dict[str, str]] = {}
 
     # --- подписи ---
 
@@ -243,6 +244,22 @@ class CatalogIndex:
                         labels[entity_id] = own[0]["text"]
             self._labels[lang] = (labels, {e: normalize(text) for e, text in labels.items()})
         return self._labels[lang]
+
+    def label_langs(self, lang: str) -> dict[str, str]:
+        """Язык показанного названия — чтобы клиент отметил оригинал, если перевода нет."""
+        lang = interface_lang(lang)
+        if lang not in self._label_langs:
+            labels, _ = self.labels(lang)
+            found: dict[str, str] = {}
+            for entity_id, text in labels.items():
+                # Название могло прийти из ``snapshot.labels`` (русское) или быть заменено
+                # основным названием языка интерфейса; берём язык того же текста из снимка.
+                for name in self.snapshot.names.get(entity_id, []):
+                    if name["text"] == text:
+                        found[entity_id] = name["lang"]
+                        break
+            self._label_langs[lang] = found
+        return self._label_langs[lang]
 
     # --- запрос ---
 
@@ -261,6 +278,7 @@ class CatalogIndex:
                 "textbook_closed": True,
             }
         labels, normalized_labels = self.labels(query.lang)
+        label_langs = self.label_langs(query.lang)
 
         def sort_label(r: Record) -> str:
             return normalized_labels[r.id]
@@ -311,7 +329,9 @@ class CatalogIndex:
         offset = (query.page - 1) * query.limit
         page = found[offset : offset + query.limit]
         return {
-            "items": [self._item(r, matched_name, labels) for r, _, matched_name in page],
+            "items": [
+                self._item(r, matched_name, labels, label_langs) for r, _, matched_name in page
+            ],
             "total": len(found),
             "page": query.page,
             "limit": query.limit,
@@ -327,11 +347,18 @@ class CatalogIndex:
             "textbook_closed": False,
         }
 
-    def _item(self, r: Record, matched_name: str | None, labels: dict[str, str]) -> dict:
+    def _item(
+        self,
+        r: Record,
+        matched_name: str | None,
+        labels: dict[str, str],
+        label_langs: dict[str, str],
+    ) -> dict:
         return {
             "id": r.id,
             "type": r.type,
             "label": labels[r.id],
+            "label_lang": label_langs.get(r.id),
             "matched_name": matched_name,
             "dates": dict(r.dates) if r.dates else None,
             "epochs": [{"id": e, "label": labels[e], "basis": basis} for e, basis in r.epochs],

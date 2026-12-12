@@ -97,7 +97,7 @@ def no_page_errors(page) -> None:
 
 
 def select_of(page, caption: str):
-    """Нативный выбор фильтра по его подписи («Эпоха», «Раздел», «Сортировка»)."""
+    """Нативный выбор фильтра по его подписи («Эпоха», «Источник», «Сортировка»)."""
     return (
         page.locator("label.reference__select")
         .filter(has=page.locator(".pg-field__label", has_text=re.compile(f"^{caption}$")))
@@ -338,7 +338,7 @@ def test_state_round_trip_through_address(knowledge_context, knowledge_stack, ev
     page = open_page(knowledge_context, knowledge_stack, path)
     loaded(page)
     assert page.locator("#reference-search").input_value() == "и"
-    expect(select_of(page, "Раздел")).to_have_value(tb)
+    expect(select_of(page, "Источник")).to_have_value(tb)
     expect(select_of(page, "Эпоха")).to_have_value(w["enl"])
     assert names(page) == ["Дэвид Юм", "Иммануил Кант"]  # по времени: 1711, 1724
     rid = knowledge_stack.catalog_responses()[-1].request_id
@@ -450,7 +450,7 @@ def test_closed_textbook(knowledge_context, knowledge_stack, events):
     page = open_page(knowledge_context, knowledge_stack)
     loaded(page)
     with catalog_response(page, lambda q: q.get("textbook") == [closed]) as answer:
-        select_of(page, "Раздел").select_option(closed)
+        select_of(page, "Источник").select_option(closed)
     expect(page.get_by_text("Этот учебник недоступен в вашем регионе.")).to_be_visible()
     all_sources = page.get_by_role("button", name="Все источники")
     expect(all_sources).to_be_visible()

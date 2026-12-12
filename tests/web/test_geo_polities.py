@@ -80,6 +80,7 @@ SIZES = [(1024, 576), (1366, 768), (1920, 1080)]
 CENTERS = [(15, 50), (30, 40)]
 ZOOM_STEPS = {1: 0, 2: 3}  # клавиши «-»×10, затем «+»×k: приближение 1 и ≈2 (ряд 1,25^k)
 NOTE_TEXT = "Исторические границы не загрузились — показаны современные"
+UNAVAILABLE_TEXT = "Исторические границы недоступны — показаны современные"
 MODERN_TEXT = "Границы и береговая линия — современные, Natural Earth"
 
 
@@ -1070,6 +1071,7 @@ def test_polities_error_then_ok(knowledge_context, knowledge_stack, events):
     errors(page)
 
 
+@req(GEO, "Доступность исторических границ", scenario="Артефакта нет")
 @pytest.mark.parametrize("knowledge_stack", [{"artifact": False}], indirect=True)
 @req(GEO, STATES, scenario="Артефакта нет")
 @req(
@@ -1089,7 +1091,15 @@ def test_no_artifact_modern(knowledge_context, knowledge_stack, events):
     assert ps["borders"] > 0 and ps["countries"] > 0
     assert ps["labels"] == []
     assert page.locator("[data-geo-source]").inner_text().strip() == MODERN_TEXT
-    expect(page.locator("[data-geo-polities-note]")).to_have_count(0)
+    # 503 — заметный бейдж и «Повторить», а не молчание (GLOBE-01).
+    badge = page.locator('[data-geo-polities-note="unavailable"]')
+    expect(badge).to_be_visible()
+    expect(badge).to_contain_text(UNAVAILABLE_TEXT)
+    retry = badge.get_by_role("button", name="Повторить")
+    expect(retry).to_be_visible()
+    with page.expect_response(lambda r: POLITIES_API.match(r.url)):
+        retry.click()
+    expect(badge).to_be_visible()
     reasons = [e["reason"] for e in events.of("knowledge.polities.unavailable")]
     assert reasons and set(reasons) == {"missing"}, reasons
     events.assert_none("knowledge.polities.served")

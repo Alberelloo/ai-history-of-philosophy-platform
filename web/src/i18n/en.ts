@@ -3,6 +3,17 @@ import type { Catalog } from "./ru";
 
 // Английский каталог: те же ключи, что в ru.ts. Нейтральное «you», без восклицаний.
 
+// Один набор текстов шкалы пометок (unify-knowledge-status-legend): см. ru.ts.
+const STATUS_LEGEND: Record<"verified" | "sourced" | "generated" | "disputed", string> = {
+  verified: "confirmed by a person after checking sources",
+  sourced: "found in sources, not checked by a person",
+  generated: "added by the model, not checked",
+  disputed: "sources disagree",
+};
+const ONLY_VERIFIED: string = "Verified only";
+const ONLY_VERIFIED_HINT: string =
+  "Hides generated links only. “From sources” links stay: they are found in sources but not confirmed by a person.";
+
 export const en: Catalog = {
   onto: ontology,
   app: {
@@ -26,7 +37,7 @@ export const en: Catalog = {
     noOpenBooks: "Open a book in the library and it will appear here.",
     closeBook: (title: string) => `Close “${title}”`,
     pin: "Pin sidebar",
-    pinNarrow: "The sidebar can be pinned on screens 1280 pixels wide or more",
+    pinNarrow: "The sidebar can be pinned on screens 1024 pixels wide or more",
     soon: "soon",
     themeCycle: (current: string, next: string) => `Theme: ${current.toLowerCase()}. Switch to “${next.toLowerCase()}”`,
     langName: "English",
@@ -117,6 +128,20 @@ export const en: Catalog = {
     contradiction: "Contradicts sources",
     rejected: "Rejected",
     ungrounded: "Not grounded in sources",
+    legend: STATUS_LEGEND,
+    legendLabel: "Knowledge mark scale",
+    helpLink: "How to read the marks",
+    onlyVerified: ONLY_VERIFIED,
+    onlyVerifiedHint: ONLY_VERIFIED_HINT,
+    help: {
+      title: "How to read the marks",
+      lead:
+        "Four marks show where knowledge comes from and how far it can be trusted. They are the same in cards, the reference, the map and the epoch context.",
+      principle:
+        "The model proposes, the code verifies: generated knowledge does not become verified without a person.",
+      onlyVerifiedTitle: "The “Verified only” filter",
+      back: "Back to the library",
+    },
   },
   assistantPage: {
     subtitle:
@@ -130,6 +155,11 @@ export const en: Catalog = {
     showAnswer: "Show the answer",
     fromBook: (book: string) => `From the book “${book}”`,
     fromBookChapter: (book: string, chapter: string) => `From the book “${book}”, chapter “${chapter}”`,
+    // Answer scope on the section page.
+    scopeAll: "Answers come from the whole library. The toggle in the panel narrows them to the open book.",
+    scopeBookOpen: "Answers come from the open book.",
+    scopeHelpOpen: "The “Selected textbook only” toggle narrows answers to the open book.",
+    scopeNoBook: "Answers come from the whole library. Open a book to narrow the answers to it.",
   },
   family: {
     person: "Person",
@@ -187,9 +217,22 @@ export const en: Catalog = {
     read: "Read",
     restricted: "Available in Russia only",
     restrictedHint: "This source is open to readers in Russia only.",
+    startHere: "Start here",
+    startDefault: "the default textbook — the course starts with it",
+    startPrimary: "a primary source — the argument in the original",
+    found: (n: number) => `Found: ${n}`,
+    order: "Order and count",
+    sort: "Sort",
+    sortTitle: "by title",
+    sortAuthor: "by author",
+    sortYear: "by year",
+    languageAndKind: "Language and kind",
+    aliasHint: "Try the original spelling of the name — for example, “Hume”.",
+    aliasFound: (name: string) => `Found under the spelling “${name}”.`,
   },
   reader: {
     toc: "Contents",
+    tocClose: "Close contents",
     assistant: "Assistant",
     askSelection: "Ask the assistant",
     assistantHint: "Assistant (Alt+Q)",
@@ -210,6 +253,7 @@ export const en: Catalog = {
     previousUnavailable: "The previous source is unavailable; the default textbook is open.",
     noDefault: "The library has no default textbook yet.",
     pinBlocked: "The right panel needs the space. Pinning returns when you close it.",
+    pinOverlayHint: "The sidebar is pinned over the text: it does not shift the page at this width.",
     noteAbove: "Note for a line above",
   },
   unrendered: {
@@ -240,6 +284,10 @@ export const en: Catalog = {
     notInTextbook: "Not in my textbook",
     inTextbook: "in the textbook",
     notInTextbookMark: "not in the textbook",
+    // Toggle scope: the open book is named and the effect is explained.
+    areaAll: "Scope: all library sources",
+    areaOpenBook: "Scope: the open book",
+    affects: "Affects cards, the graph and assistant answers.",
   },
   card: {
     label: "Card",
@@ -297,15 +345,14 @@ export const en: Catalog = {
       conception_of: "Concept",
     },
     legendLabel: "Legend",
-    legend: {
-      verified: "confirmed by a person",
-      sourced: "found in sources",
-      generated: "added by the model, not checked",
-      disputed: "sources disagree",
-    },
+    legend: STATUS_LEGEND,
     emptyTitle: "Little is known about this yet.",
     emptyWhere: "See below where to read about it.",
     emptyAsk: "Details will appear as the knowledge base grows. You can ask the assistant.",
+    filterMissing: "Show only what is not in the textbook",
+    filterMissingHint: "Row filter: keeps links that are not in the selected textbook.",
+    filterEmpty: "Every row of this card is in the selected textbook.",
+    actions: { map: "On the map", residents: "Who lived here" },
   },
   assistant: {
     label: "Assistant",
@@ -379,6 +426,8 @@ export const en: Catalog = {
     explainFragment: "Explain this passage",
     summary: (seconds: number, found?: number) =>
       found ? `Answered in ${seconds} s · library paragraphs: ${found}` : `Answered in ${seconds} s`,
+    sourcesTitle: "Answer sources",
+    sourcesCount: (found: number, used: number) => `Found ${found}, used ${used}`,
     stoppedAt: (stage: string, seconds: number) => `Stopped at “${stage}” · ${seconds} s`,
     brokenAt: (stage: string, seconds: number) => `Cut off at “${stage}” · ${seconds} s`,
     nearby: "Close matches in the library:",
@@ -541,6 +590,42 @@ export const en: Catalog = {
     linkMissing: "Link details not found.",
     closeLink: "Close link details",
     reset: "Reset",
+    year: (y: number) => (y < 0 ? `${-y} BCE` : String(y)),
+    wide: "Map at full width",
+    wideHint: "Collapse the right panel so the map takes all available space",
+    narrow: "Show the panel again",
+    recipe: {
+      header: (title: string, direction: string) => `${title}: ${direction}`,
+      reset: "Reset mode",
+      hint: {
+        genesis: "Shows the origins: what the selection came from, including links completed by the model.",
+        consequences: "Shows the consequences: what the selection influenced, including links completed by the model.",
+        polemic: "Shows the disputes: whom the selection argued with and who objected to it.",
+        context: "Shows the context: events of the epoch and what they stimulated.",
+      } as Record<string, string>,
+      direction: {
+        genesis: "origins",
+        consequences: "outgoing influences",
+        polemic: "disputes and objections",
+        context: "events of the epoch",
+      } as Record<string, string>,
+    },
+    linkTypes: {
+      influenced_by: "was influenced by",
+      studied_with: "studied with",
+      borrows: "borrows from",
+      develops: "develops",
+      reinterprets: "reinterprets",
+      criticizes: "criticizes",
+      defends: "defends",
+      synthesizes: "synthesizes",
+      written_in_response: "written in response",
+    } as Record<string, string>,
+    buildNothing: "No new links found",
+    buildNothingHint: "All known links are already on the map, or generation is off.",
+    buildCancel: "Cancel",
+    buildSaved: "Completed links are queued and will appear on the map on the next request.",
+    buildDiscard: "Cancelling does not remove links that were already saved.",
     facets: {
       time: "Time",
       epoch: "Epoch",
@@ -550,7 +635,13 @@ export const en: Catalog = {
       kind: "Kind",
       events: "Events",
       links: "Links",
+      groups: "Membership",
+      kinds: "What to show",
+      linksGroup: "Links and verification",
+      directionHint: "A movement is a broad tradition, such as empiricism or rationalism.",
+      schoolHint: "A school is a narrower group inside a movement; both filters can be combined.",
     },
+    scopeNoBook: "Choose a book in the library to limit the map to it.",
     shownOf: (people: number, totalPeople: number, works: number, totalWorks: number) =>
       `Showing ${people} of ${totalPeople} ${totalPeople === 1 ? "philosopher" : "philosophers"} · ${works} of ${totalWorks} ${totalWorks === 1 ? "work" : "works"}`,
     totals: (people: number, works: number, links: number) =>
@@ -559,8 +650,8 @@ export const en: Catalog = {
     to: "to",
     timeHint: "or drag the “Time window” frame below the axis",
     verifiedShort: "verified",
-    onlyVerified: "Only human-verified",
-    verifiedHint: "Model-completed links are dashed",
+    onlyVerified: ONLY_VERIFIED,
+    verifiedHint: ONLY_VERIFIED_HINT,
     legend: {
       life: "lifespan",
       influence: "influence",
@@ -589,6 +680,15 @@ export const en: Catalog = {
     placesIn: (y: number) => `Places in ${y}`,
     unplaced: (n: number) => `${n} without a place`,
     unplacedList: "Not on the globe",
+    unplacedPeople: "People",
+    unplacedEvents: "Events",
+    unplacedHint: "no place coordinates",
+    politiesUnavailable: "Historical borders unavailable — showing modern ones",
+    politiesUnavailableHint: "Historical border data is not built or not served. Modern borders — Natural Earth.",
+    scale: (z: string) => `Scale ×${z}`,
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    resetView: "Whole globe",
     noPlace: "no place on the globe",
     unverified: "not verified",
     linksShown: (n: number, m: number) => `showing ${n} of ${m} links`,
@@ -660,6 +760,19 @@ export const en: Catalog = {
     onMap: "On the map",
     inReference: "In the reference",
     card: "Epoch card",
+    hint: "Click a band to open the epoch",
+    fadeLegend: "The fade shows the boundaries that sources are still refining",
+    indexTitle: "All epochs",
+    datingSource: "Date source",
+    datingStart: (range: string) => `start is being refined: ${range}`,
+    datingEnd: (range: string) => `end is being refined: ${range}`,
+    datesUpdating: "dates are being refined",
+    description: {
+      title: "Description",
+      empty: "The description will appear as the base fills up.",
+      where:
+        "The context of the epoch is in the “Context of the epoch” block below; people, works and events are in the reference and on the map.",
+    },
     counts: { people: "People", works: "Works", ideas: "Ideas", events: "Events", groups: "Groups" },
     lists: { people: "People", works: "Works", events: "Events" },
     listFailed: "The list is temporarily unavailable.",
@@ -667,7 +780,8 @@ export const en: Catalog = {
     inEpoch: (label: string) => `Epoch “${label}”`,
     context: {
       title: "Context of the epoch",
-      verifiedOnly: "Verified only",
+      verifiedOnly: ONLY_VERIFIED,
+      verifiedHint: ONLY_VERIFIED_HINT,
       kindsLabel: "Event kinds",
       all: "All",
       kinds: {
@@ -681,12 +795,14 @@ export const en: Catalog = {
         none: "Other",
       },
       stimulated: "stimulated",
+      stimulatedLabel: "Stimulated:",
+      mechanism: (value: string) => `mechanism: ${value}`,
       noMechanism: "mechanism not specified",
-      unverified: "not verified",
-      status: { verified: "verified", sourced: "by sources" },
+      unverified: "Generated",
+      status: { verified: "Verified", sourced: "From sources" },
       pending: "saving",
       extend: "Extend context",
-      extending: "Extending…",
+      extending: "Looking for links…",
       noLinks: "no links yet",
       loading: "Loading the context",
       empty: "No context has been collected for this epoch yet.",
@@ -698,8 +814,9 @@ export const en: Catalog = {
       added: (n: number) => `Added ${n} ${n === 1 ? "link" : "links"}`,
       notNeeded: "There are enough links; no extension needed.",
       doneBefore: "The context of this event has already been extended.",
+      doneWhen: (when: string) => `Extended ${when}.`,
       scope: "No extension in “selected textbook only” mode.",
-      failed: "Extension failed, please try later.",
+      failed: "Extension failed: the service is unavailable, please try later.",
     },
   },
   reference: {
@@ -723,6 +840,21 @@ export const en: Catalog = {
     epoch: "Epoch",
     allEpochs: "All epochs",
     scope: "Section",
+    // Source filter label and groups named by their composition.
+    sourceLabel: "Source",
+    groupNames: {
+      ideas: "Concepts, doctrines, positions",
+      term: "Terms",
+    },
+    groupHints: {
+      ideas: "Concept, conception, doctrine, problem, position, argument",
+      term: "A term is a word from a source; a concept is a unit of the ontology",
+    },
+    epochsMore: (n: number) => `and ${n} more`,
+    // Original language of the title.
+    original: (code: string) => `original: ${code.toUpperCase()}`,
+    originalOf: (name: string, code: string) =>
+      `${name}: the title in its original language, ${code.toUpperCase()}`,
     allSources: "All sources",
     restricted: "not available in your region",
     sortLabel: "Sort",
@@ -770,6 +902,11 @@ export const en: Catalog = {
     generationHint: "The model adds descriptions and links; such places are marked.",
     sourcesOnly: "From sources only",
     sourcesOnlyHint: "The assistant shows only what paragraphs confirm.",
+    mode: "Answer mode",
+    modeGeneration: "With generation",
+    markedShort: "Generated content is marked:",
+    providerShort: "Questions, descriptions and graph extension are processed by an external model provider.",
+    more: "Details",
   },
   settings: {
     title: "Settings",
@@ -786,7 +923,17 @@ export const en: Catalog = {
     generationSection: "Assistant answers",
     generationNote:
       "Without generation the graph is not extended by the model, cards show no model descriptions, and the assistant shows only what the sources confirm.",
+    // Explicit explanation that the two settings are independent.
+    modesIndependent:
+      "The two settings are independent. “Generation” enables the model in cards, the graph and answers; “from sources only” narrows assistant answers to what is confirmed. With generation off, the assistant answers from sources only anyway.",
+    modesSummary: (generation: boolean, sourcesOnly: boolean) =>
+      `Now: generation is ${generation ? "on" : "off"}, assistant answers ${
+        sourcesOnly || !generation ? "come from sources only" : "may rely on the model"
+      }.`,
     sources: "Answer sources",
+    defaultScope: "Default scope",
+    defaultScopeLead: "Which sources cards, the graph and the assistant rely on.",
+    defaultScopeLabel: "Scope",
     sourcesLead: "Which sources the graph, cards and assistant rely on.",
     sourcesLabel: "Rely on",
     allSources: "All sources",

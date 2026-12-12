@@ -1,5 +1,10 @@
 // Обращения к сервису библиотеки. Типы повторяют ответы /api/v1.
 
+// Единая шкала пометок знания (unify-knowledge-status-legend): порядок и состав одни для
+// ответов сервиса знаний и клиента. Легенда и справка берут отметки только отсюда.
+export const KNOWLEDGE_MARKS = ["verified", "sourced", "generated", "disputed"] as const;
+export type KnowledgeMark = (typeof KNOWLEDGE_MARKS)[number];
+
 export type SourceItem = {
   id: string;
   title: string;

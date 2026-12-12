@@ -17,7 +17,7 @@ import { SidePanel } from "./SidePanel";
 import { SoonPage } from "./SoonPage";
 import { storage } from "./storage";
 import { useDocumentAppearance } from "./theme";
-import { Icon } from "./ui";
+import { Icon, StatusHelp } from "./ui";
 
 // Адреса: /                   — библиотека
 //         /read/:source[/:chapter][#p-<абзац> | #s-<раздел>] — чтение
@@ -26,6 +26,7 @@ import { Icon } from "./ui";
 //         /reference?q,group,epoch,textbook,sort — справочник
 //         /epochs[/:epoch]    — эпохи: лента и описание выбранной
 //         /settings[#раздел]  — настройки читателя
+//         /help/marks         — единственная справка «Как читать пометки»
 //         /soon/:раздел       — раздел в разработке
 // Сегмент адреса как текст: неверная %-последовательность не роняет страницу.
 function safeDecode(segment: string): string {
@@ -199,6 +200,7 @@ function Page({
   if (parts[0] === "p" && parts[1]) return <ParagraphLink paragraphId={parts[1]} />;
   if (parts[0] === "internal" && parts[1] === "review") return <ReviewPage />;
   if (parts[0] === "settings") return <SettingsPage hash={hash} />;
+  if (parts[0] === "help" && parts[1] === "marks") return <MarksHelpPage />;
   if (parts[0] === "soon" && parts[1]) {
     if (parts[1] === "assistant") {
       // Старая закладка на заглушку раздела «Ассистент» (5.10): замена без записи в историю.
@@ -235,4 +237,14 @@ function Page({
     );
   }
   return <LibraryPage />;
+}
+
+// Одна справка по шкале пометок (unify-knowledge-status-legend): на неё ссылаются легенды
+// карточки, справочника, карты и контекста эпохи.
+function MarksHelpPage() {
+  return (
+    <main className="page page--narrow marks-help">
+      <StatusHelp />
+    </main>
+  );
 }

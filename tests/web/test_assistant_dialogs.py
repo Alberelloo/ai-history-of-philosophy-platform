@@ -27,7 +27,7 @@ from ..assistant.browser import (
     panel,
     stored,
 )
-from ..helpers import reader_context
+from ..helpers import NOTICE_VERSION, reader_context
 
 req = pytest.mark.req
 AD = "assistant-dialog"
@@ -632,7 +632,7 @@ def test_t40_v3_to_v4_migration(browser, site):
         "currentSource": sid,
         "positions": {sid: {"chapterId": "c1", "paragraphId": "p1"}},
         "dialogs": V3_DIALOGS,
-        "notice": "2026-11",
+        "notice": NOTICE_VERSION,
     }
     context = migrated_page(browser, site, "philograph:v3", v3)
     page = context.new_page()

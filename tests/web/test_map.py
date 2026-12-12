@@ -1383,3 +1383,262 @@ def test_event_generated_stimulated_off_when_verified(knowledge_context, knowled
     settle(page)
     assert related(page, f".map-person[data-person='{hume}']") == "false"
     map_errors(page)
+
+
+# --- S4: вписывание, режим рецепта, достройка, фильтры (аудит 2026-12-12) ------------------
+
+GRAPH_BUILD = "**/api/knowledge/v1/graph/build"
+
+
+def build_edge() -> dict:
+    return {
+        "id": "edge-new",
+        "subject": "kant",
+        "object": "hume",
+        "type": "influenced_by",
+        "title": "испытал влияние",
+        "status": "sourced",
+        "generated": False,
+        "consensus": "",
+        "qualifiers": {},
+        "attributions": [],
+        "evidence": [],
+        "in_textbook": None,
+    }
+
+
+def ndjson(*lines: dict) -> str:
+    return "\n".join(json.dumps(line, ensure_ascii=False) for line in lines) + "\n"
+
+
+@req(KG, "Вписывание карты в узкий экран", scenario="Узкая карта")
+def test_narrow_map_fits_without_horizontal_overflow(browser, site):
+    """На 1024 с раскрытой панелью карта в плотном режиме: подписи в кадре, прокрутки нет."""
+    context, page = open_map(browser, site, viewport={"width": 1024, "height": 576})
+    try:
+        assert page.locator(".map-canvas.is-compact").count() == 1
+        out = page.evaluate(
+            """() => {
+              const chart = document.querySelector('.map-chart').getBoundingClientRect();
+              const bad = [...document.querySelectorAll('.map-chart text, .map-chart .map-person')]
+                .map(e => ({e, r: e.getBoundingClientRect()}))
+                .filter(x => x.r.width > 0
+                  && (x.r.right > chart.right + 1.5 || x.r.left < chart.left - 1.5))
+                .map(x => x.e.textContent.slice(0, 24));
+              return {bad: bad.slice(0, 5),
+                      scroll: document.documentElement.scrollWidth - innerWidth};
+            }"""
+        )
+        assert out["bad"] == [], out
+        assert out["scroll"] <= 0, out
+        # Рамка окна времени на той же шкале, что ось: левый край рамки не левее оси.
+        axis = page.locator(".map-axis__line").first.bounding_box()
+        window = page.locator(".map-overview__window").bounding_box()
+        assert window["x"] >= axis["x"] - 2
+    finally:
+        context.close()
+
+
+@req(KG, "Вписывание карты в узкий экран", scenario="Карта на всю ширину")
+def test_wide_map_button_collapses_panel(browser, site):
+    context, page = open_map(browser, site, viewport={"width": 1024, "height": 576})
+    try:
+        chart = page.locator(".map-chart")
+        before = chart.bounding_box()["width"]
+        page.locator(".map-wide").click()
+        expect(page.locator(".map-panel.is-collapsed")).to_be_visible()
+        settle(page)
+        assert page.locator(".map-chart").bounding_box()["width"] > before + 100
+        page.locator(".map-wide").click()
+        expect(page.locator(".map-panel.is-collapsed")).to_have_count(0)
+    finally:
+        context.close()
+
+
+@req(KG, "Режим рецепта на карте", scenario="Шапка режима")
+def test_recipe_header_and_reset(browser, site):
+    context, page = open_map(
+        browser,
+        site,
+        "/graph/kant",
+        f"{DENSE}&recipe=consequences",
+        viewport={"width": 1440, "height": 900},
+    )
+    try:
+        bar = page.locator(".map-recipe")
+        expect(bar.locator(".map-recipe__title")).to_contain_text("Последствия: исходящие влияния")
+        expect(bar.locator(".map-recipe__hint")).to_contain_text("Показаны последствия")
+        bar.get_by_role("button", name="Сбросить режим").click()
+        expect(page.locator(".map-recipe")).to_have_count(0)
+        assert "recipe" not in address(page)[1]
+        assert address(page)[0] == "/graph/kant"
+    finally:
+        context.close()
+
+
+@req(KG, "Режим рецепта на карте", scenario="Тип связи")
+def test_link_type_in_hover_title(browser, site):
+    context, page = open_map(browser, site, "/graph/kant", DENSE)
+    try:
+        hit = page.locator(".map-thread-hit").first
+        title = hit.locator("title").text_content()
+        assert " — " in title and ":" in title, title
+        link_type = hit.get_attribute("data-link-type")
+        assert link_type, "у линии нет типа"
+        aria = hit.get_attribute("aria-label")
+        assert "(" in aria and ")" in aria, aria
+    finally:
+        context.close()
+
+
+@req(KG, "Обратная связь достройки связей", scenario="Прогресс достройки")
+def test_build_progress_and_cancel(browser, site):
+    context = reader_context(browser, viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    # Поток достройки, который не заканчивается: состояние «Достраиваем…» видно без гонки с
+    # ответом. Отмена обрывает fetch сигналом — как настоящий AbortController.
+    page.add_init_script(
+        """(() => {
+          const original = window.fetch;
+          window.fetch = (url, opts = {}) => {
+            if (!String(url).includes('/graph/build')) return original(url, opts);
+            return new Promise((resolve, reject) => {
+              const abort = () => reject(new DOMException('aborted', 'AbortError'));
+              if (opts.signal) {
+                if (opts.signal.aborted) return abort();
+                opts.signal.addEventListener('abort', abort);
+              }
+            });
+          };
+        })()"""
+    )
+    try:
+        page.goto(f"{site.url}/graph/kant?{DENSE}")
+        page.locator(".map-canvas").wait_for()
+        settle(page)
+        page.get_by_role("button", name="Достроить связи").click()
+        running = page.locator("[data-build-state='running']")
+        expect(running).to_be_visible()
+        expect(page.get_by_role("button", name=re.compile("Достраива"))).to_be_disabled()
+        expect(running.get_by_role("button", name="Отменить")).to_be_visible()
+        running.get_by_role("button", name="Отменить").click()
+        expect(page.locator("[data-build-state='running']")).to_have_count(0)
+        expect(page.get_by_role("button", name="Достроить связи")).to_be_enabled()
+        assert page.locator(".pg-notice--danger").count() == 0
+    finally:
+        context.close()
+
+
+@req(KG, "Обратная связь достройки связей", scenario="Результат достройки")
+def test_build_result_added(browser, site):
+    context = reader_context(browser, viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    page.route(
+        GRAPH_BUILD,
+        lambda r: r.fulfill(
+            content_type="application/x-ndjson",
+            body=ndjson({"type": "graph", "edges": [build_edge()]}, {"type": "done"}),
+        ),
+    )
+    try:
+        page.goto(f"{site.url}/graph/kant?{DENSE}")
+        page.locator(".map-canvas").wait_for()
+        settle(page)
+        page.get_by_role("button", name="Достроить связи").click()
+        added = page.locator("[data-build-state='added']")
+        expect(added).to_be_visible()
+        expect(added).to_contain_text("Добавлено на карту: 1 связь")
+        assert page.locator(".map-thread-hit[data-link='edge-new']").count() == 1
+    finally:
+        context.close()
+
+
+@req(KG, "Обратная связь достройки связей", scenario="Результат достройки")
+def test_build_result_nothing(browser, site):
+    context = reader_context(browser, viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.set_default_timeout(10000)
+    page.route(
+        GRAPH_BUILD,
+        lambda r: r.fulfill(content_type="application/x-ndjson", body=ndjson({"type": "done"})),
+    )
+    try:
+        page.goto(f"{site.url}/graph/kant?{DENSE}")
+        page.locator(".map-canvas").wait_for()
+        settle(page)
+        page.get_by_role("button", name="Достроить связи").click()
+        nothing = page.locator("[data-build-state='nothing']")
+        expect(nothing).to_be_visible()
+        expect(nothing).to_contain_text("Новых связей не нашлось")
+        expect(nothing).to_contain_text("Все известные связи")
+    finally:
+        context.close()
+
+
+@req(KG, "Понятные фильтры карты", scenario="Группы фильтров")
+@req(VD, "Группы фильтров карты", scenario="Разделение пар")
+def test_filter_groups_and_hints(browser, site):
+    context, page = open_map(browser, site, "/graph/kant", DENSE)
+    try:
+        labels = page.locator(".map-facet-pair__label").all_text_contents()
+        assert labels == ["Принадлежность", "Что показывать", "Связи и проверенность"], labels
+        facet(page, "Направление")
+        expect(
+            page.locator(".map-facet")
+            .filter(has=page.locator("summary", has_text="Направление"))
+            .locator(".map-facet__hint")
+        ).to_contain_text("крупная традиция")
+        facet(page, "Школа")
+        expect(
+            page.locator(".map-facet")
+            .filter(has=page.locator("summary", has_text="Школа"))
+            .locator(".map-facet__hint")
+        ).to_contain_text("более узкое")
+    finally:
+        context.close()
+
+
+@req(KG, "Понятные фильтры карты", scenario="Область без книги")
+def test_scope_tooltip_without_book(browser, site):
+    context, page = open_map(browser, site, "/graph/kant", DENSE)
+    try:
+        expect(page.locator(".map-scope")).to_have_attribute("title", re.compile("Выберите книгу"))
+    finally:
+        context.close()
+
+
+@req(VD, "Годы на оси карты", scenario="Формат годов")
+def test_bce_years_on_axis(browser, site):
+    """Отрицательный год на оси и обзорной шкале — «N до н. э.», без склейки с названием."""
+    context = reader_context(browser, viewport={"width": 1440, "height": 900})
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    data = map_payload(
+        range=[-500, 0],
+        people=[
+            {
+                "id": "ancient",
+                "label": "Античный философ",
+                "short": "Античный",
+                "birth": -400,
+                "death": -300,
+                "precision": "year",
+                "roles": ["philosopher"],
+                "weight": 3,
+            }
+        ],
+    )
+    page.route(MAP_API, lambda r: r.fulfill(json=data))
+    try:
+        page.goto(f"{site.url}/graph")
+        page.locator(".map-canvas").wait_for()
+        settle(page)
+        axis = page.locator(".map-axis__year").all_text_contents()
+        overview = page.locator(".map-overview__year").all_text_contents()
+        assert any("до н. э." in text for text in axis), axis
+        assert any("до н. э." in text for text in overview), overview
+        assert all("—" not in text and "," not in text for text in axis), axis
+    finally:
+        context.close()

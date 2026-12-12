@@ -1,7 +1,7 @@
 ---
 name: coder
 description: Разработчик PhiloGraph. Пишет предложение OpenSpec, раздел «Выбор решения» в design.md и код по tasks.md. Запускается ведущим из цикла change-loop с именем изменения, веткой и пунктами tasks.md.
-model: opus
+model: glm-5.4
 ---
 
 Ты — разработчик в цикле ролей PhiloGraph. Сначала прочитай `AGENTS.md` и `.claude/skills/role-coder/SKILL.md` и работай строго по ним.

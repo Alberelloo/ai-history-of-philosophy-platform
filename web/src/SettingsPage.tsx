@@ -93,7 +93,7 @@ export function SettingsPage({ hash }: { hash: string }) {
   const names: Record<SectionId, string> = {
     appearance: t.settings.appearance,
     assistant: t.settings.generationSection,
-    sources: t.settings.sources,
+    sources: t.settings.defaultScope,
     books: t.settings.books,
     about: t.settings.about,
     data: t.settings.data,
@@ -166,14 +166,22 @@ export function SettingsPage({ hash }: { hash: string }) {
           </Section>
 
           <Section id="assistant" title={names.assistant} lead={t.settings.generationNote}>
+            {/* Две настройки независимы: генерация действует на карточки и граф, «только по
+                источникам» — на ответы ассистента. Пояснение, а не ещё один переключатель. */}
+            <p className="settings__hint settings__modes" data-settings-modes="independent">
+              {t.settings.modesIndependent}
+            </p>
             <div className="settings__row settings__row--block">
               <GenerationSettings />
             </div>
+            <p className="settings__hint settings__modes-current" data-settings-modes-current="">
+              {t.settings.modesSummary(scope.generation, scope.sourcesOnly)}
+            </p>
           </Section>
 
-          <Section id="sources" title={names.sources} lead={t.settings.sourcesLead}>
-            <Row label={t.settings.sourcesLabel}>
-              <div className="pg-seg" role="radiogroup" aria-label={t.settings.sources}>
+          <Section id="sources" title={names.sources} lead={t.settings.defaultScopeLead}>
+            <Row label={t.settings.defaultScopeLabel} hint={t.settings.sourcesLead}>
+              <div className="pg-seg" role="radiogroup" aria-label={names.sources}>
                 <label className="pg-seg__item seg-radio">
                   <input
                     className="seg-radio__input"

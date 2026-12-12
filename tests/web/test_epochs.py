@@ -152,10 +152,25 @@ def overlap(a: dict, b: dict, slack: float = 0.5) -> bool:
 @req(EP, PAGE, scenario="Выбор эпохи")
 def test_select_epoch(knowledge_context, knowledge_stack, events):
     w = list_world(knowledge_stack.world)
-    page, listed = open_epochs(knowledge_context, knowledge_stack)
+    # Слушатель ответов справочника — до навигации: авто-выбор запрашивает их сразу.
+    context = knowledge_context()
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    seen = catalog_wait(page, 6)
+    with page.expect_response(EPOCHS_API) as info:
+        page.goto(knowledge_stack.url + "/epochs")
+    listed = info.value
     ribbon_ready(page)
-    seen = catalog_wait(page, 3)
 
+    # Авто-выбор ближайшей эпохи (C18): ближайшая к текущему году — «Просвещение».
+    page.wait_for_url(re.compile(f"/epochs/{w['enl']}$"))
+    expect(heading(page)).to_have_text("Просвещение")
+    expect(page.locator(".epochs-details__range")).to_have_text("1680–1800")
+    expect(page.locator(".epochs-details__count[data-count='people']")).to_have_text("Персоны 2")
+    assert sorted(members(page, "people")) == ["Дэвид Юм", "Иммануил Кант"]
+    assert "Выход первого тома «Энциклопедии»" in members(page, "events")
+
+    # Выбор другой эпохи на ленте: три запроса справочника по её фильтрам.
     def of_type(code):
         return lambda r: "/api/knowledge/v1/catalog" in r.url and f"type={code}" in r.url
 
@@ -164,20 +179,17 @@ def test_select_epoch(knowledge_context, knowledge_stack, events):
         page.expect_response(of_type("work")),
         page.expect_response(of_type("event")),
     ):
-        span(page, w["enl"]).click()
-    page.wait_for_url(re.compile(f"/epochs/{w['enl']}$"))
-    expect(heading(page)).to_have_text("Просвещение")
-    expect(page.locator(".epochs-details__range")).to_have_text("1680–1800")
-    expect(page.locator(".epochs-details__count[data-count='people']")).to_have_text("Персоны 2")
-    assert sorted(members(page, "people")) == ["Дэвид Юм", "Иммануил Кант"]
-    assert "Выход первого тома «Энциклопедии»" in members(page, "events")
-    # Журнал: список эпох и три запроса справочника с фильтрами эпохи и типа.
+        span(page, w["sci"]).click()
+    page.wait_for_url(re.compile(f"/epochs/{w['sci']}$"))
+    expect(heading(page)).to_have_text("Научная революция")
+
+    # Журнал: список эпох и запросы справочника с фильтрами эпохи и типа.
     assert event_of(events, listed)["epochs"] == 2
     catalog = [r for r in seen if "/api/knowledge/v1/catalog" in r.url]
-    assert len(catalog) == 3, [r.url for r in catalog]
+    assert len(catalog) == 6, [r.url for r in catalog]
+    epochs = [parse_qs(urlparse(r.url).query)["epoch"][0] for r in catalog]
+    assert epochs == [w["enl"]] * 3 + [w["sci"]] * 3
     for response in catalog:
-        query = parse_qs(urlparse(response.url).query)
-        assert query["epoch"] == [w["enl"]]
         assert event_of(events, response, CATALOG_LISTED)["filters"] == ["epoch", "type"]
     no_page_errors(page)
 
@@ -472,7 +484,11 @@ def test_keyboard_select(knowledge_context, knowledge_stack, events):
     w = list_world(knowledge_stack.world)
     page, listed = open_epochs(knowledge_context, knowledge_stack)
     ribbon_ready(page)
+    # Авто-выбор (C18) уже выбрал ближайшую эпоху — фокус ленты на ней.
+    page.wait_for_url(re.compile(f"/epochs/{w['enl']}$"))
     tab_to_ribbon(page)
+    assert focused_epoch(page) == w["enl"]
+    page.keyboard.press("Home")
     assert focused_epoch(page) == w["sci"]  # первая по времени
     page.keyboard.press("ArrowRight")
     assert focused_epoch(page) == w["enl"]
@@ -527,6 +543,7 @@ def test_accessible_names(knowledge_context, knowledge_stack, events):
     order = page.locator(SPAN).evaluate_all("els => els.map(e => e.dataset.epoch)")
     focus_order = []
     tab_to_ribbon(page)
+    page.keyboard.press("Home")  # авто-выбор (C18) ставит фокус на ближайшую
     for _ in range(3):
         focus_order.append(focused_epoch(page))
         page.keyboard.press("ArrowRight")
@@ -735,8 +752,10 @@ def test_context_block(knowledge_context, knowledge_stack, events):
     )
     [row] = glorious.locator(".epochs-context__link").all()
     assert flat(row.inner_text()).startswith(
-        "Политическая философия Локка · политический · по источникам · ¶"
+        "Политическая философия Локка · механизм: политический · По источникам · ¶"
     ), row.inner_text()
+    expect(glorious.locator(".epochs-context__label")).to_have_text("Стимулировало:")
+    expect(block(page).locator("[data-status-legend]")).to_have_count(1)
     assert row.get_attribute("data-unverified") == "false"
     assert row.locator(".epochs-context__evidence").get_attribute("href") == f"/p/{w['p_1']}"
     bubble = context_event(page, w["bubble"])
@@ -819,7 +838,7 @@ def test_context_closed_source(knowledge_context, knowledge_stack, events):
     page, response = open_context(knowledge_context, knowledge_stack, w["enl"])
     row = page.locator(f".epochs-context__link[data-statement='{link}']")
     expect(row).to_have_count(1)
-    expect(row.locator(".pg-status")).to_have_text("по источникам")
+    expect(row.locator(".pg-status")).to_have_text("По источникам")
     assert row.locator(".epochs-context__evidence").count() == 0
     assert "¶" not in row.inner_text()
     body = response.text()
@@ -968,7 +987,7 @@ def test_generated_link_marked_on_page(knowledge_context, knowledge_stack, event
     page, response = open_context(knowledge_context, knowledge_stack, w["enl"])
     row = page.locator(f".epochs-context__link[data-statement='{generated}']")
     expect(row).to_have_attribute("data-unverified", "true")
-    expect(row.locator(".pg-status")).to_have_text("не проверено")
+    expect(row.locator(".pg-status")).to_have_text("Сгенерировано")
     [api] = {e["id"]: e for e in response.json()["events"]}[w["newton"]]["stimulated"]
     assert api["generated"] is True and api["status"] == "generated"
     assert event_of(events, response, SERVED)["generated_links"] == 1
@@ -999,7 +1018,7 @@ def test_every_generated_row_marked(knowledge_context, knowledge_stack, events):
     for sid in generated:
         row = page.locator(f".epochs-context__link[data-statement='{sid}']")
         expect(row).to_have_attribute("data-unverified", "true")
-        expect(row).to_contain_text("не проверено")
+        expect(row).to_contain_text("Сгенерировано")
     marked = page.locator(".epochs-context__link[data-unverified='true']").count()
     assert marked == 4
     # «Только проверенные» — пометок нет, события на месте, адрес verified=1.
@@ -1072,7 +1091,7 @@ def test_extend_context(knowledge_context, knowledge_stack, events):
     )
     expect(row).to_have_attribute("data-unverified", "true")
     expect(row.locator(".epochs-context__mechanism")).to_have_text("механизм не указан")
-    expect(row).to_contain_text("не проверено")
+    expect(row).to_contain_text("Сгенерировано")
     assert len(knowledge_stack.model.calls) == 1
     [extended] = events.of("knowledge.graph.extended")
     assert extended["recipe"] == "context" and extended["entity_id"] == w["glorious"]
@@ -1113,9 +1132,13 @@ def test_extend_done_before(knowledge_context, knowledge_stack, events):
     events.clear()
     with page.expect_response(CONTEXT_API):
         extend(page, w["glorious"])
-    expect(context_event(page, w["glorious"]).locator(".epochs-context__notice")).to_have_text(
+    glorious = context_event(page, w["glorious"])
+    expect(glorious.locator(".epochs-context__notice")).to_have_text(
         "Контекст этого события уже достраивали."
     )
+    # C21: после done_before кнопка неактивна и показывает, когда достраивали.
+    expect(glorious.locator(".epochs-context__extend")).to_be_disabled()
+    expect(glorious.locator(".epochs-context__when")).to_have_count(1)
     assert len(knowledge_stack.model.calls) == calls
     assert events.where("knowledge.graph.built", extension="done_before")
     events.assert_none("knowledge.graph.extended")
@@ -1293,4 +1316,268 @@ def test_kind_from_address_without_events(knowledge_context, knowledge_stack, ev
         social.click()
     expect(page.locator(".epochs-context__event")).to_have_count(4)
     assert event_of(events, again.value, SERVED)["events"] == 4
+    no_page_errors(page)
+
+
+# --- C18–C30, поток S5 (эпохи и контекст) -----------------------------------------------------
+# Авто-выбор, даты на полосах и список (C18); читаемая датировка и полоса-кнопка (C19);
+# подписи связей (C20); обратная связь достройки (C21); честное пустое состояние описания (C30).
+# Аудит: docs/audit/product-audit-2026-12-12.md, §6.
+
+ED = "entity-dating"
+BAND = "Растушёвка и полоса на странице эпох"
+DESC = "Описание эпохи"
+EMPTY_STATE = "Пустое состояние с объяснением"
+
+
+@req(EP, PAGE, scenario="Авто-выбор ближайшей эпохи")
+def test_auto_select_nearest_epoch(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, listed = open_epochs(knowledge_context, knowledge_stack)
+    ribbon_ready(page)
+    page.wait_for_url(re.compile(f"/epochs/{w['enl']}$"))
+    expect(heading(page)).to_have_text("Просвещение")
+    assert selected(page) == [w["enl"]]
+    assert page.locator("main.epochs").get_attribute("data-auto-selected") == w["enl"]
+    assert event_of(events, listed)["epochs"] == 2
+    # Прямой адрес авто-выбор не перебивает.
+    page.goto(f"{knowledge_stack.url}/epochs/{w['sci']}")
+    expect(heading(page)).to_have_text("Научная революция")
+    assert selected(page) == [w["sci"]]
+    assert page.locator("main.epochs").get_attribute("data-auto-selected") is None
+    no_page_errors(page)
+
+
+@req(EP, PAGE, scenario="Снятие выбора не включает авто-выбор снова")
+def test_escape_does_not_auto_select_again(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['enl']}")
+    ribbon_ready(page)
+    tab_to_ribbon(page)
+    page.keyboard.press("Escape")
+    page.wait_for_url(re.compile(r"/epochs$"))
+    expect(page.locator("#epochs-details-title")).to_have_count(0)
+    assert selected(page) == []
+    # Перезагрузка — новый вход: авто-выбор снова выбирает ближайшую эпоху.
+    page.reload()
+    page.wait_for_url(re.compile(f"/epochs/{w['enl']}$"))
+    expect(heading(page)).to_have_text("Просвещение")
+    no_page_errors(page)
+
+
+@req(EP, PAGE, scenario="Даты и подсказка на ленте")
+def test_dates_hint_and_epoch_index(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, _ = open_epochs(knowledge_context, knowledge_stack)
+    ribbon_ready(page)
+    expect(page.locator(".epochs__hint")).to_have_text("Нажмите на полосу, чтобы открыть эпоху")
+    expect(page.locator(".epochs__fade")).to_have_text(
+        "Растушёвка — границы, которые источники уточняют"
+    )
+    expect(span(page, w["enl"]).locator(".epochs-span__dates")).to_have_text("1680–1800")
+    expect(span(page, w["sci"]).locator(".epochs-span__dates")).to_have_text("1543–1687")
+    index = page.locator(".epochs-index__item")
+    assert index.count() == 2
+    science = page.locator(f".epochs-index__item[data-index-epoch='{w['sci']}']")
+    expect(science.locator(".epochs-index__years")).to_have_text("1543–1687")
+    expect(science.locator(".epochs-index__count")).to_contain_text("участник")
+    with page.expect_response("**/api/knowledge/v1/catalog*"):
+        science.click()
+    page.wait_for_url(re.compile(f"/epochs/{w['sci']}$"))
+    expect(heading(page)).to_have_text("Научная революция")
+    no_page_errors(page)
+
+
+@req(EP, PAGE, scenario="Карточка эпохи — кнопка")
+def test_epoch_card_is_button(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['enl']}")
+    expect(heading(page)).to_have_text("Просвещение")
+    card = page.get_by_role("button", name="Карточка эпохи")
+    assert "pg-btn" in (card.get_attribute("class") or "")
+    assert card.locator("svg.pg-ico").count() == 1
+    no_page_errors(page)
+
+
+@req(EP, "Датировка эпохи", scenario="Основная дата и варианты")
+@req(ED, "Показ нечёткой датировки", scenario="Основная дата и варианты")
+def test_dating_readable(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world, fuzzy_end=True)
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['sci']}")
+    expect(heading(page)).to_have_text("Научная революция")
+    span_range = page.locator(".epochs-details__range")
+    expect(span_range).to_have_text("1543–1687")  # пересечение границ, одна основная дата
+    expect(span_range).to_have_attribute("data-original", "1543 – 1687…1700")
+    assert span_range.get_attribute("title") == "1543 – 1687…1700"
+    expect(page.locator(".epochs-details__variants")).to_have_text(" (конец уточняется: 1687–1700)")
+    expect(page.locator(".epochs-details__source")).to_contain_text("Источник даты")
+    no_page_errors(page)
+
+
+@req(
+    ED, "Показ нечёткой датировки", invariant="ссылка на источник даты — только из проверенного QID"
+)
+def test_dating_source_is_labelled_and_linked(knowledge_context, knowledge_stack, events):
+    from philograph.knowledge.dates import FuzzyDate
+    from philograph.knowledge.statements import Attribution
+
+    world = knowledge_stack.world
+    good = world.entities.create("epoch", [("ru", "Просвещение", "primary")])
+    world.statements.add(
+        good,
+        "dating",
+        value=FuzzyDate(1685, 1685, 1815, 1815, "year", "1685–1815").to_json(),
+        attributions=[Attribution("source", "wikidata:Q12539")],
+    )
+    plain = world.entities.create("epoch", [("ru", "Просвещение II", "primary")])
+    world.statements.add(
+        plain,
+        "dating",
+        value=FuzzyDate(1700, 1700, 1800, 1800, "year", "1700–1800").to_json(),
+        attributions=_common(),
+    )
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{good}")
+    expect(page.locator(".epochs-details__source")).to_have_text(" · Источник даты: Wikidata")
+    link = page.locator(".epochs-details__wikidata")
+    expect(link).to_have_attribute("href", "https://www.wikidata.org/wiki/Q12539")
+    page.goto(f"{knowledge_stack.url}/epochs/{plain}")
+    expect(page.locator(".epochs-details__source")).to_have_text(" · Источник даты: общепринятое")
+    assert page.locator(".epochs-details__wikidata").count() == 0
+    no_page_errors(page)
+
+
+@req(EP, BAND, scenario="Эпоха без датировки")
+def test_undated_dates_updating(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['baroque']}")
+    expect(heading(page)).to_have_text("Барокко")
+    expect(page.locator(".epochs-details__updating")).to_have_text("даты уточняются")
+    expect(page.locator(".epochs__undated-hint")).to_contain_text("даты уточняются")
+    expect(page.locator(".epochs__undated-count")).to_contain_text("1 участник")
+    no_page_errors(page)
+
+
+@req(EP, BAND, invariant="полоса — кнопка, заливка не перехватывает указатель")
+def test_band_is_button_and_fill_ignores_pointer(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['sci']}")
+    ribbon_ready(page)
+    band = span(page, w["sci"])
+    assert band.evaluate("el => el.tagName") == "BUTTON"
+    assert band.get_attribute("type") == "button"
+    fill = band.locator(".epochs-span__fill")
+    assert fill.evaluate("el => getComputedStyle(el).pointerEvents") == "none"
+    # Нажатие на подпись полосы попадает в саму полосу (заливка не перехватывает).
+    label = span(page, w["enl"]).locator(".epochs-span__label")
+    box = label.bounding_box()
+    with page.expect_response("**/api/knowledge/v1/catalog*"):
+        page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.wait_for_url(re.compile(f"/epochs/{w['enl']}$"))
+    expect(heading(page)).to_have_text("Просвещение")
+    no_page_errors(page)
+
+
+@req(EP, DESC, scenario="Описания ещё нет")
+@req(VD, EMPTY_STATE, scenario="Данных ещё нет")
+def test_summary_empty_state(knowledge_context, knowledge_stack, events):
+    w = list_world(knowledge_stack.world)
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['enl']}")
+    empty = page.locator(".epochs-details__summary--empty")
+    expect(empty).to_have_attribute("data-summary-empty", "true")
+    expect(empty.locator(".epochs-details__empty")).to_have_text(
+        "Описание появится по мере пополнения."
+    )
+    expect(empty.locator(".epochs-details__where")).to_contain_text("Контекст эпохи")
+    # У эпохи без датировки блок описания тоже есть.
+    page.goto(f"{knowledge_stack.url}/epochs/{w['baroque']}")
+    expect(page.locator(".epochs-details__summary--empty")).to_have_count(1)
+    no_page_errors(page)
+
+
+@req(EP, DESC, scenario="Сгенерированное описание помечено")
+@pytest.mark.parametrize("generated", [True, False])
+def test_summary_mark(knowledge_context, knowledge_stack, events, generated):
+    w = list_world(knowledge_stack.world)
+    knowledge_stack.world.describe(
+        w["enl"], "Интеллектуальное движение XVIII века.", generated=generated
+    )
+    page, _ = open_epochs(knowledge_context, knowledge_stack, f"/epochs/{w['enl']}")
+    expect(page.locator(".epochs-details__summary")).to_contain_text(
+        "Интеллектуальное движение XVIII века."
+    )
+    assert page.locator(".epochs-details__summary--empty").count() == 0
+    marked = page.locator(".epochs-details__generated")
+    if generated:
+        expect(marked).to_have_attribute("data-generated", "true")
+        expect(marked.locator(".pg-status")).to_have_text("Сгенерировано")
+    else:
+        assert marked.count() == 0
+    no_page_errors(page)
+
+
+@req(ECX, BLOCK, scenario="Дата без места")
+def test_context_date_without_place(knowledge_context, knowledge_stack, events):
+    w = context_world(knowledge_stack)
+    page, _ = open_context(knowledge_context, knowledge_stack, w["enl"])
+    bubble = context_event(page, w["bubble"])
+    assert bubble.locator(".epochs-context__place").count() == 0
+    title = flat(bubble.locator(".epochs-context__event-title").inner_text())
+    assert title == "1720 Южноморский пузырь", title
+    no_page_errors(page)
+
+
+@req(ECX, BLOCK, scenario="Пустые квалификаторы скрыты")
+def test_context_empty_qualifiers(knowledge_context, knowledge_stack, events):
+    w = context_world(knowledge_stack, sourced=False)
+    sid = knowledge_stack.world.relate(w["glorious"], "stimulated", w["locke_doctrine"])
+    page, _ = open_context(knowledge_context, knowledge_stack, w["enl"])
+    row = page.locator(f".epochs-context__link[data-statement='{sid}']")
+    text = flat(row.inner_text())
+    assert text.startswith("Политическая философия Локка · механизм не указан · "), text
+    assert "· ·" not in text and "()" not in text and "механизм:" not in text
+    no_page_errors(page)
+
+
+@req(ECX, BLOCK, scenario="Общая легенда")
+def test_context_legend(knowledge_context, knowledge_stack, events):
+    w = context_world(knowledge_stack)
+    page, _ = open_context(knowledge_context, knowledge_stack, w["enl"])
+    legend = block(page).locator("[data-status-legend]")
+    expect(legend).to_have_count(1)
+    ms = legend.locator("[data-mark]").evaluate_all("els => els.map(e => e.dataset.mark)")
+    assert ms == ["verified", "sourced", "generated"]
+    expect(block(page).get_by_role("link", name="Как читать пометки")).to_have_count(1)
+    no_page_errors(page)
+
+
+@req(ECX, EXTEND, scenario="Ошибка достройки")
+@req(ECX, EXTEND, scenario="Прогресс и результат")
+def test_extend_progress_error_and_result(knowledge_context, knowledge_stack, events):
+    w = extend_world(knowledge_stack)
+    push_proposals(
+        knowledge_stack,
+        {"subject": "Славная революция", "relation": "stimulated", "object": TREATISES},
+    )
+    context = knowledge_context()
+    page = context.new_page()
+    page.set_default_timeout(8000)
+    held = []
+    page.route(GRAPH_API, lambda r: held.append(r))
+    with page.expect_response(CONTEXT_API):
+        page.goto(f"{knowledge_stack.url}/epochs/{w['enl']}")
+    expect(block(page)).to_have_attribute("aria-busy", "false")
+    glorious = context_event(page, w["glorious"])
+    button = glorious.locator(".epochs-context__extend")
+    button.click()
+    expect(button).to_have_text("Ищу связи…")
+    expect(button).to_be_disabled()
+    held[0].abort()  # сеть оборвалась — ошибка должна быть видна
+    expect(glorious.locator(".epochs-context__error")).to_contain_text("Достройка не удалась")
+    expect(button).to_be_enabled()
+    page.unroute(GRAPH_API)
+    with page.expect_response(GRAPH_API) as stream, page.expect_response(CONTEXT_API):
+        button.click()
+    assert stream.value.status == 200
+    expect(glorious.locator(".epochs-context__result")).to_have_text("Добавлено 1 связь")
+    expect(button).to_be_enabled()
     no_page_errors(page)

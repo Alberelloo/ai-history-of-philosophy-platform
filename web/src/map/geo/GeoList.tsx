@@ -15,7 +15,7 @@ export type GeoPanel = {
   year: number;
   status: "loading" | "ok" | "error";
   scene: Scene | null;
-  unplaced: string[]; // видимые сущности без места
+  unplaced: { people: string[]; events: string[] }; // видимые сущности без места, по видам
   place: GeoPlace | null; // выбранное место
   noPlace: boolean; // выбранная сущность без места на глобусе
   onPlace: (id: string) => void; // выбор места в списке: выбор и центр вида
@@ -108,18 +108,38 @@ export function GeoList({
           ))}
         </ul>
       )}
-      {geo.unplaced.length > 0 && (
+      {(geo.unplaced.people.length > 0 || geo.unplaced.events.length > 0) && (
         <details className="geo-list__unplaced">
-          <summary data-geo-unplaced={geo.unplaced.length}>{t.geo.unplaced(geo.unplaced.length)}</summary>
-          <ul aria-label={t.geo.unplacedList}>
-            {geo.unplaced.map((id) => (
-              <li key={id}>
-                <button type="button" className="map-link-btn" onClick={() => onOpenCard(id, label(data, id))}>
-                  {label(data, id)}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <summary data-geo-unplaced={geo.unplaced.people.length + geo.unplaced.events.length}>{t.geo.unplaced(geo.unplaced.people.length + geo.unplaced.events.length)}</summary>
+          <p className="geo-list__unplaced-hint">{t.geo.unplacedHint}</p>
+          {geo.unplaced.people.length > 0 && (
+            <div className="geo-list__unplaced-group" data-geo-unplaced-people={geo.unplaced.people.length}>
+              <h3>{t.geo.unplacedPeople}</h3>
+              <ul aria-label={t.geo.unplacedPeople}>
+                {geo.unplaced.people.map((id) => (
+                  <li key={id}>
+                    <button type="button" className="map-link-btn" onClick={() => onOpenCard(id, label(data, id))}>
+                      {label(data, id)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {geo.unplaced.events.length > 0 && (
+            <div className="geo-list__unplaced-group" data-geo-unplaced-events={geo.unplaced.events.length}>
+              <h3>{t.geo.unplacedEvents}</h3>
+              <ul aria-label={t.geo.unplacedEvents}>
+                {geo.unplaced.events.map((id) => (
+                  <li key={id}>
+                    <button type="button" className="map-link-btn" onClick={() => onOpenCard(id, label(data, id))}>
+                      {label(data, id)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </details>
       )}
     </section>

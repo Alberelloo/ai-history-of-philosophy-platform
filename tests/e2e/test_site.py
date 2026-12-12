@@ -54,7 +54,7 @@ def test_reading_journey(page, stack):
     assert "белой бумаге" in page.locator(".field-note").first.inner_text()
     assert (
         page.locator(".field-note a").first.get_attribute("href")
-        == "https://example.org/tabula-rasa"
+        == "https://ru.wikipedia.org/wiki/Tabula_rasa"
     )
     page.get_by_role("navigation", name="Главы").get_by_role(
         "button", name="Следующая глава"

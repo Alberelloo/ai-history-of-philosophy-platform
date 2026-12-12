@@ -121,6 +121,7 @@
 | `fetch_failed` | загрузка сообщила сбой | нет |
 | `ambiguous` | в онтологии несколько эпох с этим названием | нет |
 | `duplicate_qid` | идентификатор уже у другой сущности или у эпохи уже другой идентификатор Wikidata | нет |
+| `invalid_name` | эпохи не было, а её название из манифеста не прошло правило названий (`entity-naming`); событие `knowledge.entity.rejected` | нет (эпоха не заводится) |
 
 Запуск SHALL записываться событием `knowledge.epoch_dates.run` с полями `mode` (`apply` | `dry_run`), `checked` (число эпох), `added`, `created`, `conflicts`, `skipped` (число эпох с любым другим `result`); `checked = added + created + conflicts + skipped`. В режиме проверки `result` — тот, что был бы записан.
 
@@ -163,6 +164,13 @@
 - **GIVEN** в манифесте три эпохи: загрузка первой сообщает сбой; QID второй уже записан у персоны; третья в порядке
 - **WHEN** оператор запускает `apply`
 - **THEN** `result` соответственно `fetch_failed`, `duplicate_qid`, `added`; `run.checked=3`, `added=1`, `skipped=2`
+
+#### Scenario: Название эпохи не прошло проверку
+
+- **GIVEN** в манифесте эпоха «20.1» с подтверждённым QID, такой эпохи в онтологии нет
+- **WHEN** оператор запускает `apply`
+- **THEN** `result=invalid_name`, эпоха не заведена, запуск продолжается со следующей записью; эпоха входит в `skipped`
+- **AND** в журнале `knowledge.entity.rejected` с `type="epoch"`, `reason="number"` и `knowledge.epoch_dates.checked` с `result="invalid_name"`
 
 ### Requirement: Подбор записи Wikidata
 

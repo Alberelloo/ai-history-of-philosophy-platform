@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import pytest
+from playwright.sync_api import expect
 
 from .geo_helpers import (
     CITIES,
@@ -157,3 +158,20 @@ def test_overlay_elements(knowledge_context, knowledge_stack, events, dataset, w
     if response is not None:
         geo_built(events, response)
     errors(page)
+
+
+@req(GEO, "Без места по видам и закрытие подсказки", scenario="Закрытие подсказки")
+def test_keys_close_on_outside_click_and_escape(knowledge_context, knowledge_stack):
+    """«Клавиши» закрываются кликом вне подсказки и Esc, а не только повторным нажатием."""
+    page, _ = open_view(knowledge_context, knowledge_stack, "dense", 1366, 768)
+    hint = page.locator("#geo-keys-hint")
+    open_hint(page)
+    expect(hint).to_be_visible()
+    stage = page.locator(".geo-stage").bounding_box()
+    page.mouse.click(stage["x"] + 8, stage["y"] + 8)
+    expect(hint).to_be_hidden()
+    open_hint(page)
+    expect(hint).to_be_visible()
+    focus_globe(page)
+    press(page, "Escape")
+    expect(hint).to_be_hidden()

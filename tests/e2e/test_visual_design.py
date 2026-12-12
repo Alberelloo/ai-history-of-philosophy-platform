@@ -569,13 +569,15 @@ def test_sidebar_pin_persists_and_shifts_content(browser, site, ids):
         assert visual.sidebar_state(page) == "pinned"
         assert round(visual.sidebar_width(page)) == 280
         assert json.loads(page.evaluate(f"localStorage.getItem('{KEY}')"))["sidebarPinned"]
-        # Узкий экран: закрепление не действует, панель только раскрывается поверх.
+        # 1024–1279: закрепление доступно, но панель раскрыта поверх содержимого — сдвига нет
+        # (на этой ширине колонка текста стала бы уже 62ch).
         page.set_viewport_size({"width": 1024, "height": 860})
-        page.wait_for_function("document.querySelector('.sidebar').dataset.state === 'collapsed'")
+        page.wait_for_function("document.querySelector('.sidebar').dataset.state === 'pinned'")
         assert content_left(page) < 280
-        visual.expand_sidebar(page)
-        assert visual.sidebar_state(page) == "expanded"
-        assert page.get_by_role("button", name="Закрепить панель").is_disabled()
+        pin = page.get_by_role("button", name="Закрепить панель")
+        assert pin.is_enabled()
+        assert pin.get_attribute("aria-pressed") == "true"
+        assert round(visual.sidebar_width(page)) >= 260
     finally:
         context.close()
 
@@ -591,8 +593,13 @@ def test_sidebar_never_covers_chapter(browser, site, ids, width):
             chapter(page, site, ids)
             visual.settle(page)
             state = visual.sidebar_state(page)
-            assert state == ("pinned" if pinned and width >= 1280 else "collapsed"), state
-            visual.assert_no_overlap(page, reader_columns(page))
+            assert state == ("pinned" if pinned else "collapsed"), (state, width, pinned)
+            if pinned and width < 1280:
+                # 1024–1279: закрепление держит панель раскрытой поверх содержимого — исключение,
+                # названное в спеке (сдвиг невозможен без потери меры колонки 62ch).
+                assert round(visual.sidebar_width(page)) >= 260
+            else:
+                visual.assert_no_overlap(page, reader_columns(page))
             visual.assert_no_horizontal_scroll(page)
             visual.assert_no_clipped_text(page)
             measure = chapter_measure(page)

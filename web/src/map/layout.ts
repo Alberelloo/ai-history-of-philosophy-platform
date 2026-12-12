@@ -69,6 +69,14 @@ export type LayoutOptions = {
 
 export const DEFAULT_OPTIONS: LayoutOptions = { plotLeft: 150, plotRightPad: 26, top: 28, axisHeight: 46, collapsedHeight: 28 };
 
+// Узкая карта (открытая панель на 1024 или свёрнутое окно): поля меньше, оси времени больше
+// места. Порог — по ширине самой карты, а не окна: карту сжимает и раскрытая панель.
+export const COMPACT_WIDTH = 760;
+export function layoutOptions(width: number): LayoutOptions {
+  if (width >= COMPACT_WIDTH) return DEFAULT_OPTIONS;
+  return { plotLeft: 104, plotRightPad: 16, top: 20, axisHeight: 40, collapsedHeight: 26 };
+}
+
 /* ---------- шкала времени ---------- */
 
 export type TimeScale = {
@@ -407,7 +415,7 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 
 export function layout(input: LayoutInput): MapLayout {
   const { data, vis: v, rel, sel, measure } = input;
-  const o = { ...DEFAULT_OPTIONS, ...input.options };
+  const o = { ...layoutOptions(input.width), ...input.options };
   const dense = input.dense ?? data.people.length > DENSE_PEOPLE;
   const fonts = mapFonts(dense);
   const W = input.width;

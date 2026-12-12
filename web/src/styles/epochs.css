@@ -21,6 +21,17 @@
 
 /* ---------- лента ---------- */
 
+.epochs__hint,
+.epochs__fade {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-3);
+  font: var(--type-ui-body-sm);
+}
+
+.epochs__hint {
+  color: var(--ink-2);
+}
+
 .epochs-ribbon {
   position: relative;
   max-width: 100%;
@@ -83,6 +94,13 @@
   position: absolute;
   display: flex;
   align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   border-radius: var(--radius-sm);
   cursor: pointer;
   outline: none;
@@ -92,12 +110,23 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  pointer-events: none;
 }
 
 .epochs-span__label {
   position: relative;
-  padding: 0 10px;
+  padding: 0 0 0 10px;
   color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.epochs-span__dates {
+  position: relative;
+  padding-right: 10px;
+  color: var(--ink-2);
+  font: var(--type-ui-caption);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -116,6 +145,52 @@
 
 .epochs-span:focus-visible {
   box-shadow: var(--focus-ring);
+}
+
+/* ---------- список эпох ---------- */
+
+.epochs-index {
+  margin: 0 0 var(--space-4);
+}
+
+.epochs-index__title {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-2);
+  font: var(--type-ui-label);
+}
+
+.epochs-index__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: var(--type-ui-body-sm);
+}
+
+.epochs-index__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: 1.75rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-xs);
+  color: var(--accent);
+}
+
+.epochs-index__item.is-selected {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.epochs-index__years {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.epochs-index__count {
+  color: var(--ink-3);
 }
 
 /* ---------- описание выбранной ---------- */
@@ -159,6 +234,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+.epochs-details__variants,
+.epochs-details__updating {
+  color: var(--ink-2);
+}
+
+.epochs-details__card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .epochs-details__wikidata {
   color: var(--accent);
 }
@@ -170,11 +256,38 @@
   margin-bottom: var(--space-3);
 }
 
-.epochs-details__summary {
+.epochs-details__description {
   max-width: var(--measure);
   margin: 0 0 var(--space-3);
+}
+
+.epochs-details__description-title {
+  margin: 0 0 var(--space-1);
+  color: var(--ink-2);
+  font: var(--type-ui-label);
+}
+
+.epochs-details__summary {
+  margin: 0;
   color: var(--ink);
   font: var(--type-ui-body);
+}
+
+.epochs-details__summary--empty {
+  color: var(--ink-2);
+  font: var(--type-ui-body-sm);
+}
+
+.epochs-details__summary--empty p {
+  margin: 0 0 var(--space-1);
+}
+
+.epochs-details__empty {
+  color: var(--ink);
+}
+
+.epochs-details__where {
+  color: var(--ink-3);
 }
 
 .epochs-details__counts {
@@ -279,6 +392,11 @@
 
 .epochs__undated-count {
   color: var(--ink-3);
+}
+
+.epochs__undated-hint {
+  color: var(--ink-3);
+  font: var(--type-ui-body-sm);
 }
 
 /* ---------- контекст эпохи (epoch-context) ---------- */
@@ -396,10 +514,33 @@
 }
 
 .epochs-context__notice,
-.epochs-context__no-links {
+.epochs-context__no-links,
+.epochs-context__when,
+.epochs-context__result,
+.epochs-context__error {
   margin: var(--space-1) 0 0;
   color: var(--ink-3);
   font: var(--type-ui-body-sm);
+}
+
+.epochs-context__result {
+  color: var(--ink-2);
+}
+
+.epochs-context__error {
+  color: var(--danger);
+}
+
+.epochs-context__label {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-2);
+  font: var(--type-ui-label);
+}
+
+.epochs-context__legend {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
 }
 
 .epochs-context__links {

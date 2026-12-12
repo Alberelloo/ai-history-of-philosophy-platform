@@ -328,9 +328,15 @@ def test_s1_s4_card(browser, site, ids, theme, lang):
             page.locator(".side-panel .card-section h4").first.wait_for()
             aside(page)
             assert_full_card_head(page)
-            # Раскладка полной карточки: шире 448px, без горизонтальной прокрутки.
+            # Раскладка полной карточки: на 1024 панель не шире 440px (потолок развёрнутой
+            # полоски), на остальных ширинах — шире 448px; без горизонтальной прокрутки.
             visual.assert_no_horizontal_scroll(page)
-            assert page.locator(".side-panel").bounding_box()["width"] > 448
+            box = page.locator(".side-panel").bounding_box()
+            assert box
+            if width == 1024:
+                assert box["width"] <= 440 + 1, box
+            else:
+                assert box["width"] > 448, box
             shoot(snaps, page, "s4", theme, lang)
     finally:
         context.close()

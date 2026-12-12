@@ -54,7 +54,7 @@ export function Timeline({
   const measure = useMemo(() => canvasMeasure(), []);
   const [fonts, setFonts] = useState(0);
   const [focus, setFocus] = useState(0);
-  const options = useRef<(HTMLDivElement | null)[]>([]);
+  const options = useRef<(HTMLButtonElement | null)[]>([]);
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -77,6 +77,7 @@ export function Timeline({
     };
   }, [measure]);
 
+  const bceYear = t.epochs.bce;
   const plan = useMemo(() => {
     const y0 = Math.min(...epochs.map((e) => e.fuzzy.from[0]));
     const y1 = Math.max(...epochs.map((e) => e.fuzzy.to[1]));
@@ -89,14 +90,16 @@ export function Timeline({
       const x1 = Math.max(x0 + 2, s.x(epoch.fuzzy.to[1]));
       const core0 = Math.min(s.x(epoch.fuzzy.from[1]), s.x(epoch.fuzzy.to[0]));
       const core1 = Math.max(core0, s.x(epoch.fuzzy.to[0]));
-      const label = measure(epoch.label, LABEL_FONT) + 2 * LABEL_PAD;
+      // На полосе — название и годы пролёта: ширина меряется по обеим подписям сразу.
+      const text = `${epoch.label}  ${spanText(epoch.from, epoch.to, bceYear)}`;
+      const label = measure(text, LABEL_FONT) + 2 * LABEL_PAD;
       return { epoch, x0, x1, core0, core1, occ: [x0, Math.max(x1, x0 + label) + GAP], lane: 0 };
     });
     const lanes = packIntervals(placed, (a, b) => a.epoch.from - b.epoch.from || a.epoch.label.localeCompare(b.epoch.label, "ru"));
     // Подпись не уходит за правый край: ширина содержимого — по самому правому отрезку.
     const right = Math.max(inner, ...placed.map((p) => Math.ceil(p.occ[1] + PAD)));
     return { placed, lanes, ticks: s.ticks.map((y) => ({ y, x: s.x(y) })), inner: right, fonts };
-  }, [epochs, width, measure, fonts]); // fonts — пересчёт после загрузки шрифтов
+  }, [epochs, width, measure, fonts, bceYear]); // fonts — пересчёт после загрузки шрифтов
 
   // Фокус ленты — на выбранной эпохе, иначе на первой (один пролёт в порядке Tab).
   useEffect(() => {
@@ -111,7 +114,7 @@ export function Timeline({
     el?.focus();
     el?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
-  const onKey = (e: KeyboardEvent<HTMLDivElement>, index: number) => {
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (e.key === "ArrowRight") move(index + 1);
     else if (e.key === "ArrowLeft") move(index - 1);
     else if (e.key === "Home") move(0);
@@ -146,7 +149,8 @@ export function Timeline({
           const inEnd = p.core1 - p.x0;
           const isSelected = e.id === selected;
           return (
-            <div
+            <button
+              type="button"
               key={e.id}
               ref={(el) => {
                 options.current[index] = el;
@@ -176,7 +180,8 @@ export function Timeline({
               <span className="epochs-span__label" style={{ font: LABEL_FONT }}>
                 {e.label}
               </span>
-            </div>
+              <span className="epochs-span__dates">{spanText(e.from, e.to, bce)}</span>
+            </button>
           );
         })}
       </div>

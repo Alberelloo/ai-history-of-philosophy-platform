@@ -14,6 +14,18 @@ function plural(n: number, one: string, few: string, many: string): string {
   return many;
 }
 
+// Один набор текстов шкалы пометок (unify-knowledge-status-legend): на него ссылаются легенда
+// карточки, карта, контекст эпохи и справка /help/marks. Других формулировок статусов нет.
+const STATUS_LEGEND: Record<"verified" | "sourced" | "generated" | "disputed", string> = {
+  verified: "подтверждено человеком после проверки источников",
+  sourced: "есть в источниках, человек не проверял",
+  generated: "достроено моделью, не проверено",
+  disputed: "источники расходятся",
+};
+const ONLY_VERIFIED: string = "Только проверенные";
+const ONLY_VERIFIED_HINT: string =
+  "Скрывает только сгенерированное. Связи «по источникам» остаются: они найдены в источниках, но человек их не подтверждал.";
+
 export const ru = {
   onto: ontology,
   app: {
@@ -38,7 +50,7 @@ export const ru = {
     noOpenBooks: "Откройте книгу в библиотеке — она появится здесь.",
     closeBook: (title: string) => `Закрыть книгу «${title}»`,
     pin: "Закрепить панель",
-    pinNarrow: "Закрепить панель можно на экране шириной от 1280 пикселей",
+    pinNarrow: "Закрепить панель можно на экране шириной от 1024 пикселей",
     soon: "скоро",
     themeCycle: (current: string, next: string) => `Тема: ${current.toLowerCase()}. Сменить на «${next.toLowerCase()}»`,
     langName: "Русский",
@@ -129,6 +141,21 @@ export const ru = {
     contradiction: "Противоречит источникам",
     rejected: "Отклонено",
     ungrounded: "Без опоры на источники",
+    // Шкала и справка (unify-knowledge-status-legend): один набор текстов на весь продукт.
+    legend: STATUS_LEGEND,
+    legendLabel: "Шкала пометок знания",
+    helpLink: "Как читать пометки",
+    onlyVerified: ONLY_VERIFIED,
+    onlyVerifiedHint: ONLY_VERIFIED_HINT,
+    help: {
+      title: "Как читать пометки",
+      lead:
+        "Четыре пометки показывают, откуда взялось знание и насколько ему можно верить. Они одинаковы в карточках, справочнике, на карте и в контексте эпохи.",
+      principle:
+        "Модель предлагает — код проверяет: сгенерированное не становится проверенным без человека.",
+      onlyVerifiedTitle: "Фильтр «Только проверенные»",
+      back: "К библиотеке",
+    },
   },
   assistantPage: {
     subtitle:
@@ -142,6 +169,11 @@ export const ru = {
     showAnswer: "Показать ответ",
     fromBook: (book: string) => `Из книги «${book}»`,
     fromBookChapter: (book: string, chapter: string) => `Из книги «${book}», глава «${chapter}»`,
+    // Область ответа на странице раздела (fix-assistant-textbook-scope).
+    scopeAll: "Ответы — по всей библиотеке. Переключатель в панели ограничит их открытой книгой.",
+    scopeBookOpen: "Ответы — по открытой книге.",
+    scopeHelpOpen: "Переключатель «Только выбранный учебник» ограничивает ответы открытой книгой.",
+    scopeNoBook: "Ответы — по всей библиотеке. Откройте книгу, чтобы ограничить ответы ею.",
   },
   family: {
     person: "Персона",
@@ -199,9 +231,22 @@ export const ru = {
     read: "Читать",
     restricted: "Доступен в РФ",
     restrictedHint: "Источник открыт только читателям из России.",
+    startHere: "Начните здесь",
+    startDefault: "учебник по умолчанию — с него начинается курс",
+    startPrimary: "первоисточник — аргумент в оригинале",
+    found: (n: number) => `Найдено: ${n}`,
+    order: "Порядок и счётчик",
+    sort: "Сортировка",
+    sortTitle: "по названию",
+    sortAuthor: "по автору",
+    sortYear: "по году",
+    languageAndKind: "Язык и вид",
+    aliasHint: "Попробуйте оригинальное написание имени — например, «Hume».",
+    aliasFound: (name: string) => `Найдено по написанию «${name}».`,
   },
   reader: {
     toc: "Оглавление",
+    tocClose: "Закрыть оглавление",
     assistant: "Ассистент",
     askSelection: "Спросить ассистента",
     assistantHint: "Ассистент (Alt+Q)",
@@ -222,6 +267,7 @@ export const ru = {
     previousUnavailable: "Прежний источник недоступен, открыт учебник по умолчанию.",
     noDefault: "В библиотеке пока нет учебника по умолчанию.",
     pinBlocked: "Панель справа занимает место. Закрепление вернётся, когда вы её закроете.",
+    pinOverlayHint: "Панель закреплена поверх текста: на этой ширине она не сдвигает содержимое.",
     noteAbove: "Сноска к строке выше",
   },
   unrendered: {
@@ -252,6 +298,10 @@ export const ru = {
     notInTextbook: "Нет в моём учебнике",
     inTextbook: "есть в учебнике",
     notInTextbookMark: "нет в учебнике",
+    // Область переключателя: открытая книга названа, влияние объяснено (fix-assistant-textbook-scope).
+    areaAll: "Область: все источники библиотеки",
+    areaOpenBook: "Область: открытая книга",
+    affects: "Влияет на карточки, граф и ответы ассистента.",
   },
   card: {
     label: "Карточка",
@@ -309,15 +359,15 @@ export const ru = {
       conception_of: "Понятие",
     },
     legendLabel: "Условные знаки",
-    legend: {
-      verified: "подтвердил человек",
-      sourced: "есть в источниках",
-      generated: "достроила модель, не проверено",
-      disputed: "источники расходятся",
-    },
+    legend: STATUS_LEGEND,
     emptyTitle: "Об этом пока известно мало.",
     emptyWhere: "Ниже — где об этом читать.",
     emptyAsk: "Сведения появятся, когда база знаний пополнится. Можно спросить ассистента.",
+    // Карточка: фильтр строк и действия по типу (refine-card-controls; владелец S0).
+    filterMissing: "Показывать только то, чего нет в учебнике",
+    filterMissingHint: "Фильтр строк: останутся связи, которых нет в выбранном учебнике.",
+    filterEmpty: "В выбранном учебнике есть все строки этой карточки.",
+    actions: { map: "На карте", residents: "Кто здесь жил" },
   },
   assistant: {
     label: "Ассистент",
@@ -392,6 +442,8 @@ export const ru = {
     explainFragment: "Объясните этот фрагмент",
     summary: (seconds: number, found?: number) =>
       found ? `Ответ за ${seconds} с · абзацев из библиотеки: ${found}` : `Ответ за ${seconds} с`,
+    sourcesTitle: "Источники ответа",
+    sourcesCount: (found: number, used: number) => `Найдено ${found}, использовано ${used}`,
     stoppedAt: (stage: string, seconds: number) => `Остановлено на стадии «${stage}» · ${seconds} с`,
     brokenAt: (stage: string, seconds: number) => `Оборвалось на стадии «${stage}» · ${seconds} с`,
     nearby: "Близкое в библиотеке:",
@@ -555,6 +607,47 @@ export const ru = {
     linkMissing: "Подробности связи не найдены.",
     closeLink: "Закрыть подробности связи",
     reset: "Сбросить",
+    // Формат годов на оси и обзорной шкале: отрицательные — с «до н. э.».
+    year: (y: number) => (y < 0 ? `${-y} до н. э.` : String(y)),
+    // Карта на всю ширину: сворачивает правую панель, чтобы карта заняла доступное место.
+    wide: "Карта на всю ширину",
+    wideHint: "Свернуть правую панель — карта займёт всё доступное место",
+    narrow: "Вернуть панель",
+    // Режим рецепта (explain-recipe-mode): что показано и как из него выйти.
+    recipe: {
+      header: (title: string, direction: string) => `${title}: ${direction}`,
+      reset: "Сбросить режим",
+      hint: {
+        genesis: "Показаны истоки: от кого и от чего произошло выбранное, в том числе достроенные связи.",
+        consequences: "Показаны последствия: на кого и на что повлияло выбранное, в том числе достроенные связи.",
+        polemic: "Показаны споры: с кем полемизировало выбранное и кто возражал ему.",
+        context: "Показан контекст: события эпохи и то, что они стимулировали.",
+      } as Record<string, string>,
+      direction: {
+        genesis: "истоки",
+        consequences: "исходящие влияния",
+        polemic: "споры и возражения",
+        context: "события эпохи",
+      } as Record<string, string>,
+    },
+    // Тип связи на полотне: подсказка при наведении на линию.
+    linkTypes: {
+      influenced_by: "испытал влияние",
+      studied_with: "учился у",
+      borrows: "заимствует",
+      develops: "развивает",
+      reinterprets: "переосмысляет",
+      criticizes: "критикует",
+      defends: "защищает",
+      synthesizes: "синтезирует",
+      written_in_response: "написано в ответ",
+    } as Record<string, string>,
+    // Достройка связей: состояние, результат и причина, сохранение и отмена.
+    buildNothing: "Новых связей не нашлось",
+    buildNothingHint: "Все известные связи уже на карте или генерация выключена.",
+    buildCancel: "Отменить",
+    buildSaved: "Достроенные связи сохранены в очередь: они появятся на карте при следующем запросе.",
+    buildDiscard: "Отмена не удаляет уже сохранённые связи.",
     facets: {
       time: "Время",
       epoch: "Эпоха",
@@ -564,7 +657,13 @@ export const ru = {
       kind: "Вид",
       events: "События",
       links: "Связи",
+      groups: "Принадлежность",
+      kinds: "Что показывать",
+      linksGroup: "Связи и проверенность",
+      directionHint: "Направление — крупная традиция, например эмпиризм или рационализм.",
+      schoolHint: "Школа — более узкое объединение внутри направления; можно выбрать оба фильтра.",
     },
+    scopeNoBook: "Выберите книгу в библиотеке — тогда карту можно ограничить ею.",
     shownOf: (people: number, totalPeople: number, works: number, totalWorks: number) =>
       `Показано ${people} из ${totalPeople} ${plural(totalPeople, "философа", "философов", "философов")} · ${works} из ${totalWorks} ${plural(totalWorks, "труда", "трудов", "трудов")}`,
     totals: (people: number, works: number, links: number) =>
@@ -573,8 +672,8 @@ export const ru = {
     to: "по",
     timeHint: "или рамка «Окно времени» под шкалой",
     verifiedShort: "проверенные",
-    onlyVerified: "Только проверенные человеком",
-    verifiedHint: "Достроенные моделью — пунктиром",
+    onlyVerified: ONLY_VERIFIED,
+    verifiedHint: ONLY_VERIFIED_HINT,
     legend: {
       life: "годы жизни",
       influence: "влияние",
@@ -606,6 +705,15 @@ export const ru = {
     placesIn: (y: number) => `Места в ${y} году`,
     unplaced: (n: number) => `${n} без места`,
     unplacedList: "Без места на глобусе",
+    unplacedPeople: "Люди",
+    unplacedEvents: "События",
+    unplacedHint: "нет координат места",
+    politiesUnavailable: "Исторические границы недоступны — показаны современные",
+    politiesUnavailableHint: "Данные исторических границ не собраны или не отдаются. Современные границы — Natural Earth.",
+    scale: (z: string) => `Масштаб ×${z}`,
+    zoomIn: "Приблизить",
+    zoomOut: "Отдалить",
+    resetView: "Весь глобус",
     noPlace: "нет места на глобусе",
     unverified: "не проверено",
     linksShown: (n: number, m: number) => `показаны ${n} из ${m} ${plural(m, "связи", "связей", "связей")}`,
@@ -677,6 +785,19 @@ export const ru = {
     onMap: "На карте",
     inReference: "В справочнике",
     card: "Карточка эпохи",
+    hint: "Нажмите на полосу, чтобы открыть эпоху",
+    fadeLegend: "Растушёвка — границы, которые источники уточняют",
+    indexTitle: "Все эпохи",
+    datingSource: "Источник даты",
+    datingStart: (range: string) => `начало уточняется: ${range}`,
+    datingEnd: (range: string) => `конец уточняется: ${range}`,
+    datesUpdating: "даты уточняются",
+    description: {
+      title: "Описание",
+      empty: "Описание появится по мере пополнения.",
+      where:
+        "Контекст эпохи — в блоке «Контекст эпохи» ниже; персоны, труды и события — в справочнике и на карте.",
+    },
     counts: { people: "Персоны", works: "Труды", ideas: "Идеи", events: "События", groups: "Группы" },
     lists: { people: "Персоны", works: "Труды", events: "События" },
     listFailed: "Список временно недоступен.",
@@ -685,7 +806,8 @@ export const ru = {
     // Блок «Контекст эпохи» (epoch-context): события по видам и что они стимулировали.
     context: {
       title: "Контекст эпохи",
-      verifiedOnly: "Только проверенные",
+      verifiedOnly: ONLY_VERIFIED,
+      verifiedHint: ONLY_VERIFIED_HINT,
       kindsLabel: "Виды событий",
       all: "Все",
       kinds: {
@@ -699,12 +821,14 @@ export const ru = {
         none: "Прочее",
       },
       stimulated: "стимулировало",
+      stimulatedLabel: "Стимулировало:",
+      mechanism: (value: string) => `механизм: ${value}`,
       noMechanism: "механизм не указан",
-      unverified: "не проверено",
-      status: { verified: "проверено", sourced: "по источникам" },
+      unverified: "Сгенерировано",
+      status: { verified: "Проверено", sourced: "По источникам" },
       pending: "сохраняется",
       extend: "Достроить контекст",
-      extending: "Достраиваем…",
+      extending: "Ищу связи…",
       noLinks: "связей пока нет",
       loading: "Загрузка контекста",
       empty: "Для этой эпохи контекст пока не собран.",
@@ -716,8 +840,9 @@ export const ru = {
       added: (n: number) => `Добавлено ${n} ${plural(n, "связь", "связи", "связей")}`,
       notNeeded: "Связей достаточно, достройка не нужна.",
       doneBefore: "Контекст этого события уже достраивали.",
+      doneWhen: (when: string) => `Достраивали ${when}.`,
       scope: "В режиме «только выбранный учебник» достройки нет.",
-      failed: "Достройка не удалась, попробуйте позже.",
+      failed: "Достройка не удалась: сервис недоступен, попробуйте позже.",
     },
   },
   reference: {
@@ -741,6 +866,21 @@ export const ru = {
     epoch: "Эпоха",
     allEpochs: "Все эпохи",
     scope: "Раздел",
+    // Подпись фильтра по источнику и группы по составу (improve-reference-filters).
+    sourceLabel: "Источник",
+    groupNames: {
+      ideas: "Понятия, учения, позиции",
+      term: "Термины",
+    },
+    groupHints: {
+      ideas: "Понятие, концепция, учение, проблема, позиция, аргумент",
+      term: "Термин — слово из источника; понятие — единица онтологии",
+    },
+    epochsMore: (n: number) => `и ещё ${n}`,
+    // Язык оригинала названия (complete-en-localization).
+    original: (code: string) => `оригинал: ${code.toUpperCase()}`,
+    originalOf: (name: string, code: string) =>
+      `${name}: название на языке оригинала, ${code.toUpperCase()}`,
     allSources: "Все источники",
     restricted: "недоступен в регионе",
     sortLabel: "Сортировка",
@@ -788,6 +928,11 @@ export const ru = {
     generationHint: "Модель дописывает описания и связи; такие места помечены.",
     sourcesOnly: "Только по источникам",
     sourcesOnlyHint: "Ассистент показывает лишь то, что подтверждают абзацы.",
+    mode: "Режим ответов",
+    modeGeneration: "С генерацией без опоры",
+    markedShort: "Сгенерированное помечено:",
+    providerShort: "Вопросы, описания и достройку обрабатывает внешний провайдер моделей.",
+    more: "Подробнее",
   },
   settings: {
     title: "Настройки",
@@ -804,7 +949,17 @@ export const ru = {
     generationSection: "Ответы ассистента",
     generationNote:
       "Без генерации граф не достраивается моделью, карточки показываются без описаний модели, а ассистент показывает только то, что подтверждено источниками.",
+    // Явное пояснение ортогональности режимов (clarify-settings-modes).
+    modesIndependent:
+      "Две настройки независимы. «Генерация» включает модель в карточках, графе и ответах; «только по источникам» сужает ответы ассистента до подтверждённого. Если выключить генерацию, ассистент и так отвечает только по источникам.",
+    modesSummary: (generation: boolean, sourcesOnly: boolean) =>
+      `Сейчас: генерация ${generation ? "включена" : "выключена"}, ответы ассистента ${
+        sourcesOnly || !generation ? "только по источникам" : "могут опираться на модель"
+      }.`,
     sources: "Источники ответов",
+    defaultScope: "Область по умолчанию",
+    defaultScopeLead: "На какие источники опираются карточки, граф и ассистент.",
+    defaultScopeLabel: "Область",
     sourcesLead: "На какие источники опираются граф, карточки и ассистент.",
     sourcesLabel: "Опираться на",
     allSources: "Все источники",

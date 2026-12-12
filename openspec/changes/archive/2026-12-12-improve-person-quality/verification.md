@@ -779,3 +779,51 @@
 | Слияние с перенаправлением | undo-fold-not-restored | tests/knowledge/test_entity_merge.py::test_preservation_and_undo | да (1 failed, 1 warning in 4.63s) |
 | Слияние с перенаправлением | undo-names-kinds-not-restored | tests/knowledge/test_entity_merge.py::test_undo | да (1 failed, 1 warning in 1.67s) |
 | Слияние с перенаправлением | undo-subject-not-restored | tests/knowledge/test_entity_merge.py::test_undo | да (1 failed, 1 warning in 1.88s) |
+
+## Судья — 2026-12-12, HEAD 00cc91e (изменение слито в 2c4c171, PR #57; дельта проверена на текущем дереве)
+
+Независимая проверка в этом же каталоге, venv проекта; продуктовый код и тесты не правил. Читал дельты `specs/person-quality` и `specs/ontology-entities`, журнал тестировщика (О21–О28) и тесты. Последний вердикт судьи до этого раздела — «не принято» (четвёртый круг, M4); после него тестировщик добавил `HIDDEN_BARRIER`/`HIDDEN_BARRIER_MODEL` и мутацию M4, а также О28 (точный повтор названия и статус проверенного) с правкой дельты ведущим (b06d200).
+
+### Мой прогон
+
+    .venv\Scripts\python.exe -m pytest -q tests/knowledge/test_person_quality.py tests/knowledge/test_entity_merge.py
+    68 passed in 82.51s (0:01:22)
+
+`python scripts/check_traceability.py` — 440 из 440. Счёт совпадает с последним сырым прогоном тестировщика (О26: 68 passed in 70.19s; О28 новых тестов не добавляет, только примеры и проверки); разница во времени — окружение.
+
+### Требование → сценарии/инварианты → тесты
+
+| Требование дельты | Сценариев | Тесты (мой разбор по маркерам `req`) | Итог |
+|---|---|---|---|
+| person-quality «Качество персон» | 4 | `test_garbage_person`, `test_glued`, `test_person_definition_in_prompt`, `test_person_quality_invariant`, `test_person_rule_any_input` | все 4 сценария и инвариант; passed |
+| person-quality «Слияние вариантов персоны» | 14 | `test_variants_merge_by_model_pair`, `test_common_primary_name`, `test_qid_confirmed_for_other`, `test_transliteration_with_decision`, `test_transliteration_pending`, `test_decided_apart_and_third`, `test_merge_by_human_decision`, `test_namesakes`, `test_different_qids`, `test_transitive_component_two_qids`, `test_conflicting_dates`, `test_dates_on_one_side`, `test_only_variant_matched`, `test_merge_invariant_two_orders`; нормативные — `test_plan_partition_any_order`, `test_date_chain_component`, `test_dates_conflict_on_start_or_end_interval`, `test_same_person_step_order` и др. | все 14 сценариев и инвариант; passed |
+| ontology-entities «Поиск дублей» (MODIFIED) | 3 | `test_candidates`, `test_candidates_need_equal_dates_for_last_word`, `test_primary_on_different_records`, `test_different_types`, `test_candidates_invariant`, `test_last_word_group_cap[200/201]` | 3 сценария, инвариант и нормативные фразы (предел 200, событие без названий); passed |
+| ontology-entities «Слияние с перенаправлением» (MODIFIED) | 7 | `test_old_link`, `test_undo`, `test_repeat_folds`, `test_author_attribution_moves`, `test_loop`, `test_undo_with_fold_and_qid`, `test_preservation_and_undo` (включая О28: `EXACT_REPEAT`, `VERIFIED_REMOVED`, `VERIFIED_KEPT`) | все 7 сценариев и инвариант; passed |
+
+Требование «персоны до изменения приводит миграция» нормативно отнесено к `ontology-migration` и проверяется `tests/knowledge/test_ontology_migration.py`, в этой дельте не дублируется.
+
+### Мутации — мой прогон, `scripts/mutation_check.py --change improve-person-quality --id <id>`
+
+| Требование | Мутация | Ожидаемый тест | Результат |
+|---|---|---|---|
+| person-quality «Слияние вариантов персоны» | component-verdicts-candidates-only (M4 судьи) | tests/knowledge/test_person_quality.py::test_plan_partition_any_order | упал (1 failed in 3.09s) |
+| person-quality «Слияние вариантов персоны» | component-verdicts-candidates-only (M4 судьи) | tests/knowledge/test_person_quality.py::test_merge_invariant_two_orders | упал (1 failed in 6.40s) |
+| ontology-entities «Слияние с перенаправлением» | merge-verified-folded (О28) | tests/knowledge/test_entity_merge.py::test_preservation_and_undo | упал (1 failed in 4.54s) |
+
+Мутация M4 (вердикты только для пар-кандидатов, без `verdict(p)` для прочих пар компоненты) закрыта примером `HIDDEN_BARRIER` на обеих property-проверках; выживания нет.
+
+### Подгонка тестов
+
+- `git diff af764a5..2c4c171` по тестам изменения — только добавления: 46 строк в `test_person_quality.py` (примеры M4), 62 в `test_entity_merge.py` (О28), 5 в `strategies.py` (точный повтор названия и признак «проверено»). Удалённых или ослабленных ожиданий нет.
+- `skip`/`xfail` в двух файлах нет; оракулы `strategies.py` не импортируют `philograph`; ожидание разбиения и дат строится из текста дельты (`S.dates_conflict_spec`, `expected_kept`).
+- Нормативная фраза О28 («точный повтор названия остаётся одной строкой», «проверенное не теряет статус») внесена в дельту коммитом b06d200; тесты и код ей соответствуют, инвариант сохранения дополнен теми же пунктами.
+
+### Замечания (не блокируют)
+
+- Комбинация «`review:dates` на паре без общего названия» отдельным `@example` не заведена: оба примера скрытой преграды — с решением «разные» (`HIDDEN_BARRIER` через `merge:qid_confirmed`, `HIDDEN_BARRIER_MODEL` через `merge:model_pair`). Это не отдельная ветвь поведения: `verdict(p)` не зависит от того, кандидат ли пара; fallback `verdict(p)` для пары не-кандидата доказан примером с `apart:decided` (под M4 падает), а причина `review:dates` в компоненте — `test_date_chain_component` и мутацией component-dates-ignored (журнал тестировщика). Остаточный риск комбинаторный. `_hume3` принимает `dates`, но примеры его не используют — задел на эту комбинацию.
+- Пункты `tasks.md` 5.1 (согласование `ontology.extract` с Lead) и 5.2 (ручной просмотр очереди на стенде) — процессные, вне тестов; полный `pytest` и стенд не запускались (1 ГБ RAM).
+- Правка `Entities.merge`/`Statements.merge_entities` из `migrate-ontology-quality` (1923675) строже прежнего поведения; тесты О28 её фиксируют. Расхождением с дельтой не является.
+
+### Вердикт
+
+**Принято.** Все четыре требования дельты закрыты сценарными и нормативными тестами, инварианты — property-тестами; мой прогон зелёный (68 passed), счёт совпадает с журналом тестировщика; мутации M4 и О28 на моём прогоне роняют ожидаемые тесты; признаков подгонки нет. Замечания выше — остаточный комбинаторный риск и процессные пункты, а не недостающие требования. Разработчику и тестировщику возвращать нечего.

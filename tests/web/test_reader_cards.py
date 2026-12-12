@@ -981,14 +981,16 @@ def test_t16_portrait_gallery(browser, site, texts):
         expect(gallery.locator(".pg-portrait-gallery__count")).to_have_text("1 из 2")
         panel.get_by_role("button", name="Закрыть карточку").click()
 
-        # Без изображений: монограмма и «Изображений нет».
+        # Без изображений: компактная заглушка (refine-card-controls) вместо кадра 4:5.
         knowledge.cards[KANT] = dict(CARDS[KANT], portraits=[])
         page.reload()
         panel = open_full(page, site)
-        gallery = panel.locator(".pg-portrait-gallery")
-        expect(gallery.locator(".pg-portrait--empty")).to_have_count(1)
-        expect(gallery).to_contain_text("Изображений нет")
-        assert gallery.locator("img").count() == 0
+        placeholder = panel.locator("[data-card-portrait=empty]")
+        expect(placeholder.locator(".pg-portrait--empty")).to_have_count(1)
+        expect(placeholder).to_contain_text("Изображений нет")
+        assert panel.locator(".pg-portrait-gallery").count() == 0
+        height = placeholder.evaluate("el => el.getBoundingClientRect().height")
+        assert height <= 48, height
     finally:
         context.close()
 

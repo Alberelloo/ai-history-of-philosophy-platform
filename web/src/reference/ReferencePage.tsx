@@ -63,7 +63,6 @@ export function ReferencePage({ search }: { search: string }) {
   const searchBox = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const focusIndex = useRef<number | null>(null);
-  const typesRow = useRef<HTMLDivElement>(null);
 
   // Адрес: ввод заменяет запись истории, смена фильтра добавляет новую.
   const commit = useCallback((next: ReferenceState, push: boolean) => {
@@ -261,12 +260,9 @@ export function ReferencePage({ search }: { search: string }) {
   const sort: Sort = data?.sort ?? state.sort ?? (state.q.trim() ? "relevance" : "label");
   const epochOptions = data?.facets.epochs ?? [];
   const typeName = (code: string) => pick(t.family, code) ?? code;
+  const groupName = (code: GroupCode) => pick(t.reference.groupNames, code) ?? t.reference.groups[code];
   const count = (n: number) => (counted ? String(n) : "…");
 
-  const scrollTypes = (direction: 1 | -1) => {
-    const row = typesRow.current;
-    if (row) row.scrollBy({ left: direction * row.clientWidth * 0.6 });
-  };
 
   return (
     <main className="page reference">
@@ -323,7 +319,7 @@ export function ReferencePage({ search }: { search: string }) {
             </select>
           </label>
           <label className="reference__select">
-            <span className="pg-field__label">{t.reference.scope}</span>
+            <span className="pg-field__label">{t.reference.sourceLabel}</span>
             <select
               className="pg-input"
               value={state.textbook ?? ""}
@@ -358,15 +354,7 @@ export function ReferencePage({ search }: { search: string }) {
       </div>
 
       <div className="reference__types">
-        <button
-          type="button"
-          className="pg-btn pg-btn--ghost pg-btn--icon pg-btn--sm reference__scroll"
-          aria-label={t.reference.scrollTypes.prev}
-          onClick={() => scrollTypes(-1)}
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
-        <div className="reference__types-row" role="group" aria-label={t.reference.typeLabel} ref={typesRow}>
+        <div className="reference__types-row" role="group" aria-label={t.reference.typeLabel}>
           <button
             type="button"
             className="reference__type"
@@ -378,29 +366,24 @@ export function ReferencePage({ search }: { search: string }) {
           </button>
           {GROUP_CODES.map((g: GroupCode) => {
             const n = groupCount(facets, g);
+            const hint = pick(t.reference.groupHints, g);
             return (
               <button
                 key={g}
                 type="button"
                 className="reference__type"
+                data-group={g}
                 data-empty={counted && n === 0 ? "true" : undefined}
                 aria-pressed={state.group === g}
+                title={hint ? `${groupName(g)}: ${hint}` : undefined}
                 onClick={() => change({ group: g })}
               >
-                {t.reference.groups[g]}
+                {groupName(g)}
                 {showCounts && <span className="reference__count num">{count(n)}</span>}
               </button>
             );
           })}
         </div>
-        <button
-          type="button"
-          className="pg-btn pg-btn--ghost pg-btn--icon pg-btn--sm reference__scroll"
-          aria-label={t.reference.scrollTypes.next}
-          onClick={() => scrollTypes(1)}
-        >
-          <span aria-hidden="true">›</span>
-        </button>
       </div>
 
       {notice && (
@@ -468,6 +451,9 @@ export function ReferencePage({ search }: { search: string }) {
           : items.map((item, index) => {
               const dates = dateText(item);
               const type = typeName(item.type);
+              const original = item.label_lang !== null && item.label_lang !== lang;
+              const firstEpoch = item.epochs[0];
+              const epochsTitle = item.epochs.map((e) => e.label).join(" · ");
               return (
                 <li key={item.id} className="reference-item" data-selected={selected === item.id ? "true" : undefined}>
                   <button
@@ -486,12 +472,22 @@ export function ReferencePage({ search }: { search: string }) {
                     <span className="reference-item__head">
                       <span className="reference-item__mark" aria-hidden="true" />
                       <span className="reference-item__name">{item.label}</span>
+                      {original && item.label_lang && (
+                        <span
+                          className="reference-item__lang"
+                          data-label-lang={item.label_lang}
+                          title={t.reference.originalOf(item.label, item.label_lang)}
+                          aria-label={t.reference.originalOf(item.label, item.label_lang)}
+                        >
+                          {t.reference.original(item.label_lang)}
+                        </span>
+                      )}
                       {item.matched_name && (
                         <span className="reference-item__also">{t.reference.alsoKnown(item.matched_name)}</span>
                       )}
                     </span>
                     <span className="reference-item__meta">
-                      {[type, dates ?? t.reference.undated, ...item.epochs.map((e) => e.label)].join(" · ")}
+                      {[type, dates ?? t.reference.undated].join(" · ")}
                     </span>
                     {item.summary && (
                       <span className="reference-item__summary">
@@ -504,26 +500,23 @@ export function ReferencePage({ search }: { search: string }) {
                       </span>
                     )}
                   </button>
-                  {item.epochs.length > 0 && (
+                  {firstEpoch && (
                     <span className="reference-item__epochs">
-                      {item.epochs.map((e) => {
-                        const to = `/epochs/${encodeURIComponent(e.id)}`;
-                        return (
-                          <a
-                            key={e.id}
-                            className="reference-item__epoch"
-                            href={to}
-                            aria-label={t.epochs.inEpoch(e.label)}
-                            onClick={(ev) => {
-                              if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-                              ev.preventDefault();
-                              navigate(to);
-                            }}
-                          >
-                            {e.label}
-                          </a>
-                        );
-                      })}
+                      {/* Одна эпоха в строке: высота записи не зависит от их числа.
+                          Остальные эпохи — в подсказке и доступном имени ссылки. */}
+                      <a
+                        className="reference-item__epoch"
+                        href={`/epochs/${encodeURIComponent(firstEpoch.id)}`}
+                        title={epochsTitle}
+                        aria-label={t.epochs.inEpoch(epochsTitle)}
+                        onClick={(ev) => {
+                          if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+                          ev.preventDefault();
+                          navigate(`/epochs/${encodeURIComponent(firstEpoch.id)}`);
+                        }}
+                      >
+                        {firstEpoch.label}
+                      </a>
                     </span>
                   )}
                   {onMap(item.type) && (
