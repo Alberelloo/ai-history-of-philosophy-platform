@@ -58,7 +58,7 @@ SHALL отбрасываться с событием `knowledge.extraction.dropp
 - **THEN** сущность не создаётся, утверждение отброшено
 - **AND** в журнале `knowledge.entity.rejected` ровно с полями `{type: "concept", label: "20.1", reason: "number"}` и `knowledge.extraction.dropped` с `reason="entity:number"`
 
-#### Scenario: Номера со знаками
+#### Scenario: Номер со знаками
 
 - **WHEN** создаются понятия «§ 20.1», «(3.2)», «20,1»
 - **THEN** ни одно не создано

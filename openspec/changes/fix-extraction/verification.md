@@ -20,7 +20,7 @@
 
 | Прогон | Строка итога |
 |---|---|
-| Новые тесты изменения (15) | `15 passed in 9.05s` |
+| Новые тесты изменения (15) | `15 passed in 8.26s` |
 | Извлечение: filling, фрагменты, внешний извлекатель, промпт (116) | `116 passed in 93.70s (0:01:33)` |
 | Названия, реестр, утверждения, стратегии (319 + 1 skipped) | `319 passed, 1 skipped in 256.52s (0:04:16)` |
 | Ответы внешнего извлекателя: items, review, runs, quotes (321) | `321 passed in 201.56s (0:03:21)` |
@@ -28,6 +28,7 @@
 | `ruff format --check .` | `960 files already formatted` |
 | `python scripts/check_traceability.py` | `Требований с тестами: 464 из 464` |
 | `lint-imports` | `Contracts: 3 kept, 0 broken` |
+| `openspec validate fix-extraction` | `Change 'fix-extraction' is valid` (одно предупреждение о длине текста ADDED-требования) |
 
 ### Требование → тест → событие
 
