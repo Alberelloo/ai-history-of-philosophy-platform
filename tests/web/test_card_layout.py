@@ -143,7 +143,7 @@ def metrics(page) -> dict:
 
 TABLE = [
     # окно, навигация закреплена, ширина .side-panel, раскладка
-    (1024, False, 576, "K3"),
+    (1024, False, 440, "K3"),  # потолок развёрнутой полоски на экране чтения (C04)
     (1280, False, 472, "K4"),
     (1366, False, 560, "K4"),
     (1440, False, 536, "K3"),
@@ -188,8 +188,8 @@ def test_panel_width_by_window(
     assert page.context.errors == []
 
 
-@req(VD, "Раскладка экрана чтения", invariant="ширина открытой панели > 448px на 1024, 1366 и 1920")
-@pytest.mark.parametrize("width", [1024, 1366, 1920])
+@req(VD, "Раскладка экрана чтения", invariant="ширина открытой панели > 448px на 1366 и 1920")
+@pytest.mark.parametrize("width", [1366, 1920])
 def test_panel_wider_than_448(knowledge_context, knowledge_stack, events, width):
     kant_world(knowledge_stack)
     page = start(knowledge_context, knowledge_stack, width, 800)
@@ -248,7 +248,7 @@ def test_strip_expands_over_text(knowledge_context, knowledge_stack, events):
     panel = page.locator("#side-panel")
     expect(panel).to_have_attribute("data-mode", "strip")
     found = metrics(page)
-    assert abs(found["panel"] - 576) <= 1 and found["layout"] == before["layout"] == "K3", found
+    assert abs(found["panel"] - 440) <= 1 and found["layout"] == before["layout"] == "K3", found
     assert found["panelLeft"] >= found["navRight"]
     panel.locator(".side-panel__collapse").click()
     strip = page.locator(".side-panel__strip")
@@ -258,7 +258,7 @@ def test_strip_expands_over_text(knowledge_context, knowledge_stack, events):
     assert abs(box["x"] + box["width"] - 1024) <= 1 and box["height"] >= 700, box
     strip.click()
     page.locator("#side-panel").wait_for()
-    assert abs(metrics(page)["panel"] - 576) <= 1
+    assert abs(metrics(page)["panel"] - 440) <= 1
     assert metrics(page)["layout"] == "K3"
     served_for(events, response, type="person")
 
@@ -332,11 +332,9 @@ def test_card_fits_panel_in_three_sizes(knowledge_context, knowledge_stack, even
         assert found["scrollW"] <= found["innerW"], (width, found)
         assert found["bodyScrollW"] <= found["bodyClientW"], (width, found)
         assert found["bodyScrollH"] > found["bodyClientH"], (width, found)  # прокрутка в теле
-        assert (
-            found["panel"] > 448
-            and abs(found["panel"] - {1024: 576, 1366: 560, 1920: 528}[width]) <= 1
-        )
+        assert abs(found["panel"] - {1024: 440, 1366: 560, 1920: 528}[width]) <= 1
         if width != 1024:
+            assert found["panel"] > 448
             assert found["textRight"] <= found["panelLeft"] - 24 + 1, (width, found)
         assert found["panelLeft"] >= found["navRight"] - 1, (width, found)
         assert found["panelTop"] >= 0 and found["panelBottom"] <= found["innerH"] + 1, found

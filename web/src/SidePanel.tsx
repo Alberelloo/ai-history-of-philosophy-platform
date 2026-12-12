@@ -10,6 +10,14 @@ import { Icon } from "./ui";
 // поверх текста. Содержимое (ассистент, полная карточка) приходит через children.
 
 const COMPACT_MEDIA = "(max-width: 1279px)";
+// Потолок ширины развёрнутой полоски на экране чтения (fit-reader-side-panel): 27.5rem = 440px при
+// корневом кегле 16px. На 1024 панель лежит поверх текста, и 576px оставляли бы ~235px текста.
+const READING_LIMIT_REM = 27.5;
+
+// Экран чтения: только там действует потолок полоски. У карты своя панель и свои проверки ширины.
+function onReadingScreen(): boolean {
+  return /^\/read(\/|$)/.test(window.location.pathname);
+}
 
 export function useMedia(query: string): boolean {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
@@ -41,7 +49,12 @@ export function SidePanel({ expanded, onExpand, ariaLabel, kind = "assistant", a
   const expandLabel = kind === "card" ? t.panel.expandCard : t.panel.expandAssistant;
   const metrics = useLayoutMetrics();
   const pinned = useStored((s) => s.sidebarPinned);
-  const width = panelWidth({ ...metrics, pinned });
+  const measured = panelWidth({ ...metrics, pinned });
+  // На 1024–1279 панель раскрывается поверх текста и не сдвигает раскладку: ограничиваем её
+  // ширину, чтобы рядом оставался читаемый текст. Правило ширины не дублируется — берём готовое
+  // значение из panelWidth и ограничиваем его.
+  const width =
+    compact && onReadingScreen() ? Math.min(measured, READING_LIMIT_REM * metrics.root) : measured;
 
   // Ширина панели — из той же функции, что и раскладка (layout.ts): CSS читает --panel.
   useEffect(() => {
