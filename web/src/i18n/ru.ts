@@ -593,6 +593,47 @@ export const ru = {
     linkMissing: "Подробности связи не найдены.",
     closeLink: "Закрыть подробности связи",
     reset: "Сбросить",
+    // Формат годов на оси и обзорной шкале: отрицательные — с «до н. э.».
+    year: (y: number) => (y < 0 ? `${-y} до н. э.` : String(y)),
+    // Карта на всю ширину: сворачивает правую панель, чтобы карта заняла доступное место.
+    wide: "Карта на всю ширину",
+    wideHint: "Свернуть правую панель — карта займёт всё доступное место",
+    narrow: "Вернуть панель",
+    // Режим рецепта (explain-recipe-mode): что показано и как из него выйти.
+    recipe: {
+      header: (title: string, direction: string) => `${title}: ${direction}`,
+      reset: "Сбросить режим",
+      hint: {
+        genesis: "Показаны истоки: от кого и от чего произошло выбранное, в том числе достроенные связи.",
+        consequences: "Показаны последствия: на кого и на что повлияло выбранное, в том числе достроенные связи.",
+        polemic: "Показаны споры: с кем полемизировало выбранное и кто возражал ему.",
+        context: "Показан контекст: события эпохи и то, что они стимулировали.",
+      } as Record<string, string>,
+      direction: {
+        genesis: "истоки",
+        consequences: "исходящие влияния",
+        polemic: "споры и возражения",
+        context: "события эпохи",
+      } as Record<string, string>,
+    },
+    // Тип связи на полотне: подсказка при наведении на линию.
+    linkTypes: {
+      influenced_by: "испытал влияние",
+      studied_with: "учился у",
+      borrows: "заимствует",
+      develops: "развивает",
+      reinterprets: "переосмысляет",
+      criticizes: "критикует",
+      defends: "защищает",
+      synthesizes: "синтезирует",
+      written_in_response: "написано в ответ",
+    } as Record<string, string>,
+    // Достройка связей: состояние, результат и причина, сохранение и отмена.
+    buildNothing: "Новых связей не нашлось",
+    buildNothingHint: "Все известные связи уже на карте или генерация выключена.",
+    buildCancel: "Отменить",
+    buildSaved: "Достроенные связи сохранены в очередь: они появятся на карте при следующем запросе.",
+    buildDiscard: "Отмена не удаляет уже сохранённые связи.",
     facets: {
       time: "Время",
       epoch: "Эпоха",
@@ -602,7 +643,13 @@ export const ru = {
       kind: "Вид",
       events: "События",
       links: "Связи",
+      groups: "Принадлежность",
+      kinds: "Что показывать",
+      linksGroup: "Связи и проверенность",
+      directionHint: "Направление — крупная традиция, например эмпиризм или рационализм.",
+      schoolHint: "Школа — более узкое объединение внутри направления; можно выбрать оба фильтра.",
     },
+    scopeNoBook: "Выберите книгу в библиотеке — тогда карту можно ограничить ею.",
     shownOf: (people: number, totalPeople: number, works: number, totalWorks: number) =>
       `Показано ${people} из ${totalPeople} ${plural(totalPeople, "философа", "философов", "философов")} · ${works} из ${totalWorks} ${plural(totalWorks, "труда", "трудов", "трудов")}`,
     totals: (people: number, works: number, links: number) =>
@@ -644,6 +691,15 @@ export const ru = {
     placesIn: (y: number) => `Места в ${y} году`,
     unplaced: (n: number) => `${n} без места`,
     unplacedList: "Без места на глобусе",
+    unplacedPeople: "Люди",
+    unplacedEvents: "События",
+    unplacedHint: "нет координат места",
+    politiesUnavailable: "Исторические границы недоступны — показаны современные",
+    politiesUnavailableHint: "Данные исторических границ не собраны или не отдаются. Современные границы — Natural Earth.",
+    scale: (z: string) => `Масштаб ×${z}`,
+    zoomIn: "Приблизить",
+    zoomOut: "Отдалить",
+    resetView: "Весь глобус",
     noPlace: "нет места на глобусе",
     unverified: "не проверено",
     linksShown: (n: number, m: number) => `показаны ${n} из ${m} ${plural(m, "связи", "связей", "связей")}`,
