@@ -97,6 +97,42 @@ export function spanText(from: number, to: number, bce: string): string {
   return a.includes(" ") || b.includes(" ") ? `${a} – ${b}` : `${a}–${b}`;
 }
 
+// Читаемая датировка (epochs, «Датировка эпохи»; entity-dating, «Показ нечёткой датировки»):
+// основная дата — пересечение границ (самое позднее начало — самый ранний конец), нечёткие
+// границы — вариантами в скобках, исходная запись — подсказкой, а не второй датой.
+export type EpochDatingView = {
+  main: string;
+  start: [number, number] | null;
+  end: [number, number] | null;
+  original: string | null;
+};
+
+export function epochDating(e: Epoch, bce: string): EpochDatingView {
+  const [startFrom, startTo] = e.fuzzy.from;
+  const [endFrom, endTo] = e.fuzzy.to;
+  const main = spanText(startTo, endFrom, bce);
+  return {
+    main,
+    start: startFrom !== startTo ? [startFrom, startTo] : null,
+    end: endFrom !== endTo ? [endFrom, endTo] : null,
+    original: e.original && e.original !== main ? e.original : null,
+  };
+}
+
+// Ближайшая эпоха (epochs, «Страница эпох»): та, в пролёт которой входит год, иначе —
+// с наименьшим расстоянием до пролёта; при равенстве — более ранняя.
+export function nearestEpoch(epochs: Epoch[], year: number): Epoch | null {
+  if (epochs.length === 0) return null;
+  const inside = epochs.find((e) => year >= e.from && year < e.to);
+  if (inside) return inside;
+  const distance = (e: Epoch) => (year < e.from ? e.from - year : year >= e.to ? year - e.to : 0);
+  return epochs.reduce((best, e) => {
+    const d = distance(e);
+    const bestDistance = distance(best);
+    return d < bestDistance || (d === bestDistance && e.from < best.from) ? e : best;
+  });
+}
+
 // Контекст эпохи (epoch-context, «Контекст эпохи»): GET /v1/context?epoch=… — события эпохи
 // с видом, местами и связями «стимулировало». Без модели; цитат в ответе нет.
 export const CONTEXT_KINDS = [

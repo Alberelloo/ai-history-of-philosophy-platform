@@ -5,7 +5,7 @@ import { pick, useLang, useT } from "../i18n";
 import { KNOWLEDGE_API, ndjson } from "../map/stream";
 import { useScope } from "../scope";
 import { storage } from "../storage";
-import { Icon, StatusMark } from "../ui";
+import { Icon, StatusLegend, StatusMark } from "../ui";
 import {
   CONTEXT_KINDS,
   fetchContext,
@@ -18,16 +18,54 @@ import {
   type ContextLink,
 } from "./api";
 
-// Блок «Контекст эпохи» (epoch-context, «Контекст на странице эпохи»): события эпохи по
-// группам вида и что они стимулировали — данные GET /v1/context (правила на сервере: порядок,
-// пределы, закрытые источники). Фильтр групп и «только проверенные» — в адресе страницы
+// Блок «Контекст эпохи» (epoch-context, «Контекст на странице эпохи», «Механизм влияния»,
+// «Достройка контекста моделью»): события эпохи по группам вида и что они стимулировали — данные
+// GET /v1/context (правила на сервере: порядок, пределы, закрытые источники). Отношение названо
+// («Стимулировало:»), механизм подписан, пустые квалификаторы не выводятся, статус и легенда —
+// общие компоненты шкалы (S0). Фильтр групп и «только проверенные» — в адресе страницы
 // (kinds, verified=1; замена адреса без новой записи истории). «Достроить контекст» — общий
-// поток графа (/graph/build, рецепт context): новые связи — с пометкой «не проверено»,
-// после done блок перезапрашивает контекст. Названия выводятся текстом React, без разметки.
+// поток графа (/graph/build, рецепт context): во время запроса кнопка неактивна и подписана
+// «Ищу связи…», затем результат или причина; после `done_before` кнопка остаётся неактивной и
+// показывает, когда достраивали (память браузера). Названия выводятся текстом React.
 
 type Load = { status: "loading" } | { status: "error" } | { status: "ok"; data: ContextData };
-type Build = { running: boolean; message: string | null; added: ContextLink[] };
+type Build = {
+  running: boolean;
+  done: boolean;
+  error: boolean;
+  message: string | null;
+  result: string | null;
+  when: string | null;
+  added: ContextLink[];
+};
 const STIMULATED = "stimulated";
+const BUILDS_KEY = "philograph:context-builds";
+const EMPTY_BUILD: Build = { running: false, done: false, error: false, message: null, result: null, when: null, added: [] };
+
+// Память браузера о достройке: когда её запускали. Это интерфейсный факт (что видел этот браузер),
+// а не знание сервера; в приватном режиме запись молча не удаётся — подпись будет без времени.
+function readBuilds(): Record<string, string> {
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(BUILDS_KEY) ?? "{}");
+    return parsed && typeof parsed === "object" ? (parsed as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function rememberBuild(eventId: string, at: string): void {
+  try {
+    window.localStorage.setItem(BUILDS_KEY, JSON.stringify({ ...readBuilds(), [eventId]: at }));
+  } catch {
+    /* хранилище недоступно — время не запомним, подпись будет без даты */
+  }
+}
+
+function formatWhen(at: string, lang: string): string {
+  const date = new Date(at);
+  if (Number.isNaN(date.getTime())) return at;
+  return date.toLocaleString(lang, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+}
 
 function readAddress(): { kinds: ContextKind[]; verified: boolean } {
   const p = new URLSearchParams(window.location.search);
@@ -105,13 +143,15 @@ export function ContextBlock({ epochId }: { epochId: string }) {
 
   async function extend(event: ContextEvent) {
     const set = (patch: Partial<Build>) =>
-      setBuilds((b) => ({ ...b, [event.id]: { ...{ running: false, message: null, added: [] }, ...b[event.id], ...patch } }));
-    set({ running: true, message: null });
+      setBuilds((b) => ({ ...b, [event.id]: { ...EMPTY_BUILD, ...b[event.id], ...patch } }));
+    set({ running: true, done: false, error: false, message: null, result: null });
+    setAnnounce(c.extending);
     const names = new Map<string, { label: string; type: string }>();
     const remember = (nodes: unknown) => {
       for (const n of (nodes as { id: string; label: string; type: string }[] | undefined) ?? []) names.set(n.id, n);
     };
     const added: ContextLink[] = [];
+    let extension: string | null = null;
     try {
       const response = await fetch(`${KNOWLEDGE_API}/graph/build`, {
         method: "POST",
@@ -126,13 +166,19 @@ export function ContextBlock({ epochId }: { epochId: string }) {
         }),
       });
       if (!response.ok) {
-        set({ running: false, message: c.failed });
+        set({ running: false, error: true, message: c.failed });
+        setAnnounce(c.failed);
         return;
       }
       for await (const item of ndjson(response)) {
         if (item.type === "graph") {
           remember(item.nodes);
-          set({ message: extensionText(item.extension as string | null) });
+          extension = (item.extension as string | null) ?? extension;
+          if (extension === "done_before") {
+            set({ done: true, message: c.doneBefore, when: rememberWhen(event.id, lang) });
+          } else {
+            set({ message: extensionText(extension) });
+          }
         } else if (item.type === "edge") {
           remember(item.nodes);
           const edge = item.edge as { id: string; subject: string; object: string; type: string };
@@ -151,14 +197,25 @@ export function ContextBlock({ epochId }: { epochId: string }) {
           });
           set({ added: [...added] });
         } else if (item.type === "notice") {
-          set({ message: extensionText(item.extension as string) });
+          extension = (item.extension as string) ?? extension;
+          if (extension === "done_before") {
+            set({ done: true, message: c.doneBefore, when: rememberWhen(event.id, lang) });
+          } else {
+            set({ message: extensionText(item.extension as string) });
+          }
         }
       }
-      set({ running: false });
-      if (added.length) setAnnounce(c.added(added.length));
+      if (added.length) {
+        rememberBuild(event.id, new Date().toISOString());
+        set({ running: false, result: c.added(added.length) });
+        setAnnounce(c.added(added.length));
+      } else {
+        set({ running: false });
+      }
       setReload((n) => n + 1); // сохранение — через очередь: перезапрос показывает сохранённое
     } catch {
-      set({ running: false, message: c.failed });
+      set({ running: false, error: true, message: c.failed });
+      setAnnounce(c.failed);
     }
   }
 
@@ -176,6 +233,7 @@ export function ContextBlock({ epochId }: { epochId: string }) {
   }, [data]);
   // Кнопки — виды с событиями и выбранные в адресе (даже с нулём: их можно отжать).
   const kindsWithEvents = CONTEXT_KINDS.filter((k) => (counts[k] ?? 0) > 0 || filter.kinds.includes(k));
+  const hasLinks = (data?.events ?? []).some((e) => e.stimulated.length > 0);
 
   return (
     <section className="epochs-context" aria-labelledby="epochs-context-title" aria-busy={load.status === "loading"}>
@@ -262,11 +320,18 @@ export function ContextBlock({ epochId }: { epochId: string }) {
           ))}
         </section>
       ))}
+      {hasLinks && <StatusLegend marks={["verified", "sourced", "generated"]} className="epochs-context__legend" />}
       <p className="epochs-context__live" aria-live="polite">
         {announce}
       </p>
     </section>
   );
+}
+
+// Когда достраивали — из памяти браузера; нет записи — подписи с датой не будет.
+function rememberWhen(eventId: string, lang: string): string | null {
+  const at = readBuilds()[eventId];
+  return at ? formatWhen(at, lang) : null;
 }
 
 function ContextEventItem({
@@ -290,6 +355,7 @@ function ContextEventItem({
   const links = [...event.stimulated, ...(build?.added ?? []).filter((l) => !saved.has(l.target.id))].filter((l) =>
     shownLink(l, verified),
   );
+  const busy = build?.running ?? false;
   return (
     <article className="epochs-context__event" data-event={event.id}>
       <div className="epochs-context__event-head">
@@ -315,25 +381,39 @@ function ContextEventItem({
             type="button"
             className="pg-btn pg-btn--ghost pg-btn--sm epochs-context__extend"
             onClick={onExtend}
-            disabled={build?.running}
+            disabled={busy || (build?.done ?? false)}
           >
-            {build?.running ? c.extending : c.extend}
+            {busy ? c.extending : c.extend}
           </button>
         )}
       </div>
-      {build?.message && (
+      {build?.error && (
+        <p className="epochs-context__error" role="alert">
+          {build.message}
+        </p>
+      )}
+      {!build?.error && build?.message && (
         <p className="epochs-context__notice" role="status">
           {build.message}
+        </p>
+      )}
+      {build?.when && <p className="epochs-context__when">{c.doneWhen(build.when)}</p>}
+      {build?.result && (
+        <p className="epochs-context__result" role="status">
+          {build.result}
         </p>
       )}
       {links.length === 0 ? (
         <p className="epochs-context__no-links">{c.noLinks}</p>
       ) : (
-        <ul className="epochs-context__links" aria-label={c.stimulated}>
-          {links.map((l) => (
-            <ContextLinkRow key={l.statement_id} link={l} />
-          ))}
-        </ul>
+        <>
+          <p className="epochs-context__label">{c.stimulatedLabel}</p>
+          <ul className="epochs-context__links" aria-label={c.stimulated}>
+            {links.map((l) => (
+              <ContextLinkRow key={l.statement_id} link={l} />
+            ))}
+          </ul>
+        </>
       )}
     </article>
   );
@@ -359,13 +439,13 @@ function ContextLinkRow({ link }: { link: ContextLink }) {
       </button>
       <span className="epochs-context__sep"> · </span>
       <span className={mechanism ? "epochs-context__mechanism" : "epochs-context__mechanism is-missing"}>
-        {mechanism ?? c.noMechanism}
+        {mechanism ? c.mechanism(mechanism) : c.noMechanism}
       </span>
       <span className="epochs-context__sep"> · </span>
       {unverified ? (
-        <StatusMark status="generated">{c.unverified}</StatusMark>
+        <StatusMark status="generated" />
       ) : (
-        <StatusMark status={link.status === "verified" ? "verified" : "sourced"}>{c.status[link.status === "verified" ? "verified" : "sourced"]}</StatusMark>
+        <StatusMark status={link.status === "verified" ? "verified" : "sourced"} />
       )}
       {link.pending && <span className="epochs-context__pending"> ({c.pending})</span>}
       {link.evidence.map((e, i) => (
@@ -376,7 +456,9 @@ function ContextLinkRow({ link }: { link: ContextLink }) {
           </a>
         </span>
       ))}
-      {link.attributed_to.length > 0 && <span className="epochs-context__who"> {link.attributed_to.join(", ")}</span>}
+      {link.attributed_to.length > 0 && (
+        <span className="epochs-context__who"> · {link.attributed_to.join(", ")}</span>
+      )}
     </li>
   );
 }
