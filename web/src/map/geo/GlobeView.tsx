@@ -142,7 +142,8 @@ function ringsOf(layer: PolityLayer): [number, number][][] {
 }
 
 // Слой образований на год глобуса: хранилище живёт столько же, сколько вид «Глобус».
-function usePolities(year: number): PolityState {
+// retry — «Повторить» после 503 (артефакт не собран или не отдаётся).
+function usePolities(year: number): { state: PolityState; retry: () => void } {
   const store = useMemo(() => new PolityStore(), []);
   const [state, setState] = useState<PolityState>(store.state);
   useEffect(() => {
@@ -153,7 +154,8 @@ function usePolities(year: number): PolityState {
     };
   }, [store]);
   useEffect(() => store.request(year), [store, year]);
-  return state;
+  const retry = useCallback(() => store.retry(), [store]);
+  return { state, retry };
 }
 
 // --- раскладка покоя: чистые шаги (кадр, исходный вид) ---
@@ -233,7 +235,7 @@ export default function GlobeView(props: Props) {
   });
   const obstacles = useMemo(() => overlays ?? [], [overlays]);
   // Исторический режим — когда нарисован слой образований года; иначе современная карта.
-  const polity = usePolities(props.year);
+  const { state: polity, retry: retryPolities } = usePolities(props.year);
   const historical = polity.mode === "historical" && polity.layer ? polity.layer : null;
   const labels = historical ? labelInputs(historical) : COUNTRY_INPUT;
   const restIn: RestInput = { scene, nameOf, measure, fv: props.fontsVersion, frame, width, height, obstacles, labels, labelPrecision: historical ? POLITY_PRECISION : COUNTRY_PRECISION };
@@ -413,6 +415,25 @@ export default function GlobeView(props: Props) {
   };
 
   const [keysOpen, setKeysOpen] = useState(false);
+  const keysRef = useRef<HTMLDivElement>(null);
+  // «Клавиши» закрываются щелчком вне подсказки и Esc — она не заслоняет карту (GLOBE-05).
+  useEffect(() => {
+    if (!keysOpen) return;
+    const away = (e: globalThis.MouseEvent) => {
+      if (!keysRef.current?.contains(e.target as Node)) setKeysOpen(false);
+    };
+    const esc = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setKeysOpen(false);
+    };
+    // Закрытие по щелчку, а не по нажатию: перетаскивание глобуса — не «клик вне подсказки»
+    // и не должно убирать её из раскладки в кадрах движения.
+    document.addEventListener("click", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("click", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [keysOpen]);
   const [failed, setFailed] = useState<Set<string>>(() => new Set());
 
   // --- раскладка ---
@@ -470,6 +491,7 @@ export default function GlobeView(props: Props) {
   // выбор места, нескольких — приближение вдвое к их середине (на пределе — первое место);
   // поле — снять выбор.
   function click(target: Element) {
+    setTip(null); // после выбора старая подсказка не висит над медальоном (GLOBE-03)
     const el = target.closest?.("[data-geo-person],[data-geo-name],[data-geo-event],[data-geo-more]");
     if (!el) return props.onSelect(null);
     const more = el.getAttribute("data-places");
@@ -866,11 +888,42 @@ export default function GlobeView(props: Props) {
         </p>
       )}
       {polity.error && (
-        <p className="geo-polities-note" data-geo-overlay="polities-note" data-geo-polities-note="" role="status">
+        <p className="geo-polities-note" data-geo-overlay="polities-note" data-geo-polities-note="error" role="status">
           {t.geo.politiesError}
         </p>
       )}
-      <div className="geo-keys">
+      {polity.unavailable && (
+        <div className="geo-polities-note geo-polities-note--badge" data-geo-polities-note="unavailable" role="status">
+          <div>
+            <strong>{t.geo.politiesUnavailable}</strong>
+            <p>{t.geo.politiesUnavailableHint}</p>
+          </div>
+          <button type="button" className="pg-btn pg-btn--secondary pg-btn--sm" onClick={retryPolities}>
+            {t.geo.retry}
+          </button>
+        </div>
+      )}
+      {/* Масштаб виден всегда: исходный вид может быть приближён, а «+/−» — на виду (GLOBE-02). */}
+      <div className="geo-zoom">
+        <button type="button" className="pg-btn pg-btn--ghost pg-btn--icon pg-btn--sm" aria-label={t.geo.zoomIn} title={t.geo.zoomIn} onClick={() => apply(zoomBy(view, 1))}>
+          +
+        </button>
+        <output className="geo-zoom__value" data-geo-scale={fmt(view.zoom)} aria-label={t.geo.scale(fmt(view.zoom))}>
+          {t.geo.scale(fmt(view.zoom))}
+        </output>
+        <button type="button" className="pg-btn pg-btn--ghost pg-btn--icon pg-btn--sm" aria-label={t.geo.zoomOut} title={t.geo.zoomOut} onClick={() => apply(zoomBy(view, -1))}>
+          −
+        </button>
+        <button
+          type="button"
+          className="pg-btn pg-btn--ghost pg-btn--sm"
+          title={t.geo.resetView}
+          onClick={() => apply({ ...view, zoom: 1 })}
+        >
+          {t.geo.resetView}
+        </button>
+      </div>
+      <div className="geo-keys" ref={keysRef}>
         <button type="button" className="pg-btn pg-btn--ghost pg-btn--sm" aria-expanded={keysOpen} aria-controls="geo-keys-hint" data-geo-overlay="keys" onClick={() => setKeysOpen((o) => !o)}>
           {t.geo.keys}
         </button>
