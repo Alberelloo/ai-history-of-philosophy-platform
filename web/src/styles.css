@@ -827,7 +827,8 @@ svg :where(g[tabindex]):focus-visible {
   min-width: 0;
 }
 
-/* Полоса оглавления (K3): две кнопки-значка. */
+/* Полоса оглавления (K3): две кнопки-значка с подписями. На 1024 подпись под значком — иначе
+   полоса читается одними иконками (READ-01). */
 .rail {
   position: sticky;
   top: var(--space-6);
@@ -836,6 +837,23 @@ svg :where(g[tabindex]):focus-visible {
   gap: var(--space-2);
   width: var(--rail);
   margin-right: var(--space-10);
+}
+
+.rail .rail__action {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  padding: var(--space-1) 0;
+}
+
+.rail__label {
+  font: var(--type-ui-caption);
+  line-height: 1.05;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* Поле сносок (K1): резервирует место справа от текста; сноски появятся в этапе 5. */
@@ -855,17 +873,64 @@ svg :where(g[tabindex]):focus-visible {
   margin-bottom: calc((var(--space-10) - var(--control-sm)) / 2);
 }
 
-/* Слой оглавления поверх текста (K3/K4). */
+/* Слой оглавления поверх текста (K3/K4). Положение задаёт ReaderPage по прямоугольнику кнопки,
+   которая его открыла: слой встаёт под ней и не перекрывает её (READ-02). */
 .toc-layer {
   position: fixed;
   top: var(--space-6);
   left: calc(var(--sidebar-space) + var(--space-6));
   z-index: var(--z-popover);
   width: var(--toc);
-  max-height: calc(100vh - var(--space-6) * 2);
+  max-height: calc(100vh - 96px);
   overflow: auto;
-  padding: var(--space-3);
+  padding: 0;
   font: var(--type-ui-body-sm);
+}
+
+/* Шапка слоя: подпись и кнопка закрытия — слой закрывается и мышью, и с клавиатуры. */
+.toc-layer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-layer__title {
+  margin: 0;
+  color: var(--ink-3);
+  font: var(--type-ui-label);
+}
+
+/* Пункты слоя — компонент дизайн-системы: без маркеров списка и без синих подчёркнутых ссылок
+   (READ-06). */
+.toc-layer ul {
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  list-style: none;
+}
+
+.toc-layer ul ul {
+  margin-left: var(--space-3);
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--line);
+}
+
+.toc-layer a {
+  display: block;
+  padding: 0.375rem var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+
+.toc-layer a:hover {
+  background: var(--sunken);
+  color: var(--ink);
 }
 
 .chapter h1 {
@@ -930,38 +995,35 @@ blockquote.block {
   background: var(--line-strong);
 }
 
-/* Действие над абзацем — в левом промежутке, не поверх текста. */
+/* Действие над абзацем — в левом промежутке, не поверх текста. Видно всегда, приглушённо:
+   действия не прячутся за наведением (READ-04). */
 .copy-link {
   position: absolute;
   top: 0.125rem;
   left: calc(var(--control-sm) * -1 - var(--space-2));
-  opacity: 0;
+  opacity: 0.35;
   transition: opacity var(--dur-quick) var(--ease-out);
 }
 
 /* «Спросить об абзаце» (5.1) — под «Скопировать ссылку», в том же левом промежутке. У абзаца
    в одну строку кнопка выходит ниже него, на уровень «Скопировать ссылку» следующего абзаца:
-   поэтому она поверх (z-index) и, пока не видна, не ловит указатель. */
+   поэтому она поверх (z-index) и остаётся в промежутке, не закрывая текст. */
 .ask-paragraph {
   position: absolute;
   z-index: 1;
   top: calc(0.125rem + var(--control-sm) + var(--space-1));
   left: calc(var(--control-sm) * -1 - var(--space-2));
-  opacity: 0;
-  pointer-events: none;
+  opacity: 0.35;
   transition: opacity var(--dur-quick) var(--ease-out);
 }
 
 .block:hover .copy-link,
+.copy-link:hover,
 .copy-link:focus-visible,
 .block:hover .ask-paragraph,
+.ask-paragraph:hover,
 .ask-paragraph:focus-visible {
   opacity: 1;
-}
-
-.block:hover .ask-paragraph,
-.ask-paragraph:focus-visible {
-  pointer-events: auto;
 }
 
 .note {
@@ -1056,9 +1118,11 @@ blockquote.block {
   margin-left: auto;
 }
 
+/* Панель действий над выделением: ReaderPage задаёт точку — над первой строкой выделения,
+   чтобы не накрывать следующий абзац (READ-07). Сдвиг на собственную высоту: низ панели на 8px
+   выше строки независимо от её высоты. Если сверху нет места — под последней строкой. */
 .selection-toolbar {
   position: absolute;
-  left: 50%;
   z-index: var(--z-popover);
   display: flex;
   gap: var(--space-1);
@@ -1066,8 +1130,12 @@ blockquote.block {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  transform: translateX(-50%);
+  transform: translate(-50%, -100%);
   box-shadow: var(--shadow-pop);
+}
+
+.selection-toolbar[data-below] {
+  transform: translateX(-50%);
 }
 
 /* ---------- Правая панель: каркас (reader-panels.md 2.3) ---------- */
@@ -1176,6 +1244,72 @@ blockquote.block {
 
 .answer:empty {
   display: none;
+}
+
+/* Список источников под ответом (show-answer-sources): книга, глава, фрагмент, ссылка на абзац;
+   номер строки совпадает с номером ссылки в тексте ответа. */
+.answer-sources {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.answer-sources__title {
+  margin: 0;
+  color: var(--ink-3);
+  font: var(--type-ui-label);
+}
+
+.answer-sources__count {
+  margin: 0;
+  color: var(--ink-3);
+  font: var(--type-ui-caption);
+}
+
+.answer-sources__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-sources__link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font: var(--type-ui-body-sm);
+  text-decoration: none;
+}
+
+.answer-sources__link:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
+.answer-sources__num {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.answer-sources__book {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.answer-sources__chapter,
+.answer-sources__snippet {
+  grid-column: 2;
+}
+
+.answer-sources__chapter {
+  color: var(--ink-3);
+  font: var(--type-ui-caption);
 }
 
 .fragment.pg-generated {

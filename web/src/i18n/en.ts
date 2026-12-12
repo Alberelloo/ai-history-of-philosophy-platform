@@ -37,7 +37,7 @@ export const en: Catalog = {
     noOpenBooks: "Open a book in the library and it will appear here.",
     closeBook: (title: string) => `Close “${title}”`,
     pin: "Pin sidebar",
-    pinNarrow: "The sidebar can be pinned on screens 1280 pixels wide or more",
+    pinNarrow: "The sidebar can be pinned on screens 1024 pixels wide or more",
     soon: "soon",
     themeCycle: (current: string, next: string) => `Theme: ${current.toLowerCase()}. Switch to “${next.toLowerCase()}”`,
     langName: "English",
@@ -215,6 +215,7 @@ export const en: Catalog = {
   },
   reader: {
     toc: "Contents",
+    tocClose: "Close contents",
     assistant: "Assistant",
     askSelection: "Ask the assistant",
     assistantHint: "Assistant (Alt+Q)",
@@ -235,6 +236,7 @@ export const en: Catalog = {
     previousUnavailable: "The previous source is unavailable; the default textbook is open.",
     noDefault: "The library has no default textbook yet.",
     pinBlocked: "The right panel needs the space. Pinning returns when you close it.",
+    pinOverlayHint: "The sidebar is pinned over the text: it does not shift the page at this width.",
     noteAbove: "Note for a line above",
   },
   unrendered: {
@@ -399,6 +401,8 @@ export const en: Catalog = {
     explainFragment: "Explain this passage",
     summary: (seconds: number, found?: number) =>
       found ? `Answered in ${seconds} s · library paragraphs: ${found}` : `Answered in ${seconds} s`,
+    sourcesTitle: "Answer sources",
+    sourcesCount: (found: number, used: number) => `Found ${found}, used ${used}`,
     stoppedAt: (stage: string, seconds: number) => `Stopped at “${stage}” · ${seconds} s`,
     brokenAt: (stage: string, seconds: number) => `Cut off at “${stage}” · ${seconds} s`,
     nearby: "Close matches in the library:",

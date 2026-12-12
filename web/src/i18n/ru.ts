@@ -50,7 +50,7 @@ export const ru = {
     noOpenBooks: "Откройте книгу в библиотеке — она появится здесь.",
     closeBook: (title: string) => `Закрыть книгу «${title}»`,
     pin: "Закрепить панель",
-    pinNarrow: "Закрепить панель можно на экране шириной от 1280 пикселей",
+    pinNarrow: "Закрепить панель можно на экране шириной от 1024 пикселей",
     soon: "скоро",
     themeCycle: (current: string, next: string) => `Тема: ${current.toLowerCase()}. Сменить на «${next.toLowerCase()}»`,
     langName: "Русский",
@@ -229,6 +229,7 @@ export const ru = {
   },
   reader: {
     toc: "Оглавление",
+    tocClose: "Закрыть оглавление",
     assistant: "Ассистент",
     askSelection: "Спросить ассистента",
     assistantHint: "Ассистент (Alt+Q)",
@@ -249,6 +250,7 @@ export const ru = {
     previousUnavailable: "Прежний источник недоступен, открыт учебник по умолчанию.",
     noDefault: "В библиотеке пока нет учебника по умолчанию.",
     pinBlocked: "Панель справа занимает место. Закрепление вернётся, когда вы её закроете.",
+    pinOverlayHint: "Панель закреплена поверх текста: на этой ширине она не сдвигает содержимое.",
     noteAbove: "Сноска к строке выше",
   },
   unrendered: {
@@ -414,6 +416,8 @@ export const ru = {
     explainFragment: "Объясните этот фрагмент",
     summary: (seconds: number, found?: number) =>
       found ? `Ответ за ${seconds} с · абзацев из библиотеки: ${found}` : `Ответ за ${seconds} с`,
+    sourcesTitle: "Источники ответа",
+    sourcesCount: (found: number, used: number) => `Найдено ${found}, использовано ${used}`,
     stoppedAt: (stage: string, seconds: number) => `Остановлено на стадии «${stage}» · ${seconds} с`,
     brokenAt: (stage: string, seconds: number) => `Оборвалось на стадии «${stage}» · ${seconds} с`,
     nearby: "Близкое в библиотеке:",
