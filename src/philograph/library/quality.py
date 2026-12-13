@@ -7,12 +7,17 @@ import re
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 
-from philograph.library.lang import normalize_word, words
+from philograph.library.lang import fold_diacritics, normalize_word, words
 from philograph.library.model import RawDocument, RawPage
 
 # Текст UTF-8, прочитанный как Latin-1 или CP1252 (Ð, Ñ…), и CP1251 как Latin-1 (Ï, î…).
 _MOJIBAKE_RE = re.compile(r"[ÐÑÏÎÈÌÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ]")
 _GARBAGE_RE = re.compile(r"[^\w\s.,;:!?«»\"'()\[\]\-–—…/*§№%+=<>°̀-ͯ]", re.UNICODE)
+
+# Письменность определяется по диапазонам Unicode: диакритика не делает слово «чужим».
+_CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
+_GREEK_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
+_LATIN_RE = re.compile(r"[A-Za-z\u00c0-\u024f]")
 
 
 @dataclass(frozen=True)
@@ -77,17 +82,44 @@ _LATIN_COMMON = frozenset(
 )
 
 
+# Дореформенные окончания → современные: словарь знает современную форму.
+_PREREFORM_ENDINGS = (
+    ("аго", "ого"),
+    ("яго", "его"),
+    ("ыя", "ые"),
+    ("ія", "ие"),
+)
+
+
+def _prereform_forms(word: str) -> list[str]:
+    """Современные формы дореформенного слова; исходная форма проверяется отдельно.
+
+    Окончания заменяются до перевода дореформенных букв: «философскія» → «философские».
+    """
+    lowered = word.lower().replace("ё", "е")
+    forms = []
+    for old, new in _PREREFORM_ENDINGS:
+        if lowered.endswith(old) and len(lowered) > len(old) + 2:
+            forms.append(normalize_word(lowered[: -len(old)] + new))
+    return forms
+
+
 def is_known(word: str, languages: list[str]) -> bool | None:
     """Словарное ли слово. ``None`` — для языка нет словаря, слово не учитывается."""
-    if re.match(r"[Ѐ-ӿ]", word):
+    if _CYRILLIC_RE.match(word):
         if not {"ru", "rus"} & set(languages):
             return False
         normalized = normalize_word(word)
-        return _morph().word_is_known(normalized) or len(normalized) <= 2
-    if re.match(r"[Ͱ-Ͽἀ-῿]", word):
+        if len(normalized) <= 2:
+            return True
+        morph = _morph()
+        return any(morph.word_is_known(form) for form in {normalized, *_prereform_forms(word)})
+    if _GREEK_RE.match(word):
         return None if {"grc", "el"} & set(languages) else False
-    if word.isascii() and word.isalpha():
-        return True if word.lower() in _LATIN_COMMON else None
+    if _LATIN_RE.match(word):
+        # Словаря латиницы нет: слово с диакритикой — не «неизвестное», а вне словаря.
+        folded = fold_diacritics(word).lower()
+        return True if folded in _LATIN_COMMON else None
     return False
 
 

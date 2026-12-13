@@ -6,6 +6,7 @@ import pytest
 
 from philograph.library import quality
 from philograph.library.extract import extract_txt
+from philograph.library.lang import fold_diacritics, normalize_word
 from philograph.library.model import RawDocument, RawLine, RawPage
 
 from .builders import BODY, epub, pdf
@@ -52,6 +53,61 @@ def test_page_metrics(events):
 
     good = quality.page_metrics(RawPage(0, [RawLine(GOOD, confidence=0.9)]), ["ru"])
     assert good.confidence == 0.9 and good.garbage_share == 0 and not good.empty
+
+
+@req(QC, "Автоматические метрики", scenario="Латиница с диакритикой")
+def test_latin_diacritics_do_not_defer(lib, events):
+    lib.ocr.text = (
+        "La vérité est que l'âme se connaît à travers ses idées et ses opérations; "
+        "über die Veränderung der Körper und die Qualität der Vorstellung."
+    )
+    lib.files["fr.pdf"] = scan_pdf(2)
+    version_id = lib.pipeline.start(
+        "operator",
+        lib.register(title="Латиница", language="fr", files=[{"name": "f", "path": "fr.pdf"}]),
+    )
+    version = lib.registry.version(version_id)
+    assert version["state"] == "awaiting_quality"
+    assert version["quality"]["assessment"]["totals"]["dictionary_share"] > 0.55
+    assert events.one("library.quality.assessed")["defer_reason"] is None
+    suspicious = version["quality"]["assessment"]["pages"][0]["suspicious_words"]
+    assert suspicious == []
+
+
+@req(QC, "Автоматические метрики", scenario="Дореформенные окончания")
+def test_prereform_endings_counted():
+    page = RawPage(
+        0,
+        [RawLine("Другаго мнения держатся философскія школы и новыя учения.")],
+    )
+    metrics = quality.page_metrics(page, ["ru"])
+    assert metrics.dictionary_share == pytest.approx(1.0)
+    assert metrics.suspicious_words == []
+
+
+@req(
+    QC,
+    "Автоматические метрики",
+    invariant="слово латиницы с диакритикой не считается неизвестным",
+)
+@pytest.mark.parametrize(
+    "word", ["vérité", "être", "âme", "über", "daß", "Çà", "cœur", "eſt", "PREMIÈRE"]
+)
+def test_diacritics_are_not_unknown(word):
+    assert quality.is_known(word, ["fr"]) is not False
+
+
+@req(
+    QC,
+    "Автоматические метрики",
+    invariant="снятие диакритики не склеивает «й» и «и» и не ломает «ё»",
+)
+def test_diacritics_keep_russian_letters():
+    assert fold_diacritics("über") == "uber"
+    assert fold_diacritics("vérité") == "verite"
+    assert normalize_word("свой") == "свой"
+    assert normalize_word("моё") == "мое"
+    assert normalize_word("филосо́фія") == "философия"
 
 
 @req(QC, "Отсев явно плохого текста")

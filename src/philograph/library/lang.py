@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 
 _WORD_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
 
@@ -123,8 +124,22 @@ _PREREFORM = str.maketrans(
 _HARD_SIGN_END = re.compile(r"ъ\b")
 
 
+# Краткая надстрочная (U+0306) отличает «й» от «и»: её снятие склеило бы разные слова.
+_KEPT_MARK = "\u0306"
+
+
+def fold_diacritics(text: str) -> str:
+    """Снимает диакритику: NFD, удаление combining marks, обратно в NFC.
+
+    ``é`` → ``e``, ``ü`` → ``u``, ``ё`` → ``е``; ``й`` сохраняется.
+    """
+    decomposed = unicodedata.normalize("NFD", text)
+    stripped = "".join(ch for ch in decomposed if ch == _KEPT_MARK or not unicodedata.combining(ch))
+    return unicodedata.normalize("NFC", stripped)
+
+
 def normalize_word(word: str) -> str:
-    w = word.lower().replace("ё", "е")
+    w = fold_diacritics(word.lower().replace("ё", "е"))
     w = w.translate(_PREREFORM)
     return _HARD_SIGN_END.sub("", w)
 
