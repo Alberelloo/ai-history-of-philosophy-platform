@@ -1413,7 +1413,6 @@ entries:
     license_hint: null
   override:
     metadata:
-      # Автор не установлен: имя-заглушка не хранится, интерфейс покажет «не указано».
       authors: []
   license:
     kind: public-domain
@@ -1479,7 +1478,6 @@ entries:
     license_hint: null
   override:
     metadata:
-      # Автор не установлен: имя-заглушка не хранится, интерфейс покажет «не указано».
       authors: []
   license:
     kind: public-domain
@@ -14576,5 +14574,1389 @@ entries:
     status: draft
     by: null
     at: null
+    note: null
+  publish: auto
+- id: bacon-novum-organum-b-or-true
+  landing_url: https://www.gutenberg.org/ebooks/45988
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:13:46+00:00'
+    adapter_version: 1
+    metadata:
+      title: 'Novum organum : $b or, True suggestions for the interpretation of nature'
+      authors:
+      - name: Francis Bacon
+        death_year: 1626
+        wikidata: null
+      language: en
+      year: 2014
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg45988.epub
+      url: https://www.gutenberg.org/ebooks/45988.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      title: Novum Organum, or True Suggestions for the Interpretation of Nature
+      year: 1620
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Francis Bacon ум. 1626'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Francis Bacon ум. 1626
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: hume-dialogues-concerning-natural-religion-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/4583
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:14:01+00:00'
+    adapter_version: 1
+    metadata:
+      title: Dialogues Concerning Natural Religion
+      authors:
+      - name: David Hume
+        death_year: 1776
+        wikidata: null
+      language: en
+      year: 1779
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg4583.epub
+      url: https://www.gutenberg.org/ebooks/4583.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; David Hume ум. 1776'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; David Hume ум. 1776
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: descartes-selections-from-principles-philosophy-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/4391
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:14:13+00:00'
+    adapter_version: 1
+    metadata:
+      title: Selections from the Principles of Philosophy
+      authors:
+      - name: René Descartes
+        death_year: 1650
+        wikidata: null
+      language: en
+      year: 2003
+      translator:
+        name: John Veitch
+        death_year: 1894
+        wikidata: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg4391.epub
+      url: https://www.gutenberg.org/ebooks/4391.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1644
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; René Descartes ум. 1650'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; René Descartes ум. 1650; John Veitch ум. 1894
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: spinoza-ethics-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/3800
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:14:30+00:00'
+    adapter_version: 1
+    metadata:
+      title: Ethics
+      authors:
+      - name: Benedictus de Spinoza
+        death_year: 1677
+        wikidata: null
+      language: en
+      year: 1677
+      translator:
+        name: R. H. M. Elwes
+        death_year: 1892
+        wikidata: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg3800.epub
+      url: https://www.gutenberg.org/ebooks/3800.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Benedictus de Spinoza ум. 1677'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Benedictus de Spinoza ум. 1677; R. H. M. Elwes ум. 1892
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: berkeley-essay-towards-new-theory-vision
+  landing_url: https://www.gutenberg.org/ebooks/4722
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:14:37+00:00'
+    adapter_version: 1
+    metadata:
+      title: An Essay Towards a New Theory of Vision
+      authors:
+      - name: George Berkeley
+        death_year: 1753
+        wikidata: null
+      language: en
+      year: 1709
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg4722.epub
+      url: https://www.gutenberg.org/ebooks/4722.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; George Berkeley ум. 1753'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; George Berkeley ум. 1753
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: james-will-to-believe-other-essays
+  landing_url: https://www.gutenberg.org/ebooks/26659
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:14:44+00:00'
+    adapter_version: 1
+    metadata:
+      title: The Will to Believe, and Other Essays in Popular Philosophy
+      authors:
+      - name: William James
+        death_year: 1910
+        wikidata: null
+      language: en
+      year: 1897
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg26659.epub
+      url: https://www.gutenberg.org/ebooks/26659.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; William James ум. 1910'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; William James ум. 1910
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: dewey-essays-in-experimental-logic-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/40794
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:14:58+00:00'
+    adapter_version: 1
+    metadata:
+      title: Essays in Experimental Logic
+      authors:
+      - name: John Dewey
+        death_year: 1952
+        wikidata: null
+      language: en
+      year: 2012
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg40794.epub
+      url: https://www.gutenberg.org/ebooks/40794.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1916
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; John Dewey ум. 1952'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; John Dewey ум. 1952
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: bergson-time-free-will-essay-immediate
+  landing_url: https://www.gutenberg.org/ebooks/56852
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:15:08+00:00'
+    adapter_version: 1
+    metadata:
+      title: 'Time and Free Will: An Essay on the Immediate Data of Consciousness'
+      authors:
+      - name: Henri Bergson
+        death_year: 1941
+        wikidata: null
+      language: en
+      year: 2018
+      translator:
+        name: Frank Lubecki Pogson
+        death_year: 1910
+        wikidata: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg56852.epub
+      url: https://www.gutenberg.org/ebooks/56852.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1889
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Henri Bergson ум. 1941'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Henri Bergson ум. 1941; Frank Lubecki Pogson ум. 1910
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: leibniz-leibnitz-monadologie-deutsch-mit-einer
+  landing_url: https://www.gutenberg.org/ebooks/39441
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:15:18+00:00'
+    adapter_version: 1
+    metadata:
+      title: Leibnitz' Monadologie Deutsch mit einer Abhandlung über Leibnitz' und Herbart's Theorieen
+        des wirklichen Geschehens
+      authors:
+      - name: Gottfried Wilhelm, Freiherr von Leibniz
+        death_year: 1716
+        wikidata: null
+      language: de
+      year: 2012
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg39441.epub
+      url: https://www.gutenberg.org/ebooks/39441.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1716
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Gottfried Wilhelm, Freiherr von Leibniz ум. 1716'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Gottfried Wilhelm, Freiherr von Leibniz ум. 1716
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: patrick-sextus-empiricus-greek-scepticism-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/17556
+  adapter: gutenberg
+  kind: reference
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:15:28+00:00'
+    adapter_version: 1
+    metadata:
+      title: Sextus Empiricus and Greek Scepticism
+      authors:
+      - name: Mary Mills Patrick
+        death_year: 1940
+        wikidata: null
+      language: en
+      year: 2006
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg17556.epub
+      url: https://www.gutenberg.org/ebooks/17556.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1899
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Mary Mills Patrick ум. 1940'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Mary Mills Patrick ум. 1940
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: montaigne-essays-michel-de-complete-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/3600
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:15:37+00:00'
+    adapter_version: 1
+    metadata:
+      title: Essays of Michel de Montaigne — Complete
+      authors:
+      - name: Michel de Montaigne
+        death_year: 1592
+        wikidata: null
+      language: en
+      year: 2004
+      translator:
+        name: Charles Cotton
+        death_year: 1687
+        wikidata: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg3600.epub
+      url: https://www.gutenberg.org/ebooks/3600.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1580
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Michel de Montaigne ум. 1592'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Michel de Montaigne ум. 1592; Charles Cotton ум. 1687
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: plotinus-plotinos-complete-works-1-in
+  landing_url: https://www.gutenberg.org/ebooks/42930
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:15:47+00:00'
+    adapter_version: 1
+    metadata:
+      title: 'Plotinos: Complete Works, v. 1 In Chronological Order, Grouped in Four Periods'
+      authors:
+      - name: Plotinus
+        death_year: 270
+        wikidata: null
+      language: en
+      year: 2013
+      translator:
+        name: Kenneth Sylvan Guthrie
+        death_year: 1940
+        wikidata: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg42930.epub
+      url: https://www.gutenberg.org/ebooks/42930.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1918
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Plotinus ум. 270'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Plotinus ум. 270; Kenneth Sylvan Guthrie ум. 1940
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: spencer-first-principles-gutenberg
+  landing_url: https://www.gutenberg.org/ebooks/55046
+  adapter: gutenberg
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:15:57+00:00'
+    adapter_version: 1
+    metadata:
+      title: First Principles
+      authors:
+      - name: Herbert Spencer
+        death_year: 1903
+        wikidata: null
+      language: en
+      year: 1898
+      translator: null
+      publisher: Project Gutenberg
+    files:
+    - name: pg55046.epub
+      url: https://www.gutenberg.org/ebooks/55046.epub3.images
+      clean: gutenberg
+    license_hint: Public domain in the USA.
+  override:
+    metadata:
+      year: 1862
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Public domain in the USA.; Herbert Spencer ум. 1903'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Herbert Spencer ум. 1903
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: critik-der-reinen-vernunft-1781-de
+  landing_url: https://de.wikisource.org/wiki/Critik_der_reinen_Vernunft_(1781)
+  adapter: wikisource
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:16:13+00:00'
+    adapter_version: 3
+    metadata:
+      title: Critik der reinen Vernunft (1781)
+      authors: []
+      language: de
+      year: null
+      translator: null
+      publisher: de.wikisource.org
+    files:
+    - name: Critik der reinen Vernunft (1781)
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/Inhalt
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FInhalt
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/Vorrede
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FVorrede
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/Einleitung
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FEinleitung
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/Transscendentale Elementarlehre
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FTransscendentale_Elementarlehre
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/Erster Theil. Transscendentale Ästhetik
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FErster_Theil._Transscendentale_%C3%84sthetik
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/1. Abschnitt. Von dem Raume
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F1._Abschnitt._Von_dem_Raume
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/2. Abschnitt. Von der Zeit
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F2._Abschnitt._Von_der_Zeit
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/Zweyter Theil. Transscendentale Logik
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FZweyter_Theil._Transscendentale_Logik
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/1. Abtheilung. Transscendentale Analytik in zwei Büchern
+        und deren verschiedenen Hauptstücken und Abschnitten
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F1._Abtheilung._Transscendentale_Analytik_in_zwei_B%C3%BCchern_und_deren_verschiedenen_Hauptst%C3%BCcken_und_Abschnitten
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/2. Abtheilung. Transscendentale Dialectik in zwei Büchern
+        und deren verschiedenen Hauptstücken und Abschnitten
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F2._Abtheilung._Transscendentale_Dialectik_in_zwei_B%C3%BCchern_und_deren_verschiedenen_Hauptst%C3%BCcken_und_Abschnitten
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/II Transscendentale Methodenlehre
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2FII_Transscendentale_Methodenlehre
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/1. Hauptstück. Die Disciplin der reinen Vernunft
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F1._Hauptst%C3%BCck._Die_Disciplin_der_reinen_Vernunft
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/2. Hauptstück. Der Canon der reinen Vernunft
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F2._Hauptst%C3%BCck._Der_Canon_der_reinen_Vernunft
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/3. Hauptstück. Die Architectonik der reinen Vernunft
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F3._Hauptst%C3%BCck._Die_Architectonik_der_reinen_Vernunft
+      clean: wikisource
+      api: true
+    - name: Critik der reinen Vernunft (1781)/4. Hauptstück. Die Geschichte der reinen Vernunft
+      url: https://de.wikisource.org/api/rest_v1/page/html/Critik_der_reinen_Vernunft_%281781%29%2F4._Hauptst%C3%BCck._Die_Geschichte_der_reinen_Vernunft
+      clean: wikisource
+      api: true
+    license_hint: null
+  override:
+    metadata:
+      year: 1781
+      authors:
+      - name: Immanuel Kant
+        death_year: 1804
+        wikidata: Q9312
+  license:
+    kind: public-domain
+    basis: public_domain
+    author_death_years:
+    - 1804
+    translator_death_year: null
+    evidence: 'Wikisource: оригинал 1781 г., автор ум. 1804; текст страницы CC BY-SA 4.0 (свободная лицензия)'
+    rights_tier: public_domain
+    rights_evidence: Immanuel Kant ум. 1804; срок 70 лет истёк
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: de-la-recherche-rit-fr-wikisource
+  landing_url: https://fr.wikisource.org/wiki/De_la_recherche_de_la_v%C3%A9rit%C3%A9
+  adapter: wikisource
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:16:19+00:00'
+    adapter_version: 3
+    metadata:
+      title: De la recherche de la vérité
+      authors: []
+      language: fr
+      year: null
+      translator: null
+      publisher: fr.wikisource.org
+    files:
+    - name: De la recherche de la vérité
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Texte entier
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FTexte_entier
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Préface
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FPr%C3%A9face
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Livre I
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FLivre_I
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Livre II
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FLivre_II
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Livre III
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FLivre_III
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Livre IV
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FLivre_IV
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Livre V
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FLivre_V
+      clean: wikisource
+      api: true
+    - name: De la recherche de la vérité/Livre VI
+      url: https://fr.wikisource.org/api/rest_v1/page/html/De_la_recherche_de_la_v%C3%A9rit%C3%A9%2FLivre_VI
+      clean: wikisource
+      api: true
+    license_hint: null
+  override:
+    metadata:
+      year: 1674
+      authors:
+      - name: Nicolas Malebranche
+        death_year: 1715
+        wikidata: Q309906
+  license:
+    kind: public-domain
+    basis: public_domain
+    author_death_years:
+    - 1715
+    translator_death_year: null
+    evidence: 'Wikisource: изд. 1842 (ред. Jules Simon ум. 1896), автор ум. 1715; текст страницы CC BY-SA
+      4.0'
+    rights_tier: public_domain
+    rights_evidence: Nicolas Malebranche ум. 1715; срок 70 лет истёк
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: condillac-trait-des-sensations-fr-wikisource
+  landing_url: https://fr.wikisource.org/wiki/Trait%C3%A9_des_sensations
+  adapter: wikisource
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:16:28+00:00'
+    adapter_version: 3
+    metadata:
+      title: Traité des sensations
+      authors:
+      - name: Étienne Bonnot de Condillac
+        death_year: 1780
+        wikidata: Q272119
+      language: fr
+      year: null
+      translator: null
+      publisher: fr.wikisource.org
+    files:
+    - name: Traité des sensations
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations
+      clean: wikisource
+      api: true
+    - name: Traité des sensations/Avis important au lecteur
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations%2FAvis_important_au_lecteur
+      clean: wikisource
+      api: true
+    - name: Traité des sensations/Dessein de cet ouvrage
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations%2FDessein_de_cet_ouvrage
+      clean: wikisource
+      api: true
+    - name: Traité des sensations/Première partie
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations%2FPremi%C3%A8re_partie
+      clean: wikisource
+      api: true
+    - name: Traité des sensations/Seconde partie
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations%2FSeconde_partie
+      clean: wikisource
+      api: true
+    - name: Traité des sensations/Troisième partie
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations%2FTroisi%C3%A8me_partie
+      clean: wikisource
+      api: true
+    - name: Traité des sensations/Quatrième partie
+      url: https://fr.wikisource.org/api/rest_v1/page/html/Trait%C3%A9_des_sensations%2FQuatri%C3%A8me_partie
+      clean: wikisource
+      api: true
+    license_hint: null
+  override:
+    metadata:
+      year: 1754
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: Wikisource; Étienne Bonnot de Condillac ум. 1780'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Étienne Bonnot de Condillac ум. 1780
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: synergistic-knowledge-2403-18646
+  landing_url: https://arxiv.org/abs/2403.18646
+  adapter: arxiv
+  kind: reference
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:16:33+00:00'
+    adapter_version: 1
+    metadata:
+      title: Synergistic Knowledge
+      authors:
+      - name: Christian Cachin
+        death_year: null
+        wikidata: null
+      - name: David Lehnherr
+        death_year: null
+        wikidata: null
+      - name: Thomas Studer
+        death_year: null
+        wikidata: null
+      language: en
+      year: 2024
+      publisher: arXiv
+      abstract: In formal epistemology, group knowledge is often modelled as the knowledge that the group
+        would have, if the agents shared all their individual knowledge. However, this interpretation
+        does not account for relations between agents. In this work, we propose the notion of synergistic
+        knowledge which makes it possible to model those relationships.
+    files:
+    - name: 2403.18646.pdf
+      url: https://arxiv.org/pdf/2403.18646
+    license_hint: arXiv.org perpetual, non-exclusive license
+  override: {}
+  license:
+    kind: arxiv-non-exclusive
+    basis: open_license
+    evidence: 'сайт: arXiv.org perpetual, non-exclusive license'
+    rights_tier: open_license
+    rights_evidence: 'сайт: arXiv.org perpetual, non-exclusive license'
+    rights_jurisdiction: null
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: epistemic-trustworthiness-in-generative-ai-normative
+  landing_url: https://arxiv.org/abs/2608.05602
+  adapter: arxiv
+  kind: reference
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:16:46+00:00'
+    adapter_version: 1
+    metadata:
+      title: 'Epistemic Trustworthiness in Generative AI: A Normative Framework for Warranted Reliance
+        in High-Stakes Workflows'
+      authors:
+      - name: Nimisha Karnatak
+        death_year: null
+        wikidata: null
+      - name: Max Van Kleek
+        death_year: null
+        wikidata: null
+      - name: Nigel Shadbolt
+        death_year: null
+        wikidata: null
+      language: en
+      year: 2026
+      publisher: arXiv
+      abstract: 'Generative AI systems are increasingly deployed in high-stakes professional contexts,
+        where their outputs shape what users believe, how they reason, and what they treat as settled.
+        This raises a central question for responsible AI: under what conditions is reliance on generative
+        AI outputs epistemically warranted rather than behaviourally induced? Existing frameworks largely
+        ask whether AI outputs are accurate, fair, explainable, safe, or trusted by users. These questions
+        remain necessary, and each can contribute to warranted reliance. However, they do not directly
+        specify warranted reliance as a distinct evaluative target: the conditions under which users are
+        justified in treating AI outputs as inputs into their own reasoning. We argue that this requires
+        an account of epistemic trustworthiness: what makes a system epistemically worthy of reliance.
+        Drawing on philosophical accounts of trustworthiness as competence and audience-orientation, we
+        develop a constitutive normative framework comprising three jointly necessary and non-fungible
+        conditions. First, epistemic humility requires systems to represent and communicate the limits
+        of their competence. Second, epistemic access requires systems to enable users to inspect, question,
+        and contest outputs in context. Third, resistance to epistemic injustice requires systems to recognise
+        users as legitimate epistemic agents and avoid marginalising their knowledge and experience. Through
+        real-world case analyses in legal reasoning, medical reasoning, and hiring, we show how failures
+        of epistemic humility, epistemic access, and resistance to epistemic injustice can produce consequential
+        harms that standard measures of accuracy, fairness, and usability do not address on their own.
+        We conclude by outlining design and evaluation implications for GenAI systems organised around
+        epistemically warranted reliance rather than output correctness alone.'
+    files:
+    - name: 2608.05602.pdf
+      url: https://arxiv.org/pdf/2608.05602
+    license_hint: arXiv.org perpetual, non-exclusive license
+  override: {}
+  license:
+    kind: arxiv-non-exclusive
+    basis: open_license
+    evidence: 'сайт: arXiv.org perpetual, non-exclusive license'
+    rights_tier: open_license
+    rights_evidence: 'сайт: arXiv.org perpetual, non-exclusive license'
+    rights_jurisdiction: null
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: is-geometric-trinity-gravity-genuine-case
+  landing_url: https://arxiv.org/abs/2612.00089
+  adapter: arxiv
+  kind: reference
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:16:59+00:00'
+    adapter_version: 1
+    metadata:
+      title: Is the Geometric Trinity of Gravity a Genuine Case of Underdetermination?
+      authors:
+      - name: Ruward A. Mulder
+        death_year: null
+        wikidata: null
+      language: en
+      year: 2026
+      publisher: arXiv
+      abstract: 'It is a striking fact that the theories of the so-called geometric trinity of gravity
+        can model the same gravitational effects with such diverse geometric tools as curvature, torsion,
+        and nonmetricity. Building on Wolf et al., (2024), this contribution clarifies and critiques state-of-the-art
+        responses to this underdetermination: conventionalism, discriminatory approaches such as Ockhamism
+        and (arguably) functionalism, and reinterpretational common core and overarching approaches. Except
+        for Ockhamism, no realist solution has been convincingly articulated. The future of the metric-affine
+        structure that accommodates the geometric trinity seems to lie not in empirically equivalent reformulations
+        but in heuristics of theory building.'
+    files:
+    - name: 2612.00089.pdf
+      url: https://arxiv.org/pdf/2612.00089
+    license_hint: arXiv.org perpetual, non-exclusive license
+  override: {}
+  license:
+    kind: arxiv-non-exclusive
+    basis: open_license
+    evidence: 'сайт: arXiv.org perpetual, non-exclusive license'
+    rights_tier: open_license
+    rights_evidence: 'сайт: arXiv.org perpetual, non-exclusive license'
+    rights_jurisdiction: null
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: epistemology-political-perils-ethnocentrism-problem-in
+  landing_url: https://doaj.org/article/17a5ffef753f44f2accb36fabcb8196f
+  adapter: doaj
+  kind: reference
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:17:06+00:00'
+    adapter_version: 1
+    metadata:
+      title: Epistemology, Political Perils and the Ethnocentrism Problem in Feminism
+      authors:
+      - name: Davanger Oda K. S.
+        death_year: null
+        wikidata: null
+      language: en
+      year: 2022
+      publisher: DOAJ
+      abstract: 'Nobody claims to be a proponent of white feminism, but according to the critique presented
+        in this article, many in fact are. I argue that feminism that does not take multiple axes of oppression
+        into account is bad in three ways: (1) it strategically undermines solidarity between women; (2)
+        it risks inconsistency by advocating justice and equality for some women but not all; and (3)
+        it impedes the ultimate function of feminism function by employing epistemological “master’s tools”
+        that stand in antithesis to feminist emancipatory work. In investigating ethnocentrism in feminism,
+        I develop the idea of latent ethnocentrism, which occupies the space between meaning that is generated
+        from reference to the self and overt racism. I identify an epistemological prong in the ethnocentrism
+        charge against feminism, where I draw on bell hooks’ interlocking axes-model of oppression to
+        answer why the ethnocentrism problem is important for feminism and what its underlying epistemological
+        causes are. I draw on Uma Narayan’s destabilization of cultural dualisms to argue that they do
+        not serve emancipatory agendas. There is a mutually constitutive relation between language that
+        informs our understanding, on the one hand, and the political agendas that produce this language
+        to sustain the male and the western norm as center, on the other hand. I call this circular and
+        reciprocally reinforcing mechanism the episteme-politic. I conclude that the ethnocentrism problem
+        is not merely an issue of (1) strategy or (2) feminist consistency but of (3) shooting oneself
+        in the foot by uncritically accepting patriarchal concepts for feminist politics.'
+    files:
+    - name: article.pdf
+      url: https://doi.org/10.1515/opphil-2022-0208
+    license_hint: ''
+  override: {}
+  license:
+    kind: cc-by-4.0
+    basis: open_license
+    document_url: https://creativecommons.org/licenses/by/4.0/
+    evidence: 'DOAJ/Crossref: лицензия CC BY 4.0 (журнал Open Philosophy)'
+    rights_tier: open_license
+    rights_evidence: 'сайт: CC BY 4.0'
+    rights_jurisdiction: null
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: translating-epistemology-into-ontology-two-versions
+  landing_url: https://doaj.org/article/c7b5963b67024cf888c91a5f9ca10d3b
+  adapter: doaj
+  kind: reference
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:17:12+00:00'
+    adapter_version: 1
+    metadata:
+      title: 'Translating Epistemology into Ontology: Two Versions of an Argument'
+      authors:
+      - name: Macho Román Ramón
+        death_year: null
+        wikidata: null
+      language: en
+      year: 2026
+      publisher: DOAJ
+      abstract: This paper reconstructs an argument about how epistemological principles can come to function
+        as ontological commitments. The argument holds that, when an epistemological framework has universal
+        scope and supplies the conditions under which anything enters the field of inquiry, the conditions
+        it establishes amount to conditions of being. The paper traces this argument across the analytic-continental
+        divide and suggests that what appears in each as a distinctive philosophical operation can be
+        read as two versions of the same move. In the first part, I identify the argument as it emerges
+        in phenomenological-hermeneutic readings of canonical texts of modern philosophy. In the second,
+        I argue that the same argument is defended by Quine, though in a different key – openly affirmed
+        rather than read out of texts as a diagnosis and held without recourse to a transcendental standpoint.
+        I conclude that the argument is thus separable from the diagnosis use the first tradition puts
+        it to, and that Quine’s ontological position is less deflationary than its standard reception
+        has been willing to admit. Finally, I suggest that the ontological pluralism that follows from
+        the argument is available in either idiom – without committing to the nostalgia of the one or
+        the austerity of the other.
+    files:
+    - name: article.pdf
+      url: https://doi.org/10.1515/opphil-2025-0138
+    license_hint: ''
+  override: {}
+  license:
+    kind: cc-by-4.0
+    basis: open_license
+    document_url: https://creativecommons.org/licenses/by/4.0/
+    evidence: 'DOAJ/Crossref: лицензия CC BY 4.0 (журнал Open Philosophy)'
+    rights_tier: open_license
+    rights_evidence: 'сайт: CC BY 4.0'
+    rights_jurisdiction: null
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: james-principles-psychology-archive
+  landing_url: https://archive.org/details/principlesofpsyc01jameuoft
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:20:45+00:00'
+    adapter_version: 1
+    metadata:
+      title: The principles of psychology
+      authors:
+      - name: William James
+        death_year: 1910
+        wikidata: null
+      language: en
+      year: 1891
+      translator: null
+      publisher: 'London : Macmillan'
+    files:
+    - name: principlesofpsyc01jameuoft.epub
+      url: https://archive.org/download/principlesofpsyc01jameuoft/principlesofpsyc01jameuoft.epub
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; William James ум. 1910'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; William James ум. 1910
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: james-principles-psychology-archive-2
+  landing_url: https://archive.org/details/principlesofpsyc02jame
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:20:59+00:00'
+    adapter_version: 1
+    metadata:
+      title: The principles of psychology
+      authors:
+      - name: William James
+        death_year: 1910
+        wikidata: null
+      language: en
+      year: 1890
+      translator: null
+      publisher: 'New York : Holt'
+    files:
+    - name: principlesofpsyc02jame.epub
+      url: https://archive.org/download/principlesofpsyc02jame/principlesofpsyc02jame.epub
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; William James ум. 1910'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; William James ум. 1910
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: james-meaning-truth-sequel-to-pragmatism
+  landing_url: https://archive.org/details/meaningtruthase00jamegoog
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:21:06+00:00'
+    adapter_version: 1
+    metadata:
+      title: The meaning of truth, a sequel to "Pragmatism,"
+      authors:
+      - name: William James
+        death_year: 1910
+        wikidata: null
+      language: en
+      year: 1909
+      translator: null
+      publisher: New York [etc.] Longmans, Green, and Co.
+    files:
+    - name: meaningtruthase00jamegoog_djvu.txt
+      url: https://archive.org/download/meaningtruthase00jamegoog/meaningtruthase00jamegoog_djvu.txt
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; William James ум. 1910'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; William James ум. 1910
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: dewey-how-we-think-archive
+  landing_url: https://archive.org/details/howwethink00deweiala
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:21:19+00:00'
+    adapter_version: 1
+    metadata:
+      title: How we think
+      authors:
+      - name: John Dewey
+        death_year: 1952
+        wikidata: null
+      language: en
+      year: 1910
+      translator: null
+      publisher: 'Boston : D.C. Heath & Co.'
+    files:
+    - name: howwethink00deweiala.epub
+      url: https://archive.org/download/howwethink00deweiala/howwethink00deweiala.epub
+    license_hint: null
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    author_death_years:
+    - 1952
+    translator_death_year: null
+    evidence: 'Издание 1910 г.: в США общественное достояние (до 1930); John Dewey ум. 1952 — в РФ срок
+      70 лет истёк в 2023'
+    rights_tier: public_domain
+    rights_evidence: John Dewey ум. 1952; срок 70 лет истёк; издание до 1930 г.
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: dewey-experience-nature-archive
+  landing_url: https://archive.org/details/experiencenature00dewe_0
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:21:26+00:00'
+    adapter_version: 1
+    metadata:
+      title: Experience and nature
+      authors:
+      - name: John Dewey
+        death_year: 1952
+        wikidata: null
+      language: en
+      year: 1925
+      translator: null
+      publisher: 'Chicago ; London : Open court publishing company'
+    files:
+    - name: experiencenature00dewe_0.epub
+      url: https://archive.org/download/experiencenature00dewe_0/experiencenature00dewe_0.epub
+    license_hint: null
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    author_death_years:
+    - 1952
+    translator_death_year: null
+    evidence: 'Издание 1925 г.: в США общественное достояние (до 1930); John Dewey ум. 1952 — в РФ срок
+      70 лет истёк в 2023'
+    rights_tier: public_domain
+    rights_evidence: John Dewey ум. 1952; срок 70 лет истёк; издание до 1930 г.
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: poincar-science-hypothesis-archive
+  landing_url: https://archive.org/details/scienceandhypoth00poinuoft
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:21:32+00:00'
+    adapter_version: 1
+    metadata:
+      title: Science and hypothesis
+      authors:
+      - name: Henri Poincaré
+        death_year: 1912
+        wikidata: null
+      language: en
+      year: 1905
+      translator: null
+      publisher: London W. Scott
+    files:
+    - name: scienceandhypoth00poinuoft.epub
+      url: https://archive.org/download/scienceandhypoth00poinuoft/scienceandhypoth00poinuoft.epub
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; Henri Poincaré ум. 1912'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Henri Poincaré ум. 1912
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: whewell-philosophy-inductive-sciences-founded-upon
+  landing_url: https://archive.org/details/philosophyinduc04whewgoog
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:21:44+00:00'
+    adapter_version: 1
+    metadata:
+      title: The philosophy of the inductive sciences, founded upon their history
+      authors:
+      - name: William Whewell
+        death_year: 1866
+        wikidata: null
+      language: en
+      year: 1840
+      translator: null
+      publisher: London, J.W. Parker; [etc., etc.]
+    files:
+    - name: philosophyinduc04whewgoog_djvu.txt
+      url: https://archive.org/download/philosophyinduc04whewgoog/philosophyinduc04whewgoog_djvu.txt
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; William Whewell ум. 1866'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; William Whewell ум. 1866
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: pearson-grammar-science-archive
+  landing_url: https://archive.org/details/grammarofscience01pearrich
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:21:51+00:00'
+    adapter_version: 1
+    metadata:
+      title: The grammar of science
+      authors:
+      - name: Karl Pearson
+        death_year: 1936
+        wikidata: null
+      language: en
+      year: 1911
+      translator: null
+      publisher: London, A.and C. Black
+    files:
+    - name: grammarofscience01pearrich.pdf
+      url: https://archive.org/download/grammarofscience01pearrich/grammarofscience01pearrich.pdf
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; Karl Pearson ум. 1936'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Karl Pearson ум. 1936
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: reid-essays-intellectual-powers-man-archive
+  landing_url: https://archive.org/details/essaysonintellec03reid
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:22:05+00:00'
+    adapter_version: 1
+    metadata:
+      title: Essays on the intellectual powers of man
+      authors:
+      - name: Thomas Reid
+        death_year: 1796
+        wikidata: null
+      language: en
+      year: 1786
+      translator: null
+      publisher: 'Dublin : Printed for L. White'
+    files:
+    - name: essaysonintellec03reid.pdf
+      url: https://archive.org/download/essaysonintellec03reid/essaysonintellec03reid.pdf
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; Thomas Reid ум. 1796'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; Thomas Reid ум. 1796
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
+    note: null
+  publish: auto
+- id: santayana-scepticism-animal-faith-introduction-to
+  landing_url: https://archive.org/details/scepticismandani00santuoft
+  adapter: archive_org
+  kind: primary
+  section: epistemology
+  harvested:
+    at: '2026-12-13T10:22:11+00:00'
+    adapter_version: 1
+    metadata:
+      title: 'Scepticism and animal faith : introduction to a system of philosophy'
+      authors:
+      - name: George Santayana
+        death_year: 1952
+        wikidata: null
+      language: en
+      year: 1923
+      translator: null
+      publisher: 'New York : C. Scribner''s sons'
+    files:
+    - name: scepticismandani00santuoft.epub
+      url: https://archive.org/download/scepticismandani00santuoft/scepticismandani00santuoft.epub
+    license_hint: NOT_IN_COPYRIGHT
+  override: {}
+  license:
+    kind: public-domain
+    basis: public_domain
+    evidence: 'сайт: NOT_IN_COPYRIGHT; George Santayana ум. 1952'
+    rights_tier: public_domain
+    rights_evidence: срок охраны истёк; George Santayana ум. 1952
+    rights_jurisdiction: RU
+  review:
+    status: approved
+    by: агент-прораб,
+    at: '2026-12-13'
     note: null
   publish: auto
