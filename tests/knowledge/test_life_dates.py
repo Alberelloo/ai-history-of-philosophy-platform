@@ -963,6 +963,26 @@ def test_rejected_keeps_verified(onto, events, no_network):
     check_keys(events)
 
 
+@req(ED, UNLINK, invariant="Утверждение с другой атрибуцией остаётся вместе с QID")
+def test_rejected_keeps_multi_attributed(onto, events, no_network):
+    fetch = RecordFetch(
+        {"Q52166": person("Q52166", "Федр", P569=(y("-0020-00-00"), 8), P570=(y("+0050-00-00"), 8))}
+    )
+    phaedrus = create(onto, "Федр", qid="Q52166")
+    life(onto, fetch).apply({"entities": []}, linked=True)
+    [lifespan] = onto.statements.about(phaedrus, types=["lifespan"])
+    onto.statements.add(
+        phaedrus,
+        "lifespan",
+        value=lifespan["value"],
+        attributions=[Attribution("source", "s1")],
+    )
+    life(onto, RecordFetch()).apply({"entities": [entry(phaedrus, "Q52166", "rejected")]})
+    assert onto.entities.external_of(phaedrus, "wikidata") == "Q52166"
+    [unlinked] = events.of(UNLINKED)
+    assert (unlinked["statements"], unlinked["kept"]) == (0, 1)
+
+
 @req(ED, UNLINK, scenario="QID не у сущности")
 def test_rejected_other_qid(onto, events, no_network):
     kant = create(onto, "Кант", qid="Q9312")

@@ -1127,9 +1127,9 @@ class Statements:
 
     def remove_imported(self, entity_id: str, who: str, *, dry_run: bool = False) -> dict[str, int]:
         """Удаляет импортированные утверждения сущности, единственная атрибуция которых — ``who``
-        (``wikidata:<QID>``). Проверенное человеком не удаляется: если такое утверждение есть,
-        база не меняется, а его число возвращается в ``kept``. Основные значения
-        пересчитываются по оставшимся утверждениям. ``dry_run`` только считает."""
+        (``wikidata:<QID>``). Если среди них есть неотачленяемое (проверенное человеком или с
+        другой атрибуцией), база не меняется, а его число возвращается в ``kept``. Основные
+        значения пересчитываются по оставшимся утверждениям. ``dry_run`` только считает."""
         entity_id = self.entities.resolve(entity_id)
         s, a = t.statements, t.attributions
         with self.engine.begin() as conn:
@@ -1147,25 +1147,23 @@ class Statements:
                 sid: conn.scalar(select(func.count()).select_from(a).where(a.c.statement_id == sid))
                 for sid in rows
             }
-        verified = {row["id"] for row in rows.values() if row["status"] == "verified"}
-        if verified:
-            return {"statements": 0, "kept": len(verified)}
-        ids = sorted(
-            {
-                row["id"]
-                for row in rows.values()
-                if counts[row["id"]] == 1 and (row["provenance"] or {}).get("method") == "imported"
-            }
-        )
-        if not ids:
-            return {"statements": 0, "kept": 0}
+        removable = {
+            sid
+            for sid, row in rows.items()
+            if row["status"] != "verified"
+            and counts[sid] == 1
+            and (row["provenance"] or {}).get("method") == "imported"
+        }
+        kept = set(rows) - removable
+        if kept or not removable:
+            return {"statements": 0, "kept": len(kept)}
         if not dry_run:
             with self.engine.begin() as conn:
-                conn.execute(delete(a).where(a.c.statement_id.in_(ids)))
-                conn.execute(delete(t.evidence).where(t.evidence.c.statement_id.in_(ids)))
-                conn.execute(delete(s).where(s.c.id.in_(ids)))
+                conn.execute(delete(a).where(a.c.statement_id.in_(removable)))
+                conn.execute(delete(t.evidence).where(t.evidence.c.statement_id.in_(removable)))
+                conn.execute(delete(s).where(s.c.id.in_(removable)))
             self._refresh_primary(entity_id)
-        return {"statements": len(ids), "kept": 0}
+        return {"statements": len(removable), "kept": 0}
 
     def rollback_run(self, run_id: str) -> dict[str, int]:
         """Убирает всё, что добавил запуск, кроме проверенного человеком."""
