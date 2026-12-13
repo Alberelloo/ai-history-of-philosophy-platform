@@ -38,8 +38,22 @@ def test_prompt_rules_reach_the_model(stand, events):
     stand.extract([TEXT], {"statements": []})
     text = sent_instructions(stand)
     assert "персонажи художественного текста — не персоны" in text
+    assert "мифологические и божественные фигуры — не персоны" in text
+    assert "вымышленные герои эпоса и мифа — не персоны" in text
+    assert "названия по происхождению" in text
     assert "атрибутируй автору произведения" in text
     assert "не пиши null" in text or "вместо null" in text
+    assert events.of("knowledge.extraction.dropped") == []
+
+
+@req(EO, FICTION, scenario="Правила в промпте")
+def test_prompt_excludes_mythological_and_fictional_persons(stand, events):
+    """Мифологические/божественные фигуры и вымышленные герои — не персоны; этноним — не имя."""
+    stand.extract(["Зевс любил Ганимеда, а лаконец говорил о Паламеде."], {"statements": []})
+    text = sent_instructions(stand)
+    assert "мифологические и божественные фигуры — не персоны" in text
+    assert "вымышленные герои эпоса и мифа — не персоны" in text
+    assert "лаконец" in text and "не имена персон" in text
     assert events.of("knowledge.extraction.dropped") == []
 
 
@@ -55,6 +69,8 @@ def test_prompt_rules_in_external_task(stand, tmp_path):
     task = json.loads((tmp_path / f"{vid}.jsonl").read_text(encoding="utf-8").splitlines()[0])
     lowered = task["instructions"].lower()
     assert "персонажи художественного текста — не персоны" in lowered
+    assert "мифологические и божественные фигуры — не персоны" in lowered
+    assert "названия по происхождению" in lowered
     assert "атрибутируй автору произведения" in lowered
     assert task["instructions"].count("Заратустра") >= 1
 

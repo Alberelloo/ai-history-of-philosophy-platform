@@ -154,6 +154,49 @@ def test_migrate_plan_and_run_journal(onto, database_url):
     assert one(journal, "knowledge.entity.restored")["entity_id"] == ids["garbage"]
 
 
+RETIRE = "Снятие по решению оператора"
+
+
+@req(OM, RETIRE, invariant="Команда retire пишет снятие и сводку в stderr, stdout — JSON")
+def test_retire_command_journal(onto, database_url):
+    zeus = raw_entity(onto, "person", [("ru", "Зевс", "primary")])
+    code, out, journal, err = command(
+        "ontology_migrate", ["retire", zeus, "--reason", "not_historical"], database_url
+    )
+    assert code == 0, err
+    report = report_of(out)
+    retired = one(journal, "knowledge.entity.retired")
+    assert (retired["entity_id"], retired["reason"], retired["run_id"]) == (
+        zeus,
+        "not_historical",
+        report["run_id"],
+    )
+    summary = one(journal, "knowledge.entities.retired")
+    assert (summary["retired"], summary["reason"], summary["dry_run"]) == (
+        1,
+        "not_historical",
+        False,
+    )
+
+    code, out, journal, err = command(
+        "ontology_migrate", ["rollback", report["run_id"]], database_url
+    )
+    assert code == 0, err
+    report_of(out)
+    assert one(journal, "knowledge.entity.restored")["entity_id"] == zeus
+
+
+@req(OM, RETIRE, invariant="Неизвестный идентификатор — код 2 до изменений, событий нет")
+def test_retire_command_refusal_journal(onto, database_url):
+    code, out, journal, err = command(
+        "ontology_migrate", ["retire", "e_unknown", "--reason", "not_historical"], database_url
+    )
+    assert code == 2
+    assert out.strip() == ""
+    assert journal == []
+    assert "e_unknown" in err
+
+
 LOSSY = """
 from sqlalchemy import delete, select
 from philograph.knowledge import schema as _t
