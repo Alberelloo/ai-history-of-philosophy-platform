@@ -44,6 +44,7 @@ req = pytest.mark.req
 ED = "entity-dating"
 LIFE = "Даты жизни из Wikidata"
 QIDS = "Подтверждение QID персон и произведений"
+UNLINK = "Снятие отклонённого QID"
 EX = "ontology-extraction"
 IMPORT = "Импорт из Wikidata"
 HUMAN = ("Q5",)
@@ -51,6 +52,7 @@ PHILOSOPHER = "Q4964182"
 SKIPPED = "knowledge.life_dates.skipped"
 RUN = "knowledge.life_dates.run"
 ROLLED = "knowledge.life_dates.rolled_back"
+UNLINKED = "knowledge.life_dates.unlinked"
 SUGGESTED = "knowledge.life_dates.suggested"
 PROPOSED = "knowledge.entity.merge_proposed"
 MERGED = "knowledge.entity.merged"
@@ -70,6 +72,7 @@ KEYS = {
         "dry_run",
     },
     ROLLED: {"statements", "externals", "kept"},
+    UNLINKED: {"entity", "qid", "statements", "kept", "dry_run"},
     SUGGESTED: {"entities", "candidates", "auto"},
 }
 CI = settings(parent=PROFILES["ci"], suppress_health_check=[HealthCheck.function_scoped_fixture])
@@ -889,6 +892,127 @@ def test_entity_has_other_qid(onto, events, no_network):
     check_keys(events)
 
 
+@req(ED, UNLINK, scenario="Отклонённый QID снимается")
+def test_rejected_qid_unlinked(onto, events, no_network):
+    fetch = RecordFetch(
+        {"Q52166": person("Q52166", "Федр", P569=(y("-0020-00-00"), 8), P570=(y("+0050-00-00"), 8))}
+    )
+    phaedrus = create(onto, "Федр", qid="Q52166")
+    life(onto, fetch).apply({"entities": []}, linked=True)
+    assert dates_of(onto, phaedrus) is not None
+    life(onto, RecordFetch()).apply({"entities": [entry(phaedrus, "Q52166", "rejected")]})
+    assert onto.entities.external_of(phaedrus, "wikidata") is None
+    assert dates_of(onto, phaedrus) is None
+    assert onto.statements.about(phaedrus, types=["lifespan"]) == []
+    [unlinked] = events.of(UNLINKED)
+    assert (unlinked["entity"], unlinked["qid"]) == (phaedrus, "Q52166")
+    assert (unlinked["statements"], unlinked["kept"], unlinked["dry_run"]) == (1, 0, False)
+    check_keys(events)
+
+
+@req(ED, UNLINK, scenario="Замена QID")
+def test_rejected_then_accepted_replaces_qid(onto, events, no_network):
+    old = RecordFetch(
+        {
+            "Q3621471": person(
+                "Q3621471", "Феодор", P569=(y("+0900-00-00"), 9), P570=(y("+0950-00-00"), 9)
+            )
+        }
+    )
+    new = RecordFetch(
+        {
+            "Q712328": person(
+                "Q712328",
+                "Феодор",
+                P569=(y("-0465-01-01"), 9),
+                P570=(y("-0398-00-00"), 9),
+                occupations=[PHILOSOPHER],
+            )
+        }
+    )
+    theodore = create(onto, "Феодор", qid="Q3621471")
+    life(onto, old).apply({"entities": []}, linked=True)
+    life(onto, RecordFetch()).apply({"entities": [entry(theodore, "Q3621471", "rejected")]})
+    assert onto.entities.external_of(theodore, "wikidata") is None
+    life(onto, new).apply({"entities": [entry(theodore, "Q712328")]})
+    assert onto.entities.external_of(theodore, "wikidata") == "Q712328"
+    assert bounds(dates_of(onto, theodore)) == (-464, -464, -397, -397)
+    [lifespan] = onto.statements.about(theodore, types=["lifespan"])
+    assert [a["who"] for a in lifespan["attributions"]] == ["wikidata:Q712328"]
+    assert [e["qid"] for e in events.of(UNLINKED)] == ["Q3621471"]
+    assert events.of(RUN)[-1]["lifespans"] == 1
+    check_keys(events)
+
+
+@req(ED, UNLINK, scenario="Проверенное утверждение остаётся")
+def test_rejected_keeps_verified(onto, events, no_network):
+    fetch = RecordFetch(
+        {"Q52166": person("Q52166", "Федр", P569=(y("-0020-00-00"), 8), P570=(y("+0050-00-00"), 8))}
+    )
+    phaedrus = create(onto, "Федр", qid="Q52166")
+    life(onto, fetch).apply({"entities": []}, linked=True)
+    [lifespan] = onto.statements.about(phaedrus, types=["lifespan"])
+    onto.statements.confirm(lifespan["id"], "operator")
+    life(onto, RecordFetch()).apply({"entities": [entry(phaedrus, "Q52166", "rejected")]})
+    assert onto.entities.external_of(phaedrus, "wikidata") == "Q52166"
+    assert [s["id"] for s in onto.statements.about(phaedrus, types=["lifespan"])] == [
+        lifespan["id"]
+    ]
+    [unlinked] = events.of(UNLINKED)
+    assert (unlinked["statements"], unlinked["kept"]) == (0, 1)
+    check_keys(events)
+
+
+@req(ED, UNLINK, scenario="QID не у сущности")
+def test_rejected_other_qid(onto, events, no_network):
+    kant = create(onto, "Кант", qid="Q9312")
+    life(onto, RecordFetch()).apply({"entities": [entry(kant, "Q1", "rejected")]})
+    assert onto.entities.external_of(kant, "wikidata") == "Q9312"
+    assert [(e["entity"], e["reason"]) for e in events.of(SKIPPED)] == [(kant, "qid_mismatch")]
+    check_keys(events)
+
+
+@req(
+    ED,
+    UNLINK,
+    invariant="Снимается только указанный QID; чужие и проверенные не трогаются; "
+    "сухой прогон и повтор не меняют базу",
+)
+def test_unlink_invariant(onto, events, no_network):
+    fetch = RecordFetch(
+        {
+            "Q52166": person(
+                "Q52166", "Федр", P569=(y("-0020-00-00"), 8), P570=(y("+0050-00-00"), 8)
+            ),
+            "Q9312": person(
+                "Q9312", "Кант", P569=(y("+1724-04-22"), 11), P570=(y("+1804-02-12"), 11)
+            ),
+        }
+    )
+    target = create(onto, "Федр", qid="Q52166")
+    other = create(onto, "Кант", qid="Q9312")
+    life(onto, fetch).apply({"entities": []}, linked=True)
+    manifest = {
+        "entities": [
+            entry(target, "Q52166", "rejected"),
+            entry(other, "Q1", "rejected"),
+        ]
+    }
+    before = dump(onto.statements.engine)
+    life(onto, RecordFetch()).apply(manifest, dry_run=True)
+    assert dump(onto.statements.engine) == before
+    life(onto, RecordFetch()).apply(manifest)
+    after = dump(onto.statements.engine)
+    assert onto.entities.external_of(other, "wikidata") == "Q9312"
+    assert onto.entities.external_of(target, "wikidata") is None
+    assert [(e["entity"], e["reason"]) for e in events.of(SKIPPED)] == [
+        (other, "qid_mismatch"),
+        (other, "qid_mismatch"),
+    ]
+    life(onto, RecordFetch()).apply(manifest)
+    assert dump(onto.statements.engine) == after
+
+
 @req(ED, QIDS, scenario="Неверный манифест")
 def test_bad_manifest(tmp_path, capsys, events):
     path = tmp_path / "m.yaml"
@@ -986,7 +1110,10 @@ def test_qid_confirmation_invariant(onto, events, clock, case):
     life(onto, RecordFetch(), review_of(onto, clock)).apply(manifest)
     externals = onto.entities.externals("wikidata")
     assert len(set(externals.values())) == len(externals)  # нет двух сущностей с одним QID
-    expected = {**case["held"], **case["written"]}
+    expected = {
+        **{i: q for i, q in case["held"].items() if i not in case.get("removed", [])},
+        **case["written"],
+    }
     got = {}
     for i, entity in ids.items():
         q = onto.entities.external_of(onto.entities.resolve(entity), "wikidata")

@@ -1587,8 +1587,9 @@ DECISIONS = ("pending", "accepted", "auto", "rejected")
 def manifests(draw) -> dict[str, Any]:
     """Персоны (часть с QID из малого пула) и записи манифеста в порядке обхода.
 
-    Ожидание — обход по правилу 1–4 «Подтверждение QID»: какие QID записаны, у каких
-    записей ``qid_conflict``/``qid_taken`` (два подтверждения одного QID — первое)."""
+    Ожидание — обход по правилу 1–4 «Подтверждение QID» и снятию ``rejected``: какие QID
+    записаны, какие сняты, у каких записей ``qid_conflict``/``qid_taken`` (два подтверждения
+    одного QID — первое)."""
     n = draw(st.integers(2, 5))
     pool = list(QID_POOL)
     held = {}
@@ -1608,11 +1609,17 @@ def manifests(draw) -> dict[str, Any]:
     # оракул правила
     owner = {q: i for i, q in held.items()}
     own = dict(held)
-    written, skipped = {}, []
+    written, removed, skipped = {}, [], []
     for e in entries:
+        i, q = e["index"], e["wikidata"]
+        if e["decision"] == "rejected":
+            if q is not None and own.get(i) == q:
+                own.pop(i)
+                owner.pop(q, None)
+                removed.append(i)
+            continue
         if e["decision"] not in ("accepted", "auto"):
             continue
-        i, q = e["index"], e["wikidata"]
         if i in own and own[i] != q:
             skipped.append((i, "qid_conflict"))
             continue
@@ -1623,7 +1630,14 @@ def manifests(draw) -> dict[str, Any]:
             continue
         owner[q], own[i] = i, q
         written[i] = q
-    return {"n": n, "held": held, "entries": entries, "written": written, "skipped": skipped}
+    return {
+        "n": n,
+        "held": held,
+        "entries": entries,
+        "written": written,
+        "removed": removed,
+        "skipped": skipped,
+    }
 
 
 # --- коды причин knowledge.extraction.dropped (О17, О18) -----------------------------------

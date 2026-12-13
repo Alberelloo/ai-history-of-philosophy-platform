@@ -10,12 +10,14 @@ QID персон и произведений»), не путь читателя.
   пара ставится в очередь ``duplicate`` (``review:qid_candidate``). ``--auto-exact`` ставит
   QID сам (``decision: auto``) только при одном кандидате с точной подписью и непротиворечащими
   датами.
-- ``apply`` обходит записи манифеста с ``accepted``/``auto`` по порядку (правило 1–4: свой
-  QID — ничего, другой — ``qid_conflict``, занят — ``qid_taken``, иначе запись), затем — с
-  ``--linked`` — все персоны и произведения базы с QID. По записи Wikidata пишет годы жизни
-  (P569 + P570, только обе), датировку (P577) и роли (P106 по ``WIKIDATA_ROLES``).
-  Существующая дата не перезаписывается (``unchanged``/``conflict``). Пары ``qid_taken`` с
-  ``accepted`` сливает ``Dedupe`` как подтверждённые человеком, с ``auto`` — в очередь.
+- ``apply`` обходит записи манифеста по порядку: ``rejected`` с ``wikidata`` снимает у сущности
+  этот QID и его импортированные утверждения (проверенное остаётся, ``knowledge.life_dates.unlinked``),
+  ``accepted``/``auto`` пишут QID по правилам 1–4 (свой QID — ничего, другой — ``qid_conflict``,
+  занят — ``qid_taken``, иначе запись). Затем — с ``--linked`` — все персоны и произведения базы
+  с QID. По записи Wikidata пишет годы жизни (P569 + P570, только обе), датировку (P577) и роли
+  (P106 по ``WIKIDATA_ROLES``). Существующая дата не перезаписывается (``unchanged``/``conflict``).
+  Пары ``qid_taken`` с ``accepted`` сливает ``Dedupe`` как подтверждённые человеком, с ``auto`` —
+  в очередь.
 - ``rollback <run_id>`` отменяет слияния запуска, убирает его утверждения (кроме проверенных)
   и записанные им QID (кроме тех, на которые ссылается оставшееся утверждение — ``kept``).
 
@@ -109,6 +111,12 @@ events.define(
     "info",
     "Запуск импорта дат жизни откачен",
     required=("run_id", "statements", "externals", "kept"),
+)
+events.define(
+    "knowledge.life_dates.unlinked",
+    "info",
+    "Ошибочный QID снят с сущности",
+    required=("entity", "qid", "statements", "kept", "dry_run"),
 )
 
 SYSTEM = "wikidata"
@@ -405,7 +413,11 @@ class LifeDates:
         proposals: list[tuple[str, str]] = []
         done: set[str] = set()
         for entry in manifest["entities"]:
-            if entry.get("decision") not in CONFIRMED or not entry.get("wikidata"):
+            decision = entry.get("decision", "pending")
+            if decision == "rejected" and entry.get("wikidata"):
+                self._unlink(report, entry, dry_run=dry_run)
+                continue
+            if decision not in CONFIRMED or not entry.get("wikidata"):
                 continue
             if limit is not None and report.entities >= limit:
                 break
@@ -459,6 +471,36 @@ class LifeDates:
         summary = report.to_json()
         events.emit("knowledge.life_dates.run", **summary)
         return report
+
+    def _unlink(self, report: Report, entry: dict[str, Any], *, dry_run: bool) -> None:
+        """Запись ``rejected``: снять указанный QID и импортированные от него утверждения.
+        Проверенное человеком остаётся вместе с QID (``kept``)."""
+        qid = entry["wikidata"]
+        try:
+            entity_id = self.entities.get(entry["entity"])["id"]
+        except EntityNotFound:
+            self._skip(report, entry["entity"], SYSTEM, "refused")
+            return
+        if self.entities.external_of(entity_id, SYSTEM) != qid:
+            self._skip(report, entity_id, SYSTEM, "qid_mismatch")
+            return
+        removed = self.statements.remove_imported(entity_id, f"{SYSTEM}:{qid}", dry_run=dry_run)
+        if not removed["kept"] and not dry_run:
+            self.entities.remove_external(entity_id, SYSTEM, qid)
+            run_actions.record(
+                self.engine,
+                report.run_id,
+                "external_removed",
+                {"kind": "external_removed", "entity": entity_id, "qid": qid},
+            )
+        events.emit(
+            "knowledge.life_dates.unlinked",
+            entity=entity_id,
+            qid=qid,
+            statements=removed["statements"],
+            kept=removed["kept"],
+            dry_run=dry_run,
+        )
 
     def _settle(
         self,
