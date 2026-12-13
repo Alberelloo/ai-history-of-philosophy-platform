@@ -276,8 +276,8 @@ mentions = Table(
     Column("target_kind", String(20), nullable=False),  # paragraph | footnote | heading
     Column("source_id", String(40), nullable=False, index=True),
     Column("chapter_id", String(40)),
-    Column("source_title", String(500)),  # для указателя «где читать» без запроса к библиотеке
-    Column("chapter_title", String(500)),
+    Column("source_title", Text),  # для указателя «где читать» без запроса к библиотеке
+    Column("chapter_title", Text),
     Column("entity_id", String(40), nullable=False, index=True),
     Column("start", Integer, nullable=False),
     Column("end", Integer, nullable=False),
@@ -496,3 +496,14 @@ def _run_metrics(conn: Connection) -> None:
 
 
 migrations.add(10, "метрики запусков извлечения")(_run_metrics)
+
+
+def _mention_titles_wider(conn: Connection) -> None:
+    """Названия источников и глав бывают длиннее 500 знаков — расширяем столбцы до text."""
+    if conn.dialect.name != "postgresql":
+        return  # в SQLite (тесты и локальный запуск) TEXT уже не имеет предела
+    for column in ("source_title", "chapter_title"):
+        conn.execute(text(f"ALTER TABLE {SCHEMA}.mentions ALTER COLUMN {column} TYPE text"))
+
+
+migrations.add(11, "длинные названия источников в упоминаниях")(_mention_titles_wider)
