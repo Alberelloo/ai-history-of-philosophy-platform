@@ -17,7 +17,7 @@ _GARBAGE_RE = re.compile(r"[^\w\s.,;:!?«»\"'()\[\]\-–—…/*§№%+=<>°̀-
 # Письменность определяется по диапазонам Unicode: диакритика не делает слово «чужим».
 _CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
 _GREEK_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
-_LATIN_RE = re.compile(r"[A-Za-z\u00c0-\u024f]")
+_LATIN_RE = re.compile(r"[A-Za-z\u00c0-\u024f\u1e00-\u1eff]")
 
 
 @dataclass(frozen=True)
