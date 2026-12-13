@@ -1,0 +1,13 @@
+entities:
+- entity: e_069ca0edc775
+  label: Федр
+  type: person
+  wikidata: Q554535
+  decision: accepted
+  candidates: []
+- entity: e_99941ab9a8d9
+  label: Феодор
+  type: person
+  wikidata: Q712328
+  decision: accepted
+  candidates: []

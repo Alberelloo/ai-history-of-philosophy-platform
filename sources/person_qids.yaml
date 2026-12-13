@@ -1,4 +1,5 @@
-# Манифест QID персон и произведений (entity-dating, «Подтверждение QID персон и произведений»).
+# Манифест QID персон и произведений (entity-dating, «Подтверждение QID персон и произведений»,
+# «Снятие отклонённого QID»).
 #
 # Запись:
 #   entity      id сущности (постоянный)
@@ -6,6 +7,9 @@
 #   type        person | work
 #   wikidata    QID (^Q\d+$) или null; ставит человек (или suggest --auto-exact)
 #   decision    pending | accepted | auto | rejected; accepted/auto — только с wikidata
+#               rejected с wikidata снимает у сущности этот QID и импортированные от него
+#               непроверенные утверждения (проверенное остаётся); замена QID — два запуска:
+#               сначала rejected со старым, затем accepted с новым
 #   candidates  [{qid, label: {ru, en}, description, birth, death | published, holder?}]
 #               holder — id другой действующей сущности того же типа, у которой этот QID уже
 #               есть: пара стоит в очереди проверки duplicate (review:qid_candidate).
@@ -18,4 +22,33 @@
 #   Откат: python -m philograph.knowledge.life_dates rollback <run_id>
 #
 # Записи обходятся по порядку: из двух подтверждений одного QID записывается первое.
-entities: []
+#
+# Решения 2026-12-13 (дефекты данных):
+#   Федр: Q52166 (римский баснописец) снят, поставлен Q554535 (афинский аристократ, друг
+#     Сократа — персона «Пира» и «Федра»).
+#   Феодор: Q3621471 (брат византийского императора) снят, поставлен Q712328 (Феодор
+#     Киренский, математик из «Теэтета», «Софиста» и «Политика»).
+#   Эпикрат: Q990056 (Эпикрат из Амбракии, комический поэт) снят; корректного QID у афинянина
+#     из «Федра» нет, решение rejected без wikidata.
+entities:
+- entity: e_069ca0edc775
+  label: Федр
+  type: person
+  wikidata: Q554535
+  decision: accepted
+  candidates: []
+- entity: e_99941ab9a8d9
+  label: Феодор
+  type: person
+  wikidata: Q712328
+  decision: accepted
+  candidates: []
+- entity: e_0055a0daf9ed
+  label: Эпикрат
+  type: person
+  wikidata: null
+  decision: rejected
+  candidates:
+  - qid: Q990056
+    label: {ru: Эпикрат из Амбракии, en: Epicrates of Ambracia}
+    description: древнегреческий поэт средней комедии
