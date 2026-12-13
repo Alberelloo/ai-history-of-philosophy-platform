@@ -25,6 +25,7 @@
 
     python -m philograph.knowledge.ontology_migrate plan [--manifest M] [--from-file WD] [--estimate] [--batch 50] [--limit N]
     python -m philograph.knowledge.ontology_migrate run [--manifest M] [--translate off|model] [--from-file WD] [--batch 50] [--limit N]
+    python -m philograph.knowledge.ontology_migrate retire <id>... --reason not_historical|not_a_person [--dry-run]
     python -m philograph.knowledge.ontology_migrate rollback <run_id>
 """  # noqa: E501
 
@@ -127,6 +128,12 @@ events.define(
     required=("entity_id", "type", "reason", "run_id"),
 )
 events.define(
+    "knowledge.entities.retired",
+    "info",
+    "Запуск снятия сущностей оператором",
+    required=("run_id", "reason", "retired", "dry_run"),
+)
+events.define(
     "knowledge.entity.restored",
     "info",
     "Снятая сущность возвращена",
@@ -150,6 +157,11 @@ SAME_NAME = "review:same_name"  # совпали основные названи
 DEFAULT_BATCH = 50
 FETCH_ERRORS = (WikidataError, httpx.HTTPError, KeyError, ValueError, TypeError)
 REASONS = ("unknown_item", "duplicate_item", "not_russian")
+# Причины снятия оператором (подкоманда ``retire``): не правило названий, а содержание.
+# ``not_historical`` — мифологическая, божественная или вымышленная фигура; ``not_a_person`` —
+# этноним, прозвище или описание вместо имени лица. Закрытый перечень: неизвестная причина —
+# отказ команды до изменений.
+RETIRE_REASONS = ("not_historical", "not_a_person")
 TRANSLATION_SCHEMA = {
     "type": "object",
     "required": ["translations"],
@@ -198,6 +210,10 @@ class Interrupted(KeyboardInterrupt):
 
 class UnknownRun(LookupError):
     """Такого запуска не было: нет ни отметки начала, ни действий, ни слияний."""
+
+
+class RetireError(ValueError):
+    """Список снятия не прошёл проверку: команда ничего не изменила."""
 
 
 @dataclass(frozen=True)
@@ -385,6 +401,29 @@ class Report:
         }
 
 
+# --- снятие оператором ----------------------------------------------------------------
+
+
+@dataclass
+class RetireReport:
+    """Отчёт подкоманды ``retire``: что снято, с какой причиной, был ли сухой прогон."""
+
+    run_id: str
+    reason: str
+    dry_run: bool
+    retired: list[dict[str, Any]] = field(default_factory=list)
+    skipped: list[dict[str, Any]] = field(default_factory=list)
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "run_id": self.run_id,
+            "dry_run": self.dry_run,
+            "reason": self.reason,
+            "retired": self.retired,
+            "skipped": self.skipped,
+        }
+
+
 # --- миграция -------------------------------------------------------------------------
 
 
@@ -437,6 +476,97 @@ class Migration:
         return self._pass(
             dry_run=False, translate=translate, manifest=manifest, batch=batch, limit=limit
         )
+
+    def retire(self, entity_ids: list[str], reason: str, *, dry_run: bool = False) -> RetireReport:
+        """Снять сущности по решению оператора (спецификация ``ontology-migration``,
+        «Снятие по решению оператора»).
+
+        Список проверяется целиком до первой записи: нет сущности, снята, слита или источник —
+        ``RetireError``, и не снимается никто. Снятие — та же запись ``retired_run`` /
+        ``retired_reason``, что у шага ``retire``; строки не удаляются. Действие идёт в
+        ``run_actions`` (откат — общей командой ``rollback``), события — после коммита.
+        """
+        if reason not in RETIRE_REASONS:
+            raise RetireError(f"причина: {' | '.join(RETIRE_REASONS)}")
+        ids = list(dict.fromkeys(entity_ids))
+        if not ids:
+            raise RetireError("список снятия пуст")
+        with self.engine.begin() as conn:
+            rows = conn.execute(select(t.entities).where(t.entities.c.id.in_(ids))).mappings().all()
+            names: dict[str, list[dict[str, Any]]] = defaultdict(list)
+            for n in conn.execute(
+                select(t.names).where(t.names.c.entity_id.in_(ids)).order_by(t.names.c.id)
+            ).mappings():
+                names[n["entity_id"]].append(dict(n))
+        by_id = {r["id"]: r for r in rows}
+        for entity_id in ids:
+            row = by_id.get(entity_id)
+            if row is None:
+                raise RetireError(f"{entity_id}: сущности нет")
+            if row["type"] == SOURCE:
+                raise RetireError(f"{entity_id}: источник библиотеки не снимается")
+            if row["redirect_to"]:
+                raise RetireError(f"{entity_id}: сущность слита")
+            if row["retired_run"]:
+                raise RetireError(f"{entity_id}: сущность уже снята")
+
+        report = RetireReport(run_id=f"ret_{uuid.uuid4().hex[:12]}", reason=reason, dry_run=dry_run)
+        report.retired = [
+            {
+                "id": entity_id,
+                "type": by_id[entity_id]["type"],
+                "label": label_of(names.get(entity_id, []), entity_id),
+            }
+            for entity_id in ids
+        ]
+        if dry_run:
+            events.emit(
+                "knowledge.entities.retired",
+                run_id=report.run_id,
+                reason=reason,
+                retired=len(report.retired),
+                dry_run=True,
+            )
+            return report
+
+        run_actions.start(self.engine, report.run_id)
+        with self.engine.begin() as conn:
+            for entry in report.retired:
+                changed = conn.execute(
+                    update(t.entities)
+                    .where(
+                        and_(
+                            t.entities.c.id == entry["id"],
+                            t.entities.c.retired_run.is_(None),
+                            t.entities.c.redirect_to.is_(None),
+                        )
+                    )
+                    .values(retired_run=report.run_id, retired_reason=reason)
+                ).rowcount
+                if not changed:
+                    raise RetireError(f"{entry['id']}: сущность изменилась до записи")
+                run_actions.record_in(
+                    conn,
+                    report.run_id,
+                    "retire",
+                    {"entity": entry["id"], "type": entry["type"], "reason": reason},
+                )
+        for entry in report.retired:
+            events.emit(
+                "knowledge.entity.retired",
+                entity_id=entry["id"],
+                type=entry["type"],
+                reason=reason,
+                run_id=report.run_id,
+            )
+        events.emit(
+            "knowledge.entities.retired",
+            run_id=report.run_id,
+            reason=reason,
+            retired=len(report.retired),
+            dry_run=False,
+        )
+        return report
 
     def _pass(
         self,
@@ -1168,12 +1298,16 @@ def main(
             p.add_argument("--estimate", action="store_true", help="одна проба модели")
         else:
             p.add_argument("--translate", choices=("off", "model"), default="off")
+    p = sub.add_parser("retire", help="снять сущности по решению оператора")
+    p.add_argument("entity_ids", nargs="+", help="идентификаторы действующих сущностей")
+    p.add_argument("--reason", required=True, choices=RETIRE_REASONS)
+    p.add_argument("--dry-run", action="store_true", help="показать отчёт без записи")
     p = sub.add_parser("rollback", help="откатить запуск")
     p.add_argument("run_id")
     args = parser.parse_args(argv)
 
     manifest = None
-    if args.command != "rollback":
+    if args.command in ("plan", "run"):
         if args.batch < 1:
             print("--batch: не меньше 1", file=sys.stderr)
             return 2
@@ -1200,6 +1334,14 @@ def main(
     if wants_model and llm is None:
         llm = _llm_client()
     migration = service(fetch, llm if wants_model else None)
+    if args.command == "retire":
+        try:
+            report = migration.retire(args.entity_ids, args.reason, dry_run=args.dry_run)
+        except RetireError as exc:
+            print(f"retire: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(report.to_json(), ensure_ascii=False, indent=2))
+        return 0
     if args.command == "rollback":
         try:
             summary = migration.rollback(args.run_id)
