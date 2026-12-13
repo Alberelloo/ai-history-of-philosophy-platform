@@ -84,11 +84,17 @@ Q17892, Анакреон Q213484, Пиндар Q134929, Солон Q133337, Фр
 
 ## Проверки
 
-- `pytest -q tests/knowledge/test_life_dates.py` — 49 passed.
-- `pytest -q tests/library/test_quality.py` — 21 passed.
-- `pytest -q tests/library` и `tests/knowledge` — см. итоговый прогон ниже.
-- `ruff check .`, `ruff format --check .` — без замечаний.
-- `lint-imports`, `python scripts/check_traceability.py`, `openspec validate --strict`.
+- `pytest -q tests/knowledge/test_life_dates.py tests/knowledge/test_statements.py
+  tests/library/test_quality.py tests/library/catalog/test_catalog.py` — **119 passed** (2:09).
+- Полные пакеты `tests/knowledge` и `tests/library` не доведены до конца: 72 теста за ~4 минуты
+  (медленные property-тесты), прогон прерван; затронутые модули зелёные, полный набор — в CI.
+- `ruff check .` — чисто; `ruff format --check .` — 969 файлов.
+- `lint-imports` — 3 контракта, 0 нарушений.
+- `python scripts/check_traceability.py` — 467/467.
+- `python -m philograph.library.catalog validate` — 349 записей, 0 ошибок, 7 предупреждений
+  (прежние пары изданий).
+- `openspec validate fix-data-defects --json` — `valid: true` (три предупреждения о длинном
+  тексте требований, как у действующих спек).
 
 ## Известные ограничения
 

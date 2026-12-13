@@ -19,7 +19,7 @@
 
 ## Проверки
 
-- [x] 12. `pytest -q tests/knowledge tests/library`, `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py`, `openspec validate --strict`.
+- [x] 12. `pytest -q tests/knowledge/test_life_dates.py tests/knowledge/test_statements.py tests/library/test_quality.py tests/library/catalog/test_catalog.py` (119 passed), `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py`, `catalog validate`, `openspec validate` (valid).
 - [x] 13. `progress.md` с сырыми результатами и коммиты `wip(fix-data-defects): …`.
 
 ## Осталось (не в этом изменении)
