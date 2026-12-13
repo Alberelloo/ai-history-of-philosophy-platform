@@ -6,6 +6,7 @@ import pytest
 
 from philograph.library.catalog import model
 from philograph.library.catalog.__main__ import main as cli
+from philograph.library.registry import RegistryError
 
 from .conftest import FIXTURES, PARAGRAPHS, book
 
@@ -224,6 +225,19 @@ def test_same_text_is_published_without_operator(env):
     env.web.routes[URL] = (200, b"Chapter I\n\n\n\n" + "\n\n\n".join(PARAGRAPHS).encode())
     outcome = env.service.check_updates()[0]
     assert outcome.outcome == "published_same_text", outcome
+
+
+@req(SC, "Публикация проверенной версии оператором")
+def test_operator_publishes_waiting_version(env):
+    env.web.routes[URL] = (200, book(*PARAGRAPHS))
+    env.entry(publish="manual")
+    first = env.sync()["test-book"]
+    assert first.outcome == "waiting_operator"
+    outcome = env.service.publish("test-book")
+    assert outcome.outcome == "published" and outcome.state == "published"
+    assert env.registry.get(first.source_id).published_version == first.version_id
+    with pytest.raises(RegistryError):
+        env.service.publish("test-book")  # версия уже опубликована
 
 
 # --- Снятие источника через каталог ------------------------------------------------

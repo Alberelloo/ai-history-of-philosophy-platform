@@ -339,6 +339,34 @@ class CatalogService:
         self.pipeline.decide_quality(self.actor, version["id"], decision, reason)
         return Policy(self.registry, self.actor).apply(entry, version["source_id"], version["id"])
 
+    def recheck(self, entry_id: str) -> Outcome:
+        """Повторная оценка отложенной версии на сохранённом тексте; при прохождении качества
+        правило публикации решает, публиковать ли версию."""
+        entry = self.catalog.find(entry_id)
+        version = self.latest_version(entry_id)
+        if entry is None or version is None:
+            raise RegistryError(f"у записи {entry_id} нет версии")
+        self.pipeline.recheck(self.actor, version["id"])
+        return Policy(self.registry, self.actor).apply(entry, version["source_id"], version["id"])
+
+    def publish(self, entry_id: str) -> Outcome:
+        """Публикация проверенной версии по решению оператора (правило записи ``manual``).
+        Проверки версии и правовой статус источника остаются в силе."""
+        entry = self.catalog.find(entry_id)
+        version = self.latest_version(entry_id)
+        if entry is None or version is None:
+            raise RegistryError(f"у записи {entry_id} нет версии")
+        if version["state"] != "checked":
+            raise RegistryError(f"версия {version['id']} не готова к публикации")
+        base = {"source_id": version["source_id"], "version_id": version["id"]}
+        try:
+            self.registry.publish(self.actor, version["id"])
+        except RegistryError as exc:
+            return Outcome(
+                entry_id, "failed", f"публикация отклонена: {exc}", **base, state=version["state"]
+            )
+        return Outcome(entry_id, "published", **base, state="published")
+
     # --- плановая проверка ------------------------------------------------------------
 
     def check_updates(self) -> list[Outcome]:

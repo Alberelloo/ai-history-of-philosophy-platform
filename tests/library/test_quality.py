@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from philograph.library import quality
 from philograph.library.extract import extract_txt
 from philograph.library.lang import fold_diacritics, normalize_word
 from philograph.library.model import RawDocument, RawLine, RawPage
+from philograph.library.registry import RegistryError
 
 from .builders import BODY, epub, pdf
 
@@ -172,6 +175,36 @@ def test_deferred_versions_retry(lib):
     second = lib.pipeline.start("operator", source_id)
     assert second != first
     assert lib.registry.version(first)["state"] == "deferred"  # осталась в истории
+
+
+@req(QC, "Повторная оценка отложенной версии")
+def test_recheck_deferred_version(lib, events):
+    lib.ocr.text = "Пзн ние ывк рдпл зщшк ьъщ шгнр квфр тнгл щзх прлд вкнр"
+    lib.files["bad.pdf"] = scan_pdf(2)
+    version_id = lib.pipeline.start(
+        "operator", lib.register(files=[{"name": "b", "path": "bad.pdf"}])
+    )
+    first = lib.registry.version(version_id)
+    assert first["state"] == "deferred"
+    raw = first["quality"]["raw"]
+
+    # тот же код: версия снова отложена, данные версии целы
+    assert lib.pipeline.recheck("operator", version_id) == "deferred"
+    again = lib.registry.version(version_id)
+    assert again["deferred_reason"] == "низкое качество распознавания"
+    assert again["quality"]["raw"] == raw
+
+    # исправленная проверка (ослабленные пороги): версия идёт дальше, новая не создаётся
+    lib.pipeline.settings.quality = replace(
+        lib.pipeline.settings.quality, min_dictionary_share=0.0, max_garbage_share=1.0
+    )
+    state = lib.pipeline.recheck("operator", version_id)
+    assert state in ("checked", "awaiting_quality")
+    assert lib.registry.version(version_id)["state"] == state
+    assert len(lib.registry.versions(first["source_id"])) == 1
+    assert events.of("library.quality.rechecked")[0]["version_id"] == version_id
+    with pytest.raises(RegistryError):
+        lib.pipeline.recheck("operator", version_id)
 
 
 @req(QC, "Перенос решения на неизменённый текст")

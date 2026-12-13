@@ -120,6 +120,12 @@ events.define(
     optional=("reason", "carried_over"),
 )
 events.define(
+    "library.quality.rechecked",
+    "info",
+    "Отложенная версия оценена заново на сохранённом тексте",
+    required=("version_id", "actor"),
+)
+events.define(
     "library.outbox.dispatched", "info", "Событие передано в очередь", required=("event_id", "kind")
 )
 
@@ -754,6 +760,18 @@ class Pipeline:
             reason=reason,
         )
         return self.run(version_id) if decision == "accept" else state
+
+    def recheck(self, actor: str, version_id: str) -> str:
+        """Повторная оценка отложенной версии на сохранённом тексте: метрики считаются текущим
+        кодом, данные версии (сырой документ, блоки, история) не теряются, новая версия не
+        создаётся. Нужна, когда исправлена сама проверка качества, а входы не изменились."""
+        version = self.registry.version(version_id)
+        if version["state"] != "deferred":
+            raise RegistryError("повторная оценка — только для отложенной версии")
+        self.registry.update_version(version_id, state="text_extracted", deferred_reason=None)
+        self.registry.actions.record(actor, "quality_rechecked", version_id, {})
+        events.emit("library.quality.rechecked", version_id=version_id, actor=actor)
+        return self.run(version_id)
 
     def review_sample(self, version_id: str) -> list[dict[str, Any]]:
         """Страницы выборки: изображение, текст и сомнительные слова."""

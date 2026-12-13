@@ -8,6 +8,8 @@
   sync [--id ID ...] [--dry-run]                    привести библиотеку к каталогу
   review ID                                         выборка страниц для решения по качеству
   decide ID accept|defer [--reason R]               решение по качеству распознавания
+  recheck ID                                        оценка отложенной версии заново
+  publish ID                                        опубликовать проверенную версию
   check-updates                                     проверить обновления файлов по ссылкам
   status                                            состояние записей
 
@@ -111,6 +113,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("id")
     p.add_argument("decision", choices=["accept", "defer"])
     p.add_argument("--reason")
+    p = sub.add_parser("recheck")
+    p.add_argument("id")
+    p = sub.add_parser("publish")
+    p.add_argument("id")
     sub.add_parser("check-updates")
     sub.add_parser("status")
     args = parser.parse_args(argv)
@@ -226,6 +232,18 @@ def main(argv: list[str] | None = None) -> int:
         from philograph.platform.queue import Queue
 
         print(_outcomes([service.decide(args.id, args.decision, args.reason)]))
+        service.pipeline.dispatch_outbox(Queue(engine))
+        return 0
+    if args.command == "recheck":
+        from philograph.platform.queue import Queue
+
+        print(_outcomes([service.recheck(args.id)]))
+        service.pipeline.dispatch_outbox(Queue(engine))
+        return 0
+    if args.command == "publish":
+        from philograph.platform.queue import Queue
+
+        print(_outcomes([service.publish(args.id)]))
         service.pipeline.dispatch_outbox(Queue(engine))
         return 0
     outcomes = (
