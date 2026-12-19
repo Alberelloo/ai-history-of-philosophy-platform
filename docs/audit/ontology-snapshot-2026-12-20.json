@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-20",
+  "branch": "claude/myth-cleanup",
+  "schema_version": 1,
+  "catalog": {
+    "entries": 349,
+    "by_review_status": {
+      "approved": 335,
+      "rejected": 10,
+      "draft": 4
+    },
+    "by_section": {
+      "epistemology": 117,
+      "none": 232
+    },
+    "approved": 335,
+    "approved_linked": 207,
+    "approved_not_loaded": 128,
+    "epistemology_approved": 107,
+    "epistemology_approved_loaded": 32,
+    "epistemology_approved_not_loaded": 75
+  },
+  "library": {
+    "sources": 209,
+    "sources_by_kind": {
+      "primary": 195,
+      "reference": 3,
+      "textbook": 11
+    },
+    "sources_by_license_kind": {
+      "cc-by-4.0": 2,
+      "cc-by-nc-sa-4.0": 1,
+      "public-domain": 188,
+      "public-domain-ru": 18
+    },
+    "published_versions": 208,
+    "versions_total": 209,
+    "blocks_total": 63558,
+    "paragraphs": 61442,
+    "public_domain_ru_sources": 18
+  },
+  "ontology": {
+    "entities": {
+      "total": 16692,
+      "active": 16300,
+      "redirected": 27,
+      "retired": 365,
+      "retired_by_reason": {
+        "not_a_name": 19,
+        "not_historical": 4,
+        "number": 7,
+        "sentence": 334,
+        "stopword": 1
+      },
+      "active_by_type": {
+        "argument": 484,
+        "concept": 5363,
+        "conception": 266,
+        "doctrine": 1298,
+        "epoch": 56,
+        "event": 122,
+        "group": 443,
+        "idea_event": 9,
+        "person": 1608,
+        "phenomenon": 56,
+        "place": 127,
+        "position": 3520,
+        "problem": 230,
+        "source": 204,
+        "term": 714,
+        "work": 1800
+      }
+    },
+    "statements": {
+      "total": 27463,
+      "by_status": {
+        "generated": 4,
+        "sourced": 27453,
+        "verified": 6
+      },
+      "by_type_top": {
+        "holds": 3582,
+        "presupposes": 3167,
+        "criticizes": 2624,
+        "discusses": 2510,
+        "opposed_to": 2377,
+        "influenced_by": 2255,
+        "author": 1642,
+        "develops": 1084,
+        "similar_to": 1020,
+        "narrower": 800,
+        "expresses": 769,
+        "advanced": 740,
+        "part_of": 657,
+        "defends": 601,
+        "dating": 414,
+        "denotes": 334,
+        "borrows": 276,
+        "belongs_to_epoch": 216,
+        "member_of": 215,
+        "attacks": 203,
+        "supports": 201,
+        "answers": 196,
+        "knew_work": 128,
+        "derives_from": 126,
+        "lived_in": 125,
+        "introduced_by": 120,
+        "debated": 113,
+        "lifespan": 111,
+        "reinterprets": 95,
+        "work_part_of": 93
+      }
+    },
+    "evidence": {
+      "total": 35061,
+      "lost": 0
+    },
+    "attributions": {
+      "total": 32584
+    },
+    "filling_runs": {
+      "total": 963,
+      "by_status": {
+        "done": 324,
+        "failed": 639
+      },
+      "by_extractor": {
+        "gateway": {
+          "runs": 817,
+          "created": 2942,
+          "dropped": 21500
+        },
+        "external": {
+          "runs": 146,
+          "created": 45386,
+          "dropped": 1774
+        }
+      }
+    },
+    "review_items": {
+      "open": 1543,
+      "resolved": 2,
+      "open_by_kind": {
+        "ambiguous_link": 1458,
+        "duplicate": 85
+      }
+    },
+    "type_proposals": {
+      "pending": 773
+    },
+    "mentions": {
+      "total": 3819
+    },
+    "orphan_entities": 193,
+    "statements_referencing_retired_entity": 346,
+    "sourced_statements_without_evidence": 98
+  },
+  "coverage": {
+    "sources_with_statements": 147,
+    "sources_without_statements": 62
+  },
+  "quality_report": {
+    "a1_russian_names_share": 0.9872,
+    "a2_number_names": 0,
+    "a3_persons_invalid_name": 0,
+    "a4_person_duplicate_pairs": 0,
+    "a5_persons_with_date": 108,
+    "a6_philosophers_on_map": 9,
+    "a7_catalog_invalid_names": 0,
+    "a8_not_measured": true,
+    "passed": false
+  },
+  "other_stores": {
+    "queue_jobs_by_status": {
+      "done": 51,
+      "failed": 363,
+      "running": 3
+    },
+    "search_docs": 53954,
+    "search_docs_embedded": 8868,
+    "llm_calls": 62218
+  },
+  "dbs": [
+    {
+      "name": "stack.knowledge.db",
+      "size": 50503680,
+      "sha256": "0933F5C1A92CA095A7D57D4988CFEC3EEC48E5B0412E834465DED890F1F6DD69"
+    },
+    {
+      "name": "stack.library.db",
+      "size": 111206400,
+      "sha256": "DF7D0D8826918F894DAAFCA0BD9D83C57C1B1EE4E84A05CEC72F1B11E70666A5"
+    },
+    {
+      "name": "stack.queue.db",
+      "size": 2842624,
+      "sha256": "CE057C1BE716F3B77FFC664EF63A65E35D958E286142CF84850A223F47FB909F"
+    },
+    {
+      "name": "stack.search.db",
+      "size": 319381504,
+      "sha256": "877A78C5DE353FF5BAB422412BB306E57FE34880A72D5FE8FFC2F577F6462A12"
+    },
+    {
+      "name": "stack.llm.db",
+      "size": 814989312,
+      "sha256": "DEF896E281928B98760B81764C9BE113B5E7D4E150911C0D14A06E7D187C16C1"
+    }
+  ],
+  "actions": [
+    "backup: .stack/backup-2026-12-20/ (knowledge, library, queue, stack.db + post-cleanup)",
+    "639 abandoned gateway filling_runs: running -> failed (history preserved)",
+    "dedupe attributions: removed 19693 exact duplicates (statement_id,who_kind,who,stance,place); consensus/status unchanged",
+    "dedupe evidence: removed 13269 exact duplicates (statement_id,paragraph_id,quote)",
+    "retire 4 mythological persons (not_historical) via ontology_migrate retire, run ret_db3f8bffed4b",
+    "closed 2 stale duplicate review items (pair already merged)",
+    "quality_report run: A1-A7 measured, A6=9<10 fails, A8 not measured"
+  ],
+  "remaining_problems": [
+    "128 approved catalog entries not loaded (75 in epistemology)",
+    "43 public-domain sources with 0 statements (old gateway extraction produced 0; 6 in epistemology)",
+    "2 public-domain-ru epistemology sources need manual fill (external_processing=false)",
+    "1 cc-by-nc-sa-4.0 epistemology textbook needs license decision",
+    "1458 ambiguous_link + 85 duplicate review items await human",
+    "346 active statements reference retired entities (337 garbage-name rule-retired + 9 mythological)",
+    "193 orphan active entities without statements",
+    "773 pending type_proposals (new relation types)",
+    "2 borderline mythological persons left to human (Hermes Trismegistus, Zarathustra)",
+    "search: 8868 of 53954 docs embedded"
+  ],
+  "reproduction_commands": [
+    "PHILOGRAPH_DATABASE_URL=sqlite:///<abs>/.stack/stack.db python -m philograph.knowledge.quality_report --json",
+    "PHILOGRAPH_DATABASE_URL=sqlite:///<abs>/.stack/stack.db python -m philograph.knowledge.external_extraction report --since 2026-11-01 --out docs/audit/extraction-run-2026-12-20.md",
+    "python -m philograph.library.catalog sync  # догрузить 128 approved (нужен диск/сеть)",
+    "python -m philograph.knowledge.ontology_migrate retire <id> --reason not_historical --dry-run"
+  ]
+}
