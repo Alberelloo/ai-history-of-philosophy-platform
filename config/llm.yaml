@@ -23,7 +23,7 @@ providers:
 roles:
   fast: {provider: deepseek, model: deepseek-flash, max_output_tokens: 200, timeout_seconds: 10}
   main: {provider: deepseek, model: deepseek-flash, max_output_tokens: 8000, timeout_seconds: 60}
-  strong: {provider: glm, model: glm-5.4, max_output_tokens: 8000, timeout_seconds: 120}
+  strong: {provider: glm, model: glm-5.4, max_output_tokens: 32000, timeout_seconds: 600}
   # Стенд: заглушка без ключей (вне Docker нет LiteLLM-прокси). Для реальных эмбеддингов
   # переключи на litellm/jina-v3 (см. docs/architecture/embeddings.md).
   embeddings: {provider: embeddings-stub, model: stub-embeddings}
