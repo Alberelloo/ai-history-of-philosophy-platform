@@ -4,7 +4,7 @@
 
 Измерительная задача: отделить вклад онтологии (и «синтеза») от прочего, не меняя продуктовое
 поведение ассистента. Полный анализ, метрики, протокол исследования и угрозы валидности — в
-[`docs/research/evaluation-program.md`](../../../../docs/research/evaluation-program.md).
+[`docs/research/evaluation-program.md`](../../../docs/research/evaluation-program.md).
 Здесь — техническое решение, которое ляжет в фазу apply.
 
 ## Ключевые решения
