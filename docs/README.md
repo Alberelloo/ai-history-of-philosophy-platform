@@ -2,6 +2,7 @@
 
 | Файл | Что внутри |
 |---|---|
+| [product/current-state.md](product/current-state.md) | Фактическое состояние на 2026-12-20: данные, ограничения, проверки и следующий шаг |
 | [product/vision.md](product/vision.md) | Продуктовое видение: аудитория, проблема, решение, новизна, функционал |
 | [product/roadmap.md](product/roadmap.md) | План работы по этапам и изменения OpenSpec каждого этапа |
 | [product/ontology.md](product/ontology.md) | Онтология: сущности, утверждения, типы связей, идейные события, хранение и наполнение |
