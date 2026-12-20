@@ -51,6 +51,34 @@
       "title": "studied with",
       "inverse": "taught"
     },
+    "child_of": {
+      "title": "child of",
+      "inverse": "parent of"
+    },
+    "parent_of": {
+      "title": "parent of",
+      "inverse": "child of"
+    },
+    "conversed_with": {
+      "title": "conversed with",
+      "inverse": "conversed with"
+    },
+    "practices": {
+      "title": "practices",
+      "inverse": "practiced by"
+    },
+    "praised": {
+      "title": "praised",
+      "inverse": "praised by"
+    },
+    "predicted": {
+      "title": "predicted",
+      "inverse": "predicted by"
+    },
+    "recorded": {
+      "title": "recorded",
+      "inverse": "recorded by"
+    },
     "borrows": {
       "title": "borrows from",
       "inverse": "was a source for"

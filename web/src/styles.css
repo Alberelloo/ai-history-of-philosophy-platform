@@ -842,10 +842,10 @@ svg :where(g[tabindex]):focus-visible {
 .rail .rail__action {
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: 0.125rem;
   width: 100%;
   height: auto;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: var(--space-1) 0;
 }
 
@@ -881,7 +881,7 @@ svg :where(g[tabindex]):focus-visible {
   left: calc(var(--sidebar-space) + var(--space-6));
   z-index: var(--z-popover);
   width: var(--toc);
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - 6rem);
   overflow: auto;
   padding: 0;
   font: var(--type-ui-body-sm);
