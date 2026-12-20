@@ -373,6 +373,29 @@ def _position_authors(position_events: list[dict]) -> set[str]:
     return authors
 
 
+def _positions_evidence_block(result: dict, paragraph_text=None) -> str:
+    """Подтверждающие абзацы позиций онтологии — в переданные источники для судьи faithfulness.
+
+    Позиции (add-explicit-positions) опираются на абзацы онтологии; судья должен видеть их текст
+    так же, как абзацы, на которые ссылается модель, иначе трактовки выглядят выдуманными.
+    """
+    seen: set[str] = set()
+    lines: list[str] = []
+    number = 1
+    for event in result.get("positions", []):
+        for p in event.get("positions", []):
+            for e in p.get("evidence", []):
+                pid = e.get("paragraph_id") or ""
+                if not pid or pid in seen:
+                    continue
+                seen.add(pid)
+                text = paragraph_text(pid) if paragraph_text and pid else None
+                heading = e.get("source_title") or e.get("title") or pid
+                lines.append(f"[{number}] {heading}\n{text or ''}")
+                number += 1
+    return "\n\n".join(lines)
+
+
 def _passages_block(result: dict, paragraph_text=None) -> str:
     """Пронумерованные абзацы/утверждения, на которые опёрся ответ, с полным текстом — для судьи.
 
@@ -577,9 +600,9 @@ class Evaluator:
         абзаца для судьи faithfulness (иначе — только заголовок ссылки).
 
         Ответ для судьи — то, что видит читатель: фрагменты модели и, если модель не показала
-        2+ позиции сама, детерминированный fallback-блок из онтологии. Faithfulness считается по
-        фрагментам модели (fallback строится кодом из онтологии, а не выдумывается моделью);
-        quality/correctness/synthesis — по полному ответу.
+        позиции сама, детерминированный fallback-блок из онтологии. Faithfulness считается по
+        полному ответу (фрагменты + блок позиций), а переданные источники включают подтверждающие
+        абзацы позиций: иначе трактовки и их атрибуции выглядят выдуманными сверх источников.
         """
         model_answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
         fallback = _positions_text(result.get("positions", []))
@@ -587,8 +610,11 @@ class Evaluator:
         if not full_answer:
             return
         passages = _passages_block(result, paragraph_text)
+        evidence = _positions_evidence_block(result, paragraph_text)
+        if evidence:
+            passages = f"{passages}\n\n{evidence}" if passages else evidence
         if model_answer and "faithful" not in result:
-            verdict = judge.faithful(item["question"], model_answer, passages)
+            verdict = judge.faithful(item["question"], full_answer, passages)
             result["faithful"] = verdict["verdict"]
             result["faithful_reason"] = verdict["reason"]
         if "quality" not in result:
