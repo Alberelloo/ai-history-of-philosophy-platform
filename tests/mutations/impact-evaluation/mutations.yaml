@@ -1,0 +1,16 @@
+mutations:
+  - id: citation-check-off
+    requirement: Прогон недействителен при нарушении инварианта
+    patch: citation-check-off.patch
+    expect_fail:
+      - tests/evaluation/test_impact_evaluation.py::test_invariant_violation_marks_run_invalid
+  - id: reference-leak
+    requirement: Золотые ссылки и атрибуции
+    patch: reference-leak.patch
+    expect_fail:
+      - tests/evaluation/test_impact_evaluation.py::test_search_evaluator_queries_by_question_not_reference
+  - id: judge-always-calibrated
+    requirement: Калибровка судьи обязательна
+    patch: judge-always-calibrated.patch
+    expect_fail:
+      - tests/evaluation/test_impact_evaluation.py::test_uncalibrated_judge_below_agreement

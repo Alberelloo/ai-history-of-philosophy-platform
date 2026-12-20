@@ -1,0 +1,13 @@
+﻿diff --git a/src/philograph/evaluation/components.py b/src/philograph/evaluation/components.py
+index 0adcadb..96d5f46 100644
+--- a/src/philograph/evaluation/components.py
++++ b/src/philograph/evaluation/components.py
+@@ -20,7 +20,7 @@ def search_evaluator(
+ 
+     def evaluate(item: dict) -> dict:
+         body: dict = {
+-            "query": item["question"],
++            "query": item.get("reference") or item["question"],
+             "limit": limit,
+             "per_chapter": limit,
+             # Регион набора: замер повторяет условия читателя этой страны.
