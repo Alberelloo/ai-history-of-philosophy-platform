@@ -2,7 +2,7 @@
 
 | Файл | Что внутри |
 |---|---|
-| [product/current-state.md](product/current-state.md) | Фактическое состояние на 2026-12-20: данные, ограничения, проверки и следующий шаг |
+| [product/current-state.md](product/current-state.md) | Фактическое состояние на 2026-12-21: данные, ограничения, проверки, открытые решения |
 | [product/vision.md](product/vision.md) | Продуктовое видение: аудитория, проблема, решение, новизна, функционал |
 | [product/roadmap.md](product/roadmap.md) | План работы по этапам и изменения OpenSpec каждого этапа |
 | [product/ontology.md](product/ontology.md) | Онтология: сущности, утверждения, типы связей, идейные события, хранение и наполнение |
@@ -16,3 +16,9 @@
 | [process/working-principles.md](process/working-principles.md) | Принципы работы: роли агентов (разработчик, тестировщик, ревьювер, судья), цикл изменения, сценарные и нормативные тесты, проверка по журналу и выводу, модели, выбор решения |
 | [process/reader-handoff.md](process/reader-handoff.md) | Экран чтения: состояние этапов 1–6, нужное от сервера, тесты T1–T48, запуск, процесс и порядок продолжения |
 | [audit/2026-11-19-system-audit.md](audit/2026-11-19-system-audit.md) | Аудит системы и каркаса работы: техдолг, ADR, статусы, покрытие тестами, скиллы и принципы, открытые изменения, план |
+| [audit/product-audit-2026-12-12.md](audit/product-audit-2026-12-12.md) | Продуктовый аудит тремя персонами: 30 изменений (C01–C30) по 7 потокам |
+| [research/evaluation-program.md](research/evaluation-program.md) | Программа оценки: гипотезы, критерии, наборы, инварианты измерения |
+| [research/evaluation-anchors.md](research/evaluation-anchors.md) | Реестр проверяемых тезисов (якоря для защиты) |
+| [research/pilot-2026-12-20.md](research/pilot-2026-12-20.md) | Первый пилот RAG vs RAG+онтология |
+| [research/ablation-2026-12-20.md](research/ablation-2026-12-20.md) | Ablation шагов онтологии |
+| [research/synthesis-eval-2026-12-21.md](research/synthesis-eval-2026-12-21.md) | Повторный замер явного показа позиций (4 раунда) |
