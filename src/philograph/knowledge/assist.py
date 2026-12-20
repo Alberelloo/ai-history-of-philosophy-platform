@@ -23,6 +23,8 @@ from philograph.knowledge.positions import (
     CONTRAST,
     DENOTES,
     DISPUTE,
+    IDEA_TYPES,
+    MAX_POSITIONS,
     conflicting,
     position_of,
 )
@@ -35,6 +37,12 @@ events.define(
     "info",
     "Онтология подготовила контекст для ассистента",
     required=("entities", "terms", "priority", "statements", "facts", "positions"),
+)
+events.define(
+    "knowledge.assistant.positions",
+    "info",
+    "Онтология подготовила только позиции для ассистента (быстрый путь)",
+    required=("entities", "positions"),
 )
 
 STEPS = ("entities", "expansion", "priority", "context", "recipes", "verification")
@@ -52,6 +60,7 @@ class AssistantKnowledge:
         max_entities: int = 5,
         max_statements: int = 12,
         max_terms: int = 20,
+        max_positions: int = MAX_POSITIONS,
     ) -> None:
         self.statements = statements
         self.entities = statements.entities
@@ -61,6 +70,7 @@ class AssistantKnowledge:
         self.max_entities = max_entities
         self.max_statements = max_statements
         self.max_terms = max_terms
+        self.max_positions = max_positions
 
     # --- сущности вопроса ---
 
@@ -216,14 +226,16 @@ class AssistantKnowledge:
         """Сгруппированные позиции по осям (denotes/conception/dispute/contrast).
 
         Работает поверх уже полученных утверждений ``about`` (о сущностях вопроса); новых
-        запросов к базе не делает. Спорное — одна позиция с двумя сторонами, а не две.
+        запросов к базе не делает. Спорное — одна позиция с двумя сторонами, а не две. Ось
+        contrast — только между идеями (критика персоны/группы/труда — не трактовка); объём —
+        не больше ``max_positions``, приоритет — по порядку осей.
         """
         types = {eid: self.entities.get(eid)["type"] for eid in ids}
         positions: list[dict[str, Any]] = []
         seen: set[str] = set()
 
         def add(s: dict[str, Any], axis: str, label: str | None) -> None:
-            if s["id"] in seen:
+            if s["id"] in seen or len(positions) >= self.max_positions:
                 return
             seen.add(s["id"])
             positions.append(position_of(self.statements, s, axis, closed=closed, label=label))
@@ -239,9 +251,41 @@ class AssistantKnowledge:
                 add(s, DISPUTE, None)
         for s in about:
             if s["type"] in ("opposed_to", "similar_to", "criticizes"):
-                other = s["object"] if s["subject"] in types else s["subject"]
-                add(s, CONTRAST, self.entities.label(other))
+                home = s["subject"] if s["subject"] in types else s["object"]
+                other = s["object"] if s["subject"] == home else s["subject"]
+                if types.get(home) in IDEA_TYPES and self.entities.get(other)["type"] in IDEA_TYPES:
+                    add(s, CONTRAST, self.entities.label(other))
         return positions
+
+    def positions(
+        self,
+        *,
+        text: str,
+        names: list[str],
+        paragraphs: list[str],
+        textbook: str | None = None,
+        closed: frozenset[str] = frozenset(),
+    ) -> dict[str, Any]:
+        """Быстрый путь только для позиций: без ``verification`` и ``recipes``.
+
+        Ассистент зовёт его отдельно от полного контекста, чтобы спорные кейсы не теряли
+        позиции из-за таймаута тяжёлой проверки (verification).
+        """
+        found = self.resolve(text, names, paragraphs, closed)
+        top = [e for e in found if e["weight"] >= 1.0][: self.max_entities] or found[
+            : self.max_entities
+        ]
+        ids = [e["id"] for e in top]
+        about: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for entity_id in ids:
+            for s in self.statements.about(entity_id, attributed_to=textbook, derived=False):
+                if s["id"] not in seen and s["type"] != "description":
+                    seen.add(s["id"])
+                    about.append(s)
+        positions = self._positions(ids, about, closed)
+        events.emit("knowledge.assistant.positions", entities=len(found), positions=len(positions))
+        return {"entities": found, "positions": positions}
 
     def _terms(self, ids: list[str], text: str) -> list[str]:
         """Названия, варианты, переводы и соседи по связям из настройки, кроме уже написанного."""

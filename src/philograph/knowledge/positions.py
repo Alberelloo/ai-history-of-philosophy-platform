@@ -25,6 +25,36 @@ CONTRAST = "contrast"
 POSITION_TYPES = ("term", "concept", "doctrine", "problem", "position", "argument", "conception")
 # Концы оси contrast — идеи: критика персоны/группы/труда — не «трактовка».
 IDEA_TYPES = ("concept", "doctrine", "problem", "position", "argument", "conception")
+# Предел позиций в одном ответе/карточке: компактный, релевантный блок, без шума.
+MAX_POSITIONS = 8
+
+
+def _source_label(statements: Statements, source_id: str) -> str:
+    """Название источника библиотеки по его идентификатору (иначе сам идентификатор)."""
+    entity = statements.entities.by_external("library", source_id)
+    return statements.entities.label(entity) if entity else source_id
+
+
+def _source_author(statements: Statements, source_id: str) -> str | None:
+    """Философ — автор источника через «издание → труд → автор»; нет — ``None``."""
+    src = statements.entities.by_external("library", source_id)
+    if not src:
+        return None
+    for edition in statements.about(src, types=["edition_of"], derived=False):
+        if edition["type"] == "edition_of" and edition["direction"] == "out":
+            for authored in statements.about(edition["object"], types=["author"], derived=False):
+                if authored["type"] == "author" and authored["direction"] == "out":
+                    return statements.entities.label(authored["object"])
+    return None
+
+
+def _display_who(statements: Statements, a: dict[str, Any]) -> str:
+    """Имя для показа: философ-автор источника (если известен), иначе подпись атрибуции."""
+    if a["who_kind"] == "source" and a["who"]:
+        author = _source_author(statements, a["who"])
+        if author:
+            return author
+    return attribution_label(statements, a)
 
 
 def position_of(
@@ -38,17 +68,23 @@ def position_of(
     """Позиция из утверждения: авторы, оспаривающие, формулировка, статус, согласие, ссылки.
 
     ``authors`` — кто так считает (только stance ``asserts``); ``disputed_by`` — кто оспаривает
-    (``disputes``). Пересказ чужого мнения (``mentions``) в авторы не попадает. Стороны не
-    сливаются: спорное остаётся спорным.
+    (``disputes``). Для источника ``authors`` несёт философа-автора (если известен), сам источник
+    — в ``sources`` (названиями). Пересказ чужого мнения (``mentions``) в авторы не попадает.
+    Стороны не сливаются: спорное остаётся спорным.
     """
     spec = statements.registry.relation(s["type"])
     visible = [a for a in s["attributions"] if not a["hidden"] and not hidden_by_region(a, closed)]
     authors = list(
-        dict.fromkeys(attribution_label(statements, a) for a in visible if a["stance"] == "asserts")
+        dict.fromkeys(_display_who(statements, a) for a in visible if a["stance"] == "asserts")
     )
     disputed_by = list(
+        dict.fromkeys(_display_who(statements, a) for a in visible if a["stance"] == "disputes")
+    )
+    sources = list(
         dict.fromkeys(
-            attribution_label(statements, a) for a in visible if a["stance"] == "disputes"
+            attribution_label(statements, a)
+            for a in visible
+            if a["who_kind"] == "source" and a["who"]
         )
     )
     subject = statements.entities.label(s["subject"])
@@ -60,12 +96,6 @@ def position_of(
     else:
         other = str(value)
     claim = f"{subject} — {spec['title']} — {other}"
-    sources = [a["who"] for a in visible if a["who_kind"] == "source" and a["who"]]
-    sources += [
-        e["source_id"]
-        for e in s["evidence"]
-        if e["source_id"] and not e["lost"] and e["source_id"] not in closed
-    ]
     return {
         "axis": axis,
         "label": label,
@@ -74,7 +104,7 @@ def position_of(
         "entity_id": s["subject"],
         "authors": authors,
         "disputed_by": disputed_by,
-        "sources": list(dict.fromkeys(sources)),
+        "sources": sources,
         "status": s["status"],
         "consensus": s["consensus"],
         "evidence": [

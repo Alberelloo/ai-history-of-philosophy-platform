@@ -51,6 +51,13 @@ events.define(
     "Фрагмент ответа противоречит проверенному утверждению",
     required=("kind", "statement_id", "expected", "found"),
 )
+events.define(
+    "assistant.ontology.partial",
+    "info",
+    "Полный контекст знаний недоступен, но позиции получены быстрым путём",
+    required=("reason", "positions"),
+    optional=("error",),
+)
 
 # Год в тексте: «1781», «1781 г.», «в 1781 году», «384 г. до н. э.».
 YEAR_RE = re.compile(
@@ -101,6 +108,12 @@ class KnowledgeHttp:
             raise ServiceUnavailable("knowledge", f"ответ {response.status_code}")
         return response.json()
 
+    def positions(self, **body: Any) -> dict[str, Any]:
+        response = self.client.post("internal/assistant/positions", json=body)
+        if response.status_code != 200:
+            raise ServiceUnavailable("knowledge", f"ответ {response.status_code}")
+        return response.json()
+
     def post(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
         response = self.client.post(path, json=body)
         if response.status_code != 200:
@@ -112,6 +125,27 @@ class Ontology:
     def __init__(self, knowledge: KnowledgeHttp, steps: OntologySteps | None = None) -> None:
         self.knowledge = knowledge
         self.steps = steps or OntologySteps()
+
+    def _fast_positions(
+        self,
+        *,
+        text: str,
+        names: list[str],
+        paragraphs: list[str],
+        textbook: str | None,
+        region: str | None,
+    ) -> dict[str, Any] | None:
+        """Быстрый путь только для позиций; неудача — ``None`` (позиции не блокируют ответ)."""
+        try:
+            return self.knowledge.positions(
+                text=text,
+                names=names,
+                paragraphs=paragraphs,
+                textbook=textbook,
+                region=region,
+            )
+        except ServiceUnavailable:
+            return None
 
     def prepare(
         self,
@@ -126,6 +160,15 @@ class Ontology:
         if not self.steps.enabled:
             events.emit("assistant.ontology.skipped", reason="steps_off")
             return None
+        # Позиции — быстрым путём, отдельно от полного контекста: тяжёлая ``verification``
+        # не должна молча терять позиции спорных кейсов по таймауту.
+        fast = (
+            self._fast_positions(
+                text=text, names=names, paragraphs=paragraphs, textbook=textbook, region=region
+            )
+            if "context" in self.steps
+            else None
+        )
         try:
             data = self.knowledge.context(
                 text=text,
@@ -137,6 +180,15 @@ class Ontology:
                 region=region,
             )
         except ServiceUnavailable as exc:
+            if fast is not None:
+                ctx = OntologyContext(entities=fast["entities"], positions=fast["positions"])
+                events.emit(
+                    "assistant.ontology.partial",
+                    reason="knowledge_unavailable",
+                    error=exc.reason,
+                    positions=len(ctx.positions),
+                )
+                return ctx
             events.emit(
                 "assistant.ontology.skipped", reason="knowledge_unavailable", error=exc.reason
             )

@@ -30,6 +30,7 @@ from philograph.knowledge.positions import (
     DENOTES,
     DISPUTE,
     IDEA_TYPES,
+    MAX_POSITIONS,
     POSITION_TYPES,
     conflicting,
     position_of,
@@ -883,7 +884,7 @@ class Cards:
         seen: set[str] = set()
 
         def add(s: dict[str, Any], axis: str, label: str | None) -> None:
-            if s["id"] in seen:
+            if s["id"] in seen or len(positions) >= MAX_POSITIONS:
                 return
             seen.add(s["id"])
             positions.append(position_of(self.statements, s, axis, closed=closed, label=label))
