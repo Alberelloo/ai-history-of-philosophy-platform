@@ -41,5 +41,5 @@
 - [x] 7.1 `pytest -q tests/assistant/test_explicit_positions.py tests/knowledge/test_card_positions.py` (9 passed) + регресс `tests/assistant` (57) и карточек (206)
 - [x] 7.2 `ruff check .`, `ruff format --check .`, `lint-imports`, `python scripts/check_traceability.py` (8 непокрытых требований — pre-existing, evaluation-datasets/quality-evaluation), `openspec validate` (CLI отсутствует — чтением)
 - [x] 7.3 `cd web && npm run build`
-- [ ] 7.4 Коммит `wip(add-explicit-positions): …`, push
-- [ ] 7.5 PR в `claude/myth-cleanup` (draft до вердикта)
+- [x] 7.4 Коммит и push ветки `claude/synthesis-views`; ветка слита в `claude/work-cleanup` (merge)
+- [x] 7.5 PR в `claude/myth-cleanup` (draft до вердикта) — PR #67; интегрируется в `work-cleanup`

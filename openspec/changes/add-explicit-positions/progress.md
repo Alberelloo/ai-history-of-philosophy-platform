@@ -18,8 +18,21 @@
 
 Код, тесты, документация и проверки готовы. Следующий шаг — коммит, push ветки `claude/synthesis-views`, PR в `claude/myth-cleanup` (draft).
 
+## Интеграция в `claude/work-cleanup` (2026-12-20)
+
+Ветка `claude/synthesis-views` (PR #67) слита в `claude/work-cleanup` (merge без конфликтов,
+`src/philograph/prompts/__init__.py` объединён автоматически). Отчёты, дельты спецификаций,
+код сервисов и клиента, тесты сохранены целиком.
+
+Проверки после интеграции (совместно с `impact-evaluation`):
+`check_traceability.py` — 484 из 484; `ruff check`/`format --check` и `lint-imports` чисто;
+`openspec validate --all` — 83 пройдено; `tsc --noEmit` (клиент) — 0 ошибок;
+`pytest tests/assistant` — 59 passed; `pytest tests/knowledge/test_card_positions.py
+tests/knowledge/test_cards_redesign_unit.py tests/knowledge/test_mentions_cards.py` — 59 passed.
+
 ## Известные проблемы
 
+- `check_traceability.py` падал на 8 pre-existing требованиях `evaluation-datasets`/`quality-evaluation`
+  (ветка `claude/myth-cleanup`): спеки `impact-evaluation` (PR #64) без тестов (PR #65). После слияния
+  `claude/impact-pilot` в `work-cleanup` тесты пришли, проверка зелёная — к изменению не относится.
 - CLI `openspec` отсутствует: дельта проверена чтением; архив/перенос дельт — отдельной сессией.
-- `check_traceability.py` падает на 8 pre-existing требованиях `evaluation-datasets`/`quality-evaluation` (ветка `claude/myth-cleanup`), не связано с изменением.
-- Глобальная editable-установка `philograph` указывает на worktree `impact-evaluation-apply`; запуск — с `PYTHONPATH=src`.
