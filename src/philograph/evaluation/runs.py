@@ -170,6 +170,7 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
     used, available = 0, 0
     faithful, quality, correctness, first_ms, total_ms, cost = [], [], [], [], [], []
     precision, recall = [], []
+    positions_offered = positions_fallback = positions_multi_author = 0
     per_item = {}
     for item, r in rows:
         for fragment in r.get("fragments", []):
@@ -179,6 +180,12 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
             if "should_be_grounded" in fragment:
                 marking += 1
                 marking_ok += fragment["grounded"] == fragment["should_be_grounded"]
+        if (r.get("positions_offered") or 0) >= 2:
+            positions_offered += 1
+            if r.get("positions_covered") is False:
+                positions_fallback += 1
+                if len(_position_authors(r.get("positions", []))) >= 2:
+                    positions_multi_author += 1
         if not item.get("has_answer", True):
             refusals += 1
             refusals_ok += r.get("refused", False)
@@ -220,6 +227,11 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
         "first_fragment_ms": mean(first_ms),
         "total_ms": mean(total_ms),
         "cost_per_question_usd": mean(cost),
+        # Позиции онтологии: фича сработала (2+ позиции предложено модели), fallback-блок
+        # (модель не покрыла 2+ сама) и блок с 2+ разными авторами/источниками.
+        "positions_offered_share": share(positions_offered, len(rows)),
+        "positions_fallback_share": share(positions_fallback, positions_offered),
+        "positions_multi_author_share": share(positions_multi_author, positions_fallback),
         "per_item": per_item,
         **synthesis_metrics(rows),
     }
@@ -327,6 +339,38 @@ def blinded(items: Iterable[str], seed: Any) -> list[str]:
     ordered = sorted(items)
     Random(seed).shuffle(ordered)
     return ordered
+
+
+def _positions_text(position_events: list[dict]) -> str:
+    """Детерминированный fallback-блок позиций из потока — текст, который видит читатель.
+
+    Судья оценивает ответ так, как его видел читатель: фрагменты модели + fallback-блок из
+    онтологии (если модель не показала 2+ позиции сама).
+    """
+    blocks = []
+    for event in position_events:
+        positions = event.get("positions") or []
+        if not positions:
+            continue
+        lines = ["Позиции из онтологии (показаны детерминированно):"]
+        for i, p in enumerate(positions, 1):
+            who = ", ".join(p.get("authors") or []) or "не указано"
+            against = ""
+            if p.get("disputed_by"):
+                against = f"; оспаривают: {', '.join(p['disputed_by'])}"
+            lines.append(f"{i}. {p.get('claim', '')} — так считает: {who}{against}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
+
+def _position_authors(position_events: list[dict]) -> set[str]:
+    """Различные авторы/оспаривающие, названные в fallback-блоках позиций."""
+    authors: set[str] = set()
+    for event in position_events:
+        for p in event.get("positions") or []:
+            authors.update(a for a in p.get("authors") or [] if a)
+            authors.update(a for a in p.get("disputed_by") or [] if a)
+    return authors
 
 
 def _passages_block(result: dict, paragraph_text=None) -> str:
@@ -531,24 +575,31 @@ class Evaluator:
 
         ``paragraph_text`` — необязательная функция ``paragraph_id -> str | None``: полный текст
         абзаца для судьи faithfulness (иначе — только заголовок ссылки).
+
+        Ответ для судьи — то, что видит читатель: фрагменты модели и, если модель не показала
+        2+ позиции сама, детерминированный fallback-блок из онтологии. Faithfulness считается по
+        фрагментам модели (fallback строится кодом из онтологии, а не выдумывается моделью);
+        quality/correctness/synthesis — по полному ответу.
         """
-        answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
-        if not answer:
+        model_answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
+        fallback = _positions_text(result.get("positions", []))
+        full_answer = f"{model_answer}\n\n{fallback}" if fallback else model_answer
+        if not full_answer:
             return
         passages = _passages_block(result, paragraph_text)
-        if "faithful" not in result:
-            verdict = judge.faithful(item["question"], answer, passages)
+        if model_answer and "faithful" not in result:
+            verdict = judge.faithful(item["question"], model_answer, passages)
             result["faithful"] = verdict["verdict"]
             result["faithful_reason"] = verdict["reason"]
         if "quality" not in result:
-            result["quality"] = judge.quality(item["question"], answer)["verdict"]
+            result["quality"] = judge.quality(item["question"], full_answer)["verdict"]
         if item.get("reference"):
-            verdict = judge.correctness(item["question"], answer, item["reference"])
+            verdict = judge.correctness(item["question"], full_answer, item["reference"])
             result["correctness"] = verdict["verdict"]
             result["correctness_reason"] = verdict["reason"]
             result["correctness_fragment"] = verdict.get("fragment")
         if _gold_positions(item):
-            verdict = judge.synthesis(item["question"], answer, _gold_positions(item))
+            verdict = judge.synthesis(item["question"], full_answer, _gold_positions(item))
             result["covered"] = verdict.get("covered", [])
             result["wrongly_attributed"] = verdict.get("wrongly_attributed", [])
             result["disagreement_preserved"] = verdict.get("disagreement_preserved", True)

@@ -351,3 +351,31 @@ def test_evaluation_queries_carry_dataset_region(ev):
     assert search.bodies[-1]["region"] is None
 
     assert ev.datasets.region(ev.datasets.create("набор XX", "questions", region="XX")) is None
+
+
+def test_assistant_evaluator_captures_positions_events():
+    """Оценщик ассистента сохраняет позиции онтологии из потока: предложено/fallback/авторы."""
+    lines = [
+        {"type": "fragment", "text": "Ответ.", "citations": [], "grounded": True},
+        {
+            "type": "positions",
+            "covered": False,
+            "positions": [
+                {"claim": "x", "authors": ["А"], "disputed_by": []},
+                {"claim": "y", "authors": ["Б"], "disputed_by": []},
+            ],
+        },
+        {"type": "done", "stats": {}, "positions_offered": 2, "positions_covered": False},
+    ]
+
+    class _Assistant:
+        def stream(self, method, path, json=None, headers=None):
+            return _Response({}, lines)
+
+    result = c.assistant_evaluator(_Assistant())(
+        {"item_id": "q", "question": "q", "has_answer": True}
+    )
+    assert result["positions_offered"] == 2
+    assert result["positions_covered"] is False
+    assert len(result["positions"]) == 1
+    assert result["positions"][0]["positions"][0]["authors"] == ["А"]

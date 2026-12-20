@@ -216,3 +216,27 @@ def test_each_position_has_own_authors(pb, events):
     assert by_label["Платоновы идеи"] == ["Платон"]
     assert by_label["явление цвета"] == ["Локк"]
     assert by_label["род и вид"] == ["Гегель"]
+
+
+@req(AG, "Явный показ позиций")
+def test_done_event_reports_positions_offered_and_fallback(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})
+    items = pb.bot.ask(question="как разные авторы понимают идею?")
+    done = next(i for i in items if i["type"] == "done")
+    assert done["positions_offered"] == 3
+    assert done["positions_covered"] is False  # модель по умолчанию не покрыла 2+ позиции
+
+
+@req(AG, "Явный показ позиций")
+def test_done_event_reports_covered_when_model_separates(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})
+    pb.bot.model.answers.append(
+        lambda prompt: (
+            f"Платон понимал идею как образец [{pb.number('Платоновы идеи')}], "
+            f"а Локк — как явление цвета [{pb.number('явление цвета')}]."
+        )
+    )
+    items = pb.bot.ask(question="как разные авторы понимают идею?")
+    done = next(i for i in items if i["type"] == "done")
+    assert done["positions_offered"] == 3
+    assert done["positions_covered"] is True

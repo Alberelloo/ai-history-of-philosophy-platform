@@ -728,6 +728,10 @@ class Assistant:
                 for p, s in zip(statements, ctx.statements, strict=True)
             )
         positions = ctx.positions if ctx is not None else []
+        # Покрыл ли ответ 2+ позиций сам (True) или понадобился fallback-блок (False);
+        # None — позиций меньше двух, проверка покрытия не выполнялась. Входит в событие done
+        # для оценочного стенда: сколько позиций предложено модели и был ли fallback.
+        positions_covered: bool | None = None
         if positions:
             data["positions"] = self._positions_block(positions, passages)
             events.emit("assistant.positions.offered", positions=len(positions))
@@ -818,9 +822,11 @@ class Assistant:
                 or any(e["paragraph_id"] in cited_paragraphs for e in p["evidence"])
             )
             if cited < 2:
+                positions_covered = False
                 events.emit("assistant.positions.fallback", positions=len(positions), cited=cited)
                 yield {"type": "positions", "covered": False, "positions": positions}
             else:
+                positions_covered = True
                 events.emit("assistant.positions.covered", positions=len(positions), cited=cited)
         if strict and stats["fragments"] == 0:
             yield {
@@ -872,6 +878,8 @@ class Assistant:
             "llm_calls": calls,
             "first_fragment_ms": first_ms,
             "total_ms": total,
+            "positions_offered": len(positions),
+            "positions_covered": positions_covered,
             "answer_language": answer_language(request.question),
         }
 
