@@ -23,6 +23,14 @@ from philograph.knowledge.graph import (
 from philograph.knowledge.mentions import Mentions
 from philograph.knowledge.polities import PolitiesUnavailable, PolityLayer
 from philograph.knowledge.portraits import Portraits
+from philograph.knowledge.positions import (
+    CONCEPTION,
+    CONTRAST,
+    DENOTES,
+    DISPUTE,
+    conflicting,
+    position_of,
+)
 from philograph.knowledge.statements import STRENGTH, Attribution, Provenance, Statements
 from philograph.platform import events
 from philograph.platform.client import ServiceClient, ServiceUnavailable
@@ -31,7 +39,17 @@ events.define(
     "knowledge.card.served",
     "info",
     "Отдана карточка сущности",
-    required=("entity_id", "type", "sections", "rows", "layout", "empty", "inferred", "polity"),
+    required=(
+        "entity_id",
+        "type",
+        "sections",
+        "rows",
+        "layout",
+        "empty",
+        "inferred",
+        "polity",
+        "positions",
+    ),
     # Соблюдение настройки видно в журнале: при выключенной генерации в карточке нет
     # сгенерированных строк и описания (honor-generation-off-in-cards).
     optional=("generation",),
@@ -596,6 +614,8 @@ class Cards:
         if template.layout == "person":
             summary, polity = self._summary(entity, statements, built.get("places", []), closed)
         geo = self._coordinates(entity_id) if etype == "place" else None
+        positions = self._positions(entity_id, statements, closed)
+        positions = positions if len(positions) >= 2 else []
         rows_all = [r for s in sections for r in s["rows"]]
         shown = [x for r in rows_all if not r["derived"] for x in (r["statement_id"], *r["also"])]
         if self.on_view and shown:
@@ -637,6 +657,7 @@ class Cards:
             and self.llm is not None
             and attributed_to is None,
             "sections": sections,
+            "positions": positions,
             "where_to_read": where[:10],
             "recipes": recipes,
             "actions": actions_for(etype, recipes, sections),
@@ -656,6 +677,7 @@ class Cards:
             empty=empty,
             inferred=sum(1 for r in rows_all if r["inferred"]),
             polity=polity,
+            positions=len(positions),
             generation=generation,
         )
         return result
@@ -839,6 +861,44 @@ class Cards:
                         terms.setdefault(who, []).append(([link, a], link["subject"]))
             rows += self._ranked("relates_to", terms, inverse=True)
         return rows
+
+    def _positions(
+        self,
+        entity_id: str,
+        statements: list[dict[str, Any]],
+        closed: frozenset[str],
+    ) -> list[dict[str, Any]]:
+        """Разные трактовки сущности по осям denotes/conception/dispute/contrast.
+
+        Работает поверх уже полученных утверждений ``statements`` карточки; новых запросов нет.
+        Спорное — одна позиция с двумя сторонами, а не две.
+        """
+        etype = self.entities.get(entity_id)["type"]
+        positions: list[dict[str, Any]] = []
+        seen: set[str] = set()
+
+        def add(s: dict[str, Any], axis: str, label: str | None) -> None:
+            if s["id"] in seen:
+                return
+            seen.add(s["id"])
+            positions.append(position_of(self.statements, s, axis, closed=closed, label=label))
+
+        if etype == "term":
+            for s in statements:
+                if s["type"] == DENOTES and s["subject"] == entity_id:
+                    add(s, DENOTES, self.entities.label(s["object"]))
+        if etype in ("concept", "problem", "doctrine", "position", "argument", "conception"):
+            for s in statements:
+                if s["type"] == CONCEPTION and s["object"] == entity_id:
+                    add(s, CONCEPTION, self.entities.label(s["subject"]))
+        for s in statements:
+            if s["consensus"] == "disputed" or conflicting(s):
+                add(s, DISPUTE, None)
+        for s in statements:
+            if s["type"] in ("opposed_to", "similar_to", "criticizes"):
+                other = s["object"] if s["subject"] == entity_id else s["subject"]
+                add(s, CONTRAST, self.entities.label(other))
+        return positions
 
     def _misconceptions(
         self, entity_id: str, closed: frozenset[str] = frozenset(), generation: bool = True
