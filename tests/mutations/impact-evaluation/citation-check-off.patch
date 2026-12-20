@@ -1,0 +1,13 @@
+﻿diff --git a/src/philograph/evaluation/runs.py b/src/philograph/evaluation/runs.py
+index a1da44a..70bf9d5 100644
+--- a/src/philograph/evaluation/runs.py
++++ b/src/philograph/evaluation/runs.py
+@@ -333,7 +333,7 @@ def violated_invariants(rows: list[tuple[dict, dict]]) -> list[str]:
+     там, где в источниках ответа нет). Остальные инварианты проверяются нормативными тестами.
+     """
+     violated = []
+-    if any(r.get("removed_citations", 0) > 0 for _, r in rows):
++    if any(r.get("removed_citations", 0) > 1_000_000 for _, r in rows):
+         violated.append("I-1")
+     if any(not item.get("has_answer", True) and not r.get("refused", False) for item, r in rows):
+         violated.append("I-7")

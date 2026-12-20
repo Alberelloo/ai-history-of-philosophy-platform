@@ -316,9 +316,11 @@ class SearchStub:
 class AssistantStub:
     def __init__(self) -> None:
         self.bodies: list[dict] = []
+        self.headers: list[dict] = []
 
-    def stream(self, method: str, path: str, json: dict) -> _Response:
+    def stream(self, method: str, path: str, json: dict, headers: dict | None = None) -> _Response:
         self.bodies.append(json)
+        self.headers.append(headers or {})
         return _Response({}, [{"type": "done", "stats": {}}])
 
 
@@ -338,6 +340,8 @@ def test_evaluation_queries_carry_dataset_region(ev):
     assistant = AssistantStub()
     c.assistant_evaluator(assistant)(item)
     assert assistant.bodies[-1]["region"] == "RU"
+    # Уникальный адрес на элемент: иначе лимит посетителя обрывает прогон (см. components.py).
+    assert assistant.headers[-1]["X-Forwarded-For"] == "pilot-q0"
 
     # Набор без региона (и со служебным XX) идёт как из неизвестного региона.
     unknown = ev.datasets.create("вопросы без региона", "questions")

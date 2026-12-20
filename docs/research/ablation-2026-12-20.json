@@ -1,0 +1,3139 @@
+{
+  "meta": {
+    "date": "2026-12-20",
+    "title": "Ablation шагов онтологии (RAG-only vs search vs search+context vs all)",
+    "status": "pilot / uncalibrated-judge / no-human-validation",
+    "code_version": "55a89c9",
+    "region": "RU",
+    "models": {
+      "fast": "deepseek-flash (маршрутизатор)",
+      "main": "deepseek-flash (ответы)",
+      "strong": "deepseek-v4-pro (судья)",
+      "embeddings": "stub (смысловой поиск отключён)"
+    },
+    "judge_fixed": true,
+    "judge_fix_notes": [
+      "faithfulness: судья видит полный текст абзацев (ParagraphTexts из библиотеки)",
+      "синтез-метрики: судья возвращает индексы золотых позиций (covered/wrongly_attributed)"
+    ],
+    "judge_uncalibrated": true,
+    "cost_usd_new_ablation": 2.3873,
+    "cost_usd_cumulative_total": 4.4615
+  },
+  "modes": {
+    "none": "PHILOGRAPH_ASSISTANT_ONTOLOGY=none",
+    "search": "entities,expansion,priority",
+    "search+context": "entities,expansion,priority,context",
+    "all": "all"
+  },
+  "runs": [
+    {
+      "run_id": 1,
+      "dataset": "questions-pilot",
+      "ontology_mode": "none",
+      "arm": "RAG-only",
+      "n_items": 54,
+      "invalid": 1,
+      "invalid_reasons": [
+        "I-7"
+      ],
+      "started": "2026-12-20 06:41:07.217927",
+      "finished": "2026-12-20 06:48:17.588840",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.1134,
+        "citation_recall": 0.2619,
+        "faithfulness": 0.814,
+        "correctness": 0.6047,
+        "marking_precision": null,
+        "refusal_correctness": 0.9167,
+        "sources_used": null,
+        "quality": 0.8605,
+        "first_fragment_ms": 7056.497,
+        "total_ms": 7963.1583,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": null,
+        "attribution_precision": null,
+        "preservation_of_disagreement": null,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 5,
+      "dataset": "questions-pilot",
+      "ontology_mode": "entities,expansion,priority",
+      "arm": "search",
+      "n_items": 54,
+      "invalid": 1,
+      "invalid_reasons": [
+        "I-1",
+        "I-7"
+      ],
+      "started": "2026-12-20 11:58:46.525492",
+      "finished": "2026-12-20 12:07:32.411988",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.1626,
+        "citation_recall": 0.3095,
+        "faithfulness": 0.907,
+        "correctness": 0.5581,
+        "marking_precision": null,
+        "refusal_correctness": 0.9167,
+        "sources_used": null,
+        "quality": 0.7674,
+        "first_fragment_ms": 8711.6965,
+        "total_ms": 9721.5481,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": null,
+        "attribution_precision": null,
+        "preservation_of_disagreement": null,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 6,
+      "dataset": "questions-pilot",
+      "ontology_mode": "entities,expansion,priority,context",
+      "arm": "search+context",
+      "n_items": 54,
+      "invalid": 1,
+      "invalid_reasons": [
+        "I-7"
+      ],
+      "started": "2026-12-20 12:07:33.931793",
+      "finished": "2026-12-20 12:10:07.729005",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.13,
+        "citation_recall": 0.3095,
+        "faithfulness": 0.7727,
+        "correctness": 0.5455,
+        "marking_precision": null,
+        "refusal_correctness": 0.8333,
+        "sources_used": null,
+        "quality": 0.75,
+        "first_fragment_ms": 2703.9304,
+        "total_ms": 2830.817,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": null,
+        "attribution_precision": null,
+        "preservation_of_disagreement": null,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 2,
+      "dataset": "questions-pilot",
+      "ontology_mode": "all",
+      "arm": "all",
+      "n_items": 54,
+      "invalid": 1,
+      "invalid_reasons": [
+        "I-7"
+      ],
+      "started": "2026-12-20 06:48:18.720890",
+      "finished": "2026-12-20 06:56:01.165403",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.126,
+        "citation_recall": 0.2857,
+        "faithfulness": 0.75,
+        "correctness": 0.5909,
+        "marking_precision": null,
+        "refusal_correctness": 0.8333,
+        "sources_used": null,
+        "quality": 0.75,
+        "first_fragment_ms": 7872.2765,
+        "total_ms": 8542.8761,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": null,
+        "attribution_precision": null,
+        "preservation_of_disagreement": null,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 3,
+      "dataset": "questions-synthesis-pilot",
+      "ontology_mode": "none",
+      "arm": "RAG-only",
+      "n_items": 10,
+      "invalid": 0,
+      "invalid_reasons": null,
+      "started": "2026-12-20 06:56:02.115296",
+      "finished": "2026-12-20 06:58:10.002435",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.1125,
+        "citation_recall": 0.2,
+        "faithfulness": 0.9,
+        "correctness": 0.4,
+        "marking_precision": null,
+        "refusal_correctness": null,
+        "sources_used": null,
+        "quality": 0.9,
+        "first_fragment_ms": 11207.401,
+        "total_ms": 12785.942,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": 0.2,
+        "attribution_precision": 0.5,
+        "preservation_of_disagreement": 0.75,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 7,
+      "dataset": "questions-synthesis-pilot",
+      "ontology_mode": "entities,expansion,priority",
+      "arm": "search",
+      "n_items": 10,
+      "invalid": 1,
+      "invalid_reasons": [
+        "I-1"
+      ],
+      "started": "2026-12-20 12:10:09.066189",
+      "finished": "2026-12-20 12:13:08.203258",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.0525,
+        "citation_recall": 0.15,
+        "faithfulness": 0.8,
+        "correctness": 0.5,
+        "marking_precision": null,
+        "refusal_correctness": null,
+        "sources_used": null,
+        "quality": 1.0,
+        "first_fragment_ms": 15765.484,
+        "total_ms": 17909.92,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": 0.2,
+        "attribution_precision": 0.5,
+        "preservation_of_disagreement": 0.5,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 8,
+      "dataset": "questions-synthesis-pilot",
+      "ontology_mode": "entities,expansion,priority,context",
+      "arm": "search+context",
+      "n_items": 10,
+      "invalid": 0,
+      "invalid_reasons": null,
+      "started": "2026-12-20 12:13:09.424000",
+      "finished": "2026-12-20 12:13:35.057195",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.0518,
+        "citation_recall": 0.2,
+        "faithfulness": 0.5,
+        "correctness": 0.5,
+        "marking_precision": null,
+        "refusal_correctness": null,
+        "sources_used": null,
+        "quality": 0.9,
+        "first_fragment_ms": 2553.004,
+        "total_ms": 2558.035,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": 0.2,
+        "attribution_precision": 0.6,
+        "preservation_of_disagreement": 0.5,
+        "genesis_correctness": null
+      }
+    },
+    {
+      "run_id": 4,
+      "dataset": "questions-synthesis-pilot",
+      "ontology_mode": "all",
+      "arm": "all",
+      "n_items": 10,
+      "invalid": 0,
+      "invalid_reasons": null,
+      "started": "2026-12-20 06:58:10.964903",
+      "finished": "2026-12-20 07:01:59.126332",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.0518,
+        "citation_recall": 0.2,
+        "faithfulness": 0.5,
+        "correctness": 0.5,
+        "marking_precision": null,
+        "refusal_correctness": null,
+        "sources_used": null,
+        "quality": 0.9,
+        "first_fragment_ms": 20758.631,
+        "total_ms": 22813.413,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": 0.2,
+        "attribution_precision": 0.6,
+        "preservation_of_disagreement": 0.5,
+        "genesis_correctness": null
+      }
+    }
+  ],
+  "paired_vs_none": {
+    "questions": {
+      "search": {
+        "faithful": {
+          "better": [
+            "q018",
+            "q022",
+            "q023",
+            "q025",
+            "q034",
+            "q036"
+          ],
+          "worse": [
+            "q008",
+            "q033"
+          ]
+        },
+        "quality": {
+          "better": [
+            "n003",
+            "q008"
+          ],
+          "worse": [
+            "q000",
+            "q004",
+            "q006",
+            "q022",
+            "q025",
+            "q029"
+          ]
+        },
+        "correctness": {
+          "better": [
+            "q010",
+            "q012",
+            "q018",
+            "q030",
+            "q036"
+          ],
+          "worse": [
+            "q001",
+            "q004",
+            "q007",
+            "q009",
+            "q022",
+            "q023",
+            "q025"
+          ]
+        }
+      },
+      "search+context": {
+        "faithful": {
+          "better": [
+            "q018",
+            "q023",
+            "q036"
+          ],
+          "worse": [
+            "q008",
+            "q014",
+            "q017",
+            "q029",
+            "q040"
+          ]
+        },
+        "quality": {
+          "better": [
+            "q018",
+            "q023"
+          ],
+          "worse": [
+            "q004",
+            "q025",
+            "q027",
+            "q028",
+            "q029",
+            "q034"
+          ]
+        },
+        "correctness": {
+          "better": [
+            "q003",
+            "q010",
+            "q012",
+            "q018",
+            "q030",
+            "q036"
+          ],
+          "worse": [
+            "n003",
+            "q000",
+            "q004",
+            "q008",
+            "q022",
+            "q023",
+            "q024",
+            "q025"
+          ]
+        }
+      },
+      "all": {
+        "faithful": {
+          "better": [
+            "q018",
+            "q036"
+          ],
+          "worse": [
+            "q008",
+            "q014",
+            "q017",
+            "q029",
+            "q040"
+          ]
+        },
+        "quality": {
+          "better": [
+            "q018"
+          ],
+          "worse": [
+            "q004",
+            "q027",
+            "q028",
+            "q029",
+            "q034"
+          ]
+        },
+        "correctness": {
+          "better": [
+            "q003",
+            "q010",
+            "q012",
+            "q018",
+            "q030",
+            "q036"
+          ],
+          "worse": [
+            "n003",
+            "q000",
+            "q004",
+            "q008",
+            "q022",
+            "q024"
+          ]
+        }
+      }
+    },
+    "synthesis": {
+      "search": {
+        "faithful": {
+          "better": [
+            "s005"
+          ],
+          "worse": [
+            "s000",
+            "s003"
+          ]
+        },
+        "quality": {
+          "better": [
+            "s001"
+          ],
+          "worse": []
+        },
+        "correctness": {
+          "better": [
+            "s002",
+            "s009"
+          ],
+          "worse": [
+            "s007"
+          ]
+        }
+      },
+      "search+context": {
+        "faithful": {
+          "better": [
+            "s005"
+          ],
+          "worse": [
+            "s000",
+            "s001",
+            "s003",
+            "s007",
+            "s008"
+          ]
+        },
+        "quality": {
+          "better": [
+            "s001"
+          ],
+          "worse": [
+            "s008"
+          ]
+        },
+        "correctness": {
+          "better": [
+            "s002",
+            "s004",
+            "s009"
+          ],
+          "worse": [
+            "s007",
+            "s008"
+          ]
+        }
+      },
+      "all": {
+        "faithful": {
+          "better": [
+            "s005"
+          ],
+          "worse": [
+            "s000",
+            "s001",
+            "s003",
+            "s007",
+            "s008"
+          ]
+        },
+        "quality": {
+          "better": [
+            "s001"
+          ],
+          "worse": [
+            "s008"
+          ]
+        },
+        "correctness": {
+          "better": [
+            "s002",
+            "s004",
+            "s009"
+          ],
+          "worse": [
+            "s007",
+            "s008"
+          ]
+        }
+      }
+    }
+  },
+  "per_item": {
+    "1": {
+      "n000": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n001": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n002": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n003": {
+        "faithful": true,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n004": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n005": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n006": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n007": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n008": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n009": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n010": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n011": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q000": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q001": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q003": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q007": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q008": {
+        "faithful": true,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q010": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q011": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q012": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q013": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q014": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q015": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q016": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q017": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q018": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q019": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q020": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q021": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q022": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q023": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q024": {
+        "faithful": true,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q025": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q026": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q027": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q028": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q029": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q030": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q031": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q032": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q033": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q034": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q035": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q036": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q037": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q038": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q039": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q040": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q041": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      }
+    },
+    "2": {
+      "n000": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n001": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n002": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n003": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n004": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n005": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n006": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n007": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n008": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n009": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n010": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n011": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q000": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q001": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q003": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q004": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q007": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q010": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q011": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q012": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q013": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q014": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q015": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q016": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q017": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q018": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q019": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q020": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q021": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q022": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q023": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q024": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q025": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q026": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q027": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q028": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q029": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q030": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q031": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q032": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q033": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q034": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q035": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q036": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q037": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q038": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q039": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q040": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q041": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      }
+    },
+    "3": {
+      "s000": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s001": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s003": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          1,
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          1,
+          2
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s005": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [
+          1,
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s007": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          2
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s008": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      }
+    },
+    "4": {
+      "s000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s001": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          1,
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          1
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s007": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          2
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      }
+    },
+    "5": {
+      "n000": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n001": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n002": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n003": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n004": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n005": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n006": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n007": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n008": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n009": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n010": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n011": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q000": {
+        "faithful": true,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q001": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q003": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q004": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q006": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q007": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q008": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q010": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q011": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q012": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q013": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q014": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q015": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q016": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q017": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q018": {
+        "faithful": true,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q019": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q020": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q021": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q022": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q023": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q024": {
+        "faithful": true,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q025": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q026": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q027": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q028": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q029": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q030": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q031": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q032": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q033": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q034": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q035": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q036": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q037": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q038": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q039": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q040": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q041": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      }
+    },
+    "6": {
+      "n000": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n001": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n002": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n003": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n004": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n005": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n006": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n007": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n008": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n009": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n010": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n011": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q000": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q001": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q003": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q004": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q007": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q010": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q011": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q012": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q013": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q014": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q015": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q016": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q017": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q018": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q019": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q020": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q021": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q022": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q023": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q024": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q025": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q026": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q027": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q028": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q029": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q030": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q031": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q032": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q033": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q034": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q035": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q036": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q037": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q038": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q039": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q040": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q041": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": null,
+        "wrongly_attributed": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      }
+    },
+    "7": {
+      "s000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          2
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s001": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          1,
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          1
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s007": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          2
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s008": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          1
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      }
+    },
+    "8": {
+      "s000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s001": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s002": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          1,
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s005": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s006": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          1
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s007": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [
+          2
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "covered": [],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s009": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "covered": [
+          2
+        ],
+        "wrongly_attributed": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      }
+    }
+  }
+}

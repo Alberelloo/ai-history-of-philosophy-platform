@@ -29,7 +29,14 @@ from philograph.platform.clock import Clock, SystemClock
 from philograph.platform.db import Migrations
 
 SCHEMA = "evaluation"
-KINDS = ("questions", "mentions", "statements", "ocr_pages", "ontology_questions")
+KINDS = (
+    "questions",
+    "mentions",
+    "statements",
+    "ocr_pages",
+    "ontology_questions",
+    "questions_synthesis",
+)
 Status = Literal["draft", "confirmed", "rejected"]
 
 metadata = MetaData()
