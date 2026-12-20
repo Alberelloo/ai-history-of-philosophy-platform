@@ -509,18 +509,22 @@ function CardPositions({ positions }: { positions: OntologyPosition[] }) {
     <section className="card-section" data-section="positions">
       <h4>{t.card.positionsTitle}</h4>
       <ul className="card-positions">
-        {positions.map((p) => (
+        {positions.map((p) => {
+          // Источник не показываем повторно, если его название уже встало вместо автора
+          // (философ источника неизвестен): «так считает: книга; источник: книга» — дубль.
+          const extraSources = p.sources.filter((s) => !p.authors.includes(s) && !p.disputed_by.includes(s));
+          return (
           <li key={p.statement_id} className="card-positions__item" data-mark={p.disputed_by.length ? "disputed" : p.status}>
             <span className="card-positions__claim">
               {p.label ? <strong className="card-positions__label">{p.label}</strong> : null}
               {" "}
               {p.claim}
             </span>
-            {(p.authors.length > 0 || p.disputed_by.length > 0 || p.sources.length > 0) && (
+            {(p.authors.length > 0 || p.disputed_by.length > 0 || extraSources.length > 0) && (
               <span className="card-positions__who">
                 {p.authors.length > 0 && <span>{t.card.believes(p.authors.join(", "))}</span>}
                 {p.disputed_by.length > 0 && <span>{t.card.disagree(p.disputed_by.join(", "))}</span>}
-                {p.sources.length > 0 && <span>{t.card.positionsSource(p.sources.join(", "))}</span>}
+                {extraSources.length > 0 && <span>{t.card.positionsSource(extraSources.join(", "))}</span>}
               </span>
             )}
             <StatusMark
@@ -541,7 +545,8 @@ function CardPositions({ positions }: { positions: OntologyPosition[] }) {
               </a>
             ))}{" "}
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

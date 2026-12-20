@@ -36,7 +36,7 @@
 
 ## Ограничения
 
-- CLI `openspec` на машине нет: дельта проверена чтением по формату (описание — `docs/process/openspec-workflow.md`); перенос дельт и архив — отдельной сессией со скиллами `openspec-sync-specs`/`openspec-archive-change` или после установки CLI.
+- CLI `openspec` на машине, где велась сессия, отсутствовал: дельта проверена чтением по формату. В интеграционной ветке `claude/work-cleanup` CLI доступен (v1.16.0), `openspec validate --all` — 83 пройдено, 0 ошибок.
 - Полный `pytest -q` (~25 мин, e2e поднимают продукт) не запускался; прогнаны затронутые пакеты `tests/assistant` и карточки/сервис знаний.
 - UI-тесты (Playwright) не запускались: изменение не меняет вёрстку панели, только добавляет блок; TypeScript и сборка проверены `npm run build`.
 - `check_traceability.py` падает на 8 требованиях `evaluation-datasets`/`quality-evaluation` — это pre-existing пробел ветки `claude/myth-cleanup`, не связан с данным изменением.

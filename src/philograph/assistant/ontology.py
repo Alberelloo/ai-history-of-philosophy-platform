@@ -160,15 +160,6 @@ class Ontology:
         if not self.steps.enabled:
             events.emit("assistant.ontology.skipped", reason="steps_off")
             return None
-        # Позиции — быстрым путём, отдельно от полного контекста: тяжёлая ``verification``
-        # не должна молча терять позиции спорных кейсов по таймауту.
-        fast = (
-            self._fast_positions(
-                text=text, names=names, paragraphs=paragraphs, textbook=textbook, region=region
-            )
-            if "context" in self.steps
-            else None
-        )
         try:
             data = self.knowledge.context(
                 text=text,
@@ -180,15 +171,21 @@ class Ontology:
                 region=region,
             )
         except ServiceUnavailable as exc:
-            if fast is not None:
-                ctx = OntologyContext(entities=fast["entities"], positions=fast["positions"])
-                events.emit(
-                    "assistant.ontology.partial",
-                    reason="knowledge_unavailable",
-                    error=exc.reason,
-                    positions=len(ctx.positions),
+            # Полный контекст недоступен (таймаут тяжёлой ``verification``): позиции берём
+            # быстрым путём, чтобы спорные кейсы не теряли их молча.
+            if "context" in self.steps:
+                fast = self._fast_positions(
+                    text=text, names=names, paragraphs=paragraphs, textbook=textbook, region=region
                 )
-                return ctx
+                if fast is not None:
+                    ctx = OntologyContext(entities=fast["entities"], positions=fast["positions"])
+                    events.emit(
+                        "assistant.ontology.partial",
+                        reason="knowledge_unavailable",
+                        error=exc.reason,
+                        positions=len(ctx.positions),
+                    )
+                    return ctx
             events.emit(
                 "assistant.ontology.skipped", reason="knowledge_unavailable", error=exc.reason
             )

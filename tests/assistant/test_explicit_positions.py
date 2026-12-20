@@ -242,6 +242,7 @@ def test_done_event_reports_covered_when_model_separates(pb, events):
     assert done["positions_offered"] == 3
     assert done["positions_covered"] is True
 
+
 @req(AG, "Явный показ позиций")
 def test_positions_survive_context_timeout(pb, events):
     """Быстрый путь: полный контекст знаний не ответил, а позиции уже получены."""

@@ -1134,7 +1134,13 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                         <section className="answer-positions" data-positions="" aria-label={t.assistant.positionsTitle}>
                           <h3 className="answer-positions__title">{t.assistant.positionsTitle}</h3>
                           <ol className="answer-positions__list">
-                            {turn.positions.map((p) => (
+                            {turn.positions.map((p) => {
+                              // Источник не показываем повторно, если его название уже встало
+                              // вместо автора: «так считает: книга; источник: книга» — дубль.
+                              const extraSources = p.sources.filter(
+                                (s) => !p.authors.includes(s) && !p.disputed_by.includes(s),
+                              );
+                              return (
                               <li key={p.statement_id} className="answer-positions__item">
                                 <span className="answer-positions__claim">
                                   {p.label ? <strong className="answer-positions__label">{p.label}</strong> : null}
@@ -1144,7 +1150,7 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                                 <span className="answer-positions__who">
                                   {p.authors.length > 0 && <span className="answer-positions__believes">{t.assistant.positionsBelieves(p.authors.join(", "))}</span>}
                                   {p.disputed_by.length > 0 && <span className="answer-positions__disagree">{t.assistant.positionsDisagree(p.disputed_by.join(", "))}</span>}
-                                  {p.sources.length > 0 && <span className="answer-positions__source">{t.assistant.positionsSource(p.sources.join(", "))}</span>}
+                                  {extraSources.length > 0 && <span className="answer-positions__source">{t.assistant.positionsSource(extraSources.join(", "))}</span>}
                                   <StatusMark status={p.disputed_by.length > 0 ? "disputed" : p.status === "verified" || p.status === "generated" ? p.status : "sourced"} iconOnly />
                                 </span>
                                 {p.evidence.map((e, k) => (
@@ -1165,7 +1171,8 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                                   </a>
                                 ))}{" "}
                               </li>
-                            ))}
+                              );
+                            })}
                           </ol>
                         </section>
                       )}

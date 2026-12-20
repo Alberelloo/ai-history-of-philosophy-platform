@@ -29,12 +29,6 @@ IDEA_TYPES = ("concept", "doctrine", "problem", "position", "argument", "concept
 MAX_POSITIONS = 8
 
 
-def _source_label(statements: Statements, source_id: str) -> str:
-    """Название источника библиотеки по его идентификатору (иначе сам идентификатор)."""
-    entity = statements.entities.by_external("library", source_id)
-    return statements.entities.label(entity) if entity else source_id
-
-
 def _source_author(statements: Statements, source_id: str) -> str | None:
     """Философ — автор источника через «издание → труд → автор»; нет — ``None``."""
     src = statements.entities.by_external("library", source_id)
