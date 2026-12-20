@@ -513,69 +513,74 @@ class Evaluator:
             )
         return [(snapshot[s["item_id"]], s["result"]) for s in stored if s["item_id"] in snapshot]
 
-    def judge(
-        self,
-        run_id: int,
-        judge,
-        *,
-        human: dict[str, bool] | None = None,
-        seed: Any = "blind",
-        min_items: int = 30,
-        min_agreement: float = 0.8,
-    ) -> dict[str, Any]:
-        """Слепой судья и калибровка.
+    @staticmethod
+    def _judge_item(item: dict, result: dict, judge) -> None:
+        """Оценивает один ответ судьёй; вердикты кладутся в ``result``."""
+        answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
+        if not answer:
+            return
+        passages = "\n".join(
+            c.get("title", "") for f in result.get("fragments", []) for c in f.get("citations", [])
+        )
+        if "faithful" not in result:
+            verdict = judge.faithful(item["question"], answer, passages)
+            result["faithful"] = verdict["verdict"]
+            result["faithful_reason"] = verdict["reason"]
+        if "quality" not in result:
+            result["quality"] = judge.quality(item["question"], answer)["verdict"]
+        if item.get("reference"):
+            verdict = judge.correctness(item["question"], answer, item["reference"])
+            result["correctness"] = verdict["verdict"]
+            result["correctness_reason"] = verdict["reason"]
+            result["correctness_fragment"] = verdict.get("fragment")
+        if _gold_positions(item):
+            verdict = judge.synthesis(item["question"], answer, _gold_positions(item))
+            result["attributions"] = verdict.get("attributions", [])
+            result["disagreement_preserved"] = verdict.get("disagreement_preserved", True)
+            result["genesis_correct"] = verdict.get("genesis_correct", True)
+            result["synthesis_reason"] = verdict.get("reason")
 
-        Ответы оцениваются перемешанными и без метки режима; порядок детерминирован для прогона.
-        При наличии человеческой разметки считается доля согласия и проверяется порог: ниже —
-        событие ``evaluation.judge.uncalibrated`` и метрики судьи не используются для вывода.
-        """
-        rows = self._items(run_id)
-        order = blinded([i["item_id"] for i, _ in rows], seed=f"{run_id}:{seed}")
-        by_id = {i["item_id"]: (i, r) for i, r in rows}
-        judge_verdicts: dict[str, bool] = {}
-        for item_id in order:
-            item, result = by_id[item_id]
-            answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
-            if not answer:
-                continue
-            passages = "\n".join(
-                c.get("title", "")
-                for f in result.get("fragments", [])
-                for c in f.get("citations", [])
+    @staticmethod
+    def _set_calibration(metrics: dict, faithful: dict, quality: dict) -> None:
+        metrics["judge_agreement"] = faithful["agreement"]
+        metrics["judge_items"] = faithful["items"]
+        metrics["judge_kappa"] = faithful["kappa"]
+        metrics["judge_quality_agreement"] = quality["agreement"]
+        metrics["judge_quality_items"] = quality["items"]
+        metrics["judge_quality_kappa"] = quality["kappa"]
+        metrics["judge_calibrated"] = faithful["ok"] and quality["ok"]
+
+    def _apply_calibration(
+        self,
+        metrics: dict,
+        faithful_verdicts: dict[str, bool],
+        quality_verdicts: dict[str, bool],
+        *,
+        human: dict[str, bool] | None,
+        human_quality: dict[str, bool] | None,
+        min_items: int,
+        min_agreement: float,
+        run_id: int,
+    ) -> None:
+        if human is None and human_quality is None:
+            return
+        faithful = _calibration(
+            faithful_verdicts, human, min_items=min_items, min_agreement=min_agreement
+        )
+        quality = _calibration(
+            quality_verdicts, human_quality, min_items=min_items, min_agreement=min_agreement
+        )
+        self._set_calibration(metrics, faithful, quality)
+        if not (faithful["ok"] and quality["ok"]):
+            primary = faithful if human is not None else quality
+            events.emit(
+                "evaluation.judge.uncalibrated",
+                agreement=primary["agreement"],
+                items=primary["items"],
+                run_id=run_id,
             )
-            if "faithful" not in result:
-                verdict = judge.faithful(item["question"], answer, passages)
-                result["faithful"] = verdict["verdict"]
-                result["faithful_reason"] = verdict["reason"]
-            if "quality" not in result:
-                result["quality"] = judge.quality(item["question"], answer)["verdict"]
-            if item.get("reference"):
-                verdict = judge.correctness(item["question"], answer, item["reference"])
-                result["correctness"] = verdict["verdict"]
-                result["correctness_reason"] = verdict["reason"]
-                result["correctness_fragment"] = verdict.get("fragment")
-            if _gold_positions(item):
-                verdict = judge.synthesis(item["question"], answer, _gold_positions(item))
-                result["attributions"] = verdict.get("attributions", [])
-                result["disagreement_preserved"] = verdict.get("disagreement_preserved", True)
-                result["genesis_correct"] = verdict.get("genesis_correct", True)
-                result["synthesis_reason"] = verdict.get("reason")
-            judge_verdicts[item_id] = bool(result.get("faithful", False))
-        metrics = assistant_metrics(rows)
-        if human is not None:
-            agree = agreement(judge_verdicts, human)
-            metrics["judge_agreement"] = agree["agreement"]
-            metrics["judge_items"] = agree["items"]
-            calibrated = (agree["items"] or 0) >= min_items and (
-                agree["agreement"] or 0.0
-            ) >= min_agreement
-            metrics["judge_calibrated"] = calibrated
-            if not calibrated:
-                events.emit(
-                    "evaluation.judge.uncalibrated",
-                    agreement=agree["agreement"],
-                    items=agree["items"],
-                )
+
+    def _persist_judged(self, run_id: int, rows: list[tuple[dict, dict]], metrics: dict) -> None:
         with self.engine.begin() as conn:
             for item, result in rows:
                 conn.execute(
@@ -584,14 +589,117 @@ class Evaluator:
                     .values(result=result)
                 )
             conn.execute(runs.update().where(runs.c.id == run_id).values(metrics=metrics))
+
+    def _emit_synthesis(self, run_id: int, rows: list[tuple[dict, dict]]) -> None:
         for finding in synthesis_findings(rows):
             events.emit(
                 finding["name"],
                 **{k: v for k, v in finding.items() if k != "name"},
+                run_id=run_id,
             )
+
+    def judge(
+        self,
+        run_id: int,
+        judge,
+        *,
+        human: dict[str, bool] | None = None,
+        human_quality: dict[str, bool] | None = None,
+        seed: Any = "blind",
+        min_items: int = 30,
+        min_agreement: float = 0.8,
+    ) -> dict[str, Any]:
+        """Слепой судья и калибровка одного прогона.
+
+        Ответы оцениваются перемешанными и без метки режима; порядок детерминирован для прогона.
+        При наличии человеческой разметки считается доля согласия (и κ) по faithful и quality, и
+        проверяется порог: ниже — событие ``evaluation.judge.uncalibrated``.
+        """
+        rows = self._items(run_id)
+        order = blinded([i["item_id"] for i, _ in rows], seed=f"{run_id}:{seed}")
+        by_id = {i["item_id"]: (i, r) for i, r in rows}
+        faithful_verdicts: dict[str, bool] = {}
+        quality_verdicts: dict[str, bool] = {}
+        for item_id in order:
+            item, result = by_id[item_id]
+            self._judge_item(item, result, judge)
+            faithful_verdicts[item_id] = bool(result.get("faithful", False))
+            quality_verdicts[item_id] = bool(result.get("quality", False))
+        metrics = assistant_metrics(rows)
+        self._apply_calibration(
+            metrics,
+            faithful_verdicts,
+            quality_verdicts,
+            human=human,
+            human_quality=human_quality,
+            min_items=min_items,
+            min_agreement=min_agreement,
+            run_id=run_id,
+        )
+        self._persist_judged(run_id, rows, metrics)
+        self._emit_synthesis(run_id, rows)
         return {
             "run_id": run_id,
             "metrics": {k: v for k, v in metrics.items() if k != "per_item"},
+        }
+
+    def judge_pair(
+        self,
+        run_a: int,
+        run_b: int,
+        judge,
+        *,
+        human: dict[str, bool] | None = None,
+        human_quality: dict[str, bool] | None = None,
+        seed: Any = "blind",
+        min_items: int = 30,
+        min_agreement: float = 0.8,
+    ) -> dict[str, Any]:
+        """Парный слепой судья: ответы обоих режимов перемешаны, обезличены и оценены разом.
+
+        Судья не получает метку режима; метрики и калибровка считаются раздельно по прогонам.
+        Порядок перемешивания детерминирован (затравка ``pair:<a>:<b>:<seed>``) и возвращается в
+        ``order`` как список ключей ``run_id:item_id``.
+        """
+        rows_a = self._items(run_a)
+        rows_b = self._items(run_b)
+        cases = [(run_a, item, result) for item, result in rows_a] + [
+            (run_b, item, result) for item, result in rows_b
+        ]
+        keys = [f"{rid}:{item['item_id']}" for rid, item, _ in cases]
+        order = blinded(keys, seed=f"pair:{run_a}:{run_b}:{seed}")
+        by_key = {f"{rid}:{item['item_id']}": (rid, item, result) for rid, item, result in cases}
+        verdicts: dict[int, dict[str, bool]] = {run_a: {}, run_b: {}}
+        quality: dict[int, dict[str, bool]] = {run_a: {}, run_b: {}}
+        for key in order:
+            rid, item, result = by_key[key]
+            self._judge_item(item, result, judge)
+            verdicts[rid][item["item_id"]] = bool(result.get("faithful", False))
+            quality[rid][item["item_id"]] = bool(result.get("quality", False))
+        rows = {run_a: rows_a, run_b: rows_b}
+        metrics = {run_a: assistant_metrics(rows_a), run_b: assistant_metrics(rows_b)}
+        for rid in (run_a, run_b):
+            self._apply_calibration(
+                metrics[rid],
+                verdicts[rid],
+                quality[rid],
+                human=human,
+                human_quality=human_quality,
+                min_items=min_items,
+                min_agreement=min_agreement,
+                run_id=rid,
+            )
+        for rid in (run_a, run_b):
+            self._persist_judged(rid, rows[rid], metrics[rid])
+            self._emit_synthesis(rid, rows[rid])
+        return {
+            "run_a": run_a,
+            "run_b": run_b,
+            "order": order,
+            "metrics": {
+                run_a: {k: v for k, v in metrics[run_a].items() if k != "per_item"},
+                run_b: {k: v for k, v in metrics[run_b].items() if k != "per_item"},
+            },
         }
 
 
@@ -640,4 +748,53 @@ def agreement(judge: dict[str, bool], human: dict[str, bool]) -> dict[str, Any]:
         "items": len(common),
         "agreement": round(len(agree) / len(common), 4) if common else None,
         "disagreements": [i for i in common if judge[i] != human[i]],
+    }
+
+
+def kappa(judge: dict[str, bool], human: dict[str, bool]) -> float | None:
+    """Cohen's κ по общим элементам; ``None``, если случайного согласия не определить."""
+    common = sorted(set(judge) & set(human))
+    if not common:
+        return None
+    judge_true_human_true = judge_true_human_false = 0
+    judge_false_human_true = both_false = 0
+    for i in common:
+        j, h = bool(judge[i]), bool(human[i])
+        if j and h:
+            judge_true_human_true += 1
+        elif j:
+            judge_true_human_false += 1
+        elif h:
+            judge_false_human_true += 1
+        else:
+            both_false += 1
+    n = len(common)
+    p_o = (judge_true_human_true + both_false) / n
+    p_e = (
+        (judge_true_human_true + judge_true_human_false)
+        * (judge_true_human_true + judge_false_human_true)
+        + (judge_false_human_true + both_false) * (judge_true_human_false + both_false)
+    ) / (n * n)
+    if p_e == 1.0:
+        return None
+    return round((p_o - p_e) / (1 - p_e), 4)
+
+
+def _calibration(
+    judge: dict[str, bool],
+    human: dict[str, bool] | None,
+    *,
+    min_items: int,
+    min_agreement: float,
+) -> dict[str, Any]:
+    """Согласие судьи с человеком по одной метрике и достижение порога."""
+    if human is None:
+        return {"agreement": None, "items": None, "kappa": None, "ok": True}
+    agree = agreement(judge, human)
+    ok = (agree["items"] or 0) >= min_items and (agree["agreement"] or 0.0) >= min_agreement
+    return {
+        "agreement": agree["agreement"],
+        "items": agree["items"],
+        "kappa": kappa(judge, human),
+        "ok": ok,
     }

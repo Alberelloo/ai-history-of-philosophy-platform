@@ -15,6 +15,7 @@ from philograph.evaluation.runs import (
     Evaluator,
     assistant_metrics,
     blinded,
+    kappa,
     synthesis_findings,
     synthesis_metrics,
     violated_invariants,
@@ -43,11 +44,17 @@ class FakeJudge:
     """Оценщик-заглушка: возвращает заданные вердикты и запоминает, что видел."""
 
     def __init__(
-        self, *, faithful: bool = True, quality: bool = True, synthesis: dict | None = None
+        self,
+        *,
+        faithful: bool = True,
+        quality: bool = True,
+        synthesis: dict | None = None,
+        correctness: dict | None = None,
     ):
         self.faithful_ = faithful
         self.quality_ = quality
         self.synthesis_ = synthesis or {}
+        self.correctness_ = correctness or {"verdict": True, "reason": "расхождений нет"}
         self.questions: list[str] = []
         self.data: list[dict] = []
 
@@ -60,7 +67,7 @@ class FakeJudge:
         return {"verdict": self.quality_}
 
     def correctness(self, question: str, answer: str, reference: str) -> dict:
-        return {"verdict": True, "reason": "расхождений нет"}
+        return self.correctness_
 
     def synthesis(self, question: str, answer: str, positions: list[dict]) -> dict:
         self.data.append({"question": question, "answer": answer, "positions": positions})
@@ -177,6 +184,22 @@ def test_correctness_aggregated_in_metrics():
     assert metrics["correctness"] == 1.0
 
 
+def test_correctness_fragment_preserved(store):
+    """Фрагмент расхождения с эталоном из вердикта судьи сохраняется в результате."""
+    dataset = store.datasets.create("фрагмент", "questions")
+    store.datasets.add(
+        dataset, "q0", {"question": "вопрос", "reference": "эталон", "has_answer": True}
+    )
+    run_id = _answer_run(store, dataset)
+    judge = FakeJudge(
+        correctness={"verdict": False, "reason": "расхождение", "fragment": "неверная дата"}
+    )
+    store.evaluator.judge(run_id, judge)
+    result = store.evaluator._items(run_id)[0][1]
+    assert result["correctness"] is False
+    assert result["correctness_fragment"] == "неверная дата"
+
+
 # --- метрики синтеза ------------------------------------------------------------------
 
 
@@ -250,6 +273,75 @@ def test_blinded_is_deterministic():
     assert sorted(blinded(items, "seed")) == sorted(items)
 
 
+class TagJudge:
+    """Судья, чей вердикт зависит от текста ответа, чтобы ловить перепутанные прогоны."""
+
+    def __init__(self) -> None:
+        self.seen: list[str] = []
+        self.data: list[dict] = []
+
+    def faithful(self, question: str, answer: str, passages: str) -> dict:
+        self.seen.append(answer)
+        self.data.append({"question": question, "answer": answer, "passages": passages})
+        return {"verdict": "онтологией" in answer, "reason": "по ответу"}
+
+    def quality(self, question: str, answer: str) -> dict:
+        return {"verdict": True}
+
+    def correctness(self, question: str, answer: str, reference: str) -> dict:
+        return {"verdict": True, "reason": "расхождений нет"}
+
+    def synthesis(self, question: str, answer: str, positions: list[dict]) -> dict:
+        return {"verdict": True, "reason": "ок", "attributions": []}
+
+
+@req(QE, "Слепой судья", scenario="Судья не знает режим")
+def test_judge_pair_blinds_and_separates_modes(store):
+    dataset = store.datasets.create("пара", "questions")
+    for i in range(2):
+        store.datasets.add(dataset, f"q{i}", {"question": f"вопрос {i}", "has_answer": True})
+
+    def run(text: str) -> int:
+        return store.evaluator.run(
+            "assistant",
+            dataset,
+            {"ontology_mode": "all" if text.startswith("Ответ с онтологией") else "none"},
+            lambda item: {
+                "fragments": [{"text": text, "citations": []}],
+                "refused": False,
+                "passed": [],
+                "removed_citations": 0,
+            },
+            assistant_metrics,
+        )
+
+    a = run("Ответ с онтологией")
+    b = run("Ответ без онтологии")
+    judge = TagJudge()
+    result = store.evaluator.judge_pair(a, b, judge, seed="blind")
+
+    # Порядок детерминирован и фиксируется в результате.
+    assert result["order"] == blinded(
+        [f"{a}:q0", f"{a}:q1", f"{b}:q0", f"{b}:q1"], seed=f"pair:{a}:{b}:blind"
+    )
+    expected = [
+        "Ответ с онтологией" if int(k.partition(":")[0]) == a else "Ответ без онтологии"
+        for k in result["order"]
+    ]
+    assert judge.seen == expected
+    # Режим оценщику не раскрывается.
+    for data in judge.data:
+        assert "ontology_mode" not in data and "mode" not in data and "variant" not in data
+        assert set(data) <= {"question", "answer", "passages", "positions"}
+    # Результаты не перепутаны: вердикт каждого режима — в своём прогоне, метрики раздельно.
+    faithful_a = {i["item_id"]: r["faithful"] for i, r in store.evaluator._items(a)}
+    faithful_b = {i["item_id"]: r["faithful"] for i, r in store.evaluator._items(b)}
+    assert all(v is True for v in faithful_a.values())
+    assert all(v is False for v in faithful_b.values())
+    assert store.evaluator.get(a)["metrics"]["faithfulness"] == 1.0
+    assert store.evaluator.get(b)["metrics"]["faithfulness"] == 0.0
+
+
 # --- калибровка судьи -----------------------------------------------------------------
 
 
@@ -276,6 +368,43 @@ def test_calibrated_judge_passes_threshold(store):
         run_id, FakeJudge(faithful=True), human={"q0": True}, min_items=0
     )
     assert result["metrics"]["judge_calibrated"] is True
+
+
+def test_judge_kappa_in_metrics(store):
+    dataset = store.datasets.create("каппа", "questions")
+    for i in range(2):
+        store.datasets.add(dataset, f"q{i}", {"question": f"вопрос {i}", "has_answer": True})
+    run_id = _answer_run(store, dataset)
+    result = store.evaluator.judge(
+        run_id, FakeJudge(faithful=True), human={"q0": True, "q1": False}, min_items=0
+    )
+    # Судья всегда True, человек расходится на q1 → согласие 0.5, κ = 0.0 (совпадение случайно).
+    assert result["metrics"]["judge_agreement"] == 0.5
+    assert result["metrics"]["judge_kappa"] == 0.0
+
+
+def test_calibration_covers_quality(store, events):
+    """Калибровка считается и по quality; ниже порога — прогон некалиброван."""
+    dataset = store.datasets.create("калибровка-качество", "questions")
+    for i in range(3):
+        store.datasets.add(dataset, f"q{i}", {"question": f"вопрос {i}", "has_answer": True})
+    run_id = _answer_run(store, dataset)
+    result = store.evaluator.judge(
+        run_id,
+        FakeJudge(faithful=True, quality=True),
+        human={"q0": True, "q1": True, "q2": True},
+        human_quality={"q0": True, "q1": True, "q2": False},
+        min_items=0,
+    )
+    assert result["metrics"]["judge_agreement"] == 1.0
+    assert result["metrics"]["judge_quality_agreement"] == round(2 / 3, 4)
+    assert result["metrics"]["judge_calibrated"] is False
+    events.one("evaluation.judge.uncalibrated")
+
+
+def test_calibration_reports_kappa():
+    assert kappa({"a": True, "b": False}, {"a": True, "b": False}) == 1.0
+    assert kappa({"a": True, "b": False}, {"a": False, "b": True}) == -1.0
 
 
 # --- набор «вопросы синтеза» ----------------------------------------------------------

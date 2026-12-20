@@ -32,6 +32,13 @@ def main() -> None:
     parser.add_argument("dataset")
     parser.add_argument("--judge", action="store_true", help="оценщик на сильной модели")
     parser.add_argument(
+        "--judge-pair",
+        nargs=2,
+        type=int,
+        metavar=("RUN_A", "RUN_B"),
+        help="оценить пару готовых прогонов слепым судьёй (без нового прогона)",
+    )
+    parser.add_argument(
         "--ontology-mode",
         default=os.environ.get("PHILOGRAPH_ASSISTANT_ONTOLOGY"),
         help="режим онтологии прогона (none/all/шаги; по умолчанию из окружения)",
@@ -45,8 +52,6 @@ def main() -> None:
     engine = make_engine(os.environ["PHILOGRAPH_DATABASE_URL"], [migrations.schema])
     migrations.upgrade(engine)
     store = Datasets(engine)
-    with engine.begin() as conn:
-        dataset_id = conn.scalar(select(datasets.c.id).where(datasets.c.name == args.dataset))
     sha = (
         subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False
@@ -54,6 +59,15 @@ def main() -> None:
         or "unknown"
     )
     evaluator = Evaluator(engine, store, code_version=sha)
+    if args.judge_pair:
+        judge = c.Judge(ServiceClient("llm", os.environ["PHILOGRAPH_LLM_URL"], timeout=120))
+        result = evaluator.judge_pair(
+            args.judge_pair[0], args.judge_pair[1], judge, seed=args.judge_seed
+        )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    with engine.begin() as conn:
+        dataset_id = conn.scalar(select(datasets.c.id).where(datasets.c.name == args.dataset))
     settings: dict = {"judge": args.judge}
     if args.ontology_mode is not None:
         settings["ontology_mode"] = args.ontology_mode
