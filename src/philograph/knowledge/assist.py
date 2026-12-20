@@ -202,7 +202,7 @@ class AssistantKnowledge:
                         about.append(s)
             about.sort(key=lambda s: -STRENGTH[s["status"]])
             result["statements"] += [self.describe(s, closed) for s in about[: self.max_statements]]
-            result["positions"] = self._positions(ids, about, closed)
+            result["positions"] = self._positions(ids, about, closed, text)
         if "verification" in steps:
             ends = set(ids)
             for s in result["statements"]:
@@ -221,17 +221,20 @@ class AssistantKnowledge:
         return result
 
     def _positions(
-        self, ids: list[str], about: list[dict[str, Any]], closed: frozenset[str]
+        self,
+        ids: list[str],
+        about: list[dict[str, Any]],
+        closed: frozenset[str],
+        text: str,
     ) -> list[dict[str, Any]]:
         """Сгруппированные позиции по осям (denotes/conception/dispute/contrast).
 
         Работает поверх уже полученных утверждений ``about`` (о сущностях вопроса); новых
         запросов к базе не делает. Спорное — одна позиция с двумя сторонами, а не две. Ось
-        contrast — только между идеями (критика персоны/группы/труда — не трактовка); объём —
-        не больше ``max_positions``, приоритет — по порядку осей.
+        contrast включается только для явно сравнительного вопроса; объём — не больше
+        ``max_positions``, приоритет — по порядку осей.
         """
         types = {eid: self.entities.get(eid)["type"] for eid in ids}
-        idea_ids = {eid for eid, t in types.items() if t in IDEA_TYPES or t == "term"}
         positions: list[dict[str, Any]] = []
         seen: set[str] = set()
 
@@ -248,17 +251,48 @@ class AssistantKnowledge:
             if s["type"] == CONCEPTION_OF and types.get(s["object"]) in ("concept", "problem"):
                 add(s, CONCEPTION, self.entities.label(s["subject"]))
         for s in about:
-            if (s["consensus"] == "disputed" or conflicting(s, closed=closed)) and (
-                s["subject"] in idea_ids or s["object"] in idea_ids
-            ):
+            if (
+                s["consensus"] == "disputed" or conflicting(s, closed=closed)
+            ) and self._dispute_relevant(s, ids, text):
                 add(s, DISPUTE, None)
-        for s in about:
-            if s["type"] in ("opposed_to", "similar_to", "criticizes"):
-                home = s["subject"] if s["subject"] in types else s["object"]
-                other = s["object"] if s["subject"] == home else s["subject"]
-                if types.get(home) in IDEA_TYPES and self.entities.get(other)["type"] in IDEA_TYPES:
-                    add(s, CONTRAST, self.entities.label(other))
+        if self._comparative(text):
+            for s in about:
+                if s["type"] in ("opposed_to", "similar_to", "criticizes"):
+                    home = s["subject"] if s["subject"] in types else s["object"]
+                    other = s["object"] if s["subject"] == home else s["subject"]
+                    if (
+                        types.get(home) in IDEA_TYPES
+                        and self.entities.get(other)["type"] in IDEA_TYPES
+                    ):
+                        add(s, CONTRAST, self.entities.label(other))
         return positions
+
+    def _dispute_relevant(self, s: dict[str, Any], ids: list[str], text: str) -> bool:
+        """Спор релевантен вопросу, если касается главной спрошенной сущности (``ids[0]``) или
+        если его идея/термин назван в тексте вопроса. Чужие тезисы со-упомянутой персоны не
+        тянутся («категорический императив» не приносит спор Канта об истине)."""
+        primary = ids[0] if ids else None
+        if primary and (s["subject"] == primary or s["object"] == primary):
+            return True
+        lowered = text.lower()
+        for end in (s["subject"], s["object"]):
+            if not end:
+                continue
+            etype = self.entities.get(end)["type"]
+            if etype in IDEA_TYPES or etype == "term":
+                label = self.entities.label(end).lower()
+                if label and label in lowered:
+                    return True
+        return False
+
+    @staticmethod
+    def _comparative(text: str) -> bool:
+        """Вопрос явно про сравнение/контраст/противопоставление."""
+        lowered = text.lower()
+        return any(
+            w in lowered
+            for w in ("сравн", "отлич", "противопостав", "различа", "против ", "в отличие")
+        )
 
     def positions(
         self,
@@ -288,7 +322,7 @@ class AssistantKnowledge:
                 if s["id"] not in seen and s["type"] != "description":
                     seen.add(s["id"])
                     about.append(s)
-        positions = self._positions(ids, about, closed)
+        positions = self._positions(ids, about, closed, text)
         grounded, evidence_paragraphs = self._grounded_positions(positions, closed)
         events.emit(
             "knowledge.assistant.positions",

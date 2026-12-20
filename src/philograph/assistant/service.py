@@ -810,7 +810,10 @@ class Assistant:
         except GeneratorExit:
             events.emit("assistant.stopped", fragments=stats["fragments"])
             raise
-        if len(positions) >= 2:
+        # Позиции показываем при двух и более трактовках или при спорном утверждении
+        # (разногласие сохраняется, даже если позиция одна).
+        disputed = any(p["axis"] == "dispute" for p in positions)
+        if len(positions) >= 2 or disputed:
             cited = sum(
                 1
                 for p in positions
@@ -820,11 +823,15 @@ class Assistant:
             # Fallback — только позиции с реальной опорой (абзацем подтверждения); без опоры
             # позицию не выдаём за подтверждённую.
             grounded = [p for p in positions if p["evidence"]]
-            if cited < 2:
+            required = 2 if len(positions) >= 2 else 1
+            if cited < required and grounded:
                 events.emit("assistant.positions.fallback", positions=len(grounded), cited=cited)
-                if grounded:
-                    yield {"type": "positions", "covered": False, "positions": grounded}
-            else:
+                yield {
+                    "type": "positions",
+                    "covered": False,
+                    "positions": self._positions_payload(grounded, passages),
+                }
+            elif cited >= required:
                 events.emit("assistant.positions.covered", positions=len(positions), cited=cited)
         if strict and stats["fragments"] == 0:
             yield {
@@ -921,6 +928,28 @@ class Assistant:
             )
             lines.append(f"{line}{marker}")
         return "\n".join(lines)
+
+    @staticmethod
+    def _positions_payload(
+        positions: list[dict[str, Any]], passages: dict[int, Passage]
+    ) -> list[dict[str, Any]]:
+        """Позиции для клиента/оценщика: подтверждающие абзацы с подписями для ссылок."""
+        para = {p.paragraph_id: p for p in passages.values() if p.kind == "paragraph"}
+        enriched = []
+        for p in positions:
+            evidence = []
+            for e in p["evidence"]:
+                passage = para.get(e["paragraph_id"])
+                evidence.append(
+                    {
+                        "paragraph_id": e["paragraph_id"],
+                        "source_id": e["source_id"],
+                        "title": passage.title if passage else None,
+                        "source_title": passage.source_title if passage else None,
+                    }
+                )
+            enriched.append({**p, "evidence": evidence})
+        return enriched
 
     def _unavailable(self, kind: str) -> Iterator[dict[str, Any]]:
         if kind == "budget_exhausted":

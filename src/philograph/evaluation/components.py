@@ -96,11 +96,28 @@ def assistant_evaluator(
             "total_ms": done.get("total_ms", 0),
         }
         answer = " ".join(f["text"] for f in fragments)
-        if judge is not None and fragments:
+        titles = [c["title"] for f in fragments for c in f["citations"] if c.get("title")]
+        # Блок позиций (add-explicit-positions) входит в ответ, который видит судья, и его
+        # подтверждающие абзацы — в переданные источники: иначе метрика не видит трактовки.
+        positions = next((e for e in events if e["type"] == "positions"), None)
+        if positions:
+            block = []
+            for p in positions.get("positions", []):
+                who = ", ".join(p.get("authors") or []) or "не указано"
+                against = (
+                    f"; оспаривают: {', '.join(p['disputed_by'])}" if p.get("disputed_by") else ""
+                )
+                refs = "; ".join(
+                    e["paragraph_id"] for e in p.get("evidence", []) if e.get("paragraph_id")
+                )
+                block.append(f"{p['claim']} (так считает: {who}{against}) [{refs}]")
+                titles += [e["title"] for e in p.get("evidence", []) if e.get("title")]
+            answer = (answer + "\n\n" + "\n".join(block)).strip() if answer else "\n".join(block)
+        if judge is not None and (fragments or positions):
             verdict = judge.faithful(
                 item["question"],
                 answer,
-                "\n".join(c["title"] for f in fragments for c in f["citations"]),
+                "\n".join(t for t in titles if t),
             )
             result["faithful"] = verdict["verdict"]
             result["faithful_reason"] = verdict["reason"]

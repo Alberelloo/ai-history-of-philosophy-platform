@@ -158,9 +158,8 @@ def test_term_with_several_meanings_becomes_positions(pb, events):
 
 @req(OR, "Позиции из онтологии")
 def test_disputed_statement_keeps_sides(pb, events):
-    pb.bot.model.routes.append(
-        {"type": "knowledge", "confidence": 0.9, "names": ["Спиноза", "атеизм"]}
-    )
+    # Только «Спиноза» в именах: спор показывается по субъекту, без требования разрешить «атеизм».
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["Спиноза"]})
     pb.bot.ask(question="Спиноза был атеистом?")
     assert events.one("knowledge.assistant.context")["positions"] >= 1
     block = pb.block("positions")
@@ -289,19 +288,38 @@ def test_contrast_between_ideas_is_a_position(pb, events):
         rationalism, "opposed_to", obj=empiricism, attributions=[Attribution("common")]
     )
     data = pb.knowledge.context(
-        text="рационализм", names=["рационализм"], paragraphs=[], steps=["context"]
+        text="чем отличается рационализм от эмпиризма",
+        names=["рационализм", "эмпиризм"],
+        paragraphs=[],
+        steps=["context"],
     )
     assert any(p["axis"] == "contrast" for p in data["positions"])
 
 
 @req(AG, "Явный показ позиций")
+def test_contrast_not_included_for_non_comparative(pb, events):
+    """Без явного сравнения ось contrast не включается (не тащит случайные контрасты)."""
+    rationalism = pb.entities.create("doctrine", [("ru", "рационализм", "primary")])
+    empiricism = pb.entities.create("doctrine", [("ru", "эмпиризм", "primary")])
+    pb.statements.add(
+        rationalism, "opposed_to", obj=empiricism, attributions=[Attribution("common")]
+    )
+    data = pb.knowledge.context(
+        text="что такое рационализм", names=["рационализм"], paragraphs=[], steps=["context"]
+    )
+    assert not any(p["axis"] == "contrast" for p in data["positions"])
+
+
+@req(AG, "Явный показ позиций")
 def test_positions_volume_capped(pb, events):
-    """Много контрастов — блок компактный, не больше MAX_POSITIONS."""
+    """Много контрастов в сравнительном вопросе — блок компактный, не больше MAX_POSITIONS."""
     notion = pb.entities.create("concept", [("ru", "знание", "primary")])
     for i in range(20):
         other = pb.entities.create("concept", [("ru", f"понятие {i}", "primary")])
         pb.statements.add(notion, "opposed_to", obj=other, attributions=[Attribution("common")])
-    data = pb.knowledge.context(text="знание", names=["знание"], paragraphs=[], steps=["context"])
+    data = pb.knowledge.context(
+        text="сравни знание с другими понятиями", names=["знание"], paragraphs=[], steps=["context"]
+    )
     assert len(data["positions"]) == MAX_POSITIONS
 
 
@@ -320,3 +338,51 @@ def test_source_attribution_names_author_philosopher(pb, events):
     [position] = data["positions"]
     assert position["authors"] == ["Шопенгауэр"]
     assert position["sources"] == ["Мир как воля и представление"]
+
+
+@req(AG, "Явный показ позиций")
+def test_single_disputed_position_shown(pb, events):
+    """Спорное «Спиноза — атеист» с опорой: разногласие показывается даже одной позицией."""
+    textbook = pb.bot.rig.ids["ru"]
+    para = pb.bot.rig.paragraph("ru", "Кант отвечает Юму")
+    pb.statements.add(
+        pb.ids["spinoza"],
+        "holds",
+        obj=pb.ids["atheism"],
+        evidence=[Evidence(para, "Кант отвечает Юму", source_id=textbook)],
+        provenance=Provenance("extracted"),
+    )
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["Спиноза"]})
+    items = pb.bot.ask(question="Спиноза был атеистом?")
+    positions = positions_event(items)
+    assert len(positions) == 1 and positions[0]["covered"] is False
+    [position] = positions[0]["positions"]
+    assert position["axis"] == "dispute"
+    assert position["authors"] == ["Вольтер"]
+    assert position["disputed_by"] == ["Эрн"]
+    assert position["evidence"]
+
+
+@req(OR, "Позиции из онтологии")
+def test_dispute_not_pulled_for_unrelated_concept(pb, events):
+    """Вопрос о понятии не тянет спор со-упомянутой персоны о чужом тезисе."""
+    kant = pb.entities.create("person", [("ru", "Кант", "primary")])
+    truth = pb.entities.create("position", [("ru", "истина", "primary")])
+    pb.statements.add(
+        kant,
+        "holds",
+        obj=truth,
+        attributions=[
+            Attribution("entity", pb.ids["voltaire"]),
+            Attribution("entity", pb.ids["ern"], stance="disputes"),
+        ],
+        provenance=Provenance("manual"),
+    )
+    pb.entities.create("doctrine", [("ru", "категорический императив", "primary")])
+    data = pb.knowledge.context(
+        text="что такое категорический императив",
+        names=["категорический императив", "Кант"],
+        paragraphs=[],
+        steps=["context"],
+    )
+    assert not any(p["axis"] == "dispute" for p in data["positions"])
