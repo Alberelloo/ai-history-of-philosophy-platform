@@ -606,12 +606,18 @@ class Evaluator:
             conn.execute(runs.update().where(runs.c.id == run_id).values(metrics=metrics))
 
     def _emit_synthesis(self, run_id: int, rows: list[tuple[dict, dict]]) -> None:
+        # Эмиссия явная, а не через ``finding["name"]``: каждое событие каталога обязано
+        # встречаться в источнике литеральной строкой, иначе статический тест
+        # ``test_every_catalog_event_is_emitted_somewhere`` его не увидит, а неизвестное
+        # имя здесь означало бы нарушение каталога.
         for finding in synthesis_findings(rows):
-            events.emit(
-                finding["name"],
-                **{k: v for k, v in finding.items() if k != "name"},
-                run_id=run_id,
-            )
+            fields = {k: v for k, v in finding.items() if k != "name"}
+            if finding["name"] == "assistant.attribution.mixed":
+                events.emit("assistant.attribution.mixed", **fields, run_id=run_id)
+            elif finding["name"] == "assistant.disagreement.lost":
+                events.emit("assistant.disagreement.lost", **fields, run_id=run_id)
+            else:  # pragma: no cover - защита от расширения findings без эмиссии
+                raise ValueError(f"неизвестное событие синтеза: {finding['name']}")
 
     def judge(
         self,
