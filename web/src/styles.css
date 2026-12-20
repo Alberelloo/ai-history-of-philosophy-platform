@@ -842,10 +842,10 @@ svg :where(g[tabindex]):focus-visible {
 .rail .rail__action {
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: 0.125rem;
   width: 100%;
   height: auto;
-  min-height: 40px;
+  min-height: 2.5rem;
   padding: var(--space-1) 0;
 }
 
@@ -881,7 +881,7 @@ svg :where(g[tabindex]):focus-visible {
   left: calc(var(--sidebar-space) + var(--space-6));
   z-index: var(--z-popover);
   width: var(--toc);
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - 6rem);
   overflow: auto;
   padding: 0;
   font: var(--type-ui-body-sm);
@@ -1308,6 +1308,78 @@ blockquote.block {
 }
 
 .answer-sources__chapter {
+  color: var(--ink-3);
+  font: var(--type-ui-caption);
+}
+
+/* Блок «Позиции из онтологии» в диалоге ассистента (add-explicit-positions). */
+.answer-positions {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.answer-positions__title {
+  margin: 0;
+  color: var(--ink-3);
+  font: var(--type-ui-label);
+}
+
+.answer-positions__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answer-positions__item {
+  display: block;
+  color: var(--ink-2);
+  font: var(--type-ui-body-sm);
+}
+
+.answer-positions__label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.answer-positions__who {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-left: var(--space-2);
+  color: var(--ink-3);
+  font: var(--type-ui-caption);
+}
+
+/* Блок «Разные трактовки» в карточке (add-explicit-positions). */
+.card-positions {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-positions__item {
+  display: block;
+  color: var(--ink-2);
+  font: var(--type-ui-body-sm);
+}
+
+.card-positions__label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-positions__who {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-left: var(--space-2);
   color: var(--ink-3);
   font: var(--type-ui-caption);
 }

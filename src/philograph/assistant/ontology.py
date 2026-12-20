@@ -51,6 +51,13 @@ events.define(
     "Фрагмент ответа противоречит проверенному утверждению",
     required=("kind", "statement_id", "expected", "found"),
 )
+events.define(
+    "assistant.ontology.partial",
+    "info",
+    "Полный контекст знаний недоступен, но позиции получены быстрым путём",
+    required=("reason", "positions"),
+    optional=("error",),
+)
 
 # Год в тексте: «1781», «1781 г.», «в 1781 году», «384 г. до н. э.».
 YEAR_RE = re.compile(
@@ -85,6 +92,7 @@ class OntologyContext:
     terms: list[str] = field(default_factory=list)
     priority: list[str] = field(default_factory=list)
     statements: list[dict[str, Any]] = field(default_factory=list)
+    positions: list[dict[str, Any]] = field(default_factory=list)
     paragraphs: list[dict[str, Any]] = field(default_factory=list)
     facts: list[dict[str, Any]] = field(default_factory=list)
     graph: dict[str, Any] | None = None
@@ -100,6 +108,12 @@ class KnowledgeHttp:
             raise ServiceUnavailable("knowledge", f"ответ {response.status_code}")
         return response.json()
 
+    def positions(self, **body: Any) -> dict[str, Any]:
+        response = self.client.post("internal/assistant/positions", json=body)
+        if response.status_code != 200:
+            raise ServiceUnavailable("knowledge", f"ответ {response.status_code}")
+        return response.json()
+
     def post(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
         response = self.client.post(path, json=body)
         if response.status_code != 200:
@@ -111,6 +125,27 @@ class Ontology:
     def __init__(self, knowledge: KnowledgeHttp, steps: OntologySteps | None = None) -> None:
         self.knowledge = knowledge
         self.steps = steps or OntologySteps()
+
+    def _fast_positions(
+        self,
+        *,
+        text: str,
+        names: list[str],
+        paragraphs: list[str],
+        textbook: str | None,
+        region: str | None,
+    ) -> dict[str, Any] | None:
+        """Быстрый путь только для позиций; неудача — ``None`` (позиции не блокируют ответ)."""
+        try:
+            return self.knowledge.positions(
+                text=text,
+                names=names,
+                paragraphs=paragraphs,
+                textbook=textbook,
+                region=region,
+            )
+        except ServiceUnavailable:
+            return None
 
     def prepare(
         self,
@@ -136,6 +171,25 @@ class Ontology:
                 region=region,
             )
         except ServiceUnavailable as exc:
+            # Полный контекст недоступен (таймаут тяжёлой ``verification``): позиции берём
+            # быстрым путём, чтобы спорные кейсы не теряли их молча.
+            if "context" in self.steps:
+                fast = self._fast_positions(
+                    text=text, names=names, paragraphs=paragraphs, textbook=textbook, region=region
+                )
+                if fast is not None:
+                    ctx = OntologyContext(
+                        entities=fast["entities"],
+                        positions=fast["positions"],
+                        paragraphs=fast.get("paragraphs", []),
+                    )
+                    events.emit(
+                        "assistant.ontology.partial",
+                        reason="knowledge_unavailable",
+                        error=exc.reason,
+                        positions=len(ctx.positions),
+                    )
+                    return ctx
             events.emit(
                 "assistant.ontology.skipped", reason="knowledge_unavailable", error=exc.reason
             )
@@ -145,6 +199,7 @@ class Ontology:
             terms=data["terms"] if "expansion" in self.steps else [],
             priority=data["priority"] if "priority" in self.steps else [],
             statements=data["statements"] if {"context", "recipes"} & self.steps.enabled else [],
+            positions=data.get("positions", []) if "context" in self.steps else [],
             paragraphs=data["paragraphs"] if "recipes" in self.steps else [],
             facts=data["facts"] if "verification" in self.steps else [],
             graph=data["graph"] if "recipes" in self.steps else None,

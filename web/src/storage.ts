@@ -47,6 +47,21 @@ export type Fragment = {
   citations: Citation[];
   contradicts?: Contradiction[];
 };
+// Позиция онтологии (add-explicit-positions): различимая трактовка с авторами, оспаривающими,
+// статусом, согласием и ссылками на абзацы.
+export type OntologyPosition = {
+  axis: string;
+  label: string | null;
+  claim: string;
+  statement_id: string;
+  entity_id: string | null;
+  authors: string[];
+  disputed_by: string[];
+  sources: string[];
+  status: string;
+  consensus: string;
+  evidence: { paragraph_id: string; source_id: string | null }[];
+};
 export type Suggestion = { entity_id: string; recipe: string; label?: string; title: string };
 // Вид карты от ассистента (assistant-map-view): адрес проверен сервером знаний, подпись —
 // текст модели, только для панели ассистента; на карту она не попадает.
@@ -78,6 +93,8 @@ export type Turn = {
   notices?: Message[];
   suggestion?: Suggestion;
   mapView?: MapView;
+  // Позиции онтологии (add-explicit-positions): детерминированный блок «Позиции из онтологии».
+  positions?: OntologyPosition[];
   // Глава, в которой задан вопрос (5.8): у вопроса из другой главы — подпись с её названием.
   chapterId?: string;
   chapterTitle?: string;
@@ -183,6 +200,30 @@ export function normalizeMapView(v: Record<string, unknown>): MapView {
   };
 }
 
+function normalizePositions(raw: unknown): OntologyPosition[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const positions = raw
+    .map((p) => object(p))
+    .filter((p) => typeof p.claim === "string" && typeof p.statement_id === "string")
+    .map((p) => ({
+      axis: typeof p.axis === "string" ? p.axis : "",
+      label: typeof p.label === "string" ? p.label : null,
+      claim: p.claim as string,
+      statement_id: p.statement_id as string,
+      entity_id: typeof p.entity_id === "string" ? p.entity_id : null,
+      authors: (Array.isArray(p.authors) ? p.authors : []).filter((a): a is string => typeof a === "string"),
+      disputed_by: (Array.isArray(p.disputed_by) ? p.disputed_by : []).filter((a): a is string => typeof a === "string"),
+      sources: (Array.isArray(p.sources) ? p.sources : []).filter((a): a is string => typeof a === "string"),
+      status: typeof p.status === "string" ? p.status : "",
+      consensus: typeof p.consensus === "string" ? p.consensus : "",
+      evidence: (Array.isArray(p.evidence) ? p.evidence : [])
+        .map((e) => object(e))
+        .filter((e) => typeof e.paragraph_id === "string")
+        .map((e) => ({ paragraph_id: e.paragraph_id as string, source_id: typeof e.source_id === "string" ? e.source_id : null })),
+    }));
+  return positions.length ? positions : undefined;
+}
+
 function normalizeTurn(raw: unknown): Turn | null {
   const t = object(raw);
   if (typeof t.question !== "string") return null;
@@ -212,6 +253,7 @@ function normalizeTurn(raw: unknown): Turn | null {
     notices: notices.length ? notices : undefined,
     suggestion: object(t.suggestion).entity_id ? (t.suggestion as Suggestion) : undefined,
     mapView: isMapHref(object(t.mapView).href) ? normalizeMapView(object(t.mapView)) : undefined,
+    positions: normalizePositions(t.positions),
     chapterId: typeof t.chapterId === "string" ? t.chapterId : undefined,
     chapterTitle: typeof t.chapterTitle === "string" ? t.chapterTitle : undefined,
     handoff: t.handoff ? (t.handoff as Handoff) : undefined,

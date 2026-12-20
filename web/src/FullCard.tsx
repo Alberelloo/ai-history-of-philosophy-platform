@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigate } from "./App";
 import { pick, recipeTitle, relationTitle, sectionTitle, useT, whoLabel } from "./i18n";
 import { ScopeToggle, useScope } from "./scope";
-import { storage } from "./storage";
-import { familyOf, Icon, type LifeDates, Portrait, PortraitGallery, Switch, type PortraitItem } from "./ui";
+import { storage, type OntologyPosition } from "./storage";
+import { familyOf, Icon, StatusMark, type LifeDates, Portrait, PortraitGallery, Switch, type PortraitItem } from "./ui";
 
 // Полная карточка в правой панели (redesign-entity-cards; reader-panels.md, 4.5–4.6). Шаблон
 // задаёт сервер (`layout`): у персоны шапка — имя и строка сводки (роль, место, государство,
@@ -78,6 +78,7 @@ type Card = {
   geo?: Geo | null;
   legend?: Mark[];
   empty?: boolean;
+  positions?: OntologyPosition[];
 };
 
 const API = "/api/knowledge/v1";
@@ -499,6 +500,58 @@ function Legend({ marks }: { marks: Mark[] }) {
   );
 }
 
+// Блок «Разные трактовки» (add-explicit-positions): позиции — отдельное поле ответа, не раздел
+// строк. Спорное показывается со сторонами, сгенерированное — пометкой, ссылки — на абзацы.
+function CardPositions({ positions }: { positions: OntologyPosition[] }) {
+  const t = useT();
+  if (positions.length < 2) return null;
+  return (
+    <section className="card-section" data-section="positions">
+      <h4>{t.card.positionsTitle}</h4>
+      <ul className="card-positions">
+        {positions.map((p) => {
+          // Источник не показываем повторно, если его название уже встало вместо автора
+          // (философ источника неизвестен): «так считает: книга; источник: книга» — дубль.
+          const extraSources = p.sources.filter((s) => !p.authors.includes(s) && !p.disputed_by.includes(s));
+          return (
+          <li key={p.statement_id} className="card-positions__item" data-mark={p.disputed_by.length ? "disputed" : p.status}>
+            <span className="card-positions__claim">
+              {p.label ? <strong className="card-positions__label">{p.label}</strong> : null}
+              {" "}
+              {p.claim}
+            </span>
+            {(p.authors.length > 0 || p.disputed_by.length > 0 || extraSources.length > 0) && (
+              <span className="card-positions__who">
+                {p.authors.length > 0 && <span>{t.card.believes(p.authors.join(", "))}</span>}
+                {p.disputed_by.length > 0 && <span>{t.card.disagree(p.disputed_by.join(", "))}</span>}
+                {extraSources.length > 0 && <span>{t.card.positionsSource(extraSources.join(", "))}</span>}
+              </span>
+            )}
+            <StatusMark
+              status={p.disputed_by.length > 0 ? "disputed" : p.status === "verified" || p.status === "generated" ? p.status : "sourced"}
+              iconOnly
+            />
+            {p.evidence.map((e, i) => (
+              <a
+                key={e.paragraph_id}
+                className="citation pg-cite"
+                href={`/p/${e.paragraph_id}`}
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  navigate(`/p/${e.paragraph_id}`);
+                }}
+              >
+                {i + 1}
+              </a>
+            ))}{" "}
+          </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export function FullCard({
   entityId,
   title,
@@ -687,6 +740,7 @@ export function FullCard({
                 expand={openSection?.code === section.code ? openSection.n : undefined}
               />
             ))}
+            {card.positions && <CardPositions positions={card.positions} />}
             {card.where_to_read.length > 0 && (
               <section className="card-section" data-section="where">
                 <h4>{t.card.whereToRead}</h4>

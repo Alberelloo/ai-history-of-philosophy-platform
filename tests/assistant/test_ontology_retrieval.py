@@ -287,6 +287,18 @@ def test_steps_enabled_separately(ob, events):
         OntologySteps.parse("expansion,magic")
 
 
+@req(OR, "Включение шагов по отдельности")
+def test_baseline_mode_skips_ontology_steps(ob, events):
+    """RAG-only базовый режим (``ontology_mode=none``): пустой набор шагов, ``steps_off``."""
+    ob.bot.assistant.ontology = Ontology(
+        ob.bot.assistant.ontology.knowledge, OntologySteps.parse("none")
+    )
+    items = ob.bot.ask(question="что Юм думал о причинности?")
+    assert items[-1]["type"] == "done"
+    assert events.one("assistant.ontology.skipped")["reason"] == "steps_off"
+    assert not events.of("assistant.ontology.used")
+
+
 @req(OR, "Без онтологии при сбое")
 def test_answers_without_ontology_when_knowledge_down(ob, events):
     def down(request: httpx.Request) -> httpx.Response:

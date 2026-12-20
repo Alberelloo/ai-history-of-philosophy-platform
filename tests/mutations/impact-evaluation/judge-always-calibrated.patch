@@ -1,0 +1,13 @@
+﻿diff --git a/src/philograph/evaluation/runs.py b/src/philograph/evaluation/runs.py
+index 8f99730..a39d083 100644
+--- a/src/philograph/evaluation/runs.py
++++ b/src/philograph/evaluation/runs.py
+@@ -791,7 +791,7 @@ def _calibration(
+     if human is None:
+         return {"agreement": None, "items": None, "kappa": None, "ok": True}
+     agree = agreement(judge, human)
+-    ok = (agree["items"] or 0) >= min_items and (agree["agreement"] or 0.0) >= min_agreement
++    ok = True
+     return {
+         "agreement": agree["agreement"],
+         "items": agree["items"],

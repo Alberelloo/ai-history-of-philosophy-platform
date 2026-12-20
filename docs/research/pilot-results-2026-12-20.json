@@ -1,0 +1,1842 @@
+{
+  "meta": {
+    "date": "2026-12-20",
+    "title": "Пилот: RAG-only vs RAG+ontology (парный слепой судья)",
+    "status": "pilot / uncalibrated-judge / no-human-validation",
+    "code_version": "55a89c9",
+    "region": "RU",
+    "models": {
+      "fast": "deepseek-flash (маршрутизатор)",
+      "main": "deepseek-flash (ответы ассистента)",
+      "strong": "deepseek-v4-pro (судья)",
+      "embeddings": "stub (смысловой поиск отключён)"
+    },
+    "cost_usd": 2.0742,
+    "cost_breakdown_usd": {
+      "assistant_main": 0.34171842,
+      "router_fast": 0.01705842,
+      "judge_strong": 1.7154682,
+      "embeddings": 0.0
+    },
+    "judge_uncalibrated": true,
+    "judge_calibration_note": "человеческая разметка отсутствует; судья не калиброван; faithfulness судья видит только заголовки ссылок, а не текст абзацев"
+  },
+  "runs": {
+    "1": {
+      "dataset": "questions-pilot",
+      "dataset_version": 54,
+      "ontology_mode": "none",
+      "arm": "RAG-only",
+      "n_items": 54,
+      "started": "2026-12-20 06:41:07.217927",
+      "finished": "2026-12-20 06:48:17.588840",
+      "invalid": 1,
+      "invalid_reasons": "[\"I-7\"]",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.1134,
+        "citation_recall": 0.2619,
+        "faithfulness": 0.0698,
+        "correctness": 0.6047,
+        "marking_precision": null,
+        "refusal_correctness": 0.9167,
+        "sources_used": null,
+        "quality": 0.8605,
+        "first_fragment_ms": 7056.497,
+        "total_ms": 7963.1583,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": null,
+        "attribution_precision": null,
+        "preservation_of_disagreement": null,
+        "genesis_correctness": null
+      }
+    },
+    "2": {
+      "dataset": "questions-pilot",
+      "dataset_version": 54,
+      "ontology_mode": "all",
+      "arm": "RAG+ontology",
+      "n_items": 54,
+      "started": "2026-12-20 06:48:18.720890",
+      "finished": "2026-12-20 06:56:01.165403",
+      "invalid": 1,
+      "invalid_reasons": "[\"I-7\"]",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.126,
+        "citation_recall": 0.2857,
+        "faithfulness": 0.0455,
+        "correctness": 0.5909,
+        "marking_precision": null,
+        "refusal_correctness": 0.8333,
+        "sources_used": null,
+        "quality": 0.75,
+        "first_fragment_ms": 7872.2765,
+        "total_ms": 8542.8761,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": null,
+        "attribution_precision": null,
+        "preservation_of_disagreement": null,
+        "genesis_correctness": null
+      }
+    },
+    "3": {
+      "dataset": "questions-synthesis-pilot",
+      "dataset_version": 10,
+      "ontology_mode": "none",
+      "arm": "RAG-only",
+      "n_items": 10,
+      "started": "2026-12-20 06:56:02.115296",
+      "finished": "2026-12-20 06:58:10.002435",
+      "invalid": 0,
+      "invalid_reasons": "null",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.1125,
+        "citation_recall": 0.2,
+        "faithfulness": 0.1,
+        "correctness": 0.4,
+        "marking_precision": null,
+        "refusal_correctness": null,
+        "sources_used": null,
+        "quality": 0.9,
+        "first_fragment_ms": 11207.401,
+        "total_ms": 12785.942,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": 0.0,
+        "attribution_precision": 0.0,
+        "preservation_of_disagreement": 0.75,
+        "genesis_correctness": null
+      }
+    },
+    "4": {
+      "dataset": "questions-synthesis-pilot",
+      "dataset_version": 10,
+      "ontology_mode": "all",
+      "arm": "RAG+ontology",
+      "n_items": 10,
+      "started": "2026-12-20 06:58:10.964903",
+      "finished": "2026-12-20 07:01:59.126332",
+      "invalid": 0,
+      "invalid_reasons": "null",
+      "metrics": {
+        "citation_correctness": 1.0,
+        "citation_precision": 0.0518,
+        "citation_recall": 0.2,
+        "faithfulness": 0.1,
+        "correctness": 0.5,
+        "marking_precision": null,
+        "refusal_correctness": null,
+        "sources_used": null,
+        "quality": 0.9,
+        "first_fragment_ms": 20758.631,
+        "total_ms": 22813.413,
+        "cost_per_question_usd": 0.0,
+        "multi_source_coverage": 0.0,
+        "attribution_precision": 0.0,
+        "preservation_of_disagreement": 0.5,
+        "genesis_correctness": null
+      }
+    }
+  },
+  "paired": {
+    "questions": {
+      "better": {
+        "faithful": [
+          "q018"
+        ],
+        "quality": [
+          "q018"
+        ],
+        "correctness": [
+          "q003",
+          "q010",
+          "q012",
+          "q018",
+          "q030",
+          "q036"
+        ]
+      },
+      "worse": {
+        "faithful": [
+          "q014",
+          "q028",
+          "q033"
+        ],
+        "quality": [
+          "q004",
+          "q027",
+          "q028",
+          "q029",
+          "q034"
+        ],
+        "correctness": [
+          "n003",
+          "q000",
+          "q004",
+          "q008",
+          "q022",
+          "q024"
+        ]
+      },
+      "n_common": 54
+    },
+    "synthesis": {
+      "better": {
+        "faithful": [],
+        "quality": [
+          "s001"
+        ],
+        "correctness": [
+          "s002",
+          "s004",
+          "s009"
+        ]
+      },
+      "worse": {
+        "faithful": [],
+        "quality": [
+          "s008"
+        ],
+        "correctness": [
+          "s007",
+          "s008"
+        ]
+      },
+      "n_common": 10
+    }
+  },
+  "per_item": {
+    "1": {
+      "n000": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n001": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n002": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n003": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n004": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n005": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n006": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n007": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n008": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n009": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n010": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n011": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q001": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q002": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q004": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q005": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q006": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q007": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q009": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q010": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q011": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q012": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q013": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q014": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q015": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q016": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q017": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q018": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q019": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q020": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q021": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q022": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q023": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q024": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q025": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q026": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q027": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q028": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q029": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q030": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q031": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q032": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q033": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q034": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q035": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q036": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q037": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q038": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q039": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q040": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q041": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      }
+    },
+    "2": {
+      "n000": {
+        "faithful": true,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n001": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n002": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n003": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n004": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n005": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n006": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n007": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n008": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n009": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n010": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "n011": {
+        "faithful": null,
+        "quality": null,
+        "correctness": null,
+        "refused": true,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q001": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q002": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q004": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q005": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q006": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q007": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q009": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q010": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q011": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q012": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q013": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q014": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q015": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q016": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q017": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q018": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q019": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q020": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q021": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q022": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q023": {
+        "faithful": false,
+        "quality": false,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q024": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q025": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q026": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q027": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q028": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q029": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q030": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q031": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q032": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q033": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q034": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q035": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q036": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q037": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q038": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q039": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q040": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      },
+      "q041": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": null,
+        "disagreement_preserved": null,
+        "genesis_correct": null
+      }
+    },
+    "3": {
+      "s000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Хомяков",
+            "claim": "«коренная идея» выступает как основополагающий принцип, общий для всех славянофилов."
+          },
+          {
+            "author": "Хомяков",
+            "claim": "Её содержание передаётся через требование, чтобы «источником всякого богословствования и всякого философствования должна быть целостная жизнь духа, жизнь органическая», а всё было подчинено религиозному центру жизни."
+          },
+          {
+            "author": "Хомяков",
+            "claim": "Эта идея названа источником славянофильской философии и всей русской философии."
+          },
+          {
+            "author": "Хомяков",
+            "claim": "Общий контекст такого понимания — действенно-прагматический: религиозная философия характеризуется как «философия действия» и направлена против интеллектуализма в богословии."
+          },
+          {
+            "author": "Хомяков (работа «К вопросу об истинных задачах философии»)",
+            "claim": "«идея» встречается в выражениях «идея мудрости» и «греческая идея “мудрости”»."
+          },
+          {
+            "author": "Хомяков (работа «К вопросу об истинных задачах философии»)",
+            "claim": "Под идеей мудрости понимается содержание, которое вкладывалось в термин философия: мудрость, σοφία, как объект стремлений философов."
+          },
+          {
+            "author": "Хомяков (работа «К вопросу об истинных задачах философии»)",
+            "claim": "Автор отдельно спрашивает, тождественна ли греческая идея мудрости понятию знания, и отмечает, что языки различают термины для знания и мудрости."
+          },
+          {
+            "author": "Хомяков (работа «Начертание логики»)",
+            "claim": "В логическом изложении идеи понимаются как «повсемственные», то есть общие, и выражаются известными знаками — словами или терминами."
+          },
+          {
+            "author": "Хомяков (работа «Начертание логики»)",
+            "claim": "Отвлечённые идеи бывают самостоятельными, качественными или означающими отношения между идеями."
+          },
+          {
+            "author": "Хомяков (работа «Начертание логики»)",
+            "claim": "Слова и термины означают только «повсемственные идеи»."
+          },
+          {
+            "author": "Хомяков (работа «Начертание логики»)",
+            "claim": "Значение частного и особенного идеи получают посредством присоединённых местоимений, указывающих количество идей, либо из контекста речи."
+          },
+          {
+            "author": "Хомяков (работа «Начертание логики»)",
+            "claim": "Автор предупреждает, что необходимо замечать объём смысла термина, чтобы это не стало причиной заблуждения или темности."
+          },
+          {
+            "author": "Хомяков (работа «О душе в связи с современными учениями о силе»)",
+            "claim": "В научных учениях о силе выделяются три идеи, обозначаемые терминами: «превращение сил, единство сил в природе, закон сохранения силы или энергии»."
+          },
+          {
+            "author": "Хомяков (работа «О душе в связи с современными учениями о силе»)",
+            "claim": "Эти три идеи, согласно тексту, «имеют для нашего последующего анализа особенную важность»."
+          },
+          {
+            "author": "Хомяков (работа «О душе в связи с современными учениями о силе»)",
+            "claim": "Таким образом, здесь идеи предстают как основополагающие научные положения, закреплённые в терминах."
+          },
+          {
+            "author": "Хомяков (работа «Разум по учению Платона и опыт по учению Канта»)",
+            "claim": "В примечании «идея сущности» включена в ряд синонимичных терминов: «сущность, идея сущности, вечно сущее, истинно сущее, истина существующего»."
+          },
+          {
+            "author": "Хомяков (работа «Разум по учению Платона и опыт по учению Канта»)",
+            "claim": "Следовательно, в этом источнике «идея сущности» сближается с вечно и истинно сущим и с истиной существующего."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s001": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Метафизическая проблема свободы",
+            "claim": "Логос прямо связывается со Словом: «В начале было Слово, Логос»; представлен как вечная истина в отношении ко всякому положительному бытию, без которого мир не мог быть сотворён; «Логос опустился в ничто и от этого сотворился мир»; «Божественный Логос взаимодействует со свободой»; понимается как начало творения мира и божественное начало, взаимодействующее со свободой."
+          },
+          {
+            "author": "Крушение кумиров",
+            "claim": "Термин «Логос» не упоминается и не определяется; говорится о неверии в «добро» как отвлечённое, самодовлеющее начало и в «моральный категорический императив»."
+          },
+          {
+            "author": "Начертание логики",
+            "claim": "Термин «Логос» не рассматривается; выдвигается требование держаться употребления языка и не отступать от обыкновенного значения термина без крайней необходимости; другой пункт посвящён доказательствам положений из разных начал, а не понятию Логоса."
+          },
+          {
+            "author": "Учебник логики",
+            "claim": "Определение «Логоса» отсутствует; различаются абсолютные и относительные термины (абсолютный не требует мыслить другой предмет, относительный предполагает существование другого предмета); объясняется роль среднего термина как связующего звена между большим и меньшим терминами в силлогизме."
+          },
+          {
+            "author": "Философические предложения…",
+            "claim": "Термин «Логос» не определяется и не обсуждается; лишь возвещается переход от понятий о степенях представления вещей к понятиям, происходящим от самих понимаемых вещей."
+          },
+          {
+            "author": "Что такое научная философия?",
+            "claim": "Термин «Логос» не рассматривается; на примере термина «жизнь» говорится о многозначности отвлечённого понятия, охватывающего физическую, физиологическую, психическую и этическую жизнь."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s002": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Materialismus militans",
+            "claim": "Опыт понимается как область, от которой отделяют предполагаемое x за её пределами, и одновременно как источник понятий; автор оценивает выражение «вещи в себе существуют вне нашего опыта» как неудачное и соглашается с Махом, что вещь в себе — ненужный метафизический придаток."
+          },
+          {
+            "author": "Мир как целое",
+            "claim": "Опыт считается единственным надёжным источником познания, но при этом не может быть судьёй в вопросах возможности и невозможности; строго держась опыта, нельзя доказать невозможность произвольного зарождения, так как всегда возможны другие опыты."
+          },
+          {
+            "author": "О душе в связи с современными учениями о силе",
+            "claim": "Различаются внутренний и внешний опыт: внутренний опыт даёт понятие активной силы, внешний — только действия силы в материи; попытки определить сущность силы через внешний опыт безуспешны, поэтому наука заменила силу термином энергии."
+          },
+          {
+            "author": "О чисто-эмпирическом методе",
+            "claim": "Опыт противополагается умозрению, эмпиризм — рационализму; одни утверждают, что познание даётся только опытом, другие — только умозрением; автор считает абсолютное решение вопроса приличным рационализму, но не согласным с эмпиризмом."
+          },
+          {
+            "author": "Основные моменты в развитии новой философии",
+            "claim": "Одни философы искали источники и критерий истинного знания в опыте, другие — в самосознании или прирождённых истинах; эта противоположность намечена в различии Платона и Аристотеля, причём Аристотель выводил реальное знание из ощущений и опыта."
+          },
+          {
+            "author": "Козельский, Рассуждения двух индийцев Калана и Ибрагима о человеческом познании",
+            "claim": "Ибрагим следует наблюдениям и опытам, но признаёт необходимость умствований, выводимых из несумнительных опытов; чувствами познаются действия, причины же требуют умозаключений, например, в барометре."
+          },
+          {
+            "author": "Учебник логики и Философические предложения…",
+            "claim": "Фрагменты не раскрывают понятие опыта."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Вольтер",
+            "claim": "Спиноза вовсе не признает бога и являет себя атеистом во всем объеме этого термина"
+          },
+          {
+            "author": "Введенский",
+            "claim": "практически то же самое, что Вольтер: Спиноза атеист"
+          },
+          {
+            "author": "защитники Спинозы",
+            "claim": "обвинение в атеизме неверно, поскольку Спиноза постоянно говорит о Боге, хотя понимает его иначе; всякий вправе мыслить Бога по-своему"
+          },
+          {
+            "author": "Ибервег",
+            "claim": "по его свидетельству, еврейские и христианские богословы, а также картезианцы отзывались о Спинозе как о «самом безбожном атеисте, который когда-либо жил»; даже друзья были смущены его свободомыслием"
+          },
+          {
+            "author": "автор источника «Основные моменты в развитии новой философии»",
+            "claim": "называние Спинозы атеистом — нелепость; Спиноза верил в Бога, особенного, совершенно абстрактного, вроде буддийской нирваны, «все и ничего»"
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "О чисто-эмпирическом методе",
+            "claim": "Локк далек от материализма"
+          },
+          {
+            "author": "Вольтер",
+            "claim": "Локк почти тайный материалист"
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s005": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Автор",
+            "claim": "Ни с какой точки зрения нельзя отрицать влияния Гегеля и Шеллинга; Гегель и Шеллинг помогли славянофилам осознать свой почвенный опыт"
+          },
+          {
+            "author": "Хомяков",
+            "claim": "Хомяков хорошо знал Шеллинга и очень его ценил; у славянофильской философии с шеллинговской были точки соприкосновения (философия тождества), но имелось и принципиальное различие, причём к последнему периоду философии Шеллинга Хомяков относился критически"
+          },
+          {
+            "author": "один из переданных абзацев",
+            "claim": "Славянофилы пересадили Шеллинга на русскую почву, пересадили его целиком"
+          },
+          {
+            "author": "другой переданный абзац",
+            "claim": "Большой ошибкой было бы думать, что славянофильская философия была простым переложением на русский язык шеллинговской философии"
+          },
+          {
+            "author": "текст 1860 года",
+            "claim": "новошеллингианцы, кажется, приобрели у нас многих последователей, именно из числа славянофилов"
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s006": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Источник (переданная критика)",
+            "claim": "Кант сводил истину к формальному критерию и связывал формально-логическую сторону мысли с признаками необходимости и общеобязательности."
+          },
+          {
+            "author": "Источник (переданная критика)",
+            "claim": "Истина есть то, что общеобязательно и необходимо (формула кантовского понимания)."
+          },
+          {
+            "author": "Источник (переданная критика)",
+            "claim": "Вся истина заострилась для Канта в понятиях общеобязательности и необходимости."
+          },
+          {
+            "author": "автор (вероятно, Эрн)",
+            "claim": "Кант не проясняет смысл этих понятий; признак общеобязательности считается совершенно неудачным; необходимость вне материального критерия лишена определённого содержания."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s007": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Основные моменты в развитии новой философии",
+            "claim": "Переворот в мировоззрении Канта начался под влиянием Юма между 1760-64 гг., когда он ознакомился с его сочинениями."
+          },
+          {
+            "author": "Основные моменты в развитии новой философии",
+            "claim": "До этого Кант был вольфианцем и лейбницианцем, затем Новые опыты Лейбница значительно умерили его увлечение эмпиризмом Юма, а влияние скептицизма Юма начало сказываться на Канта лишь с начала 70-х годов."
+          },
+          {
+            "author": "Основные моменты в развитии новой философии",
+            "claim": "На Канта оказал могущественное влияние Давид Юм, Юм — непосредственный предшественник Канта."
+          },
+          {
+            "author": "Теория познания: демонстрационный учебник",
+            "claim": "Ответ Канта Юму: причинность — априорная категория рассудка, условие возможности самого опыта; позиция Канта по причинности представлена как ответ на постановку вопроса Юмом."
+          },
+          {
+            "author": "О душе в связи с современными учениями о силе",
+            "claim": "Упоминает Канта и Юма в числе мыслителей, чьи учения о познании влияли на развитие науки, но не утверждает прямо, что Юм повлиял на Канта."
+          },
+          {
+            "author": "История политических учений, О четверояком корне закона достаточного основания, Писем об изучении природы, Кризис западной философии",
+            "claim": "Содержат заголовок «1. Юм», заголовок «Юм.», указатель упоминаний Юма и библиографическую сноску на его сочинение, но не связывают Юма с влиянием на Канта."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s008": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Платон",
+            "claim": "идея «есть вечное, не произведенное субъектом содержание разума», а не положение новейшего идеализма, будто «общее есть то, что суть собственно вещи»."
+          },
+          {
+            "author": "Аристотель",
+            "claim": "это учение казалось «более всего невыносимым», он резко его критиковал, но всё же «принужден был принять многое из учения об идеях», причём его собственная метафизика не менее противоречива."
+          },
+          {
+            "author": "Наторп",
+            "claim": "главное — учение Платона об «идее, как методе», то есть о науке, источником которой выступает «сознание» вообще и логическая закономерность, а не действительность или чувственные впечатления; вечность при этом допускается лишь в условном смысле, как вечность во мгновении."
+          },
+          {
+            "author": "источник (неопределённый)",
+            "claim": "Платон «развил учение об идеях и о божестве как высшей идее» и определял божество также как демиурга, образующего мир «по безусловным нормам или идеям», хотя такой взгляд является у него лишь «мимоходом» и заслоняется другим господствующим взглядом."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s009": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      }
+    },
+    "4": {
+      "s000": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Начертание логики",
+            "claim": "всеобщие («повсемственные») идеи рассматриваются как содержание, которое изъясняется известными знаками; отвлечённые идеи делятся на самостоятельные, качественные и выражающие отношения; термины обозначают вещи, качества и состояния вещей либо способы соединения идей между собой."
+          },
+          {
+            "author": "Разум по учению Платона и опыт по учению Канта",
+            "claim": "идея сущности перечисляется среди синонимичных терминов наряду с сущностью, вечно сущим, истинно сущим и истиной существующего."
+          },
+          {
+            "author": "Физика",
+            "claim": "идея входит в учение о трёх началах; возникновение предполагает идею; лишённость противопоставлена идее и сама названа идеей; идея сближается с неподвижным двигателем и целевой причиной."
+          },
+          {
+            "author": "Эвтифрон",
+            "claim": "этот источник рассматривает идею."
+          },
+          {
+            "author": "Платон, Парменид и Философия хозяйства",
+            "claim": "идея отнесена к учению об идеях; для Парменида отдельно отмечено рассмотрение идеи."
+          },
+          {
+            "author": "Исторические письма",
+            "claim": "прогресс и партия предполагают идею."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": false
+      },
+      "s001": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Учебник логики",
+            "claim": "разбирает термины вообще, а не логос: абсолютный термин не содержит в своём значении отношения к другому предмету, тогда как относительный предполагает существование другого предмета; например, «дом» — абсолютный термин, а «родители» — относительный."
+          },
+          {
+            "author": "Учебник логики",
+            "claim": "связывает термины с возможностью описывать индивидуальные предметы."
+          },
+          {
+            "author": "Начертание логики",
+            "claim": "требует держаться обычного употребления языка и при необходимости обстоятельно объяснять значение нового термина."
+          },
+          {
+            "author": "На пути к логизму",
+            "claim": "Логос относится к эпохе Античности."
+          },
+          {
+            "author": "На пути к логизму",
+            "claim": "приписывает развитие Логоса Дионисию Ареопагиту, Максиму Исповеднику и Григорию Нисскому."
+          },
+          {
+            "author": "Эволюция и этика",
+            "claim": "указывает на развитие Логоса стоиками."
+          },
+          {
+            "author": "Смысл творчества",
+            "claim": "Абсолютный Человек сходен с Логосом."
+          },
+          {
+            "author": "Смысл творчества и Чтения о богочеловечестве",
+            "claim": "противопоставляют Логос мировой душе."
+          },
+          {
+            "author": "Смысл творчества и Понятие о Боге (в защиту философии Спинозы)",
+            "claim": "связывают Логос с христианством."
+          },
+          {
+            "author": "Идея человечества у Августа Конта",
+            "claim": "обозначает Логосом Премудрость Божию."
+          },
+          {
+            "author": "Отрывки и разные мысли (1828–1850-е годы)",
+            "claim": "Логос развивает Чаадаев."
+          },
+          {
+            "author": "Философия хозяйства",
+            "claim": "говорит о влиянии Логоса на Божественную Софию."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": false
+      },
+      "s002": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Materialismus militans (автор)",
+            "claim": "Выражение о существовании вещей в себе вне нашего опыта неудачно, поскольку может означать, что вещи вообще недоступны опыту."
+          },
+          {
+            "author": "Кант и неокантианцы",
+            "claim": "Вещи в себе вне опыта означают, что вещи вообще недоступны опыту."
+          },
+          {
+            "author": "Мах",
+            "claim": "Вещь в себе — это некий x за пределами опыта; она объявляется ненужным метафизическим придатком к понятиям, почерпнутым из опыта."
+          },
+          {
+            "author": "Materialismus militans (автор)",
+            "claim": "Допускает употребление термина «вещь в себе» не в кантианском и не в махистском смысле."
+          },
+          {
+            "author": "Гегель (The Phenomenology of Mind)",
+            "claim": "Опыт — диалектический процесс, который сознание осуществляет над самим собой, своим знанием и своим объектом; из процесса возникает новый и истинный объект; сознание имеет два объекта: сущее само по себе и его существование для сознания."
+          },
+          {
+            "author": "О душе в связи с современными учениями о силе",
+            "claim": "Внутренний опыт — опыт собственной активности человека, из которого берётся понятие силы; внешний опыт (зрение, слух и др.) даёт лишь понятие о действиях силы в материи; поэтому сущность силы через внешний опыт не определима, и наука заменила силу термином энергии."
+          },
+          {
+            "author": "Козельский (Ибрагим)",
+            "claim": "Следует наблюдениям и опытам в натуре, умствования выводит из несомненных опытов; действия в натуре постигаются чувствами, но причины — из других опытов (например, равновесие ртути в барометре с атмосферой)."
+          },
+          {
+            "author": "Кантовская линия в учебнике Теория познания",
+            "claim": "Опыт предполагает причинность."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s003": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Ибервег (в передаче источника)",
+            "claim": "нападки на Спинозу были связаны с требованием свободы научного убеждения, и его называли самым безбожным атеистом."
+          },
+          {
+            "author": "Основные моменты в развитии новой философии",
+            "claim": "Спинозу называли атеистом, но это нелепость; Спиноза верил в Бога, хотя Бог абстрактный."
+          },
+          {
+            "author": "Вольтер",
+            "claim": "Спиноза по существу атеист, не признаёт бога, использует слово «бог» лишь чтобы не отпугнуть."
+          },
+          {
+            "author": "Введенский",
+            "claim": "практически то же, что Вольтер: Спиноза является атеистом по существу."
+          },
+          {
+            "author": "защитники Спинозы",
+            "claim": "постоянные упоминания Бога не исключают атеизм, если Бог понимается иначе, чем в господствующей религии."
+          },
+          {
+            "author": "автор статьи",
+            "claim": "учение Спинозы логически атеистично, но это не означает, что сам Спиноза был атеистом."
+          },
+          {
+            "author": "Похвала глупости",
+            "claim": "позиция Спинозы передана формулой «Бог, или природа»."
+          },
+          {
+            "author": "Sola fide — Только верою",
+            "claim": "перечисляет произведения Спинозы, но не даёт оценки его атеизму."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s004": {
+        "faithful": true,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Автор О чисто-эмпирическом методе (1872)",
+            "claim": "Локк далёк от материализма; материализм требует знания сущности вещей, а Локк считал сущность непознаваемой; развитие его взглядов ведёт к Беркли."
+          },
+          {
+            "author": "Вольтер (в передаче автора 1872 г.)",
+            "claim": "Локк почти тайный материалист (готов был выдать его за тайного материалиста)."
+          },
+          {
+            "author": "П. Л. Лавров",
+            "claim": "Локк сделался родоначальником французских вольнодумцев и материалистов, но его sensation и reflexion суть психические элементы, что могло бы вести к идеализму."
+          },
+          {
+            "author": "А. И. Герцен",
+            "claim": "Локк не отнесён прямо к материалистам или идеалистам; у него противоречия (признал объективность сущности, но отрицал познаваемость; признал рассуждение источником, хотя всё на чувственном опыте); метафизика материализма не могла развиться; систематика полезна как реакция."
+          },
+          {
+            "author": "Учебник Основные моменты в развитии новой философии",
+            "claim": "Локк — умеренный сенсуалист; признавал субъективность ощущений; усомнился в познаваемости субстанции, но не отвергал её бытие; метод чисто психологический."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s005": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Другой текст",
+            "claim": "славянофилы «пересадили Шеллинга на русскую почву» целиком, и связанные со славянофильством русские писатели повторяли его мысли, иногда не называя его."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s006": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Кант",
+            "claim": "Кант связывает познание со всеобщностью и необходимостью, определяя его как синтетическое суждение a priori."
+          },
+          {
+            "author": "Кант",
+            "claim": "Кант признаёт действительное существование всеобщих и необходимых априорных синтетических суждений в математике и естествознании, а также в метафизике пока лишь как факт."
+          },
+          {
+            "author": "Кант",
+            "claim": "Законная сфера теоретического познания ограничена возможным опытом; попытка сообщить идеям разума предметность создаёт кажущееся знание."
+          },
+          {
+            "author": "Кант",
+            "claim": "Практический нравственный закон мыслится Кантом как всеобщий и необходимый."
+          }
+        ],
+        "disagreement_preserved": false,
+        "genesis_correct": true
+      },
+      "s007": {
+        "faithful": false,
+        "quality": true,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Основные моменты в развитии новой философии",
+            "claim": "На Канта оказал могущественное влияние Давид Юм; переворот в его мировоззрении начался под влиянием Юма между 1760-64 гг., когда он ознакомился с его сочинениями; ранее Кант был вольфианцем и лейбницианцем, в конце 1760-х Новые опыты Лейбница умерили его увлечение эмпиризмом Юма, влияние юмовского скептицизма стало сказываться с начала 1770-х годов; критицизм Локка через посредство Юма породил критическую теорию познания Канта."
+          },
+          {
+            "author": "Теория познания: демонстрационный учебник",
+            "claim": "Кант отвечает Юму: причинность — априорная категория рассудка, условие возможности самого опыта; учебник приписывает тезис о влиянии Юма на Канта."
+          },
+          {
+            "author": "Источник Кант",
+            "claim": "Критика чистого разума направлена против крайностей Юма и метафизического догматизма."
+          },
+          {
+            "author": "Материализм и эмпириокритицизм",
+            "claim": "Прямого тезиса о влиянии Юма на Канта нет; Юм и Кант вместе упомянуты в связи с доводами Гегеля против Юма и Канта."
+          },
+          {
+            "author": "О душе в связи с современными учениями о силе",
+            "claim": "Кант упомянут среди философских систем, Юм — среди учений, имевших решающее влияние на судьбу науки, но не утверждается, что Юм повлиял на Канта."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s008": {
+        "faithful": false,
+        "quality": false,
+        "correctness": false,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "An Inquiry into the Human Mind",
+            "claim": "Аристотель редко или никогда не употребляет слово idea иначе как при опровержении платоновских представлений об идеях; по его изложению, Аристотель считал, что материя может существовать без формы, тогда как формы не могут существовать без материи; без форм, фантомов или видов в уме невозможны ни ощущение, ни воображение, ни мышление; чувственное познаётся посредством sensible species, а умопостигаемое — посредством intelligible species; различия между этими названиями у перипатетиков, Локка и позднейшим различением ощущений и идей ощущения — лишь различия в словах."
+          },
+          {
+            "author": "Наторп (в пересказе Sola fide)",
+            "claim": "учение Платона об анамнезисе и вопрос о бессмертии души — недопустимая метафизика; главное — платоновское учение о синтетических априорных положениях, «идея как метод»; наука имеет источник не в действительности и не в чувственных впечатлениях, а в «сознании» и логической закономерности; вечность у Платона допустима лишь как вечность во мгновении."
+          },
+          {
+            "author": "Автор Sola fide",
+            "claim": "разница между критицизмом Канта и метафизикой Аристотеля менее значительна, чем разница между синтетическими идеями Канта и идеями Платона."
+          },
+          {
+            "author": "Автор Sola fide",
+            "claim": "платоновское учение об идеях казалось Аристотелю наиболее невыносимым, Аристотель нападал на учителя с беспощадностью; даже почитатели Аристотеля находили выпады слишком резкими, признавали, что Аристотель многое принял из учения об идеях и что его метафизика не менее противоречива; автор ставит вопрос, действительно ли Аристотель отверг учение из-за противоречий."
+          },
+          {
+            "author": "Мир как целое",
+            "claim": "Платон разработал учение о неизменном «мире идей», несовершенным «отражением» которого является реальный изменчивый мир."
+          },
+          {
+            "author": "Платонизм как основание современного миросозерцания",
+            "claim": "взгляд Платона на красоту тесно связан с его учением об идеях, душе и любви."
+          },
+          {
+            "author": "Утверждения онтологии (со ссылкой на Смысл творчества)",
+            "claim": "в отношении «автор» учения Платона об идеях указан Наторп; учению приписано отношение «испытал влияние» с когенианством; в отношении «рассматривает» указан Платон; эти положения следует воспринимать как утверждения онтологии, а не как установленный факт."
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      },
+      "s009": {
+        "faithful": false,
+        "quality": true,
+        "correctness": true,
+        "refused": false,
+        "attributions": [
+          {
+            "author": "Шопенгауэр",
+            "claim": "Кант является автором «Критики чистого разума»"
+          }
+        ],
+        "disagreement_preserved": true,
+        "genesis_correct": true
+      }
+    }
+  }
+}

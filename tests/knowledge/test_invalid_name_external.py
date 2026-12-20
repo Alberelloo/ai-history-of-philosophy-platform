@@ -182,7 +182,7 @@ def test_context_event_name_rejected(onto, events):
 @HEAVY
 @given(names_with_reason().filter(long_limit))
 @example((("event", "your Lordship"), "stopword"))
-@example((("event", " ".join(["Слово"] * 13)), "sentence"))
+@example((("event", " ".join(["Слово"] * 17)), "sentence"))
 @example((("event", "Французская революция"), None))
 def test_context_candidate_written_iff_name_valid(onto, events, case):
     _wipe(onto)

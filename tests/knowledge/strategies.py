@@ -1290,7 +1290,12 @@ def ontology_with_duplicates(draw) -> dict[str, Any]:
         st.tuples(st.just("source"), st.sampled_from(SOURCES), stance),
         st.tuples(st.just("entity"), st.sampled_from(persons_ix), stance),
     )
-    evidence = st.tuples(st.sampled_from(["p1", "p2", "p3"]), st.sampled_from(SOURCES))
+    # source_id выводится из абзаца: абзац принадлежит одному источнику (spec
+    # ontology-statements, «Подтверждение ссылается на абзац»). Один абзац с двумя источниками
+    # не существует, а в _attach подтверждения дедуплицируются по (paragraph, quote), поэтому
+    # оракул «подтверждение не потеряно» и код разошлись бы.
+    _para_source = {"p1": "s_a", "p2": "s_b", "p3": "s_c"}
+    evidence = st.sampled_from(["p1", "p2", "p3"]).map(lambda p: (p, _para_source[p]))
 
     def statement(subject, type_, obj=None, value=None):
         return {

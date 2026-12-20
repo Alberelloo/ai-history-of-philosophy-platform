@@ -316,9 +316,11 @@ class SearchStub:
 class AssistantStub:
     def __init__(self) -> None:
         self.bodies: list[dict] = []
+        self.headers: list[dict] = []
 
-    def stream(self, method: str, path: str, json: dict) -> _Response:
+    def stream(self, method: str, path: str, json: dict, headers: dict | None = None) -> _Response:
         self.bodies.append(json)
+        self.headers.append(headers or {})
         return _Response({}, [{"type": "done", "stats": {}}])
 
 
@@ -338,6 +340,8 @@ def test_evaluation_queries_carry_dataset_region(ev):
     assistant = AssistantStub()
     c.assistant_evaluator(assistant)(item)
     assert assistant.bodies[-1]["region"] == "RU"
+    # Уникальный адрес на элемент: иначе лимит посетителя обрывает прогон (см. components.py).
+    assert assistant.headers[-1]["X-Forwarded-For"] == "pilot-q0"
 
     # Набор без региона (и со служебным XX) идёт как из неизвестного региона.
     unknown = ev.datasets.create("вопросы без региона", "questions")
@@ -347,3 +351,31 @@ def test_evaluation_queries_carry_dataset_region(ev):
     assert search.bodies[-1]["region"] is None
 
     assert ev.datasets.region(ev.datasets.create("набор XX", "questions", region="XX")) is None
+
+
+def test_assistant_evaluator_captures_positions_events():
+    """Оценщик ассистента сохраняет позиции онтологии из потока: предложено/fallback/авторы."""
+    lines = [
+        {"type": "fragment", "text": "Ответ.", "citations": [], "grounded": True},
+        {
+            "type": "positions",
+            "covered": False,
+            "positions": [
+                {"claim": "x", "authors": ["А"], "disputed_by": []},
+                {"claim": "y", "authors": ["Б"], "disputed_by": []},
+            ],
+        },
+        {"type": "done", "stats": {}, "positions_offered": 2, "positions_covered": False},
+    ]
+
+    class _Assistant:
+        def stream(self, method, path, json=None, headers=None):
+            return _Response({}, lines)
+
+    result = c.assistant_evaluator(_Assistant())(
+        {"item_id": "q", "question": "q", "has_answer": True}
+    )
+    assert result["positions_offered"] == 2
+    assert result["positions_covered"] is False
+    assert len(result["positions"]) == 1
+    assert result["positions"][0]["positions"][0]["authors"] == ["А"]

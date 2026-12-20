@@ -3,25 +3,34 @@
 from __future__ import annotations
 
 import json
-from typing import Any
 
 from philograph.evaluation.datasets import Datasets
-from philograph.evaluation.runs import JUDGE_SCHEMA
-from philograph.platform.client import ServiceClient
+from philograph.evaluation.runs import JUDGE_SCHEMA, SYNTHESIS_SCHEMA
+from philograph.platform.client import ServiceClient, ServiceUnavailable
 
 
-def search_evaluator(search: ServiceClient, limit: int = 10):
+def search_evaluator(
+    search: ServiceClient,
+    limit: int = 10,
+    *,
+    extra_terms: list[str] | None = None,
+    priority: list[str] | None = None,
+):
+    """``extra_terms``/``priority`` — онтологическое расширение, вклад которого меряют."""
+
     def evaluate(item: dict) -> dict:
-        found = search.post(
-            "search",
-            json={
-                "query": item["question"],
-                "limit": limit,
-                "per_chapter": limit,
-                # Регион набора: замер повторяет условия читателя этой страны.
-                "region": item.get("region"),
-            },
-        ).json()["results"]
+        body: dict = {
+            "query": item["question"],
+            "limit": limit,
+            "per_chapter": limit,
+            # Регион набора: замер повторяет условия читателя этой страны.
+            "region": item.get("region"),
+        }
+        if extra_terms:
+            body["extra_terms"] = list(extra_terms)
+        if priority:
+            body["priority"] = list(priority)
+        found = search.post("search", json=body).json()["results"]
         return {"found": [r["paragraph_id"] for r in found]}
 
     return evaluate
@@ -37,13 +46,40 @@ def router_evaluator(assistant: ServiceClient):
     return evaluate
 
 
+class ParagraphTexts:
+    """Полный текст абзаца по ``paragraph_id`` из сервиса библиотеки — для судьи faithfulness.
+
+    Кэш на процесс: одни и те же абзацы встречаются в разных ответах. Недоступная библиотека
+    или отсутствующий абзац возвращают ``None`` — судья видит только начало абзаца из ссылки.
+    """
+
+    def __init__(self, library: ServiceClient | None) -> None:
+        self.library = library
+        self._cache: dict[str, str | None] = {}
+
+    def __call__(self, paragraph_id: str) -> str | None:
+        if paragraph_id in self._cache:
+            return self._cache[paragraph_id]
+        text = None
+        if self.library is not None and paragraph_id:
+            try:
+                response = self.library.get(f"internal/paragraphs/{paragraph_id}")
+                if response.status_code == 200:
+                    found = response.json()
+                    text = found.get("text") if isinstance(found, dict) else None
+            except (ServiceUnavailable, ValueError):
+                text = None
+        self._cache[paragraph_id] = text
+        return text
+
+
 class Judge:
     """Оценщик на роли «сильная»: решение с обоснованием, расход — бюджет «наполнение»."""
 
     def __init__(self, llm: ServiceClient) -> None:
         self.llm = llm
 
-    def _ask(self, template: str, data: dict[str, str]) -> dict:
+    def _ask(self, template: str, data: dict[str, str], schema: dict = JUDGE_SCHEMA) -> dict:
         response = self.llm.post(
             "structured",
             json={
@@ -53,7 +89,7 @@ class Judge:
                 "operation": "judge",
                 "budget": "filling",
                 "data": data,
-                "json_schema": JUDGE_SCHEMA,
+                "json_schema": schema,
             },
         )
         response.raise_for_status()
@@ -68,10 +104,45 @@ class Judge:
     def quality(self, question: str, answer: str) -> dict:
         return self._ask("evaluation.judge.quality", {"question": question, "answer": answer})
 
+    def correctness(self, question: str, answer: str, reference: str) -> dict:
+        return self._ask(
+            "evaluation.judge.correctness",
+            {"question": question, "answer": answer, "reference": reference},
+        )
 
-def assistant_evaluator(
-    assistant: ServiceClient, judge: Judge | None = None, sources_only: bool = False
-):
+    def synthesis(self, question: str, answer: str, positions: list[dict]) -> dict:
+        return self._ask(
+            "evaluation.judge.synthesis",
+            {
+                "question": question,
+                "answer": answer,
+                "positions": _positions_block(positions),
+            },
+            SYNTHESIS_SCHEMA,
+        )
+
+
+def _positions_block(positions: list[dict]) -> str:
+    lines = []
+    for i, position in enumerate(positions, 1):
+        author = position.get("author") or position.get("source") or "—"
+        lines.append(
+            f"{i}. {author} — {position.get('claim', '')} (stance: {position.get('stance', '')})"
+        )
+    return "\n".join(lines)
+
+
+def _visitor_headers(item: dict) -> dict[str, str]:
+    """Уникальный адрес на каждый элемент: иначе лимит посетителя (20/час) обрывает прогон.
+
+    Ассистент считает читателя по ``X-Forwarded-For`` + User-Agent; одинаковый адрес у всех
+    элементов набора упёрся бы в лимит ``visitor_per_hour``. Уникальный адрес на вопрос делает
+    каждый элемент отдельным читателем — это условие замера, а не продукта.
+    """
+    return {"X-Forwarded-For": f"pilot-{item['item_id']}"}
+
+
+def assistant_evaluator(assistant: ServiceClient, sources_only: bool = False):
     def evaluate(item: dict) -> dict:
         body = {
             "question": item["question"],
@@ -80,13 +151,13 @@ def assistant_evaluator(
             # Регион набора: ассистент отвечает так, как ответил бы читателю этой страны.
             "region": item.get("region"),
         }
-        with assistant.stream("POST", "ask", json=body) as response:
+        with assistant.stream("POST", "ask", json=body, headers=_visitor_headers(item)) as response:
             events = [json.loads(line) for line in response.iter_lines() if line.strip()]
         fragments = [e for e in events if e["type"] == "fragment"]
         done = next((e for e in events if e["type"] == "done"), {})
         stats = done.get("stats", {})
         kept = sum(len(f["citations"]) for f in fragments)
-        result: dict[str, Any] = {
+        return {
             "fragments": fragments,
             "refused": any(e["type"] in ("no_answer", "refused") for e in events),
             "passed": [c["paragraph_id"] for f in fragments for c in f["citations"]],
@@ -94,18 +165,12 @@ def assistant_evaluator(
             "citations_kept": kept,
             "first_fragment_ms": done.get("first_fragment_ms", 0),
             "total_ms": done.get("total_ms", 0),
+            # Позиции онтологии: сколько предложено модели и покрыла ли их модель (fallback).
+            # ``positions`` — детерминированный fallback-блок из потока (если модель не покрыла 2+).
+            "positions_offered": done.get("positions_offered", 0),
+            "positions_covered": done.get("positions_covered"),
+            "positions": [e for e in events if e["type"] == "positions"],
         }
-        answer = " ".join(f["text"] for f in fragments)
-        if judge is not None and fragments:
-            verdict = judge.faithful(
-                item["question"],
-                answer,
-                "\n".join(c["title"] for f in fragments for c in f["citations"]),
-            )
-            result["faithful"] = verdict["verdict"]
-            result["faithful_reason"] = verdict["reason"]
-            result["quality"] = judge.quality(item["question"], answer)["verdict"]
-        return result
 
     return evaluate
 

@@ -17,6 +17,17 @@ from typing import Any
 
 from philograph.knowledge.graph import attribution_label, hidden_by_region
 from philograph.knowledge.mentions import Mentions
+from philograph.knowledge.positions import (
+    CONCEPTION,
+    CONCEPTION_OF,
+    CONTRAST,
+    DENOTES,
+    DISPUTE,
+    IDEA_TYPES,
+    MAX_POSITIONS,
+    conflicting,
+    position_of,
+)
 from philograph.knowledge.registry import RegistryError
 from philograph.knowledge.statements import STRENGTH, Statements
 from philograph.platform import events
@@ -25,7 +36,13 @@ events.define(
     "knowledge.assistant.context",
     "info",
     "Онтология подготовила контекст для ассистента",
-    required=("entities", "terms", "priority", "statements", "facts"),
+    required=("entities", "terms", "priority", "statements", "facts", "positions"),
+)
+events.define(
+    "knowledge.assistant.positions",
+    "info",
+    "Онтология подготовила только позиции для ассистента (быстрый путь)",
+    required=("entities", "positions"),
 )
 
 STEPS = ("entities", "expansion", "priority", "context", "recipes", "verification")
@@ -43,6 +60,7 @@ class AssistantKnowledge:
         max_entities: int = 5,
         max_statements: int = 12,
         max_terms: int = 20,
+        max_positions: int = MAX_POSITIONS,
     ) -> None:
         self.statements = statements
         self.entities = statements.entities
@@ -52,6 +70,7 @@ class AssistantKnowledge:
         self.max_entities = max_entities
         self.max_statements = max_statements
         self.max_terms = max_terms
+        self.max_positions = max_positions
 
     # --- сущности вопроса ---
 
@@ -159,6 +178,7 @@ class AssistantKnowledge:
             "terms": [],
             "priority": [],
             "statements": [],
+            "positions": [],
             "paragraphs": [],
             "facts": [],
             "graph": None,
@@ -182,6 +202,7 @@ class AssistantKnowledge:
                         about.append(s)
             about.sort(key=lambda s: -STRENGTH[s["status"]])
             result["statements"] += [self.describe(s, closed) for s in about[: self.max_statements]]
+            result["positions"] = self._positions(ids, about, closed, text)
         if "verification" in steps:
             ends = set(ids)
             for s in result["statements"]:
@@ -195,8 +216,160 @@ class AssistantKnowledge:
             priority=len(result["priority"]),
             statements=len(result["statements"]),
             facts=len(result["facts"]),
+            positions=len(result["positions"]),
         )
         return result
+
+    def _positions(
+        self,
+        ids: list[str],
+        about: list[dict[str, Any]],
+        closed: frozenset[str],
+        text: str,
+    ) -> list[dict[str, Any]]:
+        """Сгруппированные позиции по осям (denotes/conception/dispute/contrast).
+
+        Работает поверх уже полученных утверждений ``about`` (о сущностях вопроса); новых
+        запросов к базе не делает. Спорное — одна позиция с двумя сторонами, а не две. Ось
+        contrast включается только для явно сравнительного вопроса; объём — не больше
+        ``max_positions``, приоритет — по порядку осей.
+        """
+        types = {eid: self.entities.get(eid)["type"] for eid in ids}
+        positions: list[dict[str, Any]] = []
+        seen: set[str] = set()
+
+        def add(s: dict[str, Any], axis: str, label: str | None) -> None:
+            if s["id"] in seen or len(positions) >= self.max_positions:
+                return
+            seen.add(s["id"])
+            positions.append(position_of(self.statements, s, axis, closed=closed, label=label))
+
+        for s in about:
+            if s["type"] == DENOTES and types.get(s["subject"]) == "term":
+                add(s, DENOTES, self.entities.label(s["object"]))
+        for s in about:
+            if s["type"] == CONCEPTION_OF and types.get(s["object"]) in ("concept", "problem"):
+                add(s, CONCEPTION, self.entities.label(s["subject"]))
+        for s in about:
+            if (
+                s["consensus"] == "disputed" or conflicting(s, closed=closed)
+            ) and self._dispute_relevant(s, ids, text):
+                add(s, DISPUTE, None)
+        if self._comparative(text):
+            for s in about:
+                if s["type"] in ("opposed_to", "similar_to", "criticizes"):
+                    home = s["subject"] if s["subject"] in types else s["object"]
+                    other = s["object"] if s["subject"] == home else s["subject"]
+                    if (
+                        types.get(home) in IDEA_TYPES
+                        and self.entities.get(other)["type"] in IDEA_TYPES
+                    ):
+                        add(s, CONTRAST, self.entities.label(other))
+        return positions
+
+    def _dispute_relevant(self, s: dict[str, Any], ids: list[str], text: str) -> bool:
+        """Спор релевантен вопросу, если касается главной спрошенной сущности (``ids[0]``) или
+        если его идея/термин назван в тексте вопроса. Чужие тезисы со-упомянутой персоны не
+        тянутся («категорический императив» не приносит спор Канта об истине)."""
+        primary = ids[0] if ids else None
+        if primary and (s["subject"] == primary or s["object"] == primary):
+            return True
+        lowered = text.lower()
+        for end in (s["subject"], s["object"]):
+            if not end:
+                continue
+            etype = self.entities.get(end)["type"]
+            if etype in IDEA_TYPES or etype == "term":
+                label = self.entities.label(end).lower()
+                if label and label in lowered:
+                    return True
+        return False
+
+    @staticmethod
+    def _comparative(text: str) -> bool:
+        """Вопрос явно про сравнение/контраст/противопоставление."""
+        lowered = text.lower()
+        return any(
+            w in lowered
+            for w in ("сравн", "отлич", "противопостав", "различа", "против ", "в отличие")
+        )
+
+    def positions(
+        self,
+        *,
+        text: str,
+        names: list[str],
+        paragraphs: list[str],
+        textbook: str | None = None,
+        closed: frozenset[str] = frozenset(),
+    ) -> dict[str, Any]:
+        """Быстрый путь только для позиций: без ``verification`` и ``recipes``.
+
+        Ассистент зовёт его отдельно от полного контекста, чтобы спорные кейсы не теряли
+        позиции из-за таймаута тяжёлой проверки (verification). Каждая позиция несёт опору:
+        подтверждающие абзацы с текстом, по которым модель отвечает и которые уходят в ссылки.
+        Позиция без доступного абзаца не отдаётся как подтверждённая.
+        """
+        found = self.resolve(text, names, paragraphs, closed)
+        top = [e for e in found if e["weight"] >= 1.0][: self.max_entities] or found[
+            : self.max_entities
+        ]
+        ids = [e["id"] for e in top]
+        about: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for entity_id in ids:
+            for s in self.statements.about(entity_id, attributed_to=textbook, derived=False):
+                if s["id"] not in seen and s["type"] != "description":
+                    seen.add(s["id"])
+                    about.append(s)
+        positions = self._positions(ids, about, closed, text)
+        grounded, evidence_paragraphs = self._grounded_positions(positions, closed)
+        events.emit(
+            "knowledge.assistant.positions",
+            entities=len(found),
+            positions=len(grounded),
+        )
+        return {"entities": found, "positions": grounded, "paragraphs": evidence_paragraphs}
+
+    def _grounded_positions(
+        self, positions: list[dict[str, Any]], closed: frozenset[str]
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Позиции, у которых есть абзац с текстом, и эти абзацы (для опоры модели).
+
+        Позиция без подтверждающего абзаца не показывается как подтверждённая: она не попадает
+        в ответ.
+        """
+        texts: dict[str, str | None] = {}
+        grounded: list[dict[str, Any]] = []
+        paragraphs: list[dict[str, Any]] = []
+        seen_paragraph: set[str] = set()
+
+        def text_of(paragraph_id: str) -> str | None:
+            if paragraph_id not in texts:
+                texts[paragraph_id] = self.statements.paragraph_text(paragraph_id)
+            return texts[paragraph_id]
+
+        for p in positions:
+            evidence = []
+            for e in p["evidence"]:
+                if e["source_id"] in closed:
+                    continue
+                text = text_of(e["paragraph_id"])
+                if not text:
+                    continue
+                evidence.append(e)
+                if e["paragraph_id"] not in seen_paragraph:
+                    seen_paragraph.add(e["paragraph_id"])
+                    paragraphs.append(
+                        {
+                            "paragraph_id": e["paragraph_id"],
+                            "source_id": e["source_id"],
+                            "text": text,
+                        }
+                    )
+            if evidence:
+                grounded.append({**p, "evidence": evidence})
+        return grounded, paragraphs
 
     def _terms(self, ids: list[str], text: str) -> list[str]:
         """Названия, варианты, переводы и соседи по связям из настройки, кроме уже написанного."""

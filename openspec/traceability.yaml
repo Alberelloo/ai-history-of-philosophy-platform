@@ -46,3 +46,4 @@ enforce:
   - person-quality
   - entity-dating
   - ontology-migration
+  - impact-evaluation

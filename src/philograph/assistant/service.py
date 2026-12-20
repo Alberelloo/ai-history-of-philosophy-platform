@@ -161,6 +161,24 @@ events.define("assistant.stopped", "info", "Читатель остановил 
 events.define(
     "assistant.handoff", "info", "Граница книги: вопрос шире источника", required=("reason",)
 )
+events.define(
+    "assistant.positions.offered",
+    "info",
+    "Ассистент передал модели позиции онтологии",
+    required=("positions",),
+)
+events.define(
+    "assistant.positions.covered",
+    "info",
+    "Ответ модели сам показал две или более позиции",
+    required=("positions", "cited"),
+)
+events.define(
+    "assistant.positions.fallback",
+    "warning",
+    "Ответ модели не показал позиции: добавлен блок из онтологии",
+    required=("positions", "cited"),
+)
 
 STATUS_TITLES = {"verified": "проверено", "sourced": "по источникам", "generated": "сгенерировано"}
 
@@ -709,6 +727,14 @@ class Assistant:
                 f"статус: {STATUS_TITLES.get(s['status'], s['status'])})"
                 for p, s in zip(statements, ctx.statements, strict=True)
             )
+        positions = ctx.positions if ctx is not None else []
+        # Покрыл ли ответ 2+ позиций сам (True) или понадобился fallback-блок (False);
+        # None — позиций меньше двух, проверка покрытия не выполнялась. Входит в событие done
+        # для оценочного стенда: сколько позиций предложено модели и был ли fallback.
+        positions_covered: bool | None = None
+        if positions:
+            data["positions"] = self._positions_block(positions, passages)
+            events.emit("assistant.positions.offered", positions=len(positions))
         if kind not in ("knowledge", "map"):
             data["selection"] = request.selection or ""
         if found_view is not None:
@@ -726,6 +752,8 @@ class Assistant:
         calls += 1
         assert calls <= self.settings.max_llm_calls
         cited_book = False  # N12: хоть один фрагмент опёрся на абзац книги панели
+        cited_statements: set[str] = set()
+        cited_paragraphs: set[str] = set()
 
         def emit_fragments(fragments) -> Iterator[dict[str, Any]]:
             nonlocal first_ms, cited_book
@@ -744,6 +772,12 @@ class Assistant:
                     continue
                 stats["fragments"] += 1
                 stats["grounded" if fragment.grounded else "ungrounded"] += 1
+                if fragment.grounded:
+                    for p in fragment.citations:
+                        if p.statement_id:
+                            cited_statements.add(p.statement_id)
+                        if p.paragraph_id:
+                            cited_paragraphs.add(p.paragraph_id)
                 if request.source_id and any(
                     p.source_id == request.source_id for p in fragment.citations
                 ):
@@ -780,6 +814,31 @@ class Assistant:
         except GeneratorExit:
             events.emit("assistant.stopped", fragments=stats["fragments"])
             raise
+        # Позиции показываем при двух и более трактовках или при спорном утверждении
+        # (разногласие сохраняется, даже если позиция одна).
+        disputed = any(p["axis"] == "dispute" for p in positions)
+        if len(positions) >= 2 or disputed:
+            cited = sum(
+                1
+                for p in positions
+                if p["statement_id"] in cited_statements
+                or any(e["paragraph_id"] in cited_paragraphs for e in p["evidence"])
+            )
+            # Fallback — только позиции с реальной опорой (абзацем подтверждения); без опоры
+            # позицию не выдаём за подтверждённую.
+            grounded = [p for p in positions if p["evidence"]]
+            required = 2 if len(positions) >= 2 else 1
+            if cited < required and grounded:
+                positions_covered = False
+                events.emit("assistant.positions.fallback", positions=len(grounded), cited=cited)
+                yield {
+                    "type": "positions",
+                    "covered": False,
+                    "positions": self._positions_payload(grounded, passages),
+                }
+            elif cited >= required:
+                positions_covered = True
+                events.emit("assistant.positions.covered", positions=len(positions), cited=cited)
         if strict and stats["fragments"] == 0:
             yield {
                 "type": "no_answer",
@@ -830,6 +889,8 @@ class Assistant:
             "llm_calls": calls,
             "first_fragment_ms": first_ms,
             "total_ms": total,
+            "positions_offered": len(positions),
+            "positions_covered": positions_covered,
             "answer_language": answer_language(request.question),
         }
 
@@ -846,6 +907,57 @@ class Assistant:
                 + ("" if p.quoting else "\n(пересказывай, не цитируй дословно)")
             )
         return "\n\n".join(lines)
+
+    @staticmethod
+    def _positions_block(positions: list[dict[str, Any]], passages: dict[int, Passage]) -> str:
+        """Позиции для модели: различимые трактовки с авторами, статусом и ссылкой на опору —
+        абзац подтверждения (если передан) или утверждение. Спорное показано двумя сторонами."""
+        number_of = {p.statement_id: p.number for p in passages.values() if p.statement_id}
+        paragraph_no = {
+            p.paragraph_id: p.number
+            for p in passages.values()
+            if p.kind == "paragraph" and p.paragraph_id
+        }
+        lines = []
+        for p in positions:
+            who = ", ".join(p["authors"]) or "не указано"
+            against = f"; оспаривают: {', '.join(p['disputed_by'])}" if p["disputed_by"] else ""
+            status = STATUS_TITLES.get(p["status"], p["status"])
+            consensus = "" if p["consensus"] == "unknown" else f"; согласие: {p['consensus']}"
+            refs = [n for e in p["evidence"] if (n := paragraph_no.get(e["paragraph_id"]))]
+            if refs:
+                marker = f" [абзацы {', '.join(str(n) for n in refs[:3])}]"
+            elif p["statement_id"] in number_of:
+                marker = f" [утверждение {number_of[p['statement_id']]}]"
+            else:
+                marker = ""
+            line = (
+                f"Позиция: {p['claim']} (так считает: {who}{against}; статус: {status}{consensus})"
+            )
+            lines.append(f"{line}{marker}")
+        return "\n".join(lines)
+
+    @staticmethod
+    def _positions_payload(
+        positions: list[dict[str, Any]], passages: dict[int, Passage]
+    ) -> list[dict[str, Any]]:
+        """Позиции для клиента/оценщика: подтверждающие абзацы с подписями для ссылок."""
+        para = {p.paragraph_id: p for p in passages.values() if p.kind == "paragraph"}
+        enriched = []
+        for p in positions:
+            evidence = []
+            for e in p["evidence"]:
+                passage = para.get(e["paragraph_id"])
+                evidence.append(
+                    {
+                        "paragraph_id": e["paragraph_id"],
+                        "source_id": e["source_id"],
+                        "title": passage.title if passage else None,
+                        "source_title": passage.source_title if passage else None,
+                    }
+                )
+            enriched.append({**p, "evidence": evidence})
+        return enriched
 
     def _unavailable(self, kind: str) -> Iterator[dict[str, Any]]:
         if kind == "budget_exhausted":

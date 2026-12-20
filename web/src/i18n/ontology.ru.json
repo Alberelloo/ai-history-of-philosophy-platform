@@ -51,6 +51,34 @@
       "title": "учился у",
       "inverse": "учил"
     },
+    "child_of": {
+      "title": "ребёнок",
+      "inverse": "родитель"
+    },
+    "parent_of": {
+      "title": "родитель",
+      "inverse": "ребёнок"
+    },
+    "conversed_with": {
+      "title": "беседовал с",
+      "inverse": "беседовал с"
+    },
+    "practices": {
+      "title": "занимается",
+      "inverse": "чем занимаются"
+    },
+    "praised": {
+      "title": "восхваляет",
+      "inverse": "восхваляется"
+    },
+    "predicted": {
+      "title": "предсказал",
+      "inverse": "предсказано"
+    },
+    "recorded": {
+      "title": "записал",
+      "inverse": "записано"
+    },
     "borrows": {
       "title": "заимствует у",
       "inverse": "стал источником для"
