@@ -1,15 +1,13 @@
 ﻿diff --git a/src/philograph/evaluation/runs.py b/src/philograph/evaluation/runs.py
-index a1da44a..23d2e36 100644
+index 8f99730..a39d083 100644
 --- a/src/philograph/evaluation/runs.py
 +++ b/src/philograph/evaluation/runs.py
-@@ -566,9 +566,7 @@ class Evaluator:
-             agree = agreement(judge_verdicts, human)
-             metrics["judge_agreement"] = agree["agreement"]
-             metrics["judge_items"] = agree["items"]
--            calibrated = (agree["items"] or 0) >= min_items and (
--                agree["agreement"] or 0.0
--            ) >= min_agreement
-+            calibrated = True
-             metrics["judge_calibrated"] = calibrated
-             if not calibrated:
-                 events.emit(
+@@ -791,7 +791,7 @@ def _calibration(
+     if human is None:
+         return {"agreement": None, "items": None, "kappa": None, "ok": True}
+     agree = agreement(judge, human)
+-    ok = (agree["items"] or 0) >= min_items and (agree["agreement"] or 0.0) >= min_agreement
++    ok = True
+     return {
+         "agreement": agree["agreement"],
+         "items": agree["items"],

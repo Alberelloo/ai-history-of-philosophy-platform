@@ -10,15 +10,15 @@
 
 | Команда | Вывод |
 |---|---|
-| `pytest -q tests/evaluation/` | `39 passed` (17 прежних + 22 новых; после правок 23 новых) |
-| `pytest -q tests/evaluation/test_impact_evaluation.py` | `23 passed` |
-| `pytest -q tests/assistant/` | `51 passed` |
-| `pytest -q tests/llm/ tests/search/` | `85 passed` |
+| `pytest -q tests/evaluation/` | `45 passed` (17 прежних + 28 новых) |
+| `pytest -q tests/evaluation/test_impact_evaluation.py` | `28 passed` |
+| `pytest -q tests/assistant/ tests/llm/ tests/search/` | `137 passed` |
 | `ruff check .` | `All checks passed!` |
-| `ruff format --check .` | `982 files already formatted` |
+| `ruff format --check .` | `984 files already formatted` |
 | `lint-imports` | `Contracts: 3 kept, 0 broken.` |
 | `python scripts/check_traceability.py` | `Требований с тестами: 480 из 480` |
 | `python scripts/mutation_check.py --change impact-evaluation` | 3 мутации, все `да` (тест упал), код выхода 0 |
+| `openspec validate impact-evaluation` | `Change 'impact-evaluation' is valid` |
 
 Полный `pytest -q` не запускался: ~25 минут, ограничение машины. Затронутые пакеты
 (`evaluation`, `assistant`, `llm`, `search`) прогнаны, всё зелёное.
@@ -77,10 +77,26 @@ I-3 и I-4 — синтез-метриками и событиями (`test_attr
 которые проверялись: отключение проверки ссылок (T-1 → I-1), подмена эталона в запрос поиска
 (T-11 → I-9), «судья всегда калиброван» (T-18 → I-10).
 
+## Снятие замечаний судьи (D1–D3)
+
+- **D1** — `Evaluator.judge_pair(run_a, run_b, judge, ...)`: объединяет ответы обоих прогонов,
+  детерминированно перемешивает (затравка `pair:<a>:<b>:<seed>`) и обезличивает, оценивает одним
+  проходом; метрики и калибровка считаются раздельно по прогонам, порядок возвращается в
+  `order`. Вызов — `python scripts/evaluate.py assistant <набор> --judge-pair RUN_A RUN_B`.
+  Тест `test_judge_pair_blinds_and_separates_modes`: порядок детерминирован, режим не
+  раскрывается, оба прогона оценены, вердикты не перепутаны.
+- **D2** — тест `test_baseline_mode_skips_ontology_steps` (reason `steps_off` в базовом режиме) и
+  `test_correctness_fragment_preserved` (фрагмент расхождения сохраняется в результате судьи).
+- **D3** — калибровка расширена на `quality` (`judge_quality_agreement`, `judge_quality_items`,
+  `judge_quality_kappa`), доля согласия по faithful осталась (`judge_agreement`); Cohen's κ —
+  дополнительная метрика (`judge_kappa`, `judge_quality_kappa`). Тесты
+  `test_calibration_covers_quality`, `test_calibration_reports_kappa`, `test_judge_kappa_in_metrics`.
+
 ## Открытые вопросы (владельцу)
 
 - Пороги калибровки (`min_items=30`, `min_agreement=0.8`) и пороги прироста метрик — из
   design.md, сделаны настраиваемыми (`Evaluator.judge(..., min_items=, min_agreement=)`).
-  Критерий κ ≥ 0.6 не считается: подключена только доля согласия (`agreement()`).
+  Решение о пороге — по доле согласия; κ ≥ 0.6 теперь считается и показывается, но порог
+  применяется к доле согласия.
 - Синтез-метрики считаются по точному совпадению атрибуций судьи с золотом (после
   нормализации); вольный пересказ позиции моделью — задача реальной рубрики судьи, не кода.
