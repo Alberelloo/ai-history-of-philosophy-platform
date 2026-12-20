@@ -721,3 +721,101 @@ def test_search_evaluator_queries_by_question_not_reference():
     )
     assert search.body["query"] == "что такое рассудок?"
     assert "уникальныйответ" not in search.body["query"]
+
+
+# --- судья — AI-роль эксперта (не человеческая разметка) -------------------------------
+
+
+def test_judge_prompt_carries_expert_ai_role():
+    """Судья получает явную роль эксперта по истории философии и помечен как ИИ-оценка."""
+    from philograph.prompts import PROMPTS
+
+    for name in (
+        "evaluation.judge.faithfulness",
+        "evaluation.judge.quality",
+        "evaluation.judge.correctness",
+        "evaluation.judge.synthesis",
+    ):
+        spec = next(p for p in PROMPTS if p.name == name)
+        assert "эксперт-оценщик по истории философии" in spec.instructions
+        assert "оценка ИИ-эксперта" in spec.instructions
+        assert "не человеческая разметка" in spec.instructions
+
+
+# --- явный показ позиций: fallback-блок в ответе для судьи ------------------------------
+
+
+def test_synthesis_judge_sees_fallback_positions_block(store):
+    """Судья синтеза видит ответ как читатель: фрагменты модели + fallback-блок позиций."""
+    dataset = store.datasets.create("фолбэк", "questions_synthesis")
+    store.datasets.add(
+        dataset, "s0", {"question": "как понимают идею?", "expected_positions": _SYNTHESIS_GOLD}
+    )
+    result = {
+        "fragments": [{"text": "Идея понимается по-разному.", "citations": []}],
+        "refused": False,
+        "passed": [],
+        "removed_citations": 0,
+        "positions_offered": 3,
+        "positions_covered": False,
+        "positions": [
+            {
+                "type": "positions",
+                "covered": False,
+                "positions": [
+                    {"claim": "идея как образец", "authors": ["Платон"], "disputed_by": []},
+                    {"claim": "идея как объект мышления", "authors": ["Локк"], "disputed_by": []},
+                ],
+            }
+        ],
+    }
+    run_id = store.evaluator.run("assistant", dataset, {}, lambda i: result, assistant_metrics)
+    judge = FakeJudge()
+    store.evaluator.judge(run_id, judge)
+    synthesis_call = next(d for d in judge.data if "positions" in d)
+    assert "Позиции из онтологии" in synthesis_call["answer"]
+    assert "так считает: Платон" in synthesis_call["answer"]
+    assert "так считает: Локк" in synthesis_call["answer"]
+
+
+def test_positions_metrics_offer_fallback_multi_author():
+    metrics = assistant_metrics(
+        [
+            (
+                {"item_id": "s0", "has_answer": True, "expected_positions": _SYNTHESIS_GOLD},
+                {
+                    "fragments": [],
+                    "refused": False,
+                    "passed": [],
+                    "removed_citations": 0,
+                    "positions_offered": 3,
+                    "positions_covered": False,
+                    "positions": [
+                        {
+                            "type": "positions",
+                            "covered": False,
+                            "positions": [
+                                {"claim": "a", "authors": ["Платон"], "disputed_by": []},
+                                {"claim": "b", "authors": ["Локк"], "disputed_by": []},
+                            ],
+                        }
+                    ],
+                },
+            ),
+            (
+                {"item_id": "s1", "has_answer": True, "expected_positions": _SYNTHESIS_GOLD},
+                {
+                    "fragments": [],
+                    "refused": False,
+                    "passed": [],
+                    "removed_citations": 0,
+                    "positions_offered": 1,
+                    "positions_covered": None,
+                    "positions": [],
+                },
+            ),
+        ]
+    )
+    assert metrics["positions_offered_share"] == 0.5
+    assert metrics["positions_fallback_share"] == 1.0
+    assert metrics["positions_multi_author_share"] == 1.0

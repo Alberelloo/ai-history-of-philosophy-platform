@@ -165,6 +165,11 @@ def assistant_evaluator(assistant: ServiceClient, sources_only: bool = False):
             "citations_kept": kept,
             "first_fragment_ms": done.get("first_fragment_ms", 0),
             "total_ms": done.get("total_ms", 0),
+            # Позиции онтологии: сколько предложено модели и покрыла ли их модель (fallback).
+            # ``positions`` — детерминированный fallback-блок из потока (если модель не покрыла 2+).
+            "positions_offered": done.get("positions_offered", 0),
+            "positions_covered": done.get("positions_covered"),
+            "positions": [e for e in events if e["type"] == "positions"],
         }
 
     return evaluate
