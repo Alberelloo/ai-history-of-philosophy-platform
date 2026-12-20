@@ -817,9 +817,13 @@ class Assistant:
                 if p["statement_id"] in cited_statements
                 or any(e["paragraph_id"] in cited_paragraphs for e in p["evidence"])
             )
+            # Fallback — только позиции с реальной опорой (абзацем подтверждения); без опоры
+            # позицию не выдаём за подтверждённую.
+            grounded = [p for p in positions if p["evidence"]]
             if cited < 2:
-                events.emit("assistant.positions.fallback", positions=len(positions), cited=cited)
-                yield {"type": "positions", "covered": False, "positions": positions}
+                events.emit("assistant.positions.fallback", positions=len(grounded), cited=cited)
+                if grounded:
+                    yield {"type": "positions", "covered": False, "positions": grounded}
             else:
                 events.emit("assistant.positions.covered", positions=len(positions), cited=cited)
         if strict and stats["fragments"] == 0:
@@ -891,17 +895,27 @@ class Assistant:
 
     @staticmethod
     def _positions_block(positions: list[dict[str, Any]], passages: dict[int, Passage]) -> str:
-        """Позиции для модели: различимые трактовки с авторами, статусом и ссылкой на
-        утверждение. Спорное показано двумя сторонами, а не одной усреднённой."""
+        """Позиции для модели: различимые трактовки с авторами, статусом и ссылкой на опору —
+        абзац подтверждения (если передан) или утверждение. Спорное показано двумя сторонами."""
         number_of = {p.statement_id: p.number for p in passages.values() if p.statement_id}
+        paragraph_no = {
+            p.paragraph_id: p.number
+            for p in passages.values()
+            if p.kind == "paragraph" and p.paragraph_id
+        }
         lines = []
         for p in positions:
             who = ", ".join(p["authors"]) or "не указано"
             against = f"; оспаривают: {', '.join(p['disputed_by'])}" if p["disputed_by"] else ""
             status = STATUS_TITLES.get(p["status"], p["status"])
             consensus = "" if p["consensus"] == "unknown" else f"; согласие: {p['consensus']}"
-            ref = number_of.get(p["statement_id"])
-            marker = f" [утверждение {ref}]" if ref else ""
+            refs = [n for e in p["evidence"] if (n := paragraph_no.get(e["paragraph_id"]))]
+            if refs:
+                marker = f" [абзацы {', '.join(str(n) for n in refs[:3])}]"
+            elif p["statement_id"] in number_of:
+                marker = f" [утверждение {number_of[p['statement_id']]}]"
+            else:
+                marker = ""
             line = (
                 f"Позиция: {p['claim']} (так считает: {who}{against}; статус: {status}{consensus})"
             )
