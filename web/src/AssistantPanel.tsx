@@ -356,6 +356,9 @@ async function ask(a: Ask): Promise<void> {
           if (isMapHref(event.href)) patch((t) => ({ ...t, mapView: normalizeMapView(event) }));
         } else if (event.type === "suggestion") {
           patch((t) => ({ ...t, suggestion: event as Suggestion }));
+        } else if (event.type === "positions") {
+          // Детерминированный блок «Позиции из онтологии» (add-explicit-positions).
+          patch((t) => ({ ...t, positions: Array.isArray(event.positions) ? (event.positions as Turn["positions"]) : t.positions }));
         } else if (event.type === "handoff") {
           patch((t) => ({ ...t, handoff: { reason: event.reason } }));
         } else if (event.type === "done") {
@@ -1127,6 +1130,44 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                         })}
                         {turn.status === "stopped" && <span className="status-mark pg-status">{t.assistant.stopped}</span>}
                       </div>
+                      {turn.positions && turn.positions.length > 0 && (
+                        <section className="answer-positions" data-positions="" aria-label={t.assistant.positionsTitle}>
+                          <h3 className="answer-positions__title">{t.assistant.positionsTitle}</h3>
+                          <ol className="answer-positions__list">
+                            {turn.positions.map((p) => (
+                              <li key={p.statement_id} className="answer-positions__item">
+                                <span className="answer-positions__claim">
+                                  {p.label ? <strong className="answer-positions__label">{p.label}</strong> : null}
+                                  {" "}
+                                  {p.claim}
+                                </span>
+                                <span className="answer-positions__who">
+                                  {p.authors.length > 0 && <span className="answer-positions__believes">{t.assistant.positionsBelieves(p.authors.join(", "))}</span>}
+                                  {p.disputed_by.length > 0 && <span className="answer-positions__disagree">{t.assistant.positionsDisagree(p.disputed_by.join(", "))}</span>}
+                                  <StatusMark status={p.disputed_by.length > 0 ? "disputed" : p.status === "verified" || p.status === "generated" ? p.status : "sourced"} iconOnly />
+                                </span>
+                                {p.evidence.map((e, k) => (
+                                  <a
+                                    key={e.paragraph_id}
+                                    className="citation pg-cite"
+                                    href={`/p/${e.paragraph_id}`}
+                                    title={t.assistant.citationFallback}
+                                    onClick={(ev) => {
+                                      ev.preventDefault();
+                                      openCitation(
+                                        { paragraph_id: e.paragraph_id, source_id: e.source_id ?? "", chapter_id: null, title: e.paragraph_id },
+                                        mode === "book" ? sourceId : undefined,
+                                      );
+                                    }}
+                                  >
+                                    {k + 1}
+                                  </a>
+                                ))}{" "}
+                              </li>
+                            ))}
+                          </ol>
+                        </section>
+                      )}
                       {!isStreaming && sourcesOfTurn.length > 0 && (
                         <section
                           className="answer-sources"

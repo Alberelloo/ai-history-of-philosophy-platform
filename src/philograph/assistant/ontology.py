@@ -85,6 +85,7 @@ class OntologyContext:
     terms: list[str] = field(default_factory=list)
     priority: list[str] = field(default_factory=list)
     statements: list[dict[str, Any]] = field(default_factory=list)
+    positions: list[dict[str, Any]] = field(default_factory=list)
     paragraphs: list[dict[str, Any]] = field(default_factory=list)
     facts: list[dict[str, Any]] = field(default_factory=list)
     graph: dict[str, Any] | None = None
@@ -145,6 +146,7 @@ class Ontology:
             terms=data["terms"] if "expansion" in self.steps else [],
             priority=data["priority"] if "priority" in self.steps else [],
             statements=data["statements"] if {"context", "recipes"} & self.steps.enabled else [],
+            positions=data.get("positions", []) if "context" in self.steps else [],
             paragraphs=data["paragraphs"] if "recipes" in self.steps else [],
             facts=data["facts"] if "verification" in self.steps else [],
             graph=data["graph"] if "recipes" in self.steps else None,

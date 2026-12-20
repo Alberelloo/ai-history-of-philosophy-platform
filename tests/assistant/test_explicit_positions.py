@@ -1,0 +1,218 @@
+"""Требования add-explicit-positions: явный показ позиций ассистентом.
+
+Стенд ассистента (настоящие библиотека, поиск и сервис LLM) дополнен настоящим сервисом
+знаний: позиции собираются из онтологии, модель отвечает по сценарию, fallback строится кодом.
+"""
+
+from __future__ import annotations
+
+import re
+
+import pytest
+
+from philograph.assistant.ontology import KnowledgeHttp, Ontology
+from philograph.knowledge import schema as knowledge_schema
+from philograph.knowledge.app import build_app as knowledge_app
+from philograph.knowledge.app import library_paragraphs
+from philograph.knowledge.assist import AssistantKnowledge
+from philograph.knowledge.entities import Entities
+from philograph.knowledge.mentions import Mentions
+from philograph.knowledge.registry import OntologyRegistry
+from philograph.knowledge.statements import Attribution, Provenance, Statements
+from philograph.platform.client import ServiceClient
+
+from ..helpers import asgi_transport
+
+req = pytest.mark.req
+AG = "answer-grounding"
+OR = "ontology-retrieval"
+
+
+@pytest.fixture
+def pb(bot, engine_for, clock):
+    """Стенд позиций: термин «идея» с тремя значениями и спорное «Спиноза — атеист»."""
+    rig = bot.rig
+    library = rig.indexer.library.client
+    engine = engine_for(knowledge_schema.migrations)
+    registry = OntologyRegistry(engine, clock)
+    registry.load_defaults()
+    entities = Entities(engine, registry)
+    statements = Statements(engine, registry, entities, library_paragraphs(library), clock)
+    ids: dict[str, str] = {}
+
+    def person(key, name):
+        ids[key] = entities.create("person", [("ru", name, "primary")])
+
+    def concept(key, name):
+        ids[key] = entities.create("concept", [("ru", name, "primary")])
+
+    person("plato", "Платон")
+    person("locke", "Локк")
+    person("hegel", "Гегель")
+    person("voltaire", "Вольтер")
+    person("ern", "Эрн")
+    person("spinoza", "Спиноза")
+    concept("idea_plato", "Платоновы идеи")
+    concept("idea_locke", "явление цвета")
+    concept("idea_hegel", "род и вид")
+    ids["atheism"] = entities.create("position", [("ru", "атеизм", "primary")])
+    ids["idea"] = entities.create("term", [("ru", "идея", "primary")])
+    # Термин «идея» → три идеи с разными авторами.
+    statements.add(
+        ids["idea"],
+        "denotes",
+        obj=ids["idea_plato"],
+        attributions=[Attribution("entity", ids["plato"])],
+    )
+    statements.add(
+        ids["idea"],
+        "denotes",
+        obj=ids["idea_locke"],
+        attributions=[Attribution("entity", ids["locke"])],
+    )
+    statements.add(
+        ids["idea"],
+        "denotes",
+        obj=ids["idea_hegel"],
+        attributions=[Attribution("entity", ids["hegel"])],
+    )
+    # Спорное утверждение: разные стороны.
+    statements.add(
+        ids["spinoza"],
+        "holds",
+        obj=ids["atheism"],
+        attributions=[
+            Attribution("entity", ids["voltaire"]),
+            Attribution("entity", ids["ern"], stance="disputes"),
+        ],
+        provenance=Provenance("manual"),
+    )
+    mentions = Mentions(statements, library)
+    knowledge = ServiceClient(
+        "knowledge",
+        "http://knowledge",
+        transport=asgi_transport(
+            knowledge_app(statements, assistant=AssistantKnowledge(statements, mentions))
+        ),
+    )
+    bot.assistant.ontology = Ontology(KnowledgeHttp(knowledge))
+
+    def prompt() -> str:
+        return bot.model.requests[-1].messages[-1].content
+
+    def block(name: str) -> str:
+        match = re.search(rf'<data name="{name}">\n(.*?)\n</data>', prompt(), re.S)
+        return match.group(1) if match else ""
+
+    def number(needle: str) -> int:
+        return int(re.search(rf"\[(\d+)\] [^\n]*{re.escape(needle)}", prompt()).group(1))
+
+    return type(
+        "PB",
+        (),
+        {
+            "bot": bot,
+            "ids": ids,
+            "statements": statements,
+            "entities": entities,
+            "block": staticmethod(block),
+            "number": staticmethod(number),
+            "prompt": staticmethod(prompt),
+            "knowledge": AssistantKnowledge(statements, mentions),
+        },
+    )
+
+
+def fragments(items):
+    return [i for i in items if i["type"] == "fragment"]
+
+
+def positions_event(items):
+    return [i for i in items if i["type"] == "positions"]
+
+
+@req(OR, "Позиции из онтологии")
+def test_term_with_several_meanings_becomes_positions(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})
+    pb.bot.ask(question="как разные авторы понимают идею?")
+    assert events.one("knowledge.assistant.context")["positions"] == 3
+    block = pb.block("positions")
+    assert "Платоновы идеи" in block and "явление цвета" in block and "род и вид" in block
+
+
+@req(OR, "Позиции из онтологии")
+def test_disputed_statement_keeps_sides(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["Спиноза"]})
+    pb.bot.ask(question="Спиноза был атеистом?")
+    assert events.one("knowledge.assistant.context")["positions"] >= 1
+    block = pb.block("positions")
+    assert "так считает: Вольтер" in block
+    assert "оспаривают: Эрн" in block
+    assert "согласие: disputed" in block
+
+
+@req(OR, "Позиции из онтологии")
+def test_concept_with_several_conceptions_becomes_positions(pb, events):
+    courage = pb.entities.create("concept", [("ru", "мужество", "primary")])
+    c1 = pb.entities.create("conception", [("ru", "стойкость в строю", "primary")])
+    c2 = pb.entities.create("conception", [("ru", "твёрдость души", "primary")])
+    laches = pb.ids["spinoza"]  # любая персона как атрибуция
+    pb.statements.add(
+        c1, "conception_of", obj=courage, attributions=[Attribution("entity", laches)]
+    )
+    pb.statements.add(
+        c2, "conception_of", obj=courage, attributions=[Attribution("entity", laches)]
+    )
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["мужество"]})
+    pb.bot.ask(question="как понимают мужество?")
+    assert events.one("knowledge.assistant.context")["positions"] == 2
+    block = pb.block("positions")
+    assert "стойкость в строю" in block and "твёрдость души" in block
+
+
+@req(AG, "Явный показ позиций")
+def test_model_not_separating_gets_fallback(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})
+    items = pb.bot.ask(question="как разные авторы понимают идею?")
+    fallback = positions_event(items)
+    assert len(fallback) == 1 and fallback[0]["covered"] is False
+    positions = fallback[0]["positions"]
+    assert len(positions) == 3
+    assert {p["label"] for p in positions} == {"Платоновы идеи", "явление цвета", "род и вид"}
+    assert all(p["authors"] for p in positions)
+    assert events.one("assistant.positions.fallback")["positions"] == 3
+
+
+@req(AG, "Явный показ позиций")
+def test_model_separating_positions_no_fallback(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})
+    pb.bot.model.answers.append(
+        lambda prompt: (
+            f"Платон понимал идею как образец [{pb.number('Платоновы идеи')}], "
+            f"а Локк — как явление цвета [{pb.number('явление цвета')}]."
+        )
+    )
+    items = pb.bot.ask(question="как разные авторы понимают идею?")
+    assert positions_event(items) == []
+    assert events.one("assistant.positions.covered")["cited"] >= 2
+
+
+@req(AG, "Явный показ позиций")
+def test_single_position_no_block_no_fabrication(pb, events):
+    # Вопрос о понятии с одной позицией (атеизм — не спорное здесь, спор только о Спинозе).
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["атеизм"]})
+    items = pb.bot.ask(question="какие есть трактовки атеизма?")
+    assert positions_event(items) == []
+    assert not events.of("assistant.positions.fallback")
+    assert not events.of("assistant.positions.covered")
+
+
+@req(AG, "Атрибуция не смешивается")
+def test_each_position_has_own_authors(pb, events):
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})
+    items = pb.bot.ask(question="как разные авторы понимают идею?")
+    positions = positions_event(items)[0]["positions"]
+    by_label = {p["label"]: p["authors"] for p in positions}
+    assert by_label["Платоновы идеи"] == ["Платон"]
+    assert by_label["явление цвета"] == ["Локк"]
+    assert by_label["род и вид"] == ["Гегель"]

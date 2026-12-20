@@ -1,0 +1,42 @@
+# Verification
+
+Роли совмещены в одной сессии (`synthesis-views`): разработчик, тестировщик, ревьювер проходятся по очереди с чистого чтения артефактов. Судья — отдельная сессия (не доступна здесь; вердикт до слияния PR).
+
+## Прогоны
+
+| Команда | Итог |
+|---|---|
+| `python -m pytest -q tests/assistant/test_explicit_positions.py tests/knowledge/test_card_positions.py` | 9 passed |
+| `python -m pytest -q tests/assistant` | 57 passed |
+| `python -m pytest -q tests/knowledge/test_cards_redesign.py test_cards_redesign_unit.py test_card_controls.py test_card_generation_off.py` | 206 passed |
+| `python -m pytest -q tests/knowledge/test_service.py` | 3 passed |
+| `ruff check` (изменённые файлы) | All checks passed |
+| `ruff format --check` (изменённые файлы) | 8 files already formatted |
+| `lint-imports` | 3 kept, 0 broken |
+| `python scripts/check_traceability.py` | 473 из 481; 8 непокрытых — pre-existing (`evaluation-datasets`, `quality-evaluation`), не относятся к изменению |
+| `cd web && npm run build` | built OK |
+
+Запуск: `PYTHONPATH=src` (глобальная editable-установка указывает на другой worktree; локальный `src` — приоритетом).
+
+## Сценарии (сырые результаты)
+
+- `test_term_with_several_meanings_becomes_positions`: контекст отдаёт `positions=3`, блок `positions` в промпте содержит все три значения термина.
+- `test_disputed_statement_keeps_sides`: блок содержит «так считает: Вольтер», «оспаривают: Эрн», «согласие: disputed».
+- `test_model_not_separating_gets_fallback`: поток содержит `{"type": "positions", "covered": false}` с 3 позициями; журнал `assistant.positions.fallback` с `positions=3`.
+- `test_model_separating_positions_no_fallback`: нет события `positions`; журнал `assistant.positions.covered` с `cited>=2`.
+- `test_single_position_no_block_no_fabrication`: нет блока, нет fallback/covered.
+- `test_each_position_has_own_authors`: у каждой позиции свой список авторов, атрибуция не смешана.
+- Карточка: `test_term_with_several_meanings_shows_positions` (3 позиции, журнал `positions=3`), `test_no_positions_when_single` (`positions=[]`, журнал `positions=0`), `test_disputed_position_keeps_sides` (`authors=[Вольтер]`, `disputed_by=[Эрн]`, `consensus=disputed`).
+
+## Мутационная проверка ключевых правил
+
+- **Порог 2 позиции (fallback).** В `Assistant.ask` заменить `if len(positions) >= 2:` на `if len(positions) >= 999:` → `test_model_not_separating_gets_fallback` падает (блок не приходит), `test_model_separating_positions_no_fallback` падает (нет `assistant.positions.covered`). Вернул.
+- **Ось dispute.** В `positions.py` убрать ветку `conflicting` (оставить только `consensus == "disputed"`) → `test_disputed_statement_keeps_sides` (карточка) падает на отсутствии спорной позиции. Вернул.
+- **Пустой блок при <2 (карточка).** В `cards.py` вернуть `positions` без отсечения `len>=2` → `test_no_positions_when_single` падает (`positions==[]`). Вернул.
+
+## Ограничения
+
+- CLI `openspec` на машине нет: дельта проверена чтением по формату (описание — `docs/process/openspec-workflow.md`); перенос дельт и архив — отдельной сессией со скиллами `openspec-sync-specs`/`openspec-archive-change` или после установки CLI.
+- Полный `pytest -q` (~25 мин, e2e поднимают продукт) не запускался; прогнаны затронутые пакеты `tests/assistant` и карточки/сервис знаний.
+- UI-тесты (Playwright) не запускались: изменение не меняет вёрстку панели, только добавляет блок; TypeScript и сборка проверены `npm run build`.
+- `check_traceability.py` падает на 8 требованиях `evaluation-datasets`/`quality-evaluation` — это pre-existing пробел ветки `claude/myth-cleanup`, не связан с данным изменением.

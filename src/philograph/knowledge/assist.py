@@ -17,6 +17,15 @@ from typing import Any
 
 from philograph.knowledge.graph import attribution_label, hidden_by_region
 from philograph.knowledge.mentions import Mentions
+from philograph.knowledge.positions import (
+    CONCEPTION,
+    CONCEPTION_OF,
+    CONTRAST,
+    DENOTES,
+    DISPUTE,
+    conflicting,
+    position_of,
+)
 from philograph.knowledge.registry import RegistryError
 from philograph.knowledge.statements import STRENGTH, Statements
 from philograph.platform import events
@@ -25,7 +34,7 @@ events.define(
     "knowledge.assistant.context",
     "info",
     "Онтология подготовила контекст для ассистента",
-    required=("entities", "terms", "priority", "statements", "facts"),
+    required=("entities", "terms", "priority", "statements", "facts", "positions"),
 )
 
 STEPS = ("entities", "expansion", "priority", "context", "recipes", "verification")
@@ -159,6 +168,7 @@ class AssistantKnowledge:
             "terms": [],
             "priority": [],
             "statements": [],
+            "positions": [],
             "paragraphs": [],
             "facts": [],
             "graph": None,
@@ -182,6 +192,7 @@ class AssistantKnowledge:
                         about.append(s)
             about.sort(key=lambda s: -STRENGTH[s["status"]])
             result["statements"] += [self.describe(s, closed) for s in about[: self.max_statements]]
+            result["positions"] = self._positions(ids, about, closed)
         if "verification" in steps:
             ends = set(ids)
             for s in result["statements"]:
@@ -195,8 +206,42 @@ class AssistantKnowledge:
             priority=len(result["priority"]),
             statements=len(result["statements"]),
             facts=len(result["facts"]),
+            positions=len(result["positions"]),
         )
         return result
+
+    def _positions(
+        self, ids: list[str], about: list[dict[str, Any]], closed: frozenset[str]
+    ) -> list[dict[str, Any]]:
+        """Сгруппированные позиции по осям (denotes/conception/dispute/contrast).
+
+        Работает поверх уже полученных утверждений ``about`` (о сущностях вопроса); новых
+        запросов к базе не делает. Спорное — одна позиция с двумя сторонами, а не две.
+        """
+        types = {eid: self.entities.get(eid)["type"] for eid in ids}
+        positions: list[dict[str, Any]] = []
+        seen: set[str] = set()
+
+        def add(s: dict[str, Any], axis: str, label: str | None) -> None:
+            if s["id"] in seen:
+                return
+            seen.add(s["id"])
+            positions.append(position_of(self.statements, s, axis, closed=closed, label=label))
+
+        for s in about:
+            if s["type"] == DENOTES and types.get(s["subject"]) == "term":
+                add(s, DENOTES, self.entities.label(s["object"]))
+        for s in about:
+            if s["type"] == CONCEPTION_OF and types.get(s["object"]) in ("concept", "problem"):
+                add(s, CONCEPTION, self.entities.label(s["subject"]))
+        for s in about:
+            if s["consensus"] == "disputed" or conflicting(s):
+                add(s, DISPUTE, None)
+        for s in about:
+            if s["type"] in ("opposed_to", "similar_to", "criticizes"):
+                other = s["object"] if s["subject"] in types else s["subject"]
+                add(s, CONTRAST, self.entities.label(other))
+        return positions
 
     def _terms(self, ids: list[str], text: str) -> list[str]:
         """Названия, варианты, переводы и соседи по связям из настройки, кроме уже написанного."""
