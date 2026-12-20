@@ -22,3 +22,4 @@
 | [research/pilot-2026-12-20.md](research/pilot-2026-12-20.md) | Первый пилот RAG vs RAG+онтология |
 | [research/ablation-2026-12-20.md](research/ablation-2026-12-20.md) | Ablation шагов онтологии |
 | [research/synthesis-eval-2026-12-21.md](research/synthesis-eval-2026-12-21.md) | Повторный замер явного показа позиций (4 раунда) |
+| [research/defense/README.md](research/defense/README.md) | Постановки задач для доказательной базы защиты: ЦА, боли, конкуренты, рынок, методика |
