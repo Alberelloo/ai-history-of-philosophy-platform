@@ -33,10 +33,27 @@
 `tests/llm tests/search` 85, `ruff check`/`format` чисто, `lint-imports` 3 kept, traceability
 480/480, мутации 3/3. Полный `pytest` не гонялся (~25 мин).
 
+## Интеграция в `claude/work-cleanup` (2026-12-20)
+
+Ветка `claude/impact-pilot` (PR #66, содержит apply-ветку PR #65 целиком) слита в
+`claude/work-cleanup` (база `claude/myth-cleanup` 54f960f, merge-коммит без конфликтов).
+Отчёты пилота и ablation (`docs/research/pilot-*.{md,json}`, `docs/research/ablation-*.{md,json}`),
+скрипты (`scripts/build_pilot_dataset.py`, правки `scripts/evaluate.py`) и метрики сохранены.
+
+Одна правка стенда по итогам интеграции: события синтеза
+`assistant.attribution.mixed` / `assistant.disagreement.lost` теперь пишутся явно
+(`Evaluator._emit_synthesis`), а не через `finding["name"]` — иначе статический тест
+`test_every_catalog_event_is_emitted_somewhere` (`tests/platform/test_observability.py`) не видит
+динамическую эмиссию и заносит события в «никем не написанные». Поведение не изменилось,
+тесты `test_attribution_mixed_finding` / `test_disagreement_lost_finding` зелёные.
+
+Задачи 3.x (наборы и разметка — владелец) и 4.1 (вердикт судьи) остаются открытыми: человеческой
+валидации наборов и калибровки судьи не было, независимый судья прогон не выполнял.
+
 ## Следующий шаг
 
-Push и draft-PR в `claude/myth-cleanup`; затем судья (4.1) прогоняет тесты и сверяет
-`verification.md`.
+Push `claude/work-cleanup` и draft-PR в `claude/myth-cleanup`; затем судья (4.1) прогоняет тесты и
+сверяет `verification.md`.
 
 ## Пилот 2026-12-20 (технический замер, без валидации/калибровки)
 
