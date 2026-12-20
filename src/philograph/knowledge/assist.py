@@ -231,6 +231,7 @@ class AssistantKnowledge:
         не больше ``max_positions``, приоритет — по порядку осей.
         """
         types = {eid: self.entities.get(eid)["type"] for eid in ids}
+        idea_ids = {eid for eid, t in types.items() if t in IDEA_TYPES or t == "term"}
         positions: list[dict[str, Any]] = []
         seen: set[str] = set()
 
@@ -247,7 +248,9 @@ class AssistantKnowledge:
             if s["type"] == CONCEPTION_OF and types.get(s["object"]) in ("concept", "problem"):
                 add(s, CONCEPTION, self.entities.label(s["subject"]))
         for s in about:
-            if s["consensus"] == "disputed" or conflicting(s, closed=closed):
+            if (s["consensus"] == "disputed" or conflicting(s, closed=closed)) and (
+                s["subject"] in idea_ids or s["object"] in idea_ids
+            ):
                 add(s, DISPUTE, None)
         for s in about:
             if s["type"] in ("opposed_to", "similar_to", "criticizes"):
@@ -269,7 +272,9 @@ class AssistantKnowledge:
         """Быстрый путь только для позиций: без ``verification`` и ``recipes``.
 
         Ассистент зовёт его отдельно от полного контекста, чтобы спорные кейсы не теряли
-        позиции из-за таймаута тяжёлой проверки (verification).
+        позиции из-за таймаута тяжёлой проверки (verification). Каждая позиция несёт опору:
+        подтверждающие абзацы с текстом, по которым модель отвечает и которые уходят в ссылки.
+        Позиция без доступного абзаца не отдаётся как подтверждённая.
         """
         found = self.resolve(text, names, paragraphs, closed)
         top = [e for e in found if e["weight"] >= 1.0][: self.max_entities] or found[
@@ -284,8 +289,53 @@ class AssistantKnowledge:
                     seen.add(s["id"])
                     about.append(s)
         positions = self._positions(ids, about, closed)
-        events.emit("knowledge.assistant.positions", entities=len(found), positions=len(positions))
-        return {"entities": found, "positions": positions}
+        grounded, evidence_paragraphs = self._grounded_positions(positions, closed)
+        events.emit(
+            "knowledge.assistant.positions",
+            entities=len(found),
+            positions=len(grounded),
+        )
+        return {"entities": found, "positions": grounded, "paragraphs": evidence_paragraphs}
+
+    def _grounded_positions(
+        self, positions: list[dict[str, Any]], closed: frozenset[str]
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Позиции, у которых есть абзац с текстом, и эти абзацы (для опоры модели).
+
+        Позиция без подтверждающего абзаца не показывается как подтверждённая: она не попадает
+        в ответ.
+        """
+        texts: dict[str, str | None] = {}
+        grounded: list[dict[str, Any]] = []
+        paragraphs: list[dict[str, Any]] = []
+        seen_paragraph: set[str] = set()
+
+        def text_of(paragraph_id: str) -> str | None:
+            if paragraph_id not in texts:
+                texts[paragraph_id] = self.statements.paragraph_text(paragraph_id)
+            return texts[paragraph_id]
+
+        for p in positions:
+            evidence = []
+            for e in p["evidence"]:
+                if e["source_id"] in closed:
+                    continue
+                text = text_of(e["paragraph_id"])
+                if not text:
+                    continue
+                evidence.append(e)
+                if e["paragraph_id"] not in seen_paragraph:
+                    seen_paragraph.add(e["paragraph_id"])
+                    paragraphs.append(
+                        {
+                            "paragraph_id": e["paragraph_id"],
+                            "source_id": e["source_id"],
+                            "text": text,
+                        }
+                    )
+            if evidence:
+                grounded.append({**p, "evidence": evidence})
+        return grounded, paragraphs
 
     def _terms(self, ids: list[str], text: str) -> list[str]:
         """Названия, варианты, переводы и соседи по связям из настройки, кроме уже написанного."""

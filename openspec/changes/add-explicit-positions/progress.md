@@ -64,3 +64,7 @@ tests/knowledge/test_cards_redesign_unit.py tests/knowledge/test_mentions_cards.
 - автор-философ в `authors`, название источника в `sources`;
 - компактный блок без шума.
 Прогон: 72 passed, ruff/lint-imports/web build чисто. Следующий шаг — коммит, push, обновление PR #67.
+
+## Оценка eval-synthesis (раунд 3)
+
+Раунд 2 дал faithfulness 0.0 на синтезе: быстрый путь отдавал позиции без опоры. Исправлено: позиции несут текст подтверждающих абзацев (`paragraphs`) и уходят модели как опора; fallback — только позиции с evidence; dispute сужен до спрошенного понятия; автор-философ резолвится надёжнее (без дубля). 73 passed, ruff/lint-imports чисто. Далее — коммит, push, PR #70.

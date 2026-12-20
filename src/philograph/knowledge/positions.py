@@ -30,15 +30,28 @@ MAX_POSITIONS = 8
 
 
 def _source_author(statements: Statements, source_id: str) -> str | None:
-    """Философ — автор источника через «издание → труд → автор»; нет — ``None``."""
-    src = statements.entities.by_external("library", source_id)
-    if not src:
+    """Философ — автор источника через «издание → труд → автор»; нет — ``None``.
+
+    Работает и когда внешний идентификатор ведёт прямо на труд (без сущности-источника).
+    """
+    entity = statements.entities.by_external("library", source_id)
+    if not entity:
         return None
-    for edition in statements.about(src, types=["edition_of"], derived=False):
+    entity_type = statements.entities.get(entity)["type"]
+    if entity_type == "work":
+        return _work_author(statements, entity)
+    for edition in statements.about(entity, types=["edition_of"], derived=False):
         if edition["type"] == "edition_of" and edition["direction"] == "out":
-            for authored in statements.about(edition["object"], types=["author"], derived=False):
-                if authored["type"] == "author" and authored["direction"] == "out":
-                    return statements.entities.label(authored["object"])
+            author = _work_author(statements, edition["object"])
+            if author:
+                return author
+    return None
+
+
+def _work_author(statements: Statements, work_id: str) -> str | None:
+    for authored in statements.about(work_id, types=["author"], derived=False):
+        if authored["type"] == "author" and authored["direction"] == "out":
+            return statements.entities.label(authored["object"])
     return None
 
 
@@ -62,25 +75,26 @@ def position_of(
     """Позиция из утверждения: авторы, оспаривающие, формулировка, статус, согласие, ссылки.
 
     ``authors`` — кто так считает (только stance ``asserts``); ``disputed_by`` — кто оспаривает
-    (``disputes``). Для источника ``authors`` несёт философа-автора (если известен), сам источник
-    — в ``sources`` (названиями). Пересказ чужого мнения (``mentions``) в авторы не попадает.
-    Стороны не сливаются: спорное остаётся спорным.
+    (``disputes``). Для источника ``authors`` несёт философа-автора (если известен), а сам
+    источник — в ``sources`` названием только тогда, когда автор известен (без дубля названия).
+    Пересказ чужого мнения (``mentions``) в авторы не попадает. Стороны не сливаются.
     """
     spec = statements.registry.relation(s["type"])
     visible = [a for a in s["attributions"] if not a["hidden"] and not hidden_by_region(a, closed)]
-    authors = list(
-        dict.fromkeys(_display_who(statements, a) for a in visible if a["stance"] == "asserts")
-    )
-    disputed_by = list(
-        dict.fromkeys(_display_who(statements, a) for a in visible if a["stance"] == "disputes")
-    )
-    sources = list(
-        dict.fromkeys(
-            attribution_label(statements, a)
-            for a in visible
-            if a["who_kind"] == "source" and a["who"]
+    authors: list[str] = []
+    disputed_by: list[str] = []
+    sources: list[str] = []
+    for a in visible:
+        who = _display_who(statements, a)
+        author = (
+            _source_author(statements, a["who"]) if a["who_kind"] == "source" and a["who"] else None
         )
-    )
+        if a["stance"] == "asserts":
+            authors.append(who)
+        elif a["stance"] == "disputes":
+            disputed_by.append(who)
+        if author:
+            sources.append(attribution_label(statements, a))
     subject = statements.entities.label(s["subject"])
     value = s.get("value")
     if s["object"]:
@@ -96,9 +110,9 @@ def position_of(
         "claim": claim,
         "statement_id": s["id"],
         "entity_id": s["subject"],
-        "authors": authors,
-        "disputed_by": disputed_by,
-        "sources": sources,
+        "authors": list(dict.fromkeys(authors)),
+        "disputed_by": list(dict.fromkeys(disputed_by)),
+        "sources": list(dict.fromkeys(sources)),
         "status": s["status"],
         "consensus": s["consensus"],
         "evidence": [

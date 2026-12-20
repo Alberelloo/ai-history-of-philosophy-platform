@@ -178,7 +178,11 @@ class Ontology:
                     text=text, names=names, paragraphs=paragraphs, textbook=textbook, region=region
                 )
                 if fast is not None:
-                    ctx = OntologyContext(entities=fast["entities"], positions=fast["positions"])
+                    ctx = OntologyContext(
+                        entities=fast["entities"],
+                        positions=fast["positions"],
+                        paragraphs=fast.get("paragraphs", []),
+                    )
                     events.emit(
                         "assistant.ontology.partial",
                         reason="knowledge_unavailable",
