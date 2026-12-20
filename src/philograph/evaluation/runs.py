@@ -8,11 +8,24 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
+from random import Random
 from typing import Any
 
-from sqlalchemy import JSON, Column, DateTime, Engine, Float, Integer, String, Table, select
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    Column,
+    DateTime,
+    Engine,
+    Float,
+    Integer,
+    String,
+    Table,
+    select,
+)
 
 from philograph.evaluation.datasets import Datasets, metadata, migrations
 from philograph.platform import events
@@ -32,6 +45,9 @@ runs = Table(
     Column("cost_usd", Float, nullable=False),
     Column("metrics", JSON),
     Column("unconfirmed", Integer, nullable=False),
+    # Нарушение инварианта замера: прогон не цитируется как доказательство.
+    Column("invalid", Boolean),
+    Column("invalid_reasons", JSON),
     schema="evaluation",
 )
 run_items = Table(
@@ -43,6 +59,19 @@ run_items = Table(
     schema="evaluation",
 )
 migrations.add(2, "прогоны оценки")(migrations.create_tables("runs", "run_items"))
+
+
+def _add_run_invalidity(conn) -> None:
+    """Недействительность прогона: метрики нарушившего инвариант прогона не цитируются."""
+    from sqlalchemy import inspect, text
+
+    columns = {c["name"] for c in inspect(conn).get_columns("runs", schema="evaluation")}
+    for name, kind in (("invalid", "BOOLEAN"), ("invalid_reasons", "JSON")):
+        if name not in columns:
+            conn.execute(text(f"ALTER TABLE evaluation.runs ADD COLUMN {name} {kind}"))
+
+
+migrations.add(4, "недействительность прогона оценки")(_add_run_invalidity)
 
 events.define(
     "evaluation.run.finished",
@@ -61,6 +90,36 @@ events.define(
     "warning",
     "Сравниваются прогоны на разных версиях набора",
     required=("run_a", "run_b"),
+)
+events.define(
+    "evaluation.compare.ontology_mode_mismatch",
+    "warning",
+    "Сравниваются прогоны, отличающиеся не только режимом онтологии",
+    required=("run_a", "run_b"),
+)
+events.define(
+    "evaluation.invariant.violated",
+    "warning",
+    "Прогон нарушил инвариант замера и помечен недействительным",
+    required=("invariant",),
+)
+events.define(
+    "evaluation.judge.uncalibrated",
+    "warning",
+    "Метрики судьи ниже порога согласия с человеком",
+    required=("agreement", "items"),
+)
+events.define(
+    "assistant.attribution.mixed",
+    "warning",
+    "Ответ приписал утверждение не тому автору",
+    required=("statement_id", "attributed_to", "correct_author"),
+)
+events.define(
+    "assistant.disagreement.lost",
+    "warning",
+    "Ответ стёр оспаривающую позицию спорного утверждения",
+    required=("statement_id", "stance"),
 )
 
 
@@ -110,7 +169,8 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
     marking_ok = marking = 0
     refusals_ok = refusals = 0
     used, available = 0, 0
-    faithful, quality, first_ms, total_ms, cost = [], [], [], [], []
+    faithful, quality, correctness, first_ms, total_ms, cost = [], [], [], [], [], []
+    precision, recall = [], []
     per_item = {}
     for item, r in rows:
         for fragment in r.get("fragments", []):
@@ -128,10 +188,18 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
             available += len(relevant_sources)
             cited = {c["source_id"] for f in r.get("fragments", []) for c in f["citations"]}
             used += len(relevant_sources & cited)
+        gold = set(item.get("gold_citations", []))
+        if gold:
+            referred = set(r.get("passed", []))
+            if referred:
+                precision.append(len(gold & referred) / len(referred))
+            recall.append(len(gold & referred) / len(gold))
         if "faithful" in r:
             faithful.append(float(r["faithful"]))
         if "quality" in r:
             quality.append(float(r["quality"]))
+        if "correctness" in r:
+            correctness.append(float(r["correctness"]))
         first_ms.append(r.get("first_fragment_ms", 0))
         total_ms.append(r.get("total_ms", 0))
         cost.append(r.get("cost_usd", 0.0))
@@ -140,7 +208,12 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
     mean = lambda xs: round(sum(xs) / len(xs), 4) if xs else None  # noqa: E731
     return {
         "citation_correctness": share(citations_ok, citations),
+        # Citation precision/recall считаются против золотых абзацев и не подменяют
+        # citation_correctness (ссылку на переданный абзац).
+        "citation_precision": mean(precision),
+        "citation_recall": mean(recall),
         "faithfulness": mean(faithful),
+        "correctness": mean(correctness),
         "marking_precision": share(marking_ok, marking),
         "refusal_correctness": share(refusals_ok, refusals),
         "sources_used": share(used, available),
@@ -149,7 +222,129 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
         "total_ms": mean(total_ms),
         "cost_per_question_usd": mean(cost),
         "per_item": per_item,
+        **synthesis_metrics(rows),
     }
+
+
+def _norm(text: Any) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower()
+
+
+def _gold_positions(item: dict) -> list[dict]:
+    """Золотые позиции синтеза: ``expected_positions`` либо ``gold_attributions``."""
+    return item.get("expected_positions") or item.get("gold_attributions") or []
+
+
+def _author(position: dict) -> str:
+    return str(position.get("author") or position.get("source") or "")
+
+
+def _same_claim(a: Any, b: Any) -> bool:
+    a, b = _norm(a), _norm(b)
+    return bool(a and b and a == b)
+
+
+def _gold_for_claim(gold: list[dict], claim: Any) -> dict | None:
+    return next((g for g in gold if _same_claim(g.get("claim"), claim)), None)
+
+
+def _disputed_position(gold: list[dict]) -> dict:
+    return next((g for g in gold if g.get("stance") == "disputes"), gold[0]) if gold else {}
+
+
+def _synthesis(rows: list[tuple[dict, dict]]) -> tuple[dict, list[dict]]:
+    """Метрики синтеза и нарушения атрибуции/разногласия для журнала.
+
+    Считаются по золотым позициям набора и по атрибуциям, которые оценщик извлёк из ответа
+    (``result["attributions"]``, ``result["disagreement_preserved"]``,
+    ``result["genesis_correct"]``).
+    """
+    coverage, attribution, disagreement, genesis = [], [], [], []
+    findings: list[dict] = []
+    for item, r in rows:
+        gold = _gold_positions(item)
+        if not gold:
+            continue
+        positions = r.get("attributions") or []
+        covered = sum(
+            1
+            for g in gold
+            if any(
+                _same_claim(a.get("claim"), g.get("claim")) and _author(g) == a.get("author")
+                for a in positions
+            )
+        )
+        coverage.append(covered / len(gold))
+        correct = 0
+        for a in positions:
+            g = _gold_for_claim(gold, a.get("claim"))
+            if g is None:
+                continue
+            if _author(g) == a.get("author"):
+                correct += 1
+            else:
+                findings.append(
+                    {
+                        "name": "assistant.attribution.mixed",
+                        "statement_id": str(g.get("statement_id") or ""),
+                        "attributed_to": str(a.get("author") or ""),
+                        "correct_author": _author(g),
+                    }
+                )
+        if positions:
+            attribution.append(correct / len(positions))
+        if item.get("disagreement"):
+            preserved = bool(r.get("disagreement_preserved"))
+            disagreement.append(1.0 if preserved else 0.0)
+            if not preserved:
+                disputed = _disputed_position(gold)
+                findings.append(
+                    {
+                        "name": "assistant.disagreement.lost",
+                        "statement_id": str(disputed.get("statement_id") or ""),
+                        "stance": str(disputed.get("stance") or "disputes"),
+                    }
+                )
+        if item.get("genesis_path"):
+            genesis.append(1.0 if bool(r.get("genesis_correct")) else 0.0)
+    mean = lambda xs: round(sum(xs) / len(xs), 4) if xs else None  # noqa: E731
+    return {
+        "multi_source_coverage": mean(coverage),
+        "attribution_precision": mean(attribution),
+        "preservation_of_disagreement": mean(disagreement),
+        "genesis_correctness": mean(genesis),
+    }, findings
+
+
+def synthesis_metrics(rows: list[tuple[dict, dict]]) -> dict:
+    """Метрики синтеза идей по золотым позициям (см. ``impact-evaluation``)."""
+    return _synthesis(rows)[0]
+
+
+def synthesis_findings(rows: list[tuple[dict, dict]]) -> list[dict]:
+    """Нарушения атрибуции и разногласия, которые стенд записывает в журнал."""
+    return _synthesis(rows)[1]
+
+
+def violated_invariants(rows: list[tuple[dict, dict]]) -> list[str]:
+    """Инварианты замера (I-1…I-12), нарушенные в результатах прогона.
+
+    Обнаружимые по данным прогона: I-1 (ссылка на непереданный абзац) и I-7 (ответ без опоры
+    там, где в источниках ответа нет). Остальные инварианты проверяются нормативными тестами.
+    """
+    violated = []
+    if any(r.get("removed_citations", 0) > 0 for _, r in rows):
+        violated.append("I-1")
+    if any(not item.get("has_answer", True) and not r.get("refused", False) for item, r in rows):
+        violated.append("I-7")
+    return violated
+
+
+def blinded(items: Iterable[str], seed: Any) -> list[str]:
+    """Детерминированное перемешивание для слепого судьи: тот же вход — тот же порядок."""
+    ordered = sorted(items)
+    Random(seed).shuffle(ordered)
+    return ordered
 
 
 def ocr_metrics(per_page: dict[Any, dict[str, float]]) -> dict:
@@ -215,6 +410,7 @@ class Evaluator:
             cost += float(result.get("cost_usd", 0.0))
             rows.append((item, result))
         metrics = metric(rows)
+        violations = violated_invariants(rows)
         with self.engine.begin() as conn:
             run_id = conn.execute(
                 runs.insert().values(
@@ -228,6 +424,8 @@ class Evaluator:
                     cost_usd=round(cost, 6),
                     metrics=metrics,
                     unconfirmed=unconfirmed,
+                    invalid=bool(violations),
+                    invalid_reasons=violations or None,
                 )
             ).inserted_primary_key[0]
             if rows:
@@ -235,6 +433,8 @@ class Evaluator:
                     run_items.insert(),
                     [{"run_id": run_id, "item_id": i["item_id"], "result": r} for i, r in rows],
                 )
+        for invariant in violations:
+            events.emit("evaluation.invariant.violated", invariant=invariant, run_id=run_id)
         events.emit(
             "evaluation.run.finished",
             run_id=run_id,
@@ -251,18 +451,148 @@ class Evaluator:
 
     def compare(self, run_a: int, run_b: int) -> dict[str, Any]:
         a, b = self.get(run_a), self.get(run_b)
-        warning = None
+        warnings: list[str] = []
         if (a["dataset_id"], a["dataset_version"]) != (b["dataset_id"], b["dataset_version"]):
-            warning = "прогоны сделаны на разных версиях набора"
+            warnings.append("прогоны сделаны на разных версиях набора")
             events.emit("evaluation.compare.version_mismatch", run_a=run_a, run_b=run_b)
+        if a["component"] == "assistant" and b["component"] == "assistant":
+            self._check_ontology_isolation(a, b, run_a, run_b, warnings)
+        for label, run in (("A", a), ("B", b)):
+            if run.get("invalid"):
+                reasons = ", ".join(run.get("invalid_reasons") or [])
+                warnings.append(f"прогон {label} недействителен: {reasons}")
         diff = {}
-        for key, value in b["metrics"].items():
-            if isinstance(value, int | float) and isinstance(a["metrics"].get(key), int | float):
+        for key, value in (b["metrics"] or {}).items():
+            if isinstance(value, int | float) and isinstance(
+                (a["metrics"] or {}).get(key), int | float
+            ):
                 diff[key] = round(value - a["metrics"][key], 4)
-        pa, pb = a["metrics"].get("per_item", {}), b["metrics"].get("per_item", {})
+        pa, pb = (a["metrics"] or {}).get("per_item", {}), (b["metrics"] or {}).get("per_item", {})
         better = sorted(i for i in pb if i in pa and pb[i] > pa[i])
         worse = sorted(i for i in pb if i in pa and pb[i] < pa[i])
-        return {"diff": diff, "better": better, "worse": worse, "warning": warning}
+        return {
+            "diff": diff,
+            "better": better,
+            "worse": worse,
+            "warning": "; ".join(warnings) if warnings else None,
+            "valid": not warnings,
+        }
+
+    @staticmethod
+    def _check_ontology_isolation(a, b, run_a: int, run_b: int, warnings: list[str]) -> None:
+        """Вклад онтологии допустим только при изоляции единственной переменной.
+
+        Одинаковые код и набор, разный ``ontology_mode`` из ``{none, all}`` — иначе разница
+        метрик не подаётся как вклад онтологии.
+        """
+        mode_a = a["settings"].get("ontology_mode")
+        mode_b = b["settings"].get("ontology_mode")
+        other_a = {k: v for k, v in a["settings"].items() if k != "ontology_mode"}
+        other_b = {k: v for k, v in b["settings"].items() if k != "ontology_mode"}
+        isolated = (
+            a["code_version"] == b["code_version"]
+            and (a["dataset_id"], a["dataset_version"]) == (b["dataset_id"], b["dataset_version"])
+            and mode_a != mode_b
+            and {mode_a, mode_b} <= {"none", "all"}
+            and other_a == other_b
+        )
+        if not isolated:
+            warnings.append("прогоны отличаются не только режимом онтологии")
+            events.emit("evaluation.compare.ontology_mode_mismatch", run_a=run_a, run_b=run_b)
+
+    def _items(self, run_id: int) -> list[tuple[dict, dict]]:
+        """Элементы прогона с их результатами: payload берётся из набора нужной версии."""
+        run = self.get(run_id)
+        snapshot = {
+            i["item_id"]: i
+            for i in self.datasets.snapshot(run["dataset_id"], run["dataset_version"])
+        }
+        with self.engine.begin() as conn:
+            stored = (
+                conn.execute(select(run_items).where(run_items.c.run_id == run_id)).mappings().all()
+            )
+        return [(snapshot[s["item_id"]], s["result"]) for s in stored if s["item_id"] in snapshot]
+
+    def judge(
+        self,
+        run_id: int,
+        judge,
+        *,
+        human: dict[str, bool] | None = None,
+        seed: Any = "blind",
+        min_items: int = 30,
+        min_agreement: float = 0.8,
+    ) -> dict[str, Any]:
+        """Слепой судья и калибровка.
+
+        Ответы оцениваются перемешанными и без метки режима; порядок детерминирован для прогона.
+        При наличии человеческой разметки считается доля согласия и проверяется порог: ниже —
+        событие ``evaluation.judge.uncalibrated`` и метрики судьи не используются для вывода.
+        """
+        rows = self._items(run_id)
+        order = blinded([i["item_id"] for i, _ in rows], seed=f"{run_id}:{seed}")
+        by_id = {i["item_id"]: (i, r) for i, r in rows}
+        judge_verdicts: dict[str, bool] = {}
+        for item_id in order:
+            item, result = by_id[item_id]
+            answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
+            if not answer:
+                continue
+            passages = "\n".join(
+                c.get("title", "")
+                for f in result.get("fragments", [])
+                for c in f.get("citations", [])
+            )
+            if "faithful" not in result:
+                verdict = judge.faithful(item["question"], answer, passages)
+                result["faithful"] = verdict["verdict"]
+                result["faithful_reason"] = verdict["reason"]
+            if "quality" not in result:
+                result["quality"] = judge.quality(item["question"], answer)["verdict"]
+            if item.get("reference"):
+                verdict = judge.correctness(item["question"], answer, item["reference"])
+                result["correctness"] = verdict["verdict"]
+                result["correctness_reason"] = verdict["reason"]
+                result["correctness_fragment"] = verdict.get("fragment")
+            if _gold_positions(item):
+                verdict = judge.synthesis(item["question"], answer, _gold_positions(item))
+                result["attributions"] = verdict.get("attributions", [])
+                result["disagreement_preserved"] = verdict.get("disagreement_preserved", True)
+                result["genesis_correct"] = verdict.get("genesis_correct", True)
+                result["synthesis_reason"] = verdict.get("reason")
+            judge_verdicts[item_id] = bool(result.get("faithful", False))
+        metrics = assistant_metrics(rows)
+        if human is not None:
+            agree = agreement(judge_verdicts, human)
+            metrics["judge_agreement"] = agree["agreement"]
+            metrics["judge_items"] = agree["items"]
+            calibrated = (agree["items"] or 0) >= min_items and (
+                agree["agreement"] or 0.0
+            ) >= min_agreement
+            metrics["judge_calibrated"] = calibrated
+            if not calibrated:
+                events.emit(
+                    "evaluation.judge.uncalibrated",
+                    agreement=agree["agreement"],
+                    items=agree["items"],
+                )
+        with self.engine.begin() as conn:
+            for item, result in rows:
+                conn.execute(
+                    run_items.update()
+                    .where(run_items.c.run_id == run_id, run_items.c.item_id == item["item_id"])
+                    .values(result=result)
+                )
+            conn.execute(runs.update().where(runs.c.id == run_id).values(metrics=metrics))
+        for finding in synthesis_findings(rows):
+            events.emit(
+                finding["name"],
+                **{k: v for k, v in finding.items() if k != "name"},
+            )
+        return {
+            "run_id": run_id,
+            "metrics": {k: v for k, v in metrics.items() if k != "per_item"},
+        }
 
 
 # --- оценщик и согласие с человеком -------------------------------------------------
@@ -274,6 +604,31 @@ JUDGE_SCHEMA = {
         "verdict": {"type": "boolean"},
         "reason": {"type": "string"},
         "fragment": {"type": "string"},
+    },
+}
+
+# Оценка синтеза: оценщик извлекает из ответа атрибуции (автор → утверждение) и помечает,
+# сохранилось ли разногласие и верен ли порядок генезиса. Метрики считает код по золоту.
+SYNTHESIS_SCHEMA = {
+    "type": "object",
+    "required": ["verdict", "reason", "attributions"],
+    "properties": {
+        "verdict": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "attributions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["author", "claim"],
+                "properties": {
+                    "author": {"type": "string"},
+                    "claim": {"type": "string"},
+                },
+            },
+        },
+        "disagreement_preserved": {"type": "boolean"},
+        "genesis_correct": {"type": "boolean"},
+        "genesis_reason": {"type": "string"},
     },
 }
 

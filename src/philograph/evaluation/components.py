@@ -3,25 +3,34 @@
 from __future__ import annotations
 
 import json
-from typing import Any
 
 from philograph.evaluation.datasets import Datasets
-from philograph.evaluation.runs import JUDGE_SCHEMA
+from philograph.evaluation.runs import JUDGE_SCHEMA, SYNTHESIS_SCHEMA
 from philograph.platform.client import ServiceClient
 
 
-def search_evaluator(search: ServiceClient, limit: int = 10):
+def search_evaluator(
+    search: ServiceClient,
+    limit: int = 10,
+    *,
+    extra_terms: list[str] | None = None,
+    priority: list[str] | None = None,
+):
+    """``extra_terms``/``priority`` — онтологическое расширение, вклад которого меряют."""
+
     def evaluate(item: dict) -> dict:
-        found = search.post(
-            "search",
-            json={
-                "query": item["question"],
-                "limit": limit,
-                "per_chapter": limit,
-                # Регион набора: замер повторяет условия читателя этой страны.
-                "region": item.get("region"),
-            },
-        ).json()["results"]
+        body: dict = {
+            "query": item["question"],
+            "limit": limit,
+            "per_chapter": limit,
+            # Регион набора: замер повторяет условия читателя этой страны.
+            "region": item.get("region"),
+        }
+        if extra_terms:
+            body["extra_terms"] = list(extra_terms)
+        if priority:
+            body["priority"] = list(priority)
+        found = search.post("search", json=body).json()["results"]
         return {"found": [r["paragraph_id"] for r in found]}
 
     return evaluate
@@ -43,7 +52,7 @@ class Judge:
     def __init__(self, llm: ServiceClient) -> None:
         self.llm = llm
 
-    def _ask(self, template: str, data: dict[str, str]) -> dict:
+    def _ask(self, template: str, data: dict[str, str], schema: dict = JUDGE_SCHEMA) -> dict:
         response = self.llm.post(
             "structured",
             json={
@@ -53,7 +62,7 @@ class Judge:
                 "operation": "judge",
                 "budget": "filling",
                 "data": data,
-                "json_schema": JUDGE_SCHEMA,
+                "json_schema": schema,
             },
         )
         response.raise_for_status()
@@ -68,10 +77,35 @@ class Judge:
     def quality(self, question: str, answer: str) -> dict:
         return self._ask("evaluation.judge.quality", {"question": question, "answer": answer})
 
+    def correctness(self, question: str, answer: str, reference: str) -> dict:
+        return self._ask(
+            "evaluation.judge.correctness",
+            {"question": question, "answer": answer, "reference": reference},
+        )
 
-def assistant_evaluator(
-    assistant: ServiceClient, judge: Judge | None = None, sources_only: bool = False
-):
+    def synthesis(self, question: str, answer: str, positions: list[dict]) -> dict:
+        return self._ask(
+            "evaluation.judge.synthesis",
+            {
+                "question": question,
+                "answer": answer,
+                "positions": _positions_block(positions),
+            },
+            SYNTHESIS_SCHEMA,
+        )
+
+
+def _positions_block(positions: list[dict]) -> str:
+    lines = []
+    for i, position in enumerate(positions, 1):
+        author = position.get("author") or position.get("source") or "—"
+        lines.append(
+            f"{i}. {author} — {position.get('claim', '')} (stance: {position.get('stance', '')})"
+        )
+    return "\n".join(lines)
+
+
+def assistant_evaluator(assistant: ServiceClient, sources_only: bool = False):
     def evaluate(item: dict) -> dict:
         body = {
             "question": item["question"],
@@ -86,7 +120,7 @@ def assistant_evaluator(
         done = next((e for e in events if e["type"] == "done"), {})
         stats = done.get("stats", {})
         kept = sum(len(f["citations"]) for f in fragments)
-        result: dict[str, Any] = {
+        return {
             "fragments": fragments,
             "refused": any(e["type"] in ("no_answer", "refused") for e in events),
             "passed": [c["paragraph_id"] for f in fragments for c in f["citations"]],
@@ -95,17 +129,6 @@ def assistant_evaluator(
             "first_fragment_ms": done.get("first_fragment_ms", 0),
             "total_ms": done.get("total_ms", 0),
         }
-        answer = " ".join(f["text"] for f in fragments)
-        if judge is not None and fragments:
-            verdict = judge.faithful(
-                item["question"],
-                answer,
-                "\n".join(c["title"] for f in fragments for c in f["citations"]),
-            )
-            result["faithful"] = verdict["verdict"]
-            result["faithful_reason"] = verdict["reason"]
-            result["quality"] = judge.quality(item["question"], answer)["verdict"]
-        return result
 
     return evaluate
 
