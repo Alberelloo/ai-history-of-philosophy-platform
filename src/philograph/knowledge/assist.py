@@ -235,7 +235,7 @@ class AssistantKnowledge:
             if s["type"] == CONCEPTION_OF and types.get(s["object"]) in ("concept", "problem"):
                 add(s, CONCEPTION, self.entities.label(s["subject"]))
         for s in about:
-            if s["consensus"] == "disputed" or conflicting(s):
+            if s["consensus"] == "disputed" or conflicting(s, closed=closed):
                 add(s, DISPUTE, None)
         for s in about:
             if s["type"] in ("opposed_to", "similar_to", "criticizes"):

@@ -23,3 +23,8 @@
 - CLI `openspec` отсутствует: дельта проверена чтением; архив/перенос дельт — отдельной сессией.
 - `check_traceability.py` падает на 8 pre-existing требованиях `evaluation-datasets`/`quality-evaluation` (ветка `claude/myth-cleanup`), не связано с изменением.
 - Глобальная editable-установка `philograph` указывает на worktree `impact-evaluation-apply`; запуск — с `PYTHONPATH=src`.
+
+## Вердикт судьи и исправления (раунд 1)
+
+Блокирующий дефект карточек устранён: `Cards._positions` теперь гейтит `dispute`/`contrast` тем же множеством типов (`POSITION_TYPES`) и отсекает контраст с персонами/группами/трудами (`IDEA_TYPES`); для ассистента dispute о персоне оставлен. Добавлены сценарные тесты персоны и труда с `criticizes`; `authors` — только `asserts`; `conflicting(..., closed=...)` фильтрует регион; убран мёртвый `"single"`. Спека `entity-cards` дополнена нормативным правилом и сценарием. Прогон: 273 passed, ruff/lint-imports чисто. PR #67 остаётся draft.
+
