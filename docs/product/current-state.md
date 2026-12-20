@@ -82,20 +82,22 @@
 | `openspec validate --all` | 83 проверки пройдены, 0 ошибок; есть предупреждения о длинных формулировках требований |
 | `python scripts/check_traceability.py` | требований с тестами: 484 из 484 (с учётом активных изменений) |
 | Спецификации в `openspec/specs/` | 45 файлов, 440 требований, 1 055 сценариев |
-| `python -m pytest -q` (полный, локально, SQLite) | 2 922 passed, 23 failed, 729 skipped за 30:05 |
+| `python -m pytest -q` (полный, локально, SQLite) | 2 944 passed, 14 failed, 729 skipped за 34:51 |
 
 Полный прогон на Windows с локальным SQLite. Браузерные тесты (`tests/web`, `tests/e2e`) в основном
 **пропущены**, а не провалены: в песочнице Chromium не запускается (`EPERM` при `mkdtemp` для
-`playwright-artifacts`). Из 23 падений пять — это ожидания миграции 11 и мягкой схемы извлечения,
-исправленные уже после запуска прогона (перепроверены точечно, зелёные). Остальные падения —
-pre-existing, не связаны с интеграцией оценки: `test_entity_merge` и `test_invalid_name_external`
-(hypothesis, расхождение свойств с кодом), `test_polities_build_spec`/`test_polities_unit`
-(Windows: временный `.build-*.sqlite` занят другим процессом), `test_wikidata` (заголовок
-User-Agent), `test_design_system` (реестр связей vs i18n), `test_geo_units` (esbuild под node в
-песочнице), `test_styles_sizes_in_rem` (px вместо rem в `styles.css`). Полный список — в описании PR.
+`playwright-artifacts`), поэтому e2e-падения из CI (settings/styles/focus/map) локально не
+воспроизводятся. Из 23 падений первого прогона устранено девять: ожидания миграции 11 и мягкой
+схемы извлечения, `test_styles_sizes_in_rem` (px → rem в `styles.css`), `test_entity_merge`
+(оракул подтверждений выводит `source_id` из абзаца), `test_invalid_name_external` (пример длины
+под новый предел 16 слов), `test_design_system` (7 недостающих связей реестра в i18n).
 
-Полный `pytest` не зелёный; заявленных как «исправленные» вышеперечисленных pre-existing падений
-нет — они зафиксированы, а не устранены.
+Оставшиеся 14 падений — платформенные/окруженческие, не дефекты продукта и не связаны с
+интеграцией: `test_polities_build_spec`/`test_polities_unit` (Windows: временный `.build-*.sqlite`
+занят другим процессом; спецсимволы `#?%` в пути), `test_wikidata` (hostname машины `Alberello`
+совпадает с подстрокой URL `github.com/Alberelloo` — ложное срабатывание проверки приватных
+данных), `test_geo_units` (esbuild под node не запускается в песочнице, `WinError 193`). Полный
+список — в описании PR #68.
 
 ## Что дальше
 
