@@ -491,8 +491,8 @@ def test_migration_10_keeps_old_rows(tmp_path):
         )
         before = {c["name"] for c in inspect(conn).get_columns("filling_runs", schema=ks.SCHEMA)}
     assert not NEW_COLUMNS & before
-    assert ks.migrations.upgrade(engine) == [10]
-    assert ks.migrations.latest() == 10
+    assert ks.migrations.upgrade(engine) == [10, 11]  # 11 — длинные названия источников
+    assert ks.migrations.latest() == 11
     with engine.begin() as conn:
         after = {c["name"] for c in inspect(conn).get_columns("filling_runs", schema=ks.SCHEMA)}
         row = (

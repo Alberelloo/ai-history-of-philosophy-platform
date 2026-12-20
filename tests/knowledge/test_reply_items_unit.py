@@ -126,11 +126,10 @@ def test_gateway_schema_soft(stand):
     assert "enum" not in str(body["json_schema"])
     assert body["json_schema"]["properties"]["statements"]["items"]["required"] == [
         "subject",
-        "type",
         "object",
         "paragraph",
         "quote",
-    ]
+    ]  # type не обязателен: модель может предложить только proposed_type
 
 
 def test_gateway_refusal_counted(onto, engine_for, clock, events):
