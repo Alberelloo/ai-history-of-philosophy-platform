@@ -364,6 +364,17 @@ def build_app(
                 closed=_closed_for(body.region),
             )
 
+        @router.post("/internal/assistant/positions")
+        def assistant_positions(body: AssistantContextRequest) -> dict[str, Any]:
+            """Только для ассистента: быстрый путь только для позиций, без тяжёлой проверки."""
+            return assistant.positions(
+                text=body.text[:4000],
+                names=body.names[:10],
+                paragraphs=body.paragraphs[:50],
+                textbook=body.textbook,
+                closed=_closed_for(body.region),
+            )
+
     if graphs is not None:
 
         @router.get("/entities/{entity_id}/recipes")

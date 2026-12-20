@@ -48,10 +48,14 @@ class FakeKnowledge:
             "terms": [],
             "priority": [],
             "statements": [],
+            "positions": [],
             "paragraphs": [],
             "facts": [],
             "graph": None,
         }
+
+    def positions(self, **body):
+        return {"entities": [], "positions": []}
 
 
 def add_restricted(bot) -> str:

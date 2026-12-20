@@ -516,10 +516,11 @@ function CardPositions({ positions }: { positions: OntologyPosition[] }) {
               {" "}
               {p.claim}
             </span>
-            {(p.authors.length > 0 || p.disputed_by.length > 0) && (
+            {(p.authors.length > 0 || p.disputed_by.length > 0 || p.sources.length > 0) && (
               <span className="card-positions__who">
                 {p.authors.length > 0 && <span>{t.card.believes(p.authors.join(", "))}</span>}
                 {p.disputed_by.length > 0 && <span>{t.card.disagree(p.disputed_by.join(", "))}</span>}
+                {p.sources.length > 0 && <span>{t.card.positionsSource(p.sources.join(", "))}</span>}
               </span>
             )}
             <StatusMark
