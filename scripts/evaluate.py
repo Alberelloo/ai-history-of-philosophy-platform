@@ -28,9 +28,13 @@ from philograph.platform.db import make_engine
 
 def _paragraph_texts() -> c.ParagraphTexts:
     """Полный текст абзацев из библиотеки — судья faithfulness видит переданные абзацы, а не
-    заголовки ссылок. Без ``PHILOGRAPH_LIBRARY_URL`` судья видит только начало абзаца."""
+    заголовки ссылок. Без ``PHILOGRAPH_LIBRARY_URL`` судья видит только начало абзаца.
+
+    Библиотека смонтирована под ``/api`` (router ``/v1`` под префиксом ``/api``), поэтому клиент
+    получает ``<url>/api``, а путь дополняется версией ``/v1`` самим ``ServiceClient``.
+    """
     url = os.environ.get("PHILOGRAPH_LIBRARY_URL")
-    library = ServiceClient("library", url, timeout=10) if url else None
+    library = ServiceClient("library", url + "/api", timeout=10) if url else None
     return c.ParagraphTexts(library)
 
 
@@ -69,7 +73,7 @@ def main() -> None:
     evaluator = Evaluator(engine, store, code_version=sha)
     paragraph_text = _paragraph_texts()
     if args.judge_pair:
-        judge = c.Judge(ServiceClient("llm", os.environ["PHILOGRAPH_LLM_URL"], timeout=120))
+        judge = c.Judge(ServiceClient("llm", os.environ["PHILOGRAPH_LLM_URL"], timeout=700))
         result = evaluator.judge_pair(
             args.judge_pair[0],
             args.judge_pair[1],
@@ -104,7 +108,7 @@ def main() -> None:
         metric = assistant_metrics
     run_id = evaluator.run(args.component, dataset_id, settings, evaluate, metric)
     if args.component == "assistant" and args.judge:
-        judge = c.Judge(ServiceClient("llm", os.environ["PHILOGRAPH_LLM_URL"], timeout=120))
+        judge = c.Judge(ServiceClient("llm", os.environ["PHILOGRAPH_LLM_URL"], timeout=700))
         metrics = evaluator.judge(
             run_id, judge, paragraph_text=paragraph_text, seed=args.judge_seed
         )["metrics"]
