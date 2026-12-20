@@ -899,9 +899,7 @@ class Assistant:
             who = ", ".join(p["authors"]) or "не указано"
             against = f"; оспаривают: {', '.join(p['disputed_by'])}" if p["disputed_by"] else ""
             status = STATUS_TITLES.get(p["status"], p["status"])
-            consensus = (
-                "" if p["consensus"] in ("unknown", "single") else f"; согласие: {p['consensus']}"
-            )
+            consensus = "" if p["consensus"] == "unknown" else f"; согласие: {p['consensus']}"
             ref = number_of.get(p["statement_id"])
             marker = f" [утверждение {ref}]" if ref else ""
             line = (

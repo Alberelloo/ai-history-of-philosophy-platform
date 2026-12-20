@@ -29,6 +29,8 @@ from philograph.knowledge.positions import (
     CONTRAST,
     DENOTES,
     DISPUTE,
+    IDEA_TYPES,
+    POSITION_TYPES,
     conflicting,
     position_of,
 )
@@ -872,7 +874,9 @@ class Cards:
         """Разные трактовки сущности по осям denotes/conception/dispute/contrast.
 
         Работает поверх уже полученных утверждений ``statements`` карточки; новых запросов нет.
-        Спорное — одна позиция с двумя сторонами, а не две.
+        Спорное — одна позиция с двумя сторонами, а не две. Блок показывается только для типов
+        из ``POSITION_TYPES``; ось contrast — только между идеями (критика персоны/труда не
+        трактовка).
         """
         etype = self.entities.get(entity_id)["type"]
         positions: list[dict[str, Any]] = []
@@ -884,20 +888,24 @@ class Cards:
             seen.add(s["id"])
             positions.append(position_of(self.statements, s, axis, closed=closed, label=label))
 
+        if etype not in POSITION_TYPES:
+            return positions
         if etype == "term":
             for s in statements:
                 if s["type"] == DENOTES and s["subject"] == entity_id:
                     add(s, DENOTES, self.entities.label(s["object"]))
-        if etype in ("concept", "problem", "doctrine", "position", "argument", "conception"):
+        if etype in IDEA_TYPES:
             for s in statements:
                 if s["type"] == CONCEPTION_OF and s["object"] == entity_id:
                     add(s, CONCEPTION, self.entities.label(s["subject"]))
         for s in statements:
-            if s["consensus"] == "disputed" or conflicting(s):
+            if s["consensus"] == "disputed" or conflicting(s, closed=closed):
                 add(s, DISPUTE, None)
         for s in statements:
             if s["type"] in ("opposed_to", "similar_to", "criticizes"):
                 other = s["object"] if s["subject"] == entity_id else s["subject"]
+                if self.entities.get(other)["type"] not in IDEA_TYPES:
+                    continue  # контраст с персоной/группой/трудом — не трактовка
                 add(s, CONTRAST, self.entities.label(other))
         return positions
 

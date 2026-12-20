@@ -40,3 +40,14 @@
 - Полный `pytest -q` (~25 мин, e2e поднимают продукт) не запускался; прогнаны затронутые пакеты `tests/assistant` и карточки/сервис знаний.
 - UI-тесты (Playwright) не запускались: изменение не меняет вёрстку панели, только добавляет блок; TypeScript и сборка проверены `npm run build`.
 - `check_traceability.py` падает на 8 требованиях `evaluation-datasets`/`quality-evaluation` — это pre-existing пробел ветки `claude/myth-cleanup`, не связан с данным изменением.
+
+## Судья (первый вердикт) и исправления
+
+Блокирующий дефект: `Cards._positions` гейтил `denotes`/`conception` по типам, но `dispute` и `contrast` шли для всех типов — у персоны/труда с двумя `criticizes` появлялся блок «Разные трактовки». Исправлено:
+
+1. `Cards._positions` теперь возвращает пусто вне `POSITION_TYPES` (`term`, `concept`, `doctrine`, `problem`, `position`, `argument`, `conception`); ось `contrast` — только между идеями (`IDEA_TYPES`), критика персоны/группы/труда отбрасывается. Для ассистента `dispute` о персоне оставлен (легитимно).
+2. Сценарные тесты: `test_person_with_criticizes_has_no_positions`, `test_work_with_criticizes_has_no_positions`; положительные — уже есть (термин с 3 `denotes`, понятие с 2 `conception_of`).
+3. Мелкие замечания: `authors` в `position_of` — только `asserts` (пересказ `mentions` больше не «так считает»); `conflicting(..., closed=...)` фильтрует закрытые для региона источники так же, как `position_of`; убран мёртвый `"single"` в `_positions_block`.
+
+Прогон после исправлений: 273 passed (`tests/assistant` + карточки + `test_service.py`), `ruff check` чисто, `lint-imports` 3 kept, 0 broken.
+

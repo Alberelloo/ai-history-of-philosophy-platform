@@ -91,3 +91,29 @@ def test_concept_with_several_conceptions_shows_positions(onto, events):
     assert [p["axis"] for p in card["positions"]] == ["conception", "conception"]
     assert {p["label"] for p in card["positions"]} == {"стойкость в строю", "твёрдость души"}
     assert events.one("knowledge.card.served")["positions"] == 2
+
+
+@req(EC, "Разные трактовки в карточке")
+def test_person_with_criticizes_has_no_positions(onto, events):
+    """Критика персоны — не «трактовка»: блок у персоны не появляется."""
+    kant = onto.person("Кант")
+    hume = onto.person("Юм")
+    locke = onto.person("Локк")
+    onto.statements.add(kant, "criticizes", obj=hume, attributions=[Attribution("entity", kant)])
+    onto.statements.add(kant, "criticizes", obj=locke, attributions=[Attribution("entity", kant)])
+    card = Cards(onto.statements).card(kant)
+    assert card["positions"] == []
+    assert events.one("knowledge.card.served")["positions"] == 0
+
+
+@req(EC, "Разные трактовки в карточке")
+def test_work_with_criticizes_has_no_positions(onto, events):
+    """Критика трудом — не «трактовка»: блок у труда не появляется."""
+    work = onto.thing("work", "Критика")
+    pos1 = onto.thing("position", "тезис A")
+    pos2 = onto.thing("position", "тезис B")
+    onto.statements.add(work, "criticizes", obj=pos1, attributions=[Attribution("common")])
+    onto.statements.add(work, "criticizes", obj=pos2, attributions=[Attribution("common")])
+    card = Cards(onto.statements).card(work)
+    assert card["positions"] == []
+    assert events.one("knowledge.card.served")["positions"] == 0

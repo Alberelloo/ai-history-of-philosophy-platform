@@ -21,6 +21,11 @@ CONCEPTION_OF = "conception_of"
 DISPUTE = "dispute"
 CONTRAST = "contrast"
 
+# Карточка показывает блок «Разные трактовки» только для этих типов (spec entity-cards).
+POSITION_TYPES = ("term", "concept", "doctrine", "problem", "position", "argument", "conception")
+# Концы оси contrast — идеи: критика персоны/группы/труда — не «трактовка».
+IDEA_TYPES = ("concept", "doctrine", "problem", "position", "argument", "conception")
+
 
 def position_of(
     statements: Statements,
@@ -32,15 +37,14 @@ def position_of(
 ) -> dict[str, Any]:
     """Позиция из утверждения: авторы, оспаривающие, формулировка, статус, согласие, ссылки.
 
-    ``authors`` — кто так считает (asserts/mentions), ``disputed_by`` — кто оспаривает
-    (disputes). Стороны не сливаются: спорное остаётся спорным.
+    ``authors`` — кто так считает (только stance ``asserts``); ``disputed_by`` — кто оспаривает
+    (``disputes``). Пересказ чужого мнения (``mentions``) в авторы не попадает. Стороны не
+    сливаются: спорное остаётся спорным.
     """
     spec = statements.registry.relation(s["type"])
     visible = [a for a in s["attributions"] if not a["hidden"] and not hidden_by_region(a, closed)]
     authors = list(
-        dict.fromkeys(
-            attribution_label(statements, a) for a in visible if a["stance"] != "disputes"
-        )
+        dict.fromkeys(attribution_label(statements, a) for a in visible if a["stance"] == "asserts")
     )
     disputed_by = list(
         dict.fromkeys(
@@ -81,20 +85,14 @@ def position_of(
     }
 
 
-def conflicting(s: dict[str, Any]) -> bool:
+def conflicting(s: dict[str, Any], *, closed: frozenset[str] = frozenset()) -> bool:
     """Есть ли одновременно утверждающие и оспаривающие разные источники/авторы.
 
+    Атрибуции закрытых для региона источников не учитываются так же, как в ``position_of``.
     Артефакт извлечения, когда один источник и asserts, и disputes, не считается разногласием
     (см. docs/research/ontology-evidence.md, раздел 2.2).
     """
-    asserts = {
-        (a["who_kind"], a["who"])
-        for a in s["attributions"]
-        if a["stance"] == "asserts" and not a["hidden"]
-    }
-    disputes = {
-        (a["who_kind"], a["who"])
-        for a in s["attributions"]
-        if a["stance"] == "disputes" and not a["hidden"]
-    }
+    visible = [a for a in s["attributions"] if not a["hidden"] and not hidden_by_region(a, closed)]
+    asserts = {(a["who_kind"], a["who"]) for a in visible if a["stance"] == "asserts"}
+    disputes = {(a["who_kind"], a["who"]) for a in visible if a["stance"] == "disputes"}
     return bool((asserts - disputes) and (disputes - asserts))
