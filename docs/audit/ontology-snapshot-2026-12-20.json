@@ -41,9 +41,9 @@
   },
   "ontology": {
     "entities": {
-      "total": 16692,
-      "active": 16300,
-      "redirected": 27,
+      "total": 19187,
+      "active": 18768,
+      "redirected": 54,
       "retired": 365,
       "retired_by_reason": {
         "not_a_name": 19,
@@ -53,76 +53,77 @@
         "stopword": 1
       },
       "active_by_type": {
-        "argument": 484,
-        "concept": 5363,
-        "conception": 266,
-        "doctrine": 1298,
-        "epoch": 56,
-        "event": 122,
-        "group": 443,
-        "idea_event": 9,
-        "person": 1608,
-        "phenomenon": 56,
-        "place": 127,
-        "position": 3520,
-        "problem": 230,
-        "source": 204,
-        "term": 714,
-        "work": 1800
+        "argument": 504,
+        "concept": 6270,
+        "conception": 374,
+        "doctrine": 1397,
+        "epoch": 65,
+        "event": 131,
+        "group": 526,
+        "idea_event": 12,
+        "person": 1788,
+        "phenomenon": 104,
+        "place": 137,
+        "position": 4060,
+        "problem": 244,
+        "source": 207,
+        "term": 974,
+        "work": 1975
       }
     },
     "statements": {
-      "total": 27463,
+      "total": 29900,
       "by_status": {
         "generated": 4,
-        "sourced": 27453,
+        "sourced": 29890,
         "verified": 6
       },
       "by_type_top": {
-        "holds": 3582,
-        "presupposes": 3167,
-        "criticizes": 2624,
-        "discusses": 2510,
-        "opposed_to": 2377,
-        "influenced_by": 2255,
-        "author": 1642,
-        "develops": 1084,
-        "similar_to": 1020,
-        "narrower": 800,
-        "expresses": 769,
-        "advanced": 740,
-        "part_of": 657,
-        "defends": 601,
-        "dating": 414,
-        "denotes": 334,
-        "borrows": 276,
-        "belongs_to_epoch": 216,
-        "member_of": 215,
+        "holds": 4130,
+        "presupposes": 3275,
+        "criticizes": 2901,
+        "influenced_by": 2792,
+        "opposed_to": 2589,
+        "discusses": 2542,
+        "author": 1739,
+        "similar_to": 1122,
+        "develops": 1104,
+        "narrower": 906,
+        "expresses": 776,
+        "advanced": 753,
+        "part_of": 662,
+        "defends": 614,
+        "dating": 495,
+        "denotes": 439,
+        "borrows": 290,
+        "belongs_to_epoch": 240,
+        "member_of": 221,
         "attacks": 203,
         "supports": 201,
-        "answers": 196,
+        "answers": 197,
+        "lifespan": 139,
+        "derives_from": 138,
         "knew_work": 128,
-        "derives_from": 126,
-        "lived_in": 125,
+        "lived_in": 128,
         "introduced_by": 120,
-        "debated": 113,
-        "lifespan": 111,
-        "reinterprets": 95,
-        "work_part_of": 93
+        "debated": 115,
+        "work_part_of": 101,
+        "participated": 99
       }
     },
     "evidence": {
-      "total": 35061,
+      "total": 38099,
       "lost": 0
     },
     "attributions": {
-      "total": 32584
+      "total": 35429
     },
     "filling_runs": {
-      "total": 963,
+      "total": 976,
       "by_status": {
-        "done": 324,
-        "failed": 639
+        "done": 328,
+        "failed": 643,
+        "rolled_back": 5
       },
       "by_extractor": {
         "gateway": {
@@ -131,40 +132,40 @@
           "dropped": 21500
         },
         "external": {
-          "runs": 146,
-          "created": 45386,
-          "dropped": 1774
+          "runs": 159,
+          "created": 48749,
+          "dropped": 4889
         }
       }
     },
     "review_items": {
-      "open": 1543,
+      "open": 1687,
       "resolved": 2,
       "open_by_kind": {
-        "ambiguous_link": 1458,
+        "ambiguous_link": 1602,
         "duplicate": 85
       }
     },
     "type_proposals": {
-      "pending": 773
+      "pending": 883
     },
     "mentions": {
       "total": 3819
     },
-    "orphan_entities": 193,
+    "orphan_entities": 850,
     "statements_referencing_retired_entity": 346,
     "sourced_statements_without_evidence": 98
   },
   "coverage": {
-    "sources_with_statements": 147,
-    "sources_without_statements": 62
+    "sources_with_statements": 152,
+    "sources_without_statements": 57
   },
   "quality_report": {
-    "a1_russian_names_share": 0.9872,
+    "a1_russian_names_share": 0.9791,
     "a2_number_names": 0,
     "a3_persons_invalid_name": 0,
     "a4_person_duplicate_pairs": 0,
-    "a5_persons_with_date": 108,
+    "a5_persons_with_date": 130,
     "a6_philosophers_on_map": 9,
     "a7_catalog_invalid_names": 0,
     "a8_not_measured": true,
@@ -183,8 +184,8 @@
   "dbs": [
     {
       "name": "stack.knowledge.db",
-      "size": 50503680,
-      "sha256": "0933F5C1A92CA095A7D57D4988CFEC3EEC48E5B0412E834465DED890F1F6DD69"
+      "size": 53886976,
+      "sha256": "79EFBAF8AEE24A1BEE429AF4418E1E961F583D9DD529C7D2836E89D9D4065CA8"
     },
     {
       "name": "stack.library.db",
@@ -208,23 +209,25 @@
     }
   ],
   "actions": [
-    "backup: .stack/backup-2026-12-20/ (knowledge, library, queue, stack.db + post-cleanup)",
+    "backup: .stack/backup-2026-12-20/ (knowledge, library, queue, stack.db + post-cleanup + pre-extract)",
     "639 abandoned gateway filling_runs: running -> failed (history preserved)",
-    "dedupe attributions: removed 19693 exact duplicates (statement_id,who_kind,who,stance,place); consensus/status unchanged",
-    "dedupe evidence: removed 13269 exact duplicates (statement_id,paragraph_id,quote)",
+    "dedupe attributions: removed 19693 exact duplicates; consensus/status unchanged",
+    "dedupe evidence: removed 13269 exact duplicates",
     "retire 4 mythological persons (not_historical) via ontology_migrate retire, run ret_db3f8bffed4b",
     "closed 2 stale duplicate review items (pair already merged)",
+    "re-extracted 4 full + 1 partial epistemology sources via DeepSeek reasoning_effort=none: falckenberg(1020 stmts), lenin(587), ivanovich(460), mikhaylovich(245); yurkevich partial(238); stepanovich not done (stopped by operator, budget/time)",
     "quality_report run: A1-A7 measured, A6=9<10 fails, A8 not measured"
   ],
   "remaining_problems": [
+    "stepanovich-nachertanie-logiki-ru-wikisource NOT re-extracted (stopped by operator)",
+    "yurkevich-razum-po-ucheniyu-platona-opyt PARTIAL (238 statements, ~53/60 fragments)",
     "128 approved catalog entries not loaded (75 in epistemology)",
-    "43 public-domain sources with 0 statements (old gateway extraction produced 0; 6 in epistemology)",
     "2 public-domain-ru epistemology sources need manual fill (external_processing=false)",
     "1 cc-by-nc-sa-4.0 epistemology textbook needs license decision",
-    "1458 ambiguous_link + 85 duplicate review items await human",
-    "346 active statements reference retired entities (337 garbage-name rule-retired + 9 mythological)",
-    "193 orphan active entities without statements",
-    "773 pending type_proposals (new relation types)",
+    "1602 ambiguous_link + 85 duplicate review items await human",
+    "~346 active statements reference retired entities",
+    "~193 orphan active entities without statements",
+    "883 pending type_proposals (new relation types)",
     "2 borderline mythological persons left to human (Hermes Trismegistus, Zarathustra)",
     "search: 8868 of 53954 docs embedded"
   ],
