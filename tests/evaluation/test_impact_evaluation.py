@@ -13,6 +13,7 @@ from philograph.evaluation import components as c
 from philograph.evaluation.datasets import Datasets, migrations
 from philograph.evaluation.runs import (
     Evaluator,
+    _passages_block,
     assistant_metrics,
     blinded,
     kappa,
@@ -223,27 +224,104 @@ _SYNTHESIS_GOLD = [
 @req(QE, "Метрики синтеза", scenario="Пропущенная позиция")
 def test_multi_source_coverage_missed_position():
     item = {"item_id": "synth-1", "expected_positions": _SYNTHESIS_GOLD}
-    result = {
-        "attributions": [
-            {"author": "Платон", "claim": "идея как образец"},
-            {"author": "Локк", "claim": "идея как объект мышления"},
-        ]
-    }
+    result = {"covered": [1, 2]}
     assert synthesis_metrics([(item, result)])["multi_source_coverage"] == round(2 / 3, 4)
 
 
 @req(QE, "Метрики синтеза", scenario="Смешанная атрибуция")
 def test_attribution_precision_drops_on_mixup():
     item = {"item_id": "synth-1", "expected_positions": _SYNTHESIS_GOLD}
-    result = {
-        "attributions": [
-            {"author": "Платон", "claim": "идея как образец"},
-            {"author": "Гегель", "claim": "идея как объект мышления"},  # это Локк
-        ]
-    }
+    result = {"covered": [1], "wrongly_attributed": [2]}
     metrics = synthesis_metrics([(item, result)])
     assert metrics["attribution_precision"] == 0.5
     assert metrics["multi_source_coverage"] == round(1 / 3, 4)
+
+
+@req(QE, "Метрики синтеза", scenario="Пересказ вместо дословного совпадения")
+def test_synthesis_metrics_use_indices_not_exact_claims():
+    """Судья возвращает номер позиции, поэтому метрики не зависят от дословной формулировки."""
+    item = {"item_id": "synth-1", "expected_positions": _SYNTHESIS_GOLD}
+    result = {"covered": [1, 2, 3], "wrongly_attributed": []}
+    metrics = synthesis_metrics([(item, result)])
+    assert metrics["multi_source_coverage"] == 1.0
+    assert metrics["attribution_precision"] == 1.0
+    # Некорректные индексы отбрасываются, а не ломают метрику.
+    assert synthesis_metrics([(item, {"covered": [1, 9], "wrongly_attributed": [0]})])[
+        "multi_source_coverage"
+    ] == round(1 / 3, 4)
+
+
+# --- судья faithfulness видит полный текст ---------------------------------------------
+
+
+def test_passages_block_includes_full_text():
+    result = {
+        "fragments": [
+            {
+                "citations": [
+                    {
+                        "kind": "paragraph",
+                        "paragraph_id": "p1",
+                        "title": "Раздел",
+                        "source_title": "Книга",
+                        "paragraph_start": "Начало",
+                    },
+                    {
+                        "kind": "statement",
+                        "statement_id": "s1",
+                        "title": "утверждение: полный текст",
+                    },
+                ]
+            }
+        ]
+    }
+    block = _passages_block(result, lambda pid: "Полный текст абзаца" if pid == "p1" else None)
+    assert "[1] Книга\nПолный текст абзаца" in block
+    assert "[2] утверждение: полный текст" in block
+
+
+def test_passages_block_falls_back_to_paragraph_start():
+    result = {
+        "fragments": [
+            {
+                "citations": [
+                    {
+                        "kind": "paragraph",
+                        "paragraph_id": "p1",
+                        "title": "Раздел",
+                        "paragraph_start": "Начало абзаца",
+                    }
+                ]
+            }
+        ]
+    }
+    block = _passages_block(result, lambda pid: None)
+    assert "Начало абзаца" in block
+
+
+def test_paragraph_texts_fetches_and_caches():
+    class _Lib:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def get(self, path: str):
+            self.calls += 1
+            return _ParagraphResponse({"text": "текст абзаца"})
+
+    class _ParagraphResponse:
+        status_code = 200
+
+        def __init__(self, payload: dict) -> None:
+            self.payload = payload
+
+        def json(self) -> dict:
+            return self.payload
+
+    lib = _Lib()
+    texts = c.ParagraphTexts(lib)
+    assert texts("p1") == "текст абзаца"
+    assert texts("p1") == "текст абзаца"
+    assert lib.calls == 1  # кэш на процесс
 
 
 # --- слепой судья ---------------------------------------------------------------------
@@ -292,7 +370,7 @@ class TagJudge:
         return {"verdict": True, "reason": "расхождений нет"}
 
     def synthesis(self, question: str, answer: str, positions: list[dict]) -> dict:
-        return {"verdict": True, "reason": "ок", "attributions": []}
+        return {"verdict": True, "reason": "ок", "covered": []}
 
 
 @req(QE, "Слепой судья", scenario="Судья не знает режим")
@@ -545,15 +623,12 @@ def test_attribution_mixed_finding(store, events):
         synthesis={
             "verdict": False,
             "reason": "смешана атрибуция",
-            "attributions": [
-                {"author": "Гегель", "claim": "идея как объект мышления"},  # это Локк
-            ],
+            "wrongly_attributed": [2],  # позиция Локка приписана не тому автору
         }
     )
     store.evaluator.judge(run_id, judge)
     mixed = events.one("assistant.attribution.mixed")
     assert mixed["statement_id"] == "s2"
-    assert mixed["attributed_to"] == "Гегель"
     assert mixed["correct_author"] == "Локк"
 
 
@@ -585,7 +660,7 @@ def test_disagreement_lost_finding(store, events):
         synthesis={
             "verdict": False,
             "reason": "оспаривающая позиция опущена",
-            "attributions": [{"author": "Вольтер", "claim": "Спиноза — атеист"}],
+            "covered": [1],
             "disagreement_preserved": False,
         }
     )
@@ -598,7 +673,7 @@ def test_disagreement_lost_finding(store, events):
             [
                 (
                     {"item_id": "x", "expected_positions": gold, "disagreement": True},
-                    {"attributions": [], "disagreement_preserved": False},
+                    {"covered": [], "disagreement_preserved": False},
                 )
             ]
         )[0]["name"]

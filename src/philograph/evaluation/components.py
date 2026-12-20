@@ -6,7 +6,7 @@ import json
 
 from philograph.evaluation.datasets import Datasets
 from philograph.evaluation.runs import JUDGE_SCHEMA, SYNTHESIS_SCHEMA
-from philograph.platform.client import ServiceClient
+from philograph.platform.client import ServiceClient, ServiceUnavailable
 
 
 def search_evaluator(
@@ -44,6 +44,33 @@ def router_evaluator(assistant: ServiceClient):
         ).json()
 
     return evaluate
+
+
+class ParagraphTexts:
+    """Полный текст абзаца по ``paragraph_id`` из сервиса библиотеки — для судьи faithfulness.
+
+    Кэш на процесс: одни и те же абзацы встречаются в разных ответах. Недоступная библиотека
+    или отсутствующий абзац возвращают ``None`` — судья видит только начало абзаца из ссылки.
+    """
+
+    def __init__(self, library: ServiceClient | None) -> None:
+        self.library = library
+        self._cache: dict[str, str | None] = {}
+
+    def __call__(self, paragraph_id: str) -> str | None:
+        if paragraph_id in self._cache:
+            return self._cache[paragraph_id]
+        text = None
+        if self.library is not None and paragraph_id:
+            try:
+                response = self.library.get(f"internal/paragraphs/{paragraph_id}")
+                if response.status_code == 200:
+                    found = response.json()
+                    text = found.get("text") if isinstance(found, dict) else None
+            except (ServiceUnavailable, ValueError):
+                text = None
+        self._cache[paragraph_id] = text
+        return text
 
 
 class Judge:

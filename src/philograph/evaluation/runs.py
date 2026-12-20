@@ -8,7 +8,6 @@
 
 from __future__ import annotations
 
-import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from random import Random
@@ -226,10 +225,6 @@ def assistant_metrics(rows: list[tuple[dict, dict]]) -> dict:
     }
 
 
-def _norm(text: Any) -> str:
-    return re.sub(r"\s+", " ", str(text or "")).strip().lower()
-
-
 def _gold_positions(item: dict) -> list[dict]:
     """Золотые позиции синтеза: ``expected_positions`` либо ``gold_attributions``."""
     return item.get("expected_positions") or item.get("gold_attributions") or []
@@ -239,15 +234,6 @@ def _author(position: dict) -> str:
     return str(position.get("author") or position.get("source") or "")
 
 
-def _same_claim(a: Any, b: Any) -> bool:
-    a, b = _norm(a), _norm(b)
-    return bool(a and b and a == b)
-
-
-def _gold_for_claim(gold: list[dict], claim: Any) -> dict | None:
-    return next((g for g in gold if _same_claim(g.get("claim"), claim)), None)
-
-
 def _disputed_position(gold: list[dict]) -> dict:
     return next((g for g in gold if g.get("stance") == "disputes"), gold[0]) if gold else {}
 
@@ -255,9 +241,11 @@ def _disputed_position(gold: list[dict]) -> dict:
 def _synthesis(rows: list[tuple[dict, dict]]) -> tuple[dict, list[dict]]:
     """Метрики синтеза и нарушения атрибуции/разногласия для журнала.
 
-    Считаются по золотым позициям набора и по атрибуциям, которые оценщик извлёк из ответа
-    (``result["attributions"]``, ``result["disagreement_preserved"]``,
-    ``result["genesis_correct"]``).
+    Считаются по золотым позициям набора и по номерам позиций, которые оценщик отметил в ответе
+    (``result["covered"]`` — покрыто с верной атрибуцией, ``result["wrongly_attributed"]`` —
+    приписано не тому автору; ``result["disagreement_preserved"]``, ``result["genesis_correct"]``).
+    Сопоставление — по номеру золотой позиции (индексу), а не по дословному совпадению текста,
+    поэтому метрики работают и для пересказа.
     """
     coverage, attribution, disagreement, genesis = [], [], [], []
     findings: list[dict] = []
@@ -265,34 +253,24 @@ def _synthesis(rows: list[tuple[dict, dict]]) -> tuple[dict, list[dict]]:
         gold = _gold_positions(item)
         if not gold:
             continue
-        positions = r.get("attributions") or []
-        covered = sum(
-            1
-            for g in gold
-            if any(
-                _same_claim(a.get("claim"), g.get("claim")) and _author(g) == a.get("author")
-                for a in positions
+        n = len(gold)
+        covered = {i for i in (r.get("covered") or []) if isinstance(i, int) and 1 <= i <= n}
+        wrong = {
+            i for i in (r.get("wrongly_attributed") or []) if isinstance(i, int) and 1 <= i <= n
+        }
+        coverage.append(len(covered) / n)
+        attributed = len(covered | wrong)
+        attribution.append(len(covered) / attributed if attributed else None)
+        for i in sorted(wrong):
+            g = gold[i - 1]
+            findings.append(
+                {
+                    "name": "assistant.attribution.mixed",
+                    "statement_id": str(g.get("statement_id") or ""),
+                    "attributed_to": str(g.get("attributed_to") or ""),
+                    "correct_author": _author(g),
+                }
             )
-        )
-        coverage.append(covered / len(gold))
-        correct = 0
-        for a in positions:
-            g = _gold_for_claim(gold, a.get("claim"))
-            if g is None:
-                continue
-            if _author(g) == a.get("author"):
-                correct += 1
-            else:
-                findings.append(
-                    {
-                        "name": "assistant.attribution.mixed",
-                        "statement_id": str(g.get("statement_id") or ""),
-                        "attributed_to": str(a.get("author") or ""),
-                        "correct_author": _author(g),
-                    }
-                )
-        if positions:
-            attribution.append(correct / len(positions))
         if item.get("disagreement"):
             preserved = bool(r.get("disagreement_preserved"))
             disagreement.append(1.0 if preserved else 0.0)
@@ -307,7 +285,11 @@ def _synthesis(rows: list[tuple[dict, dict]]) -> tuple[dict, list[dict]]:
                 )
         if item.get("genesis_path"):
             genesis.append(1.0 if bool(r.get("genesis_correct")) else 0.0)
-    mean = lambda xs: round(sum(xs) / len(xs), 4) if xs else None  # noqa: E731
+
+    def mean(xs: list[float | None]) -> float | None:
+        values = [x for x in xs if x is not None]
+        return round(sum(values) / len(values), 4) if values else None
+
     return {
         "multi_source_coverage": mean(coverage),
         "attribution_precision": mean(attribution),
@@ -345,6 +327,36 @@ def blinded(items: Iterable[str], seed: Any) -> list[str]:
     ordered = sorted(items)
     Random(seed).shuffle(ordered)
     return ordered
+
+
+def _passages_block(result: dict, paragraph_text=None) -> str:
+    """Пронумерованные абзацы/утверждения, на которые опёрся ответ, с полным текстом — для судьи.
+
+    Для абзаца текст берётся через ``paragraph_text(paragraph_id)``; если резолвер недоступен —
+    остаётся ``paragraph_start`` (начало абзаца). Утверждение онтологии (kind=statement) уже несёт
+    полный текст в заголовке ссылки.
+    """
+    seen: set[str] = set()
+    lines: list[str] = []
+    number = 1
+    for fragment in result.get("fragments", []):
+        for citation in fragment.get("citations", []):
+            key = citation.get("statement_id") or citation.get("paragraph_id") or ""
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            title = citation.get("title") or ""
+            if citation.get("kind") == "statement":
+                text = title
+            else:
+                paragraph_id = citation.get("paragraph_id") or ""
+                text = paragraph_text(paragraph_id) if paragraph_text and paragraph_id else None
+                if text is None:
+                    text = citation.get("paragraph_start") or ""
+            heading = citation.get("source_title") or citation.get("chapter_title") or title or ""
+            lines.append(f"[{number}] {heading}\n{text}")
+            number += 1
+    return "\n\n".join(lines)
 
 
 def ocr_metrics(per_page: dict[Any, dict[str, float]]) -> dict:
@@ -514,14 +526,16 @@ class Evaluator:
         return [(snapshot[s["item_id"]], s["result"]) for s in stored if s["item_id"] in snapshot]
 
     @staticmethod
-    def _judge_item(item: dict, result: dict, judge) -> None:
-        """Оценивает один ответ судьёй; вердикты кладутся в ``result``."""
+    def _judge_item(item: dict, result: dict, judge, paragraph_text=None) -> None:
+        """Оценивает один ответ судьёй; вердикты кладутся в ``result``.
+
+        ``paragraph_text`` — необязательная функция ``paragraph_id -> str | None``: полный текст
+        абзаца для судьи faithfulness (иначе — только заголовок ссылки).
+        """
         answer = " ".join(f.get("text", "") for f in result.get("fragments", []))
         if not answer:
             return
-        passages = "\n".join(
-            c.get("title", "") for f in result.get("fragments", []) for c in f.get("citations", [])
-        )
+        passages = _passages_block(result, paragraph_text)
         if "faithful" not in result:
             verdict = judge.faithful(item["question"], answer, passages)
             result["faithful"] = verdict["verdict"]
@@ -535,7 +549,8 @@ class Evaluator:
             result["correctness_fragment"] = verdict.get("fragment")
         if _gold_positions(item):
             verdict = judge.synthesis(item["question"], answer, _gold_positions(item))
-            result["attributions"] = verdict.get("attributions", [])
+            result["covered"] = verdict.get("covered", [])
+            result["wrongly_attributed"] = verdict.get("wrongly_attributed", [])
             result["disagreement_preserved"] = verdict.get("disagreement_preserved", True)
             result["genesis_correct"] = verdict.get("genesis_correct", True)
             result["synthesis_reason"] = verdict.get("reason")
@@ -603,6 +618,7 @@ class Evaluator:
         run_id: int,
         judge,
         *,
+        paragraph_text=None,
         human: dict[str, bool] | None = None,
         human_quality: dict[str, bool] | None = None,
         seed: Any = "blind",
@@ -622,7 +638,7 @@ class Evaluator:
         quality_verdicts: dict[str, bool] = {}
         for item_id in order:
             item, result = by_id[item_id]
-            self._judge_item(item, result, judge)
+            self._judge_item(item, result, judge, paragraph_text)
             faithful_verdicts[item_id] = bool(result.get("faithful", False))
             quality_verdicts[item_id] = bool(result.get("quality", False))
         metrics = assistant_metrics(rows)
@@ -649,6 +665,7 @@ class Evaluator:
         run_b: int,
         judge,
         *,
+        paragraph_text=None,
         human: dict[str, bool] | None = None,
         human_quality: dict[str, bool] | None = None,
         seed: Any = "blind",
@@ -673,7 +690,7 @@ class Evaluator:
         quality: dict[int, dict[str, bool]] = {run_a: {}, run_b: {}}
         for key in order:
             rid, item, result = by_key[key]
-            self._judge_item(item, result, judge)
+            self._judge_item(item, result, judge, paragraph_text)
             verdicts[rid][item["item_id"]] = bool(result.get("faithful", False))
             quality[rid][item["item_id"]] = bool(result.get("quality", False))
         rows = {run_a: rows_a, run_b: rows_b}
@@ -715,25 +732,17 @@ JUDGE_SCHEMA = {
     },
 }
 
-# Оценка синтеза: оценщик извлекает из ответа атрибуции (автор → утверждение) и помечает,
+# Оценка синтеза: оценщик отмечает номера золотых позиций, которые ответ покрыл с верной
+# атрибуцией (``covered``) или приписал не тому автору (``wrongly_attributed``), и помечает,
 # сохранилось ли разногласие и верен ли порядок генезиса. Метрики считает код по золоту.
 SYNTHESIS_SCHEMA = {
     "type": "object",
-    "required": ["verdict", "reason", "attributions"],
+    "required": ["verdict", "reason", "covered"],
     "properties": {
         "verdict": {"type": "boolean"},
         "reason": {"type": ["string", "null"]},
-        "attributions": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "required": ["author", "claim"],
-                "properties": {
-                    "author": {"type": ["string", "null"]},
-                    "claim": {"type": ["string", "null"]},
-                },
-            },
-        },
+        "covered": {"type": "array", "items": {"type": "integer"}},
+        "wrongly_attributed": {"type": "array", "items": {"type": "integer"}},
         "disagreement_preserved": {"type": ["boolean", "null"]},
         "genesis_correct": {"type": ["boolean", "null"]},
         "genesis_reason": {"type": ["string", "null"]},
