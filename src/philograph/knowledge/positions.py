@@ -14,8 +14,10 @@ from philograph.knowledge.graph import attribution_label, hidden_by_region
 from philograph.knowledge.statements import Statements
 
 # Оси: термин → несколько идей; понятие → несколько концепций; спор; контраст/полемика.
+# Код оси ``conception`` отвечает связи ``conception_of`` (ось для показа, тип связи для поиска).
 DENOTES = "denotes"
 CONCEPTION = "conception"
+CONCEPTION_OF = "conception_of"
 DISPUTE = "dispute"
 CONTRAST = "contrast"
 

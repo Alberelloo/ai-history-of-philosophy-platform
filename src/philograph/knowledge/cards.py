@@ -25,6 +25,7 @@ from philograph.knowledge.polities import PolitiesUnavailable, PolityLayer
 from philograph.knowledge.portraits import Portraits
 from philograph.knowledge.positions import (
     CONCEPTION,
+    CONCEPTION_OF,
     CONTRAST,
     DENOTES,
     DISPUTE,
@@ -889,7 +890,7 @@ class Cards:
                     add(s, DENOTES, self.entities.label(s["object"]))
         if etype in ("concept", "problem", "doctrine", "position", "argument", "conception"):
             for s in statements:
-                if s["type"] == CONCEPTION and s["object"] == entity_id:
+                if s["type"] == CONCEPTION_OF and s["object"] == entity_id:
                     add(s, CONCEPTION, self.entities.label(s["subject"]))
         for s in statements:
             if s["consensus"] == "disputed" or conflicting(s):

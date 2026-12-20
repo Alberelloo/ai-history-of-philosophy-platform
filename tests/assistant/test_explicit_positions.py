@@ -151,6 +151,25 @@ def test_disputed_statement_keeps_sides(pb, events):
     assert "согласие: disputed" in block
 
 
+@req(OR, "Позиции из онтологии")
+def test_concept_with_several_conceptions_becomes_positions(pb, events):
+    courage = pb.entities.create("concept", [("ru", "мужество", "primary")])
+    c1 = pb.entities.create("conception", [("ru", "стойкость в строю", "primary")])
+    c2 = pb.entities.create("conception", [("ru", "твёрдость души", "primary")])
+    laches = pb.ids["spinoza"]  # любая персона как атрибуция
+    pb.statements.add(
+        c1, "conception_of", obj=courage, attributions=[Attribution("entity", laches)]
+    )
+    pb.statements.add(
+        c2, "conception_of", obj=courage, attributions=[Attribution("entity", laches)]
+    )
+    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["мужество"]})
+    pb.bot.ask(question="как понимают мужество?")
+    assert events.one("knowledge.assistant.context")["positions"] == 2
+    block = pb.block("positions")
+    assert "стойкость в строю" in block and "твёрдость души" in block
+
+
 @req(AG, "Явный показ позиций")
 def test_model_not_separating_gets_fallback(pb, events):
     pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["идея"]})

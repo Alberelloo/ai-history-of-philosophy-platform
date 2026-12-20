@@ -73,3 +73,21 @@ def test_disputed_position_keeps_sides(onto, events):
     assert dispute["disputed_by"] == ["Эрн"]
     assert dispute["consensus"] == "disputed"
     assert events.one("knowledge.card.served")["positions"] == 2
+
+
+@req(EC, "Разные трактовки в карточке")
+def test_concept_with_several_conceptions_shows_positions(onto, events):
+    laches = onto.person("Лахес")
+    courage = onto.thing("concept", "мужество")
+    c1 = onto.thing("conception", "стойкость в строю")
+    c2 = onto.thing("conception", "твёрдость души")
+    onto.statements.add(
+        c1, "conception_of", obj=courage, attributions=[Attribution("entity", laches)]
+    )
+    onto.statements.add(
+        c2, "conception_of", obj=courage, attributions=[Attribution("entity", laches)]
+    )
+    card = Cards(onto.statements).card(courage)
+    assert [p["axis"] for p in card["positions"]] == ["conception", "conception"]
+    assert {p["label"] for p in card["positions"]} == {"стойкость в строю", "твёрдость души"}
+    assert events.one("knowledge.card.served")["positions"] == 2

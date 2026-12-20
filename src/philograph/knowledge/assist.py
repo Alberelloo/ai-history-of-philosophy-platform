@@ -19,6 +19,7 @@ from philograph.knowledge.graph import attribution_label, hidden_by_region
 from philograph.knowledge.mentions import Mentions
 from philograph.knowledge.positions import (
     CONCEPTION,
+    CONCEPTION_OF,
     CONTRAST,
     DENOTES,
     DISPUTE,
@@ -231,7 +232,7 @@ class AssistantKnowledge:
             if s["type"] == DENOTES and types.get(s["subject"]) == "term":
                 add(s, DENOTES, self.entities.label(s["object"]))
         for s in about:
-            if s["type"] == CONCEPTION and types.get(s["object"]) in ("concept", "problem"):
+            if s["type"] == CONCEPTION_OF and types.get(s["object"]) in ("concept", "problem"):
                 add(s, CONCEPTION, self.entities.label(s["subject"]))
         for s in about:
             if s["consensus"] == "disputed" or conflicting(s):
