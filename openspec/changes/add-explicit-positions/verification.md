@@ -64,4 +64,17 @@
 
 Осталось (не блокирует): реальный точечный прогон 10 синтез-кейсов на стенде — требует живых баз и платных вызовов, в этой сессии не выполнялся.
 
+## Оценка (раунд 2) и исправления (раунд 3)
+
+Раунд 2: позиции доезжают 9/10, coverage 0.583, attribution 1.0, preservation 1.0, но faithfulness на синтезе 0.0 (быстрый путь отдавал позиции без опоры). Исправлено:
+
+1. **Опора позиций (блокирующее).** Быстрый путь `positions()` теперь тянет текст подтверждающих абзацев (`paragraph_text`) и отдаёт `paragraphs`; `Ontology.prepare` в частичном контексте кладёт их в `ctx.paragraphs`, `_gather` добавляет их в `passages`, `_positions_block` ссылается на номера абзацев (`[абзацы N]`). Fallback-событие отдаёт только позиции с опорой (`evidence`); позиция без абзаца не выдаётся как подтверждённая. Тесты: `test_position_without_evidence_not_shown`, `test_positions_survive_context_timeout` (проверяет `ctx.paragraphs`).
+2. **Сужение dispute.** Ось dispute теперь только о спрошенном понятии/термине (`s.subject/s.object` ∈ idea/term-ids), а не все споры сущности. Тест q004-подобный: `test_person_criticizes_is_not_a_position`.
+3. **Автор-философ.** `_source_author` резолвит и когда внешний id ведёт прямо на труд; `sources` показывается только когда автор известен (без дубля названия). Тест `test_source_attribution_names_author_philosopher` (через `context`).
+
+Прогон: `tests/assistant` + `tests/knowledge/test_card_positions.py` + `tests/knowledge/test_service.py` = 73 passed; `ruff check`/`format` чисто, `lint-imports` 3 kept. Web не менялся (сборка из раунда 2 актуальна).
+
+Остаточный риск: резолв автора источника зависит от связей `edition_of`/`author` в данных — где их нет, честно показывается название источника; реальный замер 10 кейсов/54 вопросов не выполнялся (живые базы и платные вызовы).
+
+
 

@@ -19,7 +19,7 @@ from philograph.knowledge.entities import Entities
 from philograph.knowledge.mentions import Mentions
 from philograph.knowledge.positions import MAX_POSITIONS
 from philograph.knowledge.registry import OntologyRegistry
-from philograph.knowledge.statements import Attribution, Provenance, Statements
+from philograph.knowledge.statements import Attribution, Evidence, Provenance, Statements
 from philograph.platform.client import ServiceClient, ServiceUnavailable
 
 from ..helpers import asgi_transport
@@ -58,26 +58,41 @@ def pb(bot, engine_for, clock):
     concept("idea_hegel", "род и вид")
     ids["atheism"] = entities.create("position", [("ru", "атеизм", "primary")])
     ids["idea"] = entities.create("term", [("ru", "идея", "primary")])
-    # Термин «идея» → три идеи с разными авторами.
+    textbook = rig.ids["ru"]
+
+    def para(needle: str) -> str:
+        return rig.paragraph("ru", needle)
+
+    # Термин «идея» → три идеи с разными авторами и подтверждающими абзацами.
     statements.add(
         ids["idea"],
         "denotes",
         obj=ids["idea_plato"],
         attributions=[Attribution("entity", ids["plato"])],
+        evidence=[
+            Evidence(para("tabula rasa"), "tabula rasa восходит к Аристотелю", source_id=textbook)
+        ],
+        provenance=Provenance("extracted"),
     )
     statements.add(
         ids["idea"],
         "denotes",
         obj=ids["idea_locke"],
         attributions=[Attribution("entity", ids["locke"])],
+        evidence=[
+            Evidence(para("чистой доской"), "Локк сравнивал ум с чистой доской", source_id=textbook)
+        ],
+        provenance=Provenance("extracted"),
     )
     statements.add(
         ids["idea"],
         "denotes",
         obj=ids["idea_hegel"],
         attributions=[Attribution("entity", ids["hegel"])],
+        evidence=[Evidence(para("Кант отвечает Юму"), "Кант отвечает Юму", source_id=textbook)],
+        provenance=Provenance("extracted"),
     )
-    # Спорное утверждение: разные стороны.
+    # Спорное утверждение: разные стороны, без подтверждающего абзаца (manual).
     statements.add(
         ids["spinoza"],
         "holds",
@@ -143,7 +158,9 @@ def test_term_with_several_meanings_becomes_positions(pb, events):
 
 @req(OR, "Позиции из онтологии")
 def test_disputed_statement_keeps_sides(pb, events):
-    pb.bot.model.routes.append({"type": "knowledge", "confidence": 0.9, "names": ["Спиноза"]})
+    pb.bot.model.routes.append(
+        {"type": "knowledge", "confidence": 0.9, "names": ["Спиноза", "атеизм"]}
+    )
     pb.bot.ask(question="Спиноза был атеистом?")
     assert events.one("knowledge.assistant.context")["positions"] >= 1
     block = pb.block("positions")
@@ -261,7 +278,17 @@ def test_positions_survive_context_timeout(pb, events):
         text="как понимают идею?", names=["идея"], paragraphs=[], recipe=None, textbook=None
     )
     assert ctx is not None and len(ctx.positions) == 3
+    assert ctx.paragraphs  # абзацы опоры доехали
     assert events.one("assistant.ontology.partial")["positions"] == 3
+
+
+@req(AG, "Явный показ позиций")
+def test_position_without_evidence_not_shown(pb, events):
+    """Позиция без подтверждающего абзаца не выдаётся как подтверждённая."""
+    data = pb.knowledge.positions(
+        text="Спиноза был атеистом?", names=["Спиноза", "атеизм"], paragraphs=[], closed=frozenset()
+    )
+    assert data["positions"] == []  # спорное «Спиноза — атеист» без абзаца отсечено
 
 
 @req(AG, "Явный показ позиций")
@@ -278,14 +305,14 @@ def test_person_criticizes_is_not_a_position(pb, events):
 
 @req(AG, "Явный показ позиций")
 def test_contrast_between_ideas_is_a_position(pb, events):
-    """Противопоставление двух идей — трактовка."""
+    """Противопоставление двух идей — трактовка (полный контекст, без фильтра опоры)."""
     rationalism = pb.entities.create("doctrine", [("ru", "рационализм", "primary")])
     empiricism = pb.entities.create("doctrine", [("ru", "эмпиризм", "primary")])
     pb.statements.add(
         rationalism, "opposed_to", obj=empiricism, attributions=[Attribution("common")]
     )
-    data = pb.knowledge.positions(
-        text="рационализм", names=["рационализм"], paragraphs=[], closed=frozenset()
+    data = pb.knowledge.context(
+        text="рационализм", names=["рационализм"], paragraphs=[], steps=["context"]
     )
     assert any(p["axis"] == "contrast" for p in data["positions"])
 
@@ -297,9 +324,7 @@ def test_positions_volume_capped(pb, events):
     for i in range(20):
         other = pb.entities.create("concept", [("ru", f"понятие {i}", "primary")])
         pb.statements.add(notion, "opposed_to", obj=other, attributions=[Attribution("common")])
-    data = pb.knowledge.positions(
-        text="знание", names=["знание"], paragraphs=[], closed=frozenset()
-    )
+    data = pb.knowledge.context(text="знание", names=["знание"], paragraphs=[], steps=["context"])
     assert len(data["positions"]) == MAX_POSITIONS
 
 
@@ -314,7 +339,7 @@ def test_source_attribution_names_author_philosopher(pb, events):
     term = pb.entities.create("term", [("ru", "воля", "primary")])
     idea = pb.entities.create("concept", [("ru", "воля к жизни", "primary")])
     pb.statements.add(term, "denotes", obj=idea, attributions=[Attribution("source", "s_shopen")])
-    data = pb.knowledge.positions(text="воля", names=["воля"], paragraphs=[], closed=frozenset())
+    data = pb.knowledge.context(text="воля", names=["воля"], paragraphs=[], steps=["context"])
     [position] = data["positions"]
     assert position["authors"] == ["Шопенгауэр"]
     assert position["sources"] == ["Мир как воля и представление"]
