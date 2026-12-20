@@ -710,8 +710,8 @@ JUDGE_SCHEMA = {
     "required": ["verdict", "reason"],
     "properties": {
         "verdict": {"type": "boolean"},
-        "reason": {"type": "string"},
-        "fragment": {"type": "string"},
+        "reason": {"type": ["string", "null"]},
+        "fragment": {"type": ["string", "null"]},
     },
 }
 
@@ -722,21 +722,21 @@ SYNTHESIS_SCHEMA = {
     "required": ["verdict", "reason", "attributions"],
     "properties": {
         "verdict": {"type": "boolean"},
-        "reason": {"type": "string"},
+        "reason": {"type": ["string", "null"]},
         "attributions": {
             "type": "array",
             "items": {
                 "type": "object",
                 "required": ["author", "claim"],
                 "properties": {
-                    "author": {"type": "string"},
-                    "claim": {"type": "string"},
+                    "author": {"type": ["string", "null"]},
+                    "claim": {"type": ["string", "null"]},
                 },
             },
         },
-        "disagreement_preserved": {"type": "boolean"},
-        "genesis_correct": {"type": "boolean"},
-        "genesis_reason": {"type": "string"},
+        "disagreement_preserved": {"type": ["boolean", "null"]},
+        "genesis_correct": {"type": ["boolean", "null"]},
+        "genesis_reason": {"type": ["string", "null"]},
     },
 }
 

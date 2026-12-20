@@ -105,6 +105,16 @@ def _positions_block(positions: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _visitor_headers(item: dict) -> dict[str, str]:
+    """Уникальный адрес на каждый элемент: иначе лимит посетителя (20/час) обрывает прогон.
+
+    Ассистент считает читателя по ``X-Forwarded-For`` + User-Agent; одинаковый адрес у всех
+    элементов набора упёрся бы в лимит ``visitor_per_hour``. Уникальный адрес на вопрос делает
+    каждый элемент отдельным читателем — это условие замера, а не продукта.
+    """
+    return {"X-Forwarded-For": f"pilot-{item['item_id']}"}
+
+
 def assistant_evaluator(assistant: ServiceClient, sources_only: bool = False):
     def evaluate(item: dict) -> dict:
         body = {
@@ -114,7 +124,7 @@ def assistant_evaluator(assistant: ServiceClient, sources_only: bool = False):
             # Регион набора: ассистент отвечает так, как ответил бы читателю этой страны.
             "region": item.get("region"),
         }
-        with assistant.stream("POST", "ask", json=body) as response:
+        with assistant.stream("POST", "ask", json=body, headers=_visitor_headers(item)) as response:
             events = [json.loads(line) for line in response.iter_lines() if line.strip()]
         fragments = [e for e in events if e["type"] == "fragment"]
         done = next((e for e in events if e["type"] == "done"), {})
