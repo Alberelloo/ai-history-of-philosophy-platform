@@ -17,9 +17,10 @@ from philograph.knowledge.app import library_paragraphs
 from philograph.knowledge.assist import AssistantKnowledge
 from philograph.knowledge.entities import Entities
 from philograph.knowledge.mentions import Mentions
+from philograph.knowledge.positions import MAX_POSITIONS
 from philograph.knowledge.registry import OntologyRegistry
 from philograph.knowledge.statements import Attribution, Provenance, Statements
-from philograph.platform.client import ServiceClient
+from philograph.platform.client import ServiceClient, ServiceUnavailable
 
 from ..helpers import asgi_transport
 
@@ -216,3 +217,81 @@ def test_each_position_has_own_authors(pb, events):
     assert by_label["Платоновы идеи"] == ["Платон"]
     assert by_label["явление цвета"] == ["Локк"]
     assert by_label["род и вид"] == ["Гегель"]
+
+
+@req(AG, "Явный показ позиций")
+def test_positions_survive_context_timeout(pb, events):
+    """Быстрый путь: полный контекст знаний не ответил, а позиции уже получены."""
+    fast = pb.knowledge.positions(
+        text="как понимают идею?", names=["идея"], paragraphs=[], closed=frozenset()
+    )
+    assert fast["positions"]
+
+    class PartialKnowledge:
+        def positions(self, **body):
+            return fast
+
+        def context(self, **body):
+            raise ServiceUnavailable("knowledge", "таймаут")
+
+    ctx = Ontology(PartialKnowledge()).prepare(
+        text="как понимают идею?", names=["идея"], paragraphs=[], recipe=None, textbook=None
+    )
+    assert ctx is not None and len(ctx.positions) == 3
+    assert events.one("assistant.ontology.partial")["positions"] == 3
+
+
+@req(AG, "Явный показ позиций")
+def test_person_criticizes_is_not_a_position(pb, events):
+    """Критика персоны/идеи персоной — не «трактовка» (шум q004 не воспроизводится)."""
+    kant = pb.entities.create("person", [("ru", "Кант", "primary")])
+    hume = pb.entities.create("person", [("ru", "Юм", "primary")])
+    idea = pb.entities.create("concept", [("ru", "трансцендентальное", "primary")])
+    pb.statements.add(kant, "criticizes", obj=hume, attributions=[Attribution("entity", kant)])
+    pb.statements.add(kant, "criticizes", obj=idea, attributions=[Attribution("entity", kant)])
+    data = pb.knowledge.positions(text="Кант", names=["Кант"], paragraphs=[], closed=frozenset())
+    assert data["positions"] == []
+
+
+@req(AG, "Явный показ позиций")
+def test_contrast_between_ideas_is_a_position(pb, events):
+    """Противопоставление двух идей — трактовка."""
+    rationalism = pb.entities.create("doctrine", [("ru", "рационализм", "primary")])
+    empiricism = pb.entities.create("doctrine", [("ru", "эмпиризм", "primary")])
+    pb.statements.add(
+        rationalism, "opposed_to", obj=empiricism, attributions=[Attribution("common")]
+    )
+    data = pb.knowledge.positions(
+        text="рационализм", names=["рационализм"], paragraphs=[], closed=frozenset()
+    )
+    assert any(p["axis"] == "contrast" for p in data["positions"])
+
+
+@req(AG, "Явный показ позиций")
+def test_positions_volume_capped(pb, events):
+    """Много контрастов — блок компактный, не больше MAX_POSITIONS."""
+    notion = pb.entities.create("concept", [("ru", "знание", "primary")])
+    for i in range(20):
+        other = pb.entities.create("concept", [("ru", f"понятие {i}", "primary")])
+        pb.statements.add(notion, "opposed_to", obj=other, attributions=[Attribution("common")])
+    data = pb.knowledge.positions(
+        text="знание", names=["знание"], paragraphs=[], closed=frozenset()
+    )
+    assert len(data["positions"]) == MAX_POSITIONS
+
+
+@req(OR, "Позиции из онтологии")
+def test_source_attribution_names_author_philosopher(pb, events):
+    """Атрибуция источника показывает философа-автора и название источника."""
+    src = pb.entities.source_entity("s_shopen", "Мир как воля и представление")
+    work = pb.entities.create("work", [("ru", "Мир как воля и представление", "primary")])
+    shopen = pb.entities.create("person", [("ru", "Шопенгауэр", "primary")])
+    pb.statements.add(src, "edition_of", obj=work, attributions=[Attribution("common")])
+    pb.statements.add(work, "author", obj=shopen, attributions=[Attribution("common")])
+    term = pb.entities.create("term", [("ru", "воля", "primary")])
+    idea = pb.entities.create("concept", [("ru", "воля к жизни", "primary")])
+    pb.statements.add(term, "denotes", obj=idea, attributions=[Attribution("source", "s_shopen")])
+    data = pb.knowledge.positions(text="воля", names=["воля"], paragraphs=[], closed=frozenset())
+    [position] = data["positions"]
+    assert position["authors"] == ["Шопенгауэр"]
+    assert position["sources"] == ["Мир как воля и представление"]

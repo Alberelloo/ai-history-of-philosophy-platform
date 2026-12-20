@@ -1144,6 +1144,7 @@ export function AssistantPanel({ sourceId, selection, selectionParagraphs, onClo
                                 <span className="answer-positions__who">
                                   {p.authors.length > 0 && <span className="answer-positions__believes">{t.assistant.positionsBelieves(p.authors.join(", "))}</span>}
                                   {p.disputed_by.length > 0 && <span className="answer-positions__disagree">{t.assistant.positionsDisagree(p.disputed_by.join(", "))}</span>}
+                                  {p.sources.length > 0 && <span className="answer-positions__source">{t.assistant.positionsSource(p.sources.join(", "))}</span>}
                                   <StatusMark status={p.disputed_by.length > 0 ? "disputed" : p.status === "verified" || p.status === "generated" ? p.status : "sourced"} iconOnly />
                                 </span>
                                 {p.evidence.map((e, k) => (

@@ -51,3 +51,17 @@
 
 Прогон после исправлений: 273 passed (`tests/assistant` + карточки + `test_service.py`), `ruff check` чисто, `lint-imports` 3 kept, 0 broken.
 
+## Оценка `claude/eval-synthesis` (PR #69) и исправления (раунд 2)
+
+Оценка выявила: фича работает частично — 2/10 синтез-кейсов, качество просело из-за шума и таймаутов. Исправлено:
+
+1. **Таймаут.** Позиции получаются быстрым путём `POST /internal/assistant/positions` (без тяжёлой `verification` и `recipes`); `Ontology.prepare` зовёт его отдельно и при недоступности полного контекста возвращает частичный контекст с позициями (`assistant.ontology.partial`). Спорные кейсы не теряют позиции. Тест `test_positions_survive_context_timeout`.
+2. **Узкие оси и объём.** Ось `contrast` — только между идеями (критика персоны/группы/труда отбрасывается); объём позиций ограничен `MAX_POSITIONS=8` в приоритете denotes → conception → dispute → contrast. Тесты `test_person_criticizes_is_not_a_position`, `test_contrast_between_ideas_is_a_position`, `test_positions_volume_capped`.
+3. **Автор-философ.** Для атрибуции источника `authors` — философ-автор через «издание → труд → автор», иначе название источника; название сохраняется в `sources`. Тест `test_source_attribution_names_author_philosopher`. Пересказ (`mentions`) в `authors` не попадает.
+4. **Нет шума.** Блок компактный, релевантный; при <2 позиций блока нет.
+
+Прогон: `tests/assistant` (63) + `tests/knowledge/test_card_positions.py` (6) + `tests/knowledge/test_service.py` (3) = 72 passed; `ruff check` чисто, `lint-imports` 3 kept, web typecheck OK.
+
+Осталось (не блокирует): реальный точечный прогон 10 синтез-кейсов на стенде — требует живых баз и платных вызовов, в этой сессии не выполнялся.
+
+
