@@ -76,6 +76,11 @@ _LATIN_COMMON = frozenset(
     }
 )
 
+# Латинский алфавит с диакритикой и расширениями: базовая латиница (A–Z, a–z), Latin-1
+# Supplement (À–ÿ), Latin Extended-A/B (Ā–ɏ) и Latin Extended Additional (Ḁ–ỿ). Прочие
+# алфавиты (арабский, иврит, CJK и др.) сюда не входят и обрабатываются как прежде.
+_LATIN_RE = re.compile(r"^[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]+$")
+
 
 def is_known(word: str, languages: list[str]) -> bool | None:
     """Словарное ли слово. ``None`` — для языка нет словаря, слово не учитывается."""
@@ -86,7 +91,7 @@ def is_known(word: str, languages: list[str]) -> bool | None:
         return _morph().word_is_known(normalized) or len(normalized) <= 2
     if re.match(r"[Ͱ-Ͽἀ-῿]", word):
         return None if {"grc", "el"} & set(languages) else False
-    if word.isalpha():
+    if _LATIN_RE.match(word):
         # Латинский алфавит, в том числе с диакритикой (é, ü, ä, ß…): словаря нет, слово не
         # учитывается, как и латиница без диакритики. Иначе акцентированные французские и
         # немецкие слова считались бы мусором и занижали долю словарных слов.

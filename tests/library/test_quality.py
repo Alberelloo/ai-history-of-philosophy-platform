@@ -70,6 +70,10 @@ def test_accented_latin_is_not_garbage():
     # русская и греческая проверки не меняются
     assert quality.is_known("познание", ["ru"]) is True
     assert quality.is_known("λόγος", ["grc"]) is None
+    # прочие алфавиты — прежнее поведение (мусор), не считаются латиницей
+    assert quality.is_known("فلسفة", ["ar"]) is False
+    assert quality.is_known("פילוסופיה", ["he"]) is False
+    assert quality.is_known("哲学", ["zh"]) is False
 
 
 @req(QC, "Отсев явно плохого текста")

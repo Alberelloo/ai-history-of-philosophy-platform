@@ -41,6 +41,10 @@ from philograph.platform.files import FileStore, fingerprint
 # 4: коды пояснений неразобранных частей (detail_code, page);
 # 5: порядок страниц (сброс/ошибка — предупреждение) и латиница с диакритикой в оценке качества
 PIPELINE_VERSION = "5"
+# STEP_VERSIONS отслеживает только кешируемые шаги. "extract" остался 4 — извлечение/OCR не
+# менялись, кеш постраничного распознавания переживает смену. "parse" поднят до 5 — под ним
+# понимается разбор структуры и проверки (checks) плюс оценка качества (quality), которые
+# изменились и не кешируются.
 STEP_VERSIONS = {"extract": "4", "parse": "5"}
 FORMATS = ("txt", "html", "epub", "pdf")
 ORDER = ["created", "files_received", "text_extracted", "quality_passed", "structured", "checked"]
