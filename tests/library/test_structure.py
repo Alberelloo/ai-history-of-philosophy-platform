@@ -409,6 +409,59 @@ def test_checks_errors_and_warnings():
     assert not checks.has_errors(issues) and len(issues) == 2
 
 
+def _pages_doc(labels: list[int]) -> Document:
+    from philograph.library.model import PageMark
+
+    return Document(
+        sections=[
+            Section(
+                "s1",
+                "main",
+                "Глава 1",
+                1,
+                blocks=[
+                    Block(
+                        f"p{i}",
+                        "paragraph",
+                        f"Абзац номер {i}",
+                        "ru",
+                        pages=[PageMark(0, str(label))],
+                    )
+                    for i, label in enumerate(labels)
+                ],
+            )
+        ]
+    )
+
+
+@req(DS, "Автоматические проверки структуры")
+def test_page_order_single_reset_is_warning():
+    # сброс нумерации: «1 после 8» (предисловие/приложение с собственной нумерацией)
+    issues = checks.check(_pages_doc([1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3]))
+    order = [i for i in issues if i.code == "page_order"]
+    assert len(order) == 1 and order[0].level == "warning"
+    assert not checks.has_errors(issues)
+
+
+@req(DS, "Автоматические проверки структуры")
+def test_page_order_single_ocr_error_is_warning():
+    # единичная ошибка распознавания в номере: «156 после 165», остальное по порядку
+    labels = [*range(150, 166), 156, *range(166, 180)]
+    issues = checks.check(_pages_doc(labels))
+    order = [i for i in issues if i.code == "page_order"]
+    assert order and all(i.level == "warning" for i in order)
+    assert not checks.has_errors(issues)
+
+
+@req(DS, "Автоматические проверки структуры")
+def test_page_order_chaos_is_error():
+    # страницы вразнобой: большая доля обратных переходов блокирует публикацию
+    issues = checks.check(_pages_doc([5, 3, 1, 4, 2, 6, 7, 8]))
+    order = [i for i in issues if i.code == "page_order"]
+    assert order and order[0].level == "error"
+    assert checks.has_errors(issues)
+
+
 @req(DS, "Сноски")
 def test_footnotes_of_gutenberg_and_wikisource_html():
     from philograph.library.extract import extract_html

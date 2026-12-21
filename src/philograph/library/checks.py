@@ -19,6 +19,7 @@ class CheckSettings:
     short_paragraph_chars: int = 3
     suspicious_share: float = 0.2  # доля подозрительных абзацев, после которой предупреждаем
     hidden_text_share: float = 0.3  # доля текста в непоказываемых разделах
+    page_order_share: float = 0.2  # доля обратных переходов страниц, после которой порядок — хаос
 
 
 def _numeric(label: str | None) -> int | None:
@@ -60,17 +61,25 @@ def check(
             issues.append(
                 Issue("error", "duplicate_id", f"Идентификатор {ident} повторяется", block_id=ident)
             )
+    inversions: list[tuple[int, int]] = []
     for previous, current in itertools.pairwise(pages):
         if current < previous:
-            issues.append(
-                Issue(
-                    "error",
-                    "page_order",
-                    f"Нарушен порядок страниц: {current} после {previous}",
-                    page=str(current),
-                )
+            inversions.append((previous, current))
+    if inversions:
+        share = len(inversions) / (len(pages) - 1)
+        previous, current = inversions[0]
+        level = "error" if share > settings.page_order_share else "warning"
+        if level == "error":
+            message = (
+                f"Порядок страниц сильно нарушен: {len(inversions)} переходов назад "
+                f"(первый: {current} после {previous})"
             )
-            break
+        else:
+            message = (
+                f"Единичные нарушения порядка страниц ({len(inversions)}): "
+                f"{current} после {previous} — возможен сброс нумерации или ошибка распознавания"
+            )
+        issues.append(Issue(level, "page_order", message, page=str(current)))
     if paragraphs and suspicious / paragraphs > settings.suspicious_share:
         issues.append(
             Issue(
