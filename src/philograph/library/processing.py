@@ -38,9 +38,10 @@ from philograph.platform.files import FileStore, fingerprint
 
 # 2: сноски HTML/EPUB, обложки PDF, выбросы номеров страниц;
 # 3: заглушки пустых страниц PDF и неоцифрованных подстраниц;
-# 4: коды пояснений неразобранных частей (detail_code, page)
-PIPELINE_VERSION = "4"
-STEP_VERSIONS = {"extract": "4", "parse": "4"}
+# 4: коды пояснений неразобранных частей (detail_code, page);
+# 5: порядок страниц (сброс/ошибка — предупреждение) и латиница с диакритикой в оценке качества
+PIPELINE_VERSION = "5"
+STEP_VERSIONS = {"extract": "4", "parse": "5"}
 FORMATS = ("txt", "html", "epub", "pdf")
 ORDER = ["created", "files_received", "text_extracted", "quality_passed", "structured", "checked"]
 
@@ -725,7 +726,7 @@ class Pipeline:
         self, actor: str, version_id: str, decision: str, reason: str | None = None
     ) -> str:
         version = self.registry.version(version_id)
-        if version["state"] != "awaiting_quality":
+        if version["state"] not in ("awaiting_quality", "deferred"):
             raise RegistryError("версия не ждёт решения о качестве")
         if decision not in ("accept", "defer"):
             raise RegistryError("решение: принять или отложить")

@@ -86,7 +86,10 @@ def is_known(word: str, languages: list[str]) -> bool | None:
         return _morph().word_is_known(normalized) or len(normalized) <= 2
     if re.match(r"[Ͱ-Ͽἀ-῿]", word):
         return None if {"grc", "el"} & set(languages) else False
-    if word.isascii() and word.isalpha():
+    if word.isalpha():
+        # Латинский алфавит, в том числе с диакритикой (é, ü, ä, ß…): словаря нет, слово не
+        # учитывается, как и латиница без диакритики. Иначе акцентированные французские и
+        # немецкие слова считались бы мусором и занижали долю словарных слов.
         return True if word.lower() in _LATIN_COMMON else None
     return False
 

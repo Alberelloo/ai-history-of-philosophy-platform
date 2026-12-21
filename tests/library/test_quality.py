@@ -54,6 +54,24 @@ def test_page_metrics(events):
     assert good.confidence == 0.9 and good.garbage_share == 0 and not good.empty
 
 
+@req(QC, "Автоматические метрики")
+def test_accented_latin_is_not_garbage():
+    # французские/немецкие слова с диакритикой — латиница, а не мусор
+    page = quality.page_metrics(
+        RawPage(0, [RawLine("La sensation et l'expérience réelle de la conscience.")]), ["fr"]
+    )
+    assert page.dictionary_share == pytest.approx(1.0)
+    assert "expérience" not in page.suspicious_words
+    assert "réelle" not in page.suspicious_words
+
+    assert quality.is_known("traité", ["fr"]) is None  # словаря нет — не учитывается
+    assert quality.is_known("nécessaire", ["fr"]) is None
+    assert quality.is_known("München", ["de"]) is None
+    # русская и греческая проверки не меняются
+    assert quality.is_known("познание", ["ru"]) is True
+    assert quality.is_known("λόγος", ["grc"]) is None
+
+
 @req(QC, "Отсев явно плохого текста")
 def test_bad_text_deferred_automatically(lib, events):
     lib.ocr.text = "Пзн ние ывк рдпл зщшк ьъщ шгнр квфр тнгл щзх прлд вкнр"
@@ -116,6 +134,28 @@ def test_deferred_versions_retry(lib):
     second = lib.pipeline.start("operator", source_id)
     assert second != first
     assert lib.registry.version(first)["state"] == "deferred"  # осталась в истории
+
+
+@req(QC, "Решение по качеству")
+def test_accept_deferred_after_review(lib, events):
+    lib.files["scan.pdf"] = scan_pdf(2)
+    source_id = lib.register(files=[{"name": "s", "path": "scan.pdf"}])
+    version_id = lib.pipeline.start("operator", source_id)
+    lib.pipeline.decide_quality("operator", version_id, "defer", "нет греческого")
+    assert lib.registry.version(version_id)["state"] == "deferred"
+
+    # повторная проверка показала чистый текст: принимаем отложенную версию без новой версии
+    assert (
+        lib.pipeline.decide_quality("operator", version_id, "accept", "текст чистый") == "checked"
+    )
+    version = lib.registry.version(version_id)
+    assert version["state"] == "checked"
+    assert version["deferred_reason"] is None
+    decision = version["quality"]["decision"]
+    assert decision["decision"] == "accept" and decision["actor"] == "operator"
+    assert decision["reason"] == "текст чистый"
+    assert len(lib.registry.versions(source_id)) == 1  # новой версии не создано
+    assert events.where("library.quality.decided", decision="accept", actor="operator")
 
 
 @req(QC, "Перенос решения на неизменённый текст")
