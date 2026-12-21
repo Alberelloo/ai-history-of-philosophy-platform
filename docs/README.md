@@ -23,3 +23,5 @@
 | [research/ablation-2026-12-20.md](research/ablation-2026-12-20.md) | Ablation шагов онтологии |
 | [research/synthesis-eval-2026-12-21.md](research/synthesis-eval-2026-12-21.md) | Повторный замер явного показа позиций (4 раунда) |
 | [research/defense/README.md](research/defense/README.md) | Постановки задач для доказательной базы защиты: ЦА, боли, конкуренты, рынок, методика |
+| [research/defense/evidence-base.md](research/defense/evidence-base.md) | Итоговая доказательная база для отчёта и защиты: источники, аудитория, боли, конкуренты, «почему сейчас», методика, формулировки |
+| [research/defense/defense-summary.md](research/defense/defense-summary.md) | Короткая версия для подготовки к защите: 7 тезисов, 5 цифр, 3 отличия, 3 ограничения |
