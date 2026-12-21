@@ -5,7 +5,7 @@
 
 ## Резюме
 
-Загрузка 128 оставшихся approved-записей **завершена** штатным конвейером (`catalog sync`): 122 загружено (60 опубликовано, 53 `awaiting_quality`, 4 `deferred`, 3 без версии), 6 не загружено (файл > 200 МБ). **Извлечение онтологии отложено до 23.12 по решению владельца** — ждём GLM 5.4 (роль `strong`, сейчас недоступен, ошибка 1310). Оценка полного прохода: DeepSeek v4-pro ≈ **$275** (245–325), GLM 5.4 ≈ **$155** (тариф $0,6/$2,2). Скрипт извлечения GLM готов (`sources-all/.stack/extract_glm.py`, чекпоинт). Платных вызовов в этом заходе нет.
+Загрузка 128 оставшихся approved-записей **завершена** штатным конвейером (`catalog sync`): 122 загружено (60 опубликовано, 53 `awaiting_quality`, 4 `deferred`, 3 без версии), 6 не загружено (файл > 200 МБ). **Качество оцифровки разобрано** (роль эксперта-редактора): 48 принято, 6 отложено; итого **298 опубликовано**, 10 `deferred`, 19 `structured` (порядок страниц), 1 ждёт оператора. **Извлечение онтологии отложено до 23.12 по решению владельца** — ждём GLM 5.4 (сейчас недоступен, ошибка 1310). Оценка полного прохода: DeepSeek v4-pro ≈ **$275**, GLM 5.4 ≈ **$155**. Скрипт GLM готов (`sources-all/.stack/extract_glm.py`). Платных вызовов не делалось.
 
 ## 1. Что сделано
 
@@ -57,6 +57,31 @@
 
 Причины фиксируются штатно, записи не подменяются. `gegel-nauka-logiki-t-3-archive` — EPUB 0,26 МБ, опубликован/обработан нормально.
 
+## 2.1. Качество оцифровки: решения эксперта-редактора (21.12)
+
+Роль: эксперт-редактор по качеству оцифровки (умная модель с явной ролью, по решению владельца). Метод: метрики `quality` (доля словарных слов, мусор, мойибаки, пустые страницы) + образцы текста страниц. **Приняты только читаемые** (разборчивый OCR, сохранённая структура); сомнительные — `defer` с причиной. Штатное `catalog decide` (без переиндексации поиска).
+
+| Решение | Число | Итог |
+|---|---|---|
+| `accept` (качество OCR читаемо) | 48 | 28 → `published`; 19 → `structured` (не прошли проверку порядка страниц); 1 → ждёт оператора (OpenStax, `cc-by-nc-sa`) |
+| `defer` (качество плохое) | 6 | `deferred` с причиной |
+| уже `deferred` | 4 | 3 фр./нем. — ложный defer (словарь только русский); 1 — по делу (nachalnyya) |
+
+**Отложено по качеству (6, с причиной):**
+
+| Источник | Причина |
+|---|---|
+| `aristotel-katigorii-archive` | древнегреческий текст распознан неверно (греч. литеры → кириллица), 68 % страниц с ошибками |
+| `debolskii-vvedenie-uchenie-poznanii-archive` | нет текстового слоя (микроформа), страницы пустые |
+| `leontev-k-n-vizantizm-slavyanstvo-m` | низкое качество распознавания (доля словарных слов 0,64) |
+| `lopatin-polozhitel-nyia-zadachi-filosofii-microform` | микроформа, текст не извлечён |
+| `mikhaylovich-sredniy-period-istorii-filosofii-archive` | распознавание не читается (мусорный текст) |
+| `radishchev-polnoe-sobrani-e-sochineni-n-2` | 14 % страниц с плохим распознаванием, повреждён франц. текст писем |
+
+**19 принятых по OCR, но не прошедших проверку структуры** (`page_order` — нарушен порядок страниц в скане, страницы не по возрастанию): `berdiaev-sub-specie-aeternitatis`, `g-chelpanov-problema-vospriyatiya-prostranstva`, `gavriil-voskresenskiy-n-istoriya-filosofii-ch`, `ivanovich-emmanuil-kant-17241804`, `ivanovich-lektsii-po-istorii-novoy-filosofii`, `k-istoriya-novoy-filosofii-t-4`, `l-nachala-kontsy`, `lektsii-po-logik`, `leontev-k-n-sobranie-sochineniy-m`, `logika-dlya-gimnaziy`, `markovich-rukovodstvo-k-logike`, `p-filosofiya-plotina`, `radishchev-polnoe-sobrani-e-sochineni-n`, `s-sobranie-sochineniy-t-1/5/8/9/10`, `vasilevich-ponimanii`. Им нужна правка структуры (коррекция порядка страниц), не качество OCR.
+
+**3 фр./нем. в `deferred` — ложная тревога словаря** (текст чистый, но `quality` знает только русский/английский): `condillac-trait-des-sensations-fr-wikisource`, `de-la-recherche-rit-fr-wikisource` (французский), `leibniz-leibnitz-monadologie-deutsch-mit-einer` (немецкий). Для их принятия нужен учёт языка в оценке качества (изменение кода), не входит в этот заход.
+
 ## 3. Оценка стоимости извлечения
 
 Извлечение — модель **DeepSeek `deepseek-v4-pro`** (GLM `strong` недоступен до 23.12), `reasoning_effort=none`, `max_tokens=12000`, по образцу прошлого прохода `.stack/reextract_6.py` (PRICE_IN=$1.0, PRICE_OUT=$4.0 за 1M токенов).
@@ -90,9 +115,9 @@
 
 ## 4. Что осталось
 
-1. **Загрузка завершена.** Осталось 9 недогруженных (7 «>200 МБ» + 2 DOAJ-202) — см. раздел 2; для них нужны отдельные решения (разбить файл / другой формат / проверить DOI-ссылку).
+1. **Недогружено 9.** (а) **7 «>200 МБ»** — у всех на archive.org есть меньший текстовый слой **DjVuTXT (0,4–1,9 МБ)** (и/или Text PDF 13–80 МБ): `gegel-nauka-logiki-t-2` (DjVuTXT 0,9 МБ), `logika-kak-chast` (0,4 МБ), `g-vvedenie-filosofiyu` (1,2 МБ), `khvostov` (1,6 МБ), `p-g-iz-lektsiy-po-istorii-4/6/7` (1,8–1,9 МБ). Загрузка = правка URL файла в каталоге на DjVuTXT (без подъёма лимита). (б) **2 DOAJ** (`epistemology-political-perils-ethnocentrism-problem-in`, `translating-epistemology-into-ontology-two-versions`) — полный текст на De Gruyter Brill за бот-защитой (DOI отдаёт **202 с пустым телом**), программно не скачивается; нужен ручной снимок PDF или другое зеркало.
 2. **Решение по бюджету извлечения** (~$275 против лимита $150): либо увеличить лимит, либо извлечь подмножество, либо дождаться GLM 5.4 (23.12). Владелец выбрал ждать GLM (раздел 4.2).
-3. **Извлечение** после 23.12 — `python sources-all/.stack/extract_glm.py` (GLM 5.4, чекпоинт `extract_state_glm.json`). Цели — опубликованные источники (60 новых + stepanovich + остаток yurkevich); `--source-id` для выборочного прогона, `--skip-fragments 53` для остатка yurkevich. 53 `awaiting_quality` и 4 `deferred` до решения оператора не извлекаются.
+3. **Извлечение** после 23.12 — `python sources-all/.stack/extract_glm.py` (GLM 5.4, чекпоинт `extract_state_glm.json`). Цели — 298 опубликованных источников (в т.ч. stepanovich, остаток yurkevich); `--source-id` для выборочного прогона. 19 `structured` (порядок страниц), 10 `deferred` и 1 ждёт оператора (OpenStax) до правки/решения не извлекаются.
 4. **Финал:** `python -m philograph.knowledge.quality_report --json`; проверка `running` прогонов; точечная дедупликация штатными средствами; 2 источника epistemology `public-domain-ru` (`external_processing=false`) — извлечение запрещено, 1 `cc-by-nc-sa-4.0` (OpenStax) — решение по лицензии.
 5. **Переиндексация поиска** (события `source.published` накоплены в outbox, в очередь не диспатчились) и 346 утверждений на снятых сущностях / 193 сироты — отдельная чистка.
 
