@@ -17,6 +17,8 @@
 | [process/reader-handoff.md](process/reader-handoff.md) | Экран чтения: состояние этапов 1–6, нужное от сервера, тесты T1–T48, запуск, процесс и порядок продолжения |
 | [audit/2026-11-19-system-audit.md](audit/2026-11-19-system-audit.md) | Аудит системы и каркаса работы: техдолг, ADR, статусы, покрытие тестами, скиллы и принципы, открытые изменения, план |
 | [audit/product-audit-2026-12-12.md](audit/product-audit-2026-12-12.md) | Продуктовый аудит тремя персонами: 30 изменений (C01–C30) по 7 потокам |
+| [audit/sources-all-2026-12-20.md](audit/sources-all-2026-12-20.md) | Загрузка оставшихся approved-источников и разбор качества оцифровки |
+| [audit/sources-quality-fix-2026-12-21.md](audit/sources-quality-fix-2026-12-21.md) | Исправление ложных блокеров качества и публикация ещё 23 источников |
 | [research/evaluation-program.md](research/evaluation-program.md) | Программа оценки: гипотезы, критерии, наборы, инварианты измерения |
 | [research/evaluation-anchors.md](research/evaluation-anchors.md) | Реестр проверяемых тезисов (якоря для защиты) |
 | [research/pilot-2026-12-20.md](research/pilot-2026-12-20.md) | Первый пилот RAG vs RAG+онтология |
