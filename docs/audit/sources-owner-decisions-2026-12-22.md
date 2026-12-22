@@ -50,6 +50,27 @@
 `mikhaylovich-sredniy-period`, `radishchev-sochineni-n-2`) относятся к другим разделам и в
 epistemology-список не входят.
 
+## 3.1. Список целей «остаток» (уточнение перед 06:05)
+
+Среди 100 целей часть уже имеет онтологию (24 с `done`-прогонами + 3 legacy с evidence без runs) —
+повторно извлекать их GLM не нужно. Машиночитаемый список ещё не извлечённых:
+**`sources-all/.stack/epistemology_targets_remaining.json`**.
+
+| Показатель | Значение |
+|---|---|
+| Целей (остаток) | **73** (72 без evidence + 1 частичный `yurkevich`) |
+| Объём | 44 593 447 символов (72 полных источника) |
+| Фрагментов | **≈ 14 872** (72 полных + ~7 остаток `yurkevich`) |
+| Оценка стоимости GLM ($0,0076/фрагмент) | **≈ $112** (диапазон $90–157) |
+
+- Исключены: 24 с `done`-прогонами и 3 legacy (`aristotle-organon-owen-en-wikisource`,
+  `teetet-platon-karpov-ru-wikisource`, `hegel-phenomenology-mind-en-wikisource`). Проверено:
+  в остатке нет ни одного `done`/legacy.
+- `yurkevich-razum-po-ucheniyu-platona-opyt` — частичный (279 evidence, прогоны failed/rolled_back):
+  `python extract_glm.py --source-id yurkevich-razum-po-ucheniyu-platona-opyt --skip-fragments 53`.
+- Остальные 72 — полный проход: `python extract_glm.py --source-id <id1> --source-id <id2> …`
+  (полный список — в manifest, поле `full_command`).
+
 ## 4. Итоговые числа источников
 
 | Показатель | Было (21.12) | Стало (22.12) |
@@ -65,9 +86,8 @@ epistemology-список не входят.
 
 - Фактический объём epistemology выше прежнего ориентира: **100 источников → ≈ $123**, а не
   $80–90 (оценка $80–90 относилась к ~75 источникам по размеру файлов, без замера абзацев).
-  Владельцу при запуске 23.12 стоит учесть: либо принять ~$123, либо сузить подмножество
-  (например, только первоисточники/учебники), либо `--max-sources`/`--limit-fragments` в
-  `extract_glm.py`.
+  После исключения уже извлечённых 28 источников **остаток — 73 источника → ≈ $112** (диапазон
+  $90–157) — ближе к ориентиру, но выше $80–90.
 - Некоторые опубликованные epistemology-источники уже частично извлекались DeepSeek ранее;
   скрипт GLM идемпотентен по `filling_runs`/`extract_state_glm.json` только для GLM, поэтому
   при необходимости точечного добора — `extract_glm.py --source-id`.
