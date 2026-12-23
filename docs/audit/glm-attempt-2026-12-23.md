@@ -63,3 +63,15 @@ GLM 5.4 **доступен** (лимит, ошибка 1310, снят — ping 2
 
 Запуск: `sources-all/.stack/launch_extraction.py` (DETACHED_PROCESS, PID 14348), 73 цели (72 полных + yurkevich `--skip-fragments 53`). Монитор-файл `sources-all/.stack/glm_progress_state.json` (PID, статус, текущий источник, created/dropped, стоимость), журнал `glm_extract.err.log`. Извлечение идёт; итог — по завершении всех целей.
 
+## 7. 24.12.2026: сбой на большом источнике и возобновление
+
+- В 01:58 после 10 завершённых источников процесс упал на следующем — `de-la-recherche-rit-fr-wikisource`
+  (SQLAlchemy `OperationalError: unable to open database file` при чтении больших `library.blocks`).
+  Причина — SQLite не смог создать временный файл в недоступном системном temp для сортировки;
+  данные и уже созданные 10 источников не пострадали.
+- Повторный запуск с `TEMP/TMP/SQLITE_TMPDIR = sources-all/.stack/tmp-sqlite` прошёл успешно:
+  процесс PID 31148 работает с 02:00, продолжил с `de-la-recherche`, `targets_done` в state
+  обнулён (считает только текущий запуск), фактически завершено 10 из 73, стоимость ≈ $6.18.
+- В `launch_extraction.py` добавлена установка temp-переменных для дочернего процесса;
+  `extract_glm.py` теперь учитывает пропущенные уже завершённые цели в `targets_done`
+  (для будущих перезапусков). Мониторинг продолжается каждые 5 минут.
