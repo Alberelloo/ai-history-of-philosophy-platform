@@ -44,3 +44,19 @@ GLM 5.4 **доступен** (лимит, ошибка 1310, снят — ping 2
 3. **Сменить модель** (например, `deepseek-v4-pro` с `reasoning_effort=none` — ранее давал компактный ответ за секунды, ~$0,013/фрагмент).
 
 Команда повтора: `python sources-all/.stack/extract_glm.py` (по `full_command` из `sources-all/.stack/epistemology_targets_remaining.json`).
+
+## 6. Повторный запуск с устойчивыми настройками (вечер 23.12)
+
+По решению владельца (продолжаем GLM 5.4, мониторинг каждые 5 мин) извлечение перезапущено с устойчивыми к зависаниям/429 настройками `extract_glm.py`:
+
+| Настройка | Было | Стало |
+|---|---|---|
+| `HARD_TIMEOUT` | 600 с | **180 с** |
+| `MAX_TOKENS` | 12000 | **8000** |
+| ретраев на фрагмент | 5 | **3** |
+| backoff (429/1305) | 2/4/8/15 с | **5/20/60 с** |
+
+Зависший фрагмент по таймауту 180 с → `drop_fragment` (`model_unavailable`) → переход дальше; падение источника → `fail_run` → следующий источник (прогресс не теряется, чекпоинт `extract_state_glm.json`). Качество/валидация не менялись.
+
+Запуск: `sources-all/.stack/launch_extraction.py` (DETACHED_PROCESS, PID 14348), 73 цели (72 полных + yurkevich `--skip-fragments 53`). Монитор-файл `sources-all/.stack/glm_progress_state.json` (PID, статус, текущий источник, created/dropped, стоимость), журнал `glm_extract.err.log`. Извлечение идёт; итог — по завершении всех целей.
+
