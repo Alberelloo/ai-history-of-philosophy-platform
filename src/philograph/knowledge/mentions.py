@@ -211,6 +211,13 @@ class Mentions:
         contemporary_cache: dict[tuple[str, str], bool] = (
             cache.setdefault("contemporary", {}) if cache is not None else {}
         )
+        dates_cache: dict[str, Any] = cache.setdefault("dates", {}) if cache is not None else {}
+
+        def dates(entity_id: str) -> Any:
+            if entity_id not in dates_cache:
+                dates_cache[entity_id] = self.statements._date(entity_id, "dates")
+            return dates_cache[entity_id]
+
         linked = []
         for candidate in candidates:
             if candidate not in related_cache:
@@ -219,17 +226,28 @@ class Mentions:
                     s["subject"] for s in about
                 }
             related = related_cache[candidate]
+            if related & chapter:
+                linked.append(candidate)
+                continue
             contemporary = False
             for other in chapter:
                 if other in candidates:
                     continue
                 key = (candidate, other)
                 if key not in contemporary_cache:
-                    contemporary_cache[key] = self.statements.contemporaries(candidate, other)
+                    da, db = dates(candidate), dates(other)
+                    contemporary_cache[key] = bool(
+                        da
+                        and db
+                        and not da.before(db)
+                        and not db.before(da)
+                        and da.latest_start <= db.earliest_end
+                        and db.latest_start <= da.earliest_end
+                    )
                 if contemporary_cache[key]:
                     contemporary = True
                     break
-            if related & chapter or contemporary:
+            if contemporary:
                 linked.append(candidate)
         if len(linked) == 1:
             return linked[0], "context"
