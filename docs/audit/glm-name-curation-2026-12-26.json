@@ -1,0 +1,984 @@
+{
+  "model": "glm-5.4",
+  "date": "2026-12-26",
+  "usage": {
+    "completion_tokens": 3021,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3020
+    },
+    "prompt_tokens": 2657,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5678
+  },
+  "seconds": 28.7,
+  "rows": [
+    {
+      "name": "Кант",
+      "mentions": 1679,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "В",
+      "mentions": 677,
+      "type": "concept",
+      "label": "noise",
+      "action": "common_word",
+      "suggested_name": null,
+      "reason": "предлог, мусорная сущность"
+    },
+    {
+      "name": "Причинность",
+      "mentions": 647,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевой философский термин"
+    },
+    {
+      "name": "что",
+      "mentions": 514,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "местоимение/союз"
+    },
+    {
+      "name": "Ной",
+      "mentions": 418,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "вероятно философ (Макс Ной/Ноэ), оставить"
+    },
+    {
+      "name": "А",
+      "mentions": 398,
+      "type": "concept",
+      "label": "noise",
+      "action": "common_word",
+      "suggested_name": null,
+      "reason": "союз, мусор"
+    },
+    {
+      "name": "есть",
+      "mentions": 368,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "глагол-связка"
+    },
+    {
+      "name": "опыт",
+      "mentions": 358,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "важное понятие (эмпиризм, Кант)"
+    },
+    {
+      "name": "Лейбниц",
+      "mentions": 330,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "По",
+      "mentions": 303,
+      "type": "person",
+      "label": "noise",
+      "action": "common_word",
+      "suggested_name": null,
+      "reason": "предлог, ошибочно типизирован как person"
+    },
+    {
+      "name": "Локк",
+      "mentions": 290,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "весь",
+      "mentions": 284,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "местоимение"
+    },
+    {
+      "name": "единое",
+      "mentions": 284,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (неоплатонизм)"
+    },
+    {
+      "name": "Юм",
+      "mentions": 274,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "союз «или»",
+      "mentions": 269,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "служебное слово"
+    },
+    {
+      "name": "Само",
+      "mentions": 268,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "местоимение"
+    },
+    {
+      "name": "другое",
+      "mentions": 245,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "философски значимо (Другой, иное)"
+    },
+    {
+      "name": "говорить",
+      "mentions": 236,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычный глагол"
+    },
+    {
+      "name": "Мальбранш",
+      "mentions": 205,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "знание",
+      "mentions": 187,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "гносеология"
+    },
+    {
+      "name": "Темен",
+      "mentions": 175,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "вероятно имя (Чаадаев/фамилия), оставить"
+    },
+    {
+      "name": "отношение",
+      "mentions": 161,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "между",
+      "mentions": 158,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "предлог"
+    },
+    {
+      "name": "иное",
+      "mentions": 144,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "философская категория"
+    },
+    {
+      "name": "Жизнь",
+      "mentions": 143,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "значимое понятие (философия жизни)"
+    },
+    {
+      "name": "нет",
+      "mentions": 136,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "частица"
+    },
+    {
+      "name": "мысль",
+      "mentions": 134,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "ли",
+      "mentions": 129,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "частица"
+    },
+    {
+      "name": "видящий",
+      "mentions": 124,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможно термин (субъект видения)"
+    },
+    {
+      "name": "время",
+      "mentions": 123,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "сила",
+      "mentions": 117,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (Ницше, Лейбниц)"
+    },
+    {
+      "name": "Беза",
+      "mentions": 117,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "вероятно имя, оставить"
+    },
+    {
+      "name": "становящееся",
+      "mentions": 110,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие становления"
+    },
+    {
+      "name": "думать",
+      "mentions": 110,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычный глагол"
+    },
+    {
+      "name": "то, что",
+      "mentions": 109,
+      "type": "problem",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "синтаксическая конструкция"
+    },
+    {
+      "name": "в себе",
+      "mentions": 106,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "скорее синтаксический фрагмент, хотя у Канта значим; шумен"
+    },
+    {
+      "name": "новые",
+      "mentions": 103,
+      "type": "group",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "большое",
+      "mentions": 102,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "человек",
+      "mentions": 102,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "антропологическое понятие"
+    },
+    {
+      "name": "высокий",
+      "mentions": 101,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "поэты",
+      "mentions": 97,
+      "type": "group",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обобщённая группа"
+    },
+    {
+      "name": "не есть",
+      "mentions": 96,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "отрицание + связка"
+    },
+    {
+      "name": "последнее",
+      "mentions": 95,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "местоимённое прилагательное"
+    },
+    {
+      "name": "делать",
+      "mentions": 94,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычный глагол"
+    },
+    {
+      "name": "P",
+      "mentions": 92,
+      "type": "term",
+      "label": "noise",
+      "action": "common_word",
+      "suggested_name": null,
+      "reason": "обрывок"
+    },
+    {
+      "name": "случай",
+      "mentions": 91,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (случайность)"
+    },
+    {
+      "name": "моё",
+      "mentions": 90,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "притяжательное местоимение"
+    },
+    {
+      "name": "Сократ",
+      "mentions": 89,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "Свобода",
+      "mentions": 89,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевое понятие"
+    },
+    {
+      "name": "дух",
+      "mentions": 89,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (Гегель)"
+    },
+    {
+      "name": "форма",
+      "mentions": 88,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "большее",
+      "mentions": 87,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "сравнительное прилагательное"
+    },
+    {
+      "name": "теперь (настоящее)",
+      "mentions": 87,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "темпоральное понятие"
+    },
+    {
+      "name": "существо",
+      "mentions": 85,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "онтологическое понятие"
+    },
+    {
+      "name": "вместе",
+      "mentions": 83,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "наречие"
+    },
+    {
+      "name": "идти",
+      "mentions": 82,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычный глагол"
+    },
+    {
+      "name": "в нем",
+      "mentions": 80,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "предлог+местоимение"
+    },
+    {
+      "name": "Бог",
+      "mentions": 79,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевое понятие"
+    },
+    {
+      "name": "Платон",
+      "mentions": 78,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "внутреннее",
+      "mentions": 77,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (внутренний опыт)"
+    },
+    {
+      "name": "подобное",
+      "mentions": 73,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "местоимённое слово"
+    },
+    {
+      "name": "(D)",
+      "mentions": 71,
+      "type": "concept",
+      "label": "noise",
+      "action": "common_word",
+      "suggested_name": null,
+      "reason": "обрывок"
+    },
+    {
+      "name": "смысл",
+      "mentions": 70,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "Роде",
+      "mentions": 70,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "вероятно фамилия"
+    },
+    {
+      "name": "сознание",
+      "mentions": 66,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевое понятие"
+    },
+    {
+      "name": "да",
+      "mentions": 66,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "частица"
+    },
+    {
+      "name": "существование",
+      "mentions": 65,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "онтологическое понятие"
+    },
+    {
+      "name": "глубина",
+      "mentions": 65,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (Хайдеггер)"
+    },
+    {
+      "name": "«Никогда»",
+      "mentions": 65,
+      "type": "work",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможно название произведения, сомнение"
+    },
+    {
+      "name": "Конечное",
+      "mentions": 65,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория конечности"
+    },
+    {
+      "name": "конец",
+      "mentions": 64,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово без контекста"
+    },
+    {
+      "name": "христианство",
+      "mentions": 63,
+      "type": "doctrine",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "религия/учение"
+    },
+    {
+      "name": "данные",
+      "mentions": 63,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "части",
+      "mentions": 62,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "глубокий",
+      "mentions": 62,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "состояния",
+      "mentions": 61,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "необходимо",
+      "mentions": 61,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "вводное слово/предикатив"
+    },
+    {
+      "name": "природа",
+      "mentions": 59,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевое понятие"
+    },
+    {
+      "name": "лицо",
+      "mentions": 59,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие личности"
+    },
+    {
+      "name": "настоящее",
+      "mentions": 58,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "темпоральное понятие"
+    },
+    {
+      "name": "возможно",
+      "mentions": 56,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "вводное слово"
+    },
+    {
+      "name": "известное",
+      "mentions": 56,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "тайна",
+      "mentions": 55,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможно понятие, оставить"
+    },
+    {
+      "name": "разум",
+      "mentions": 55,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевое понятие"
+    },
+    {
+      "name": "характер",
+      "mentions": 54,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "жить",
+      "mentions": 54,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычный глагол"
+    },
+    {
+      "name": "близкий",
+      "mentions": 54,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "внешнее",
+      "mentions": 54,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (внешний опыт)"
+    },
+    {
+      "name": "почему",
+      "mentions": 52,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "вопросительное слово"
+    },
+    {
+      "name": "означает",
+      "mentions": 52,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "глагол-связка"
+    },
+    {
+      "name": "невозможно",
+      "mentions": 51,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "предикатив"
+    },
+    {
+      "name": "следующая",
+      "mentions": 51,
+      "type": "term",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "служебное (ссылка)"
+    },
+    {
+      "name": "Личность",
+      "mentions": 50,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "искать",
+      "mentions": 50,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычный глагол"
+    },
+    {
+      "name": "полное",
+      "mentions": 50,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "любовь",
+      "mentions": 49,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "дэ",
+      "mentions": 49,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "даосский термин (дэ)"
+    },
+    {
+      "name": "борьба",
+      "mentions": 48,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "выражение",
+      "mentions": 48,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "сущность",
+      "mentions": 47,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевая категория"
+    },
+    {
+      "name": "назвавшее",
+      "mentions": 46,
+      "type": "term",
+      "label": "noise",
+      "action": "common_word",
+      "suggested_name": null,
+      "reason": "причастие-обрывок"
+    },
+    {
+      "name": "положительное",
+      "mentions": 46,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория (позитивное)"
+    },
+    {
+      "name": "Веды",
+      "mentions": 44,
+      "type": "work",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "священный текст"
+    },
+    {
+      "name": "Бытие",
+      "mentions": 44,
+      "type": "position",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевая категория"
+    },
+    {
+      "name": "причина",
+      "mentions": 44,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "история",
+      "mentions": 44,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "различие",
+      "mentions": 44,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (Делез)"
+    },
+    {
+      "name": "единство",
+      "mentions": 44,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "Порядок",
+      "mentions": 44,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "полнота",
+      "mentions": 44,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "многое",
+      "mentions": 43,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие (единое и многое)"
+    },
+    {
+      "name": "социальный",
+      "mentions": 43,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "многие",
+      "mentions": 43,
+      "type": "group",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "местоимение"
+    },
+    {
+      "name": "Имена",
+      "mentions": 43,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможно термин, сомнение"
+    },
+    {
+      "name": "противоположное",
+      "mentions": 43,
+      "type": "term",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "иное (отличное)",
+      "mentions": 42,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория иного"
+    },
+    {
+      "name": "божественное",
+      "mentions": 42,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "Сочинения Чаадаева",
+      "mentions": 41,
+      "type": "work",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "произведение"
+    },
+    {
+      "name": "Бердяев",
+      "mentions": 41,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "различное",
+      "mentions": 41,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    }
+  ]
+}
