@@ -1,0 +1,253 @@
+{
+  "reviewer": "AI assistant, single pass, not human, uncalibrated",
+  "date": "2026-12-26",
+  "scope": "first 5 per type of deterministic 80-card sample (40 total)",
+  "labels": {
+    "supported": "цитата и реквизиты в целом подтверждают связь",
+    "doubtful": "связь переинтерпретирована/слишком широкая или неоднозначна",
+    "wrong": "цитата противоречит тезису либо субъект/связь явно не соответствуют"
+  },
+  "counts": {
+    "influenced_by": {
+      "wrong": 4,
+      "doubtful": 1
+    },
+    "presupposes": {
+      "doubtful": 3,
+      "wrong": 1,
+      "supported": 1
+    },
+    "opposed_to": {
+      "doubtful": 4,
+      "wrong": 1
+    },
+    "criticizes": {
+      "doubtful": 2,
+      "wrong": 2,
+      "supported": 1
+    },
+    "similar_to": {
+      "supported": 2,
+      "doubtful": 3
+    },
+    "holds": {
+      "doubtful": 1,
+      "wrong": 1,
+      "supported": 3
+    },
+    "advanced": {
+      "doubtful": 3,
+      "supported": 2
+    },
+    "denotes": {
+      "supported": 5
+    }
+  },
+  "total": {
+    "wrong": 9,
+    "doubtful": 17,
+    "supported": 14
+  },
+  "rows": [
+    {
+      "id": "st_33917a1cbc1a",
+      "type": "influenced_by",
+      "label": "wrong"
+    },
+    {
+      "id": "st_d44b89aef626",
+      "type": "influenced_by",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_e6f68c4a0d92",
+      "type": "influenced_by",
+      "label": "wrong"
+    },
+    {
+      "id": "st_ff89a3095720",
+      "type": "influenced_by",
+      "label": "wrong"
+    },
+    {
+      "id": "st_231bc337da4f",
+      "type": "influenced_by",
+      "label": "wrong"
+    },
+    {
+      "id": "st_1619f7cc5a20",
+      "type": "presupposes",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_38affebaca96",
+      "type": "presupposes",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_1b8028bf65ba",
+      "type": "presupposes",
+      "label": "wrong"
+    },
+    {
+      "id": "st_6b2e449315da",
+      "type": "presupposes",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_fb46063d6ccc",
+      "type": "presupposes",
+      "label": "supported"
+    },
+    {
+      "id": "st_abf3c56079f7",
+      "type": "opposed_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_834e4afbca7c",
+      "type": "opposed_to",
+      "label": "wrong"
+    },
+    {
+      "id": "st_eaf35dedee3d",
+      "type": "opposed_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_73a66c7a2c92",
+      "type": "opposed_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_eef889ab3a33",
+      "type": "opposed_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_bf25d453d920",
+      "type": "criticizes",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_abc9c7b06365",
+      "type": "criticizes",
+      "label": "wrong"
+    },
+    {
+      "id": "st_20184fdeb9e0",
+      "type": "criticizes",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_ea8e546589f2",
+      "type": "criticizes",
+      "label": "wrong"
+    },
+    {
+      "id": "st_188dca48ae2c",
+      "type": "criticizes",
+      "label": "supported"
+    },
+    {
+      "id": "st_ca0db0deccf8",
+      "type": "similar_to",
+      "label": "supported"
+    },
+    {
+      "id": "st_43618973aced",
+      "type": "similar_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_c403be0c17a4",
+      "type": "similar_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_c23e354cbc9b",
+      "type": "similar_to",
+      "label": "supported"
+    },
+    {
+      "id": "st_c46197391cae",
+      "type": "similar_to",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_553824cc29bb",
+      "type": "holds",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_3a88119f2879",
+      "type": "holds",
+      "label": "wrong"
+    },
+    {
+      "id": "st_1b94a069dfb5",
+      "type": "holds",
+      "label": "supported"
+    },
+    {
+      "id": "st_6d5ed0a9b4f6",
+      "type": "holds",
+      "label": "supported"
+    },
+    {
+      "id": "st_54616e3e3a48",
+      "type": "holds",
+      "label": "supported"
+    },
+    {
+      "id": "st_391e21782a7b",
+      "type": "advanced",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_65f4ef9413e3",
+      "type": "advanced",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_5e4ae1c62d2a",
+      "type": "advanced",
+      "label": "supported"
+    },
+    {
+      "id": "st_eee5ed7bdec2",
+      "type": "advanced",
+      "label": "supported"
+    },
+    {
+      "id": "st_12d9d2902ca7",
+      "type": "advanced",
+      "label": "doubtful"
+    },
+    {
+      "id": "st_47ea43ec2d9d",
+      "type": "denotes",
+      "label": "supported"
+    },
+    {
+      "id": "st_d4ad9888eeaf",
+      "type": "denotes",
+      "label": "supported"
+    },
+    {
+      "id": "st_2dd1fc8ea6a7",
+      "type": "denotes",
+      "label": "supported"
+    },
+    {
+      "id": "st_b571b06e43d0",
+      "type": "denotes",
+      "label": "supported"
+    },
+    {
+      "id": "st_adf716392aa8",
+      "type": "denotes",
+      "label": "supported"
+    }
+  ]
+}
