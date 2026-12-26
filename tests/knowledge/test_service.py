@@ -5,6 +5,7 @@ from __future__ import annotations
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import event
 
 from philograph.knowledge.app import build_app, library_paragraphs, subscribe
 from philograph.knowledge.assist import STEPS, AssistantKnowledge
@@ -107,3 +108,66 @@ def test_assistant_context_without_closed_source_paragraph(onto):
     for statement in context["statements"]:
         assert "s_closed" not in statement["sources"]
         assert all(e["source_id"] != "s_closed" for e in statement["evidence"])
+
+
+@req("ontology-retrieval", "Утверждения в контексте")
+def test_get_many_hydrates_statements_attributions_and_evidence_in_three_queries(onto):
+    """Контекст не должен платить запросом на каждое утверждение после роста онтологии."""
+    kant = onto.person("Кант")
+    ids = [
+        onto.statements.add(
+            kant,
+            "influenced_by",
+            obj=onto.person(f"Автор {i}"),
+            attributions=[Attribution("common")],
+            evidence=[Evidence("p1", "Кант признавал", source_id="s_textbook")],
+        )
+        for i in range(80)
+    ]
+    engine = onto.statements.engine
+    queries = 0
+
+    def count(*_args):
+        nonlocal queries
+        queries += 1
+
+    event.listen(engine, "before_cursor_execute", count)
+    try:
+        rows = onto.statements._get_many(ids)
+    finally:
+        event.remove(engine, "before_cursor_execute", count)
+    assert queries == 3
+    assert [row["id"] for row in rows] == ids
+    assert all(row["attributions"] and row["evidence"] for row in rows)
+
+
+@req("ontology-retrieval", "Сущности вопроса")
+def test_mentions_reuse_index_until_names_change(onto, monkeypatch):
+    """Индекс 155 тыс. имён строится один раз, но новое имя не остаётся незамеченным."""
+    from philograph.knowledge.mentions import Mentions
+    from philograph.platform.client import ServiceClient
+
+    mentions = Mentions(
+        onto.statements,
+        ServiceClient("library", "http://library/api", timeout=0.1),
+    )
+    calls = 0
+    original = mentions._build_index
+
+    def build(only=None):
+        nonlocal calls
+        calls += 1
+        return original(only)
+
+    monkeypatch.setattr(mentions, "_build_index", build)
+    kant = onto.person("Кант")
+    mentions.warm_index()
+    found = mentions.find_in_text("Кант", set())
+    assert any(item["entity_id"] == kant for item in found)
+    assert calls == 1
+    mentions.find_in_text("Юм и Кант", set())
+    assert calls == 1
+    fichte = onto.person("Фихте")
+    found = mentions.find_in_text("Фихте", set())
+    assert any(item["entity_id"] == fichte for item in found)
+    assert calls == 2

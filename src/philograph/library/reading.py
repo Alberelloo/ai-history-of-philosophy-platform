@@ -514,13 +514,22 @@ class Internal:
         if resolved["status"] != "found":
             return None
         version = self.registry.get(resolved["source_id"]).published_version
-        for _, block in self.registry.load_document(version).blocks():
-            if block.id == resolved["paragraph_id"]:
-                return {
-                    "paragraph_id": block.id,
-                    "source_id": resolved["source_id"],
-                    "text": block.text,
-                }
+        # Точечное чтение абзаца: load_document() загружает весь документ, и для больших
+        # книг один такой вызов занимал около секунды. Ассистент же запрашивает текст
+        # каждого подтверждающего абзаца позиции — десятки вызовов подряд.
+        with self.registry.engine.begin() as conn:
+            row = conn.execute(
+                select(t.blocks.c.text).where(
+                    t.blocks.c.id == resolved["paragraph_id"],
+                    t.blocks.c.version_id == version,
+                )
+            ).first()
+        if row is not None:
+            return {
+                "paragraph_id": resolved["paragraph_id"],
+                "source_id": resolved["source_id"],
+                "text": row.text,
+            }
         return None
 
     def published(self) -> list[dict[str, str]]:

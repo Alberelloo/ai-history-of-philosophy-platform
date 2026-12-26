@@ -249,3 +249,20 @@ def test_overview_needs_decision(lib):
     waiting = {item["title"] for item in lib.registry.overview(needs_decision=True)}
     assert waiting == {"Готов к публикации"}
     assert {item["title"] for item in lib.registry.overview()} >= {"Сломанный", "Опубликован"}
+
+
+def test_paragraph_text_reads_one_block_not_whole_document(lib, monkeypatch):
+    """Текст абзаца для позиций читается точечно, без загрузки всего документа."""
+    from philograph.library.reading import Internal, Reading
+
+    source = lib.register()
+    version = lib.publish_new(source)
+    block = next(b for _, b in lib.registry.load_document(version).blocks() if b.text)
+    internal = Internal(lib.registry, Reading(lib.registry, lib.registry.engine))
+
+    def boom(*_args, **_kwargs):
+        raise AssertionError("paragraph_text не должен загружать документ целиком")
+
+    monkeypatch.setattr(lib.registry, "load_document", boom)
+    result = internal.paragraph_text(block.id)
+    assert result == {"paragraph_id": block.id, "source_id": source, "text": block.text}

@@ -920,6 +920,51 @@ class Statements:
             "evidence": [dict(e) for e in evs],
         }
 
+    def _get_many(self, ids: list[str]) -> list[dict[str, Any]]:
+        """Гидратировать уже существующие утверждения без запроса на каждое.
+
+        Идентификаторы здесь приходят из таблицы утверждений (``_raw``), поэтому
+        разрешение свёрнутых при слиянии не требуется. Атрибуции и подтверждения
+        читаются двумя запросами на весь список: именно их построчная загрузка
+        превращала контекст ассистента в тысячи транзакций после роста онтологии.
+        """
+        if not ids:
+            return []
+        with self.engine.begin() as conn:
+            rows = (
+                conn.execute(select(t.statements).where(t.statements.c.id.in_(ids)))
+                .mappings()
+                .all()
+            )
+            attrs = (
+                conn.execute(
+                    select(t.attributions)
+                    .where(t.attributions.c.statement_id.in_(ids))
+                    .order_by(t.attributions.c.id)
+                )
+                .mappings()
+                .all()
+            )
+            evs = (
+                conn.execute(
+                    select(t.evidence)
+                    .where(t.evidence.c.statement_id.in_(ids))
+                    .order_by(t.evidence.c.id)
+                )
+                .mappings()
+                .all()
+            )
+        by_id = {row["id"]: {**dict(row), "attributions": [], "evidence": []} for row in rows}
+        for row in attrs:
+            statement = by_id.get(row["statement_id"])
+            if statement is not None:
+                statement["attributions"].append(dict(row))
+        for row in evs:
+            statement = by_id.get(row["statement_id"])
+            if statement is not None:
+                statement["evidence"].append(dict(row))
+        return [by_id[statement_id] for statement_id in ids if statement_id in by_id]
+
     def journal(self, statement_id: str) -> list[dict[str, Any]]:
         with self.engine.begin() as conn:
             return [
@@ -952,7 +997,7 @@ class Statements:
         )
         with self.engine.begin() as conn:
             ids = list(conn.scalars(query))
-        return [self.get(i) for i in ids]
+        return self._get_many(ids)
 
     def about(
         self,

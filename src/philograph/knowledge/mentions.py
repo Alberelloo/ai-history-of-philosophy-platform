@@ -12,9 +12,10 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Callable
 from itertools import product
+from threading import Lock
 from typing import Any
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 
 from philograph.knowledge import schema as t
 from philograph.knowledge.statements import Statements
@@ -48,10 +49,46 @@ class Mentions:
         self.engine = statements.engine
         self.library = library
         self.resolver = resolver
+        # Индекс названий строится перебором всех 155 тыс. имён с лемматизацией
+        # (десятки секунд). Он нужен каждому вопросу ассистента, поэтому держим его
+        # в памяти процесса и пересобираем только после изменения имён/состава сущностей.
+        self._index_cache: tuple[tuple[int, int, int], dict[tuple, set[str]], int] | None = None
+        self._index_lock = Lock()
 
     # --- указатель названий ---
 
+    def _index_signature(self) -> tuple[int, int, int]:
+        with self.engine.begin() as conn:
+            names_count, names_max = conn.execute(
+                select(func.count(t.names.c.id), func.coalesce(func.max(t.names.c.id), 0))
+            ).one()
+            active_entities = conn.scalar(
+                select(func.count()).select_from(t.entities).where(t.active())
+            )
+        return int(names_count), int(names_max), int(active_entities)
+
     def _index(self, only: set[str] | None = None) -> tuple[dict[tuple, set[str]], int]:
+        if only is None:
+            if self._index_cache is not None:
+                key, cached_index, cached_longest = self._index_cache
+                if key == self._index_signature():
+                    return cached_index, cached_longest
+            with self._index_lock:
+                if self._index_cache is not None:
+                    key, cached_index, cached_longest = self._index_cache
+                    if key == self._index_signature():
+                        return cached_index, cached_longest
+                return self._build_index()
+        return self._build_index(only)
+
+    def warm_index(self) -> None:
+        """Построить индекс названий заранее, не на первом вопросе читателя."""
+        self._index()
+
+    def _build_index(self, only: set[str] | None = None) -> tuple[dict[tuple, set[str]], int]:
+        # Подпись — до чтения строк: имя, добавленное во время сборки, изменит подпись,
+        # и следующий запрос пересоберёт индекс вместо закрепления устаревшего среза.
+        signature = self._index_signature() if only is None else None
         with self.engine.begin() as conn:
             rows = conn.execute(
                 select(t.names.c.entity_id, t.names.c.text, t.entities.c.type)
@@ -67,6 +104,8 @@ class Mentions:
             for key in product(*(k for k, _, _ in words)) if words else ():
                 index[key].add(entity_id)
             longest = max(longest, len(words))
+        if only is None:
+            self._index_cache = (signature, index, longest)
         return index, longest
 
     def _common(self, entity_id: str) -> bool:

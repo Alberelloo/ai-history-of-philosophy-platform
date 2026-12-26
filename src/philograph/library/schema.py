@@ -337,3 +337,22 @@ def _add_regions(conn) -> None:
     sources = {c["name"] for c in inspect(conn).get_columns("sources", schema=SCHEMA)}
     if "regions" not in sources:
         conn.execute(text(f"ALTER TABLE {SCHEMA}.sources ADD COLUMN regions JSON"))
+
+
+@migrations.add(7, "точечный поиск блока по id")
+def _add_block_id_index(conn) -> None:
+    """Первичный ключ ``blocks`` составной (version_id, id), а resolve_paragraph и
+    чтение текста абзаца ищут только по id. Без отдельного индекса SQLite сканирует
+    весь блок-лист (сотни миллисекунд на вызов), и позиции ассистента не успевают
+    в таймаут."""
+    from sqlalchemy import text
+
+    if conn.dialect.name == "sqlite":
+        # SQLite: схема — это ATTACH-база; она указывается у имени индекса, а не таблицы.
+        conn.exec_driver_sql(
+            f"CREATE INDEX IF NOT EXISTS {SCHEMA}.ix_library_blocks_id ON blocks (id)"
+        )
+    else:
+        conn.execute(
+            text(f"CREATE INDEX IF NOT EXISTS ix_{SCHEMA}_blocks_id ON {SCHEMA}.blocks (id)")
+        )

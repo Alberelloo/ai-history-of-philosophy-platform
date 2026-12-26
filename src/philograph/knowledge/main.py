@@ -89,6 +89,7 @@ def components(env: dict[str, str]) -> Components:
         )
     queue = Queue(engine)
     mentions = Mentions(statements, library)
+    mentions.warm_index()
     subscribe(queue, statements, filling, mentions, metadata=MetadataIngest(statements))
     actions = ActionLog(engine)
     review = Review(statements, actions)

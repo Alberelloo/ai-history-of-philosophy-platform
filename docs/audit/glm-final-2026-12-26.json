@@ -1,0 +1,53 @@
+{
+  "captured_at": "2026-12-26T16:37:56+03:00",
+  "model": "glm-5.4",
+  "targets_total": 73,
+  "targets_done": 73,
+  "cost_usd": 97.1029,
+  "created": 68064,
+  "dropped": 80335,
+  "fragments": 18930,
+  "input_tokens": 81764091,
+  "output_tokens": 21838388,
+  "duration_seconds": 238933.5,
+  "drop_reasons": {
+    "entity_invalid": 27559,
+    "quote_not_found": 21491,
+    "type_mismatch": 17051,
+    "entity_ambiguous": 10652,
+    "entity_type": 886,
+    "dating_unparsed": 824,
+    "schema_item": 780,
+    "dating_quote": 325,
+    "entity_no_type": 176,
+    "dating_type": 168,
+    "dating_paragraph": 149,
+    "dating_single_year": 99,
+    "quote_too_short": 55,
+    "dating_unresolved": 55,
+    "dating_not_in_quote": 48,
+    "paragraph_out_of_window": 8,
+    "qualifier_invalid": 7,
+    "relation_not_allowed": 1,
+    "stance_invalid": 1
+  },
+  "knowledge": {
+    "statements": 90025,
+    "statement_status": {
+      "generated": 4,
+      "sourced": 90015,
+      "verified": 6
+    },
+    "entities_total": 93429,
+    "entities_active": 92727,
+    "evidence": 104955,
+    "attributions": 105000,
+    "mentions": 3819,
+    "review_open": {
+      "ambiguous_link": 12264,
+      "duplicate": 93
+    },
+    "type_proposals_pending": 16765,
+    "sources_with_evidence": 224
+  }
+}
