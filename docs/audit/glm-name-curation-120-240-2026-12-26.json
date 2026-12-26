@@ -1,0 +1,981 @@
+{
+  "model": "glm-5.4",
+  "date": "2026-12-26",
+  "offset": 120,
+  "usage": {
+    "completion_tokens": 2985,
+    "completion_tokens_details": {
+      "reasoning_tokens": 2984
+    },
+    "prompt_tokens": 2669,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 5654
+  },
+  "seconds": 29.2,
+  "rows": [
+    {
+      "name": "Новое время",
+      "mentions": 41,
+      "type": "epoch",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "историческая эпоха"
+    },
+    {
+      "name": "связь",
+      "mentions": 41,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "бесконечное",
+      "mentions": 41,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория философии"
+    },
+    {
+      "name": "содержание",
+      "mentions": 40,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "термин (форма/содержание)"
+    },
+    {
+      "name": "природное",
+      "mentions": 40,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное без контекста"
+    },
+    {
+      "name": "основа",
+      "mentions": 40,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "определяются",
+      "mentions": 40,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "глагол"
+    },
+    {
+      "name": "слова",
+      "mentions": 40,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "первое",
+      "mentions": 40,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "порядковое числительное"
+    },
+    {
+      "name": "Воля",
+      "mentions": 40,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "философская категория"
+    },
+    {
+      "name": "существующее",
+      "mentions": 40,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "онтологический термин"
+    },
+    {
+      "name": "очевидное",
+      "mentions": 39,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "Божество",
+      "mentions": 39,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "религиозно-философское понятие"
+    },
+    {
+      "name": "направление",
+      "mentions": 39,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "истина",
+      "mentions": 39,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевой термин"
+    },
+    {
+      "name": "мышление",
+      "mentions": 39,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевой термин"
+    },
+    {
+      "name": "меньшее",
+      "mentions": 39,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "сравнительная форма"
+    },
+    {
+      "name": "действующее",
+      "mentions": 39,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "причастие"
+    },
+    {
+      "name": "год",
+      "mentions": 38,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "вера",
+      "mentions": 38,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "философско-религиозное понятие"
+    },
+    {
+      "name": "начала",
+      "mentions": 38,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "Творец",
+      "mentions": 38,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "религиозно-философское понятие"
+    },
+    {
+      "name": "поры",
+      "mentions": 38,
+      "type": "concept",
+      "label": "noise",
+      "action": "common_word",
+      "reason": "ошибочная лемма (пора)",
+      "suggested_name": "пора"
+    },
+    {
+      "name": "Результат",
+      "mentions": 37,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "Бёме",
+      "mentions": 37,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ Якоб Бёме"
+    },
+    {
+      "name": "ум",
+      "mentions": 36,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "философская категория"
+    },
+    {
+      "name": "Наоборот",
+      "mentions": 36,
+      "type": "work",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "вводное слово"
+    },
+    {
+      "name": "необходимость",
+      "mentions": 36,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "отрицание",
+      "mentions": 35,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "диалектический термин"
+    },
+    {
+      "name": "идея",
+      "mentions": 35,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевой термин"
+    },
+    {
+      "name": "творчество",
+      "mentions": 35,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие философии культуры"
+    },
+    {
+      "name": "мыслить",
+      "mentions": 35,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "глагол"
+    },
+    {
+      "name": "пользующийся",
+      "mentions": 35,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "причастие"
+    },
+    {
+      "name": "целое",
+      "mentions": 34,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория часть/целое"
+    },
+    {
+      "name": "прекрасное",
+      "mentions": 34,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "эстетическая категория"
+    },
+    {
+      "name": "проблема",
+      "mentions": 34,
+      "type": "problem",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "Человеческая личность",
+      "mentions": 34,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "Отец",
+      "mentions": 34,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "культура",
+      "mentions": 33,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие философии культуры"
+    },
+    {
+      "name": "момент",
+      "mentions": 33,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "Нравственное",
+      "mentions": 33,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "этическая категория"
+    },
+    {
+      "name": "верить",
+      "mentions": 33,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "глагол"
+    },
+    {
+      "name": "свет",
+      "mentions": 32,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможен мистический символ"
+    },
+    {
+      "name": "Достоевский",
+      "mentions": 32,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "писатель-мыслитель"
+    },
+    {
+      "name": "сын",
+      "mentions": 32,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "возникновение",
+      "mentions": 32,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "Третье",
+      "mentions": 32,
+      "type": "conception",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "порядковое числительное"
+    },
+    {
+      "name": "тьма",
+      "mentions": 32,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможен мистический символ"
+    },
+    {
+      "name": "сомнение",
+      "mentions": 32,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "философское понятие"
+    },
+    {
+      "name": "наука",
+      "mentions": 32,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "абсолютное",
+      "mentions": 32,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "общение",
+      "mentions": 31,
+      "type": "term",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможен термин (Диалог)"
+    },
+    {
+      "name": "место",
+      "mentions": 31,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "свойственное",
+      "mentions": 31,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "достоинство",
+      "mentions": 31,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "этическое понятие"
+    },
+    {
+      "name": "общее",
+      "mentions": 31,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория общее/единичное"
+    },
+    {
+      "name": "возможность",
+      "mentions": 31,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "спасение",
+      "mentions": 31,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "религиозно-философское понятие"
+    },
+    {
+      "name": "философы",
+      "mentions": 31,
+      "type": "group",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обобщённое слово"
+    },
+    {
+      "name": "Сфер",
+      "mentions": 30,
+      "type": "person",
+      "label": "noise",
+      "action": "common_word",
+      "reason": "ошибочная лемма от «сфера»",
+      "suggested_name": "сфера"
+    },
+    {
+      "name": "ничто",
+      "mentions": 30,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "онтологическая категория"
+    },
+    {
+      "name": "Естественное",
+      "mentions": 30,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория естественное/искусственное"
+    },
+    {
+      "name": "Шеллинг",
+      "mentions": 30,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "производить",
+      "mentions": 30,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "глагол"
+    },
+    {
+      "name": "общество",
+      "mentions": 30,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие социальной философии"
+    },
+    {
+      "name": "община",
+      "mentions": 30,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "отвлечённое (абстрактное)",
+      "mentions": 30,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "термин с пояснением"
+    },
+    {
+      "name": "предшествующее",
+      "mentions": 30,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "причастие"
+    },
+    {
+      "name": "основание",
+      "mentions": 30,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория (принцип достаточного основания)"
+    },
+    {
+      "name": "низкий",
+      "mentions": 29,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "судьба",
+      "mentions": 29,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможен философский термин"
+    },
+    {
+      "name": "работа",
+      "mentions": 29,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "ложное",
+      "mentions": 29,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "истинное/ложное"
+    },
+    {
+      "name": "понятие",
+      "mentions": 29,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевой термин"
+    },
+    {
+      "name": "тело",
+      "mentions": 29,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "точка зрения",
+      "mentions": 29,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее выражение"
+    },
+    {
+      "name": "явление",
+      "mentions": 29,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория сущность/явление"
+    },
+    {
+      "name": "Равное",
+      "mentions": 28,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "между собой",
+      "mentions": 28,
+      "type": "concept",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "устойчивое служебное сочетание"
+    },
+    {
+      "name": "цель",
+      "mentions": 28,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "Начала",
+      "mentions": 28,
+      "type": "work",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "вероятно название труда (Ньютон, Евклид)"
+    },
+    {
+      "name": "Ограниченное",
+      "mentions": 28,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "познание",
+      "mentions": 27,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "ключевой термин"
+    },
+    {
+      "name": "материальное",
+      "mentions": 27,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория материальное/идеальное"
+    },
+    {
+      "name": "Аристотель",
+      "mentions": 27,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "страшное",
+      "mentions": 27,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "эстетическая категория"
+    },
+    {
+      "name": "экзистенциальная философия",
+      "mentions": 26,
+      "type": "doctrine",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "название направления"
+    },
+    {
+      "name": "качество",
+      "mentions": 26,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "отрицательное",
+      "mentions": 26,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "термин"
+    },
+    {
+      "name": "искусство",
+      "mentions": 26,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие эстетики"
+    },
+    {
+      "name": "Действительное",
+      "mentions": 25,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "разумное",
+      "mentions": 25,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория разумное/чувственное"
+    },
+    {
+      "name": "Добрый",
+      "mentions": 25,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "действительность",
+      "mentions": 25,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "умирание",
+      "mentions": 25,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие у Хайдеггера"
+    },
+    {
+      "name": "ужас",
+      "mentions": 25,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможен экзистенциальный термин"
+    },
+    {
+      "name": "мистический",
+      "mentions": 25,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "границы",
+      "mentions": 24,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "миросозерцание",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "термин"
+    },
+    {
+      "name": "материя",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "Совершенство",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "предел",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "термин"
+    },
+    {
+      "name": "что есть",
+      "mentions": 24,
+      "type": "problem",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "служебная конструкция"
+    },
+    {
+      "name": "Зло",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "Рука",
+      "mentions": 24,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обычное слово"
+    },
+    {
+      "name": "техника",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие философии техники"
+    },
+    {
+      "name": "люди",
+      "mentions": 24,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "обобщённое слово"
+    },
+    {
+      "name": "число",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "индивидуальное",
+      "mentions": 24,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "подобие",
+      "mentions": 24,
+      "type": "concept",
+      "label": "unknown",
+      "action": "keep",
+      "reason": "возможен термин"
+    },
+    {
+      "name": "Опыты",
+      "mentions": 23,
+      "type": "work",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "вероятно название труда"
+    },
+    {
+      "name": "Добро",
+      "mentions": 23,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "категория"
+    },
+    {
+      "name": "Первое",
+      "mentions": 23,
+      "type": "conception",
+      "label": "function_word",
+      "action": "common_word",
+      "reason": "числительное"
+    },
+    {
+      "name": "Изменение",
+      "mentions": 23,
+      "type": "concept",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "победа",
+      "mentions": 23,
+      "type": "event",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "общее слово"
+    },
+    {
+      "name": "Маркс",
+      "mentions": 23,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "философ"
+    },
+    {
+      "name": "ясное",
+      "mentions": 23,
+      "type": "term",
+      "label": "generic_word",
+      "action": "common_word",
+      "reason": "прилагательное"
+    },
+    {
+      "name": "XIX век",
+      "mentions": 23,
+      "type": "epoch",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "эпоха"
+    },
+    {
+      "name": "деятельность",
+      "mentions": 23,
+      "type": "concept",
+      "label": "philosophical_term",
+      "action": "keep",
+      "reason": "понятие"
+    },
+    {
+      "name": "Иов",
+      "mentions": 23,
+      "type": "person",
+      "label": "proper_name",
+      "action": "keep",
+      "reason": "библейский персонаж"
+    }
+  ]
+}
