@@ -122,6 +122,7 @@ class Mentions:
         *,
         keep_ambiguous: bool = False,
         external: bool = True,
+        resolve_cache: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
         """Упоминания в тексте. ``keep_ambiguous`` — вместо пропуска неоднозначного названия
         вернуть всех кандидатов с пометкой: так ассистент ищет по всем с пониженным весом.
@@ -146,7 +147,12 @@ class Mentions:
             size, candidates = match
             start, end = words[i][1], words[i + size - 1][2]
             entity, method = self._choose(
-                text[start:end], sorted(candidates), chapter, text, external=external
+                text[start:end],
+                sorted(candidates),
+                chapter,
+                text,
+                external=external,
+                cache=resolve_cache,
             )
             if entity is None and keep_ambiguous:
                 for candidate in sorted(candidates):
@@ -193,21 +199,36 @@ class Mentions:
         text: str,
         *,
         external: bool = True,
+        cache: dict[str, Any] | None = None,
     ) -> tuple[str | None, str]:
         if len(candidates) == 1:
             return candidates[0], "name"
         # Контекст главы: кандидат, связанный утверждениями с сущностями этой главы
         # или живший одновременно с людьми этой главы.
+        related_cache: dict[str, set[str]] = (
+            cache.setdefault("related", {}) if cache is not None else {}
+        )
+        contemporary_cache: dict[tuple[str, str], bool] = (
+            cache.setdefault("contemporary", {}) if cache is not None else {}
+        )
         linked = []
         for candidate in candidates:
-            related = {s["object"] for s in self.statements.about(candidate, derived=False)} | {
-                s["subject"] for s in self.statements.about(candidate, derived=False)
-            }
-            contemporary = any(
-                self.statements.contemporaries(candidate, other)
-                for other in chapter
-                if other not in candidates
-            )
+            if candidate not in related_cache:
+                about = self.statements.about(candidate, derived=False)
+                related_cache[candidate] = {s["object"] for s in about} | {
+                    s["subject"] for s in about
+                }
+            related = related_cache[candidate]
+            contemporary = False
+            for other in chapter:
+                if other in candidates:
+                    continue
+                key = (candidate, other)
+                if key not in contemporary_cache:
+                    contemporary_cache[key] = self.statements.contemporaries(candidate, other)
+                if contemporary_cache[key]:
+                    contemporary = True
+                    break
             if related & chapter or contemporary:
                 linked.append(candidate)
         if len(linked) == 1:
@@ -257,6 +278,7 @@ class Mentions:
         for target in targets:
             for m in self.scan(target["text"], unambiguous, longest, set(), external=external):
                 chapters[target["chapter_id"]].add(m["entity_id"])
+        resolve_cache: dict[str, Any] = {}
         for position, target in enumerate(targets):
             target["position"] = position
         selected = [x for x in targets if only_targets is None or x["id"] in only_targets]
@@ -269,7 +291,12 @@ class Mentions:
             conn.execute(delete(t.mentions).where(cond))
         for target in selected:
             found = self.scan(
-                target["text"], index, longest, chapters[target["chapter_id"]], external=external
+                target["text"],
+                index,
+                longest,
+                chapters[target["chapter_id"]],
+                external=external,
+                resolve_cache=resolve_cache,
             )
             if only_entities is not None:
                 found = [m for m in found if m["entity_id"] in only_entities]
