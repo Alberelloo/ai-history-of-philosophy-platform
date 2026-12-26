@@ -15,7 +15,7 @@ from itertools import product
 from threading import Lock
 from typing import Any
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import String, cast, delete, func, select, update
 
 from philograph.knowledge import schema as t
 from philograph.knowledge.statements import Statements
@@ -52,12 +52,14 @@ class Mentions:
         # Индекс названий строится перебором всех 155 тыс. имён с лемматизацией
         # (десятки секунд). Он нужен каждому вопросу ассистента, поэтому держим его
         # в памяти процесса и пересобираем только после изменения имён/состава сущностей.
-        self._index_cache: tuple[tuple[int, int, int], dict[tuple, set[str]], int] | None = None
+        self._index_cache: tuple[tuple[int, int, int, int], dict[tuple, set[str]], int] | None = (
+            None
+        )
         self._index_lock = Lock()
 
     # --- указатель названий ---
 
-    def _index_signature(self) -> tuple[int, int, int]:
+    def _index_signature(self) -> tuple[int, int, int, int]:
         with self.engine.begin() as conn:
             names_count, names_max = conn.execute(
                 select(func.count(t.names.c.id), func.coalesce(func.max(t.names.c.id), 0))
@@ -65,7 +67,12 @@ class Mentions:
             active_entities = conn.scalar(
                 select(func.count()).select_from(t.entities).where(t.active())
             )
-        return int(names_count), int(names_max), int(active_entities)
+            primary_size = conn.scalar(
+                select(
+                    func.coalesce(func.sum(func.length(cast(t.entities.c.primary, String))), 0)
+                ).where(t.active())
+            )
+        return int(names_count), int(names_max), int(active_entities), int(primary_size)
 
     def _index(self, only: set[str] | None = None) -> tuple[dict[tuple, set[str]], int]:
         if only is None:
@@ -91,14 +98,23 @@ class Mentions:
         signature = self._index_signature() if only is None else None
         with self.engine.begin() as conn:
             rows = conn.execute(
-                select(t.names.c.entity_id, t.names.c.text, t.entities.c.type)
+                select(
+                    t.names.c.entity_id,
+                    t.names.c.text,
+                    t.entities.c.type,
+                    t.entities.c.primary,
+                )
                 .join(t.entities, t.entities.c.id == t.names.c.entity_id)
                 .where(t.active())
             ).all()
         index: dict[tuple, set[str]] = defaultdict(set)
         longest = 1
-        for entity_id, text, type_ in rows:
-            if type_ in SKIP_TYPES or (only is not None and entity_id not in only):
+        for entity_id, text, type_, primary in rows:
+            if (
+                type_ in SKIP_TYPES
+                or (primary or {}).get("no_mentions")
+                or (only is not None and entity_id not in only)
+            ):
                 continue
             words = forms(text)
             for key in product(*(k for k, _, _ in words)) if words else ():

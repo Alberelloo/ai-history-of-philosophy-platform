@@ -758,3 +758,23 @@ def test_little_data_doctrine_with_where_to_read(mx, events):
     assert card["legend"] == []
     [served] = events.where("knowledge.card.served", request_id="rid-little")
     assert (served["sections"], served["rows"], served["empty"]) == (0, 0, True)
+
+
+@req(EM, "Исключение шумных имён из упоминаний")
+def test_no_mentions_excludes_entity_even_with_strong_neighbour(mx):
+    mx.publish()
+    paragraph, _ = found(mx, "Согласно Канту")
+
+    def hits():
+        index, longest = mx.mentions._index()
+        return {m["entity_id"] for m in mx.mentions.scan(paragraph.text, index, longest, set())}
+
+    assert mx.ids["causality"] in hits()
+
+    mx.onto.entities.set_primary(mx.ids["causality"], "no_mentions", True)
+    ids = hits()
+    assert mx.ids["kant"] in ids
+    assert mx.ids["causality"] not in ids
+
+    mx.onto.entities.set_primary(mx.ids["causality"], "no_mentions", None)
+    assert mx.ids["causality"] in hits()
