@@ -112,3 +112,5 @@ GLM 5.4 **доступен** (лимит, ошибка 1310, снят — ping 2
   `sources-all/.stack/reindex_search_lexical.py` и `embeddings_catchup.py`.
 - **Повторная оценка** — см. [post-glm-eval-2026-12-26.md](../research/post-glm-eval-2026-12-26.md).
   Машиночитаемая сводка итогов извлечения — [glm-final-2026-12-26.json](glm-final-2026-12-26.json).
+- **Аудит кандидатов и исправление контекста:** выборка 80 GLM-утверждений — [glm-candidate-audit-2026-12-26.md](glm-candidate-audit-2026-12-26.md);
+  исправление таймаута knowledge и контрольный замер — [post-glm-fix-2026-12-26.md](post-glm-fix-2026-12-26.md).

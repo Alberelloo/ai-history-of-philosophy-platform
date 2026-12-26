@@ -1,0 +1,2527 @@
+{
+  "generated": "2026-12-26",
+  "seed": 20261226,
+  "sampling": "random.sample from all object-bearing GLM statements, up to 10 per type",
+  "glm_statements": 60135,
+  "statuses": {
+    "sourced": 60135
+  },
+  "relation_counts": {
+    "advanced": 1447,
+    "answers": 444,
+    "attacks": 247,
+    "author": 1195,
+    "belongs_to_epoch": 240,
+    "borrows": 217,
+    "child_of": 60,
+    "circumstance": 27,
+    "cites": 471,
+    "conception_of": 196,
+    "conversed_with": 108,
+    "corresponded": 47,
+    "criticizes": 6969,
+    "dating": 607,
+    "debated": 118,
+    "defends": 735,
+    "denotes": 1453,
+    "derives_from": 121,
+    "develops": 1776,
+    "discusses": 1226,
+    "edition_of": 20,
+    "expresses": 255,
+    "founded": 63,
+    "happened_in": 155,
+    "holds": 2704,
+    "in_work": 9,
+    "influenced_by": 12772,
+    "introduced_by": 257,
+    "knew_work": 120,
+    "lifespan": 126,
+    "lived_in": 99,
+    "member_of": 206,
+    "narrower": 772,
+    "opposed_to": 7311,
+    "parent_of": 42,
+    "part_of": 810,
+    "participated": 515,
+    "practices": 275,
+    "praised": 798,
+    "predicted": 92,
+    "presupposes": 7343,
+    "recorded": 438,
+    "reinterprets": 255,
+    "result": 138,
+    "similar_to": 5664,
+    "source_material": 22,
+    "stimulated": 180,
+    "studied_with": 98,
+    "supports": 497,
+    "translated_as": 154,
+    "work_part_of": 143,
+    "worked_at": 71,
+    "written_in_response": 27
+  },
+  "samples": [
+    {
+      "id": "st_33917a1cbc1a",
+      "type": "influenced_by",
+      "subject": "Душа",
+      "object": "бессмертное, вечное и божественное",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_8c5b751afec8",
+          "source_id": "s_cdf02114ebd8",
+          "quote": "in virtue of her near kindred with the immortal and eternal and divine",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_d7ff1d6d8eee",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_cdf02114ebd8",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_d44b89aef626",
+      "type": "influenced_by",
+      "subject": "дихотомия",
+      "object": "деление понятия на противоречащие понятия",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_f7574440dfa4",
+          "source_id": "s_b2ad6c7dc2af",
+          "quote": "заключается въ дфленш даннаго понятя А на противор$чалия понятя В и не-в",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_b2ad6c7dc2af",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_e6f68c4a0d92",
+      "type": "influenced_by",
+      "subject": "Александр Македонский",
+      "object": "Филота",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_9206efe51560",
+          "source_id": "s_ae11f4602cd2",
+          "quote": "considering the circumstances of the trial Alexander put upon him and the progress of his torture.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_a1a4e4c9bfa0",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_ae11f4602cd2",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ff89a3095720",
+      "type": "influenced_by",
+      "subject": "пространство",
+      "object": "a priori origin of conceptions",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_b3cf09642dbe",
+          "source_id": "s_c88241a509d6",
+          "quote": "the space which it occupied still remains, and this it is utterly impossible to annihilate in thought",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_c88241a509d6",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_231bc337da4f",
+      "type": "influenced_by",
+      "subject": "прагматизм",
+      "object": "Сократ",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_6139d88af462",
+          "source_id": "s_61bab72a63f2",
+          "quote": "Socrates was an adept at it.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_61bab72a63f2",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_8ca6bda8c1fa",
+      "type": "influenced_by",
+      "subject": "Сильвий де ла Боэ",
+      "object": "Ван Гельмонт",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_715b2514b0e2",
+          "source_id": "s_3c3c455d4a06",
+          "quote": "which in a great measure depended upon the Professor Sylvius de la Boe, who having just embraced the chemical doctrines of Van Helmont",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_3c3c455d4a06",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_613fc527753c",
+      "type": "influenced_by",
+      "subject": "эмпирическое сознание",
+      "object": "fragmentary and disunited",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_5fbb8b43acc4",
+          "source_id": "s_c88241a509d6",
+          "quote": "For the empirical consciousness which accompanies different representations is in itself fragmentary and disunited, and without relation to the identity of the subject.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_c88241a509d6",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_aa488f95183f",
+      "type": "influenced_by",
+      "subject": "нравственный закон",
+      "object": "естественная справедливость",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_f72e2e02c158",
+          "source_id": "s_491a16222e07",
+          "quote": "moral law, which precedes the establishment of any political structure, leads to a type of natural justice",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_491a16222e07",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_d3688c175c2a",
+      "type": "influenced_by",
+      "subject": "богатство",
+      "object": "бедность",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_c6f2500d647d",
+          "source_id": "s_b4c32221ecde",
+          "quote": "Виды добра, производимые богатетвомъ, гораздо многочисленнЪе, чёмъ виды добра, производимые бъдностью",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_b4c32221ecde",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_843da79fa22e",
+      "type": "influenced_by",
+      "subject": "механическая концепция свободы",
+      "object": "детерминизм",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_e482f483c1af",
+          "source_id": "s_7c922bd1ad7d",
+          "quote": "Now it is easy to see that this really mechanical conception of freedom issues naturally and logically in the most unbending determinism.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_7c922bd1ad7d",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_1619f7cc5a20",
+      "type": "presupposes",
+      "subject": "валидность умозаключения",
+      "object": "среднее понятіе содержится только въ посылкахъ",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_baba8c92d78a",
+          "source_id": "s_acb73c4b68ef",
+          "quote": "Среднее понятіе можетъ содержаться только въ посылкахъ и не должнб входить въ заключеніе",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_acb73c4b68ef",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_38affebaca96",
+      "type": "presupposes",
+      "subject": "сознане «есть из-что»",
+      "object": "внешний мир",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_767791fc8826",
+          "source_id": "s_b4c32221ecde",
+          "quote": "это сознане можеть быть вызвано только соприкосновешемь съ выъшнимь м!ромъ",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_b4c32221ecde",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_1b8028bf65ba",
+      "type": "presupposes",
+      "subject": "эволюция",
+      "object": "переход от неопределённого к определённому",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_cf34e8206b24",
+          "source_id": "s_2a22d533c765",
+          "quote": "At the same time that all evolution is a change from the homogeneous to the heterogeneous, it is also a change from the indefinite to the definite.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_2a22d533c765",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_6b2e449315da",
+      "type": "presupposes",
+      "subject": "длительность",
+      "object": "части",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_c09e2d5ecb42",
+          "source_id": "s_d12c88f8bbd3",
+          "quote": "it is the very nature of both of them to consist of parts",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_d12c88f8bbd3",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_fb46063d6ccc",
+      "type": "presupposes",
+      "subject": "космологическое доказательство",
+      "object": "необходимое бытие",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_0f42150cec4e",
+          "source_id": "s_4b45d843afa1",
+          "quote": "всякое необходимое существо есть вмѣстѣ и нсе'реальнѣйшее (это и ость пегѵиз ргоЬапсП космологическаго доказательства)",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_4b45d843afa1",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_f56645339c7b",
+      "type": "presupposes",
+      "subject": "божественная природа",
+      "object": "all things in the universe",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_84fa12a12fcb",
+          "source_id": "s_4bec5572676c",
+          "quote": "Nothing in the universe is contingent, but all things are conditioned to exist and operate in a particular manner by the necessity of the divine nature.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_24e8762618ee",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_4bec5572676c",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_fc4bdbfa7960",
+      "type": "presupposes",
+      "subject": "волновая теория света",
+      "object": "законы распространения волновых движений",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_4477ed4193f4",
+          "source_id": "s_3c3c455d4a06",
+          "quote": "they are supposed to produce their effects according to known laws: the ordinary laws of continued locomotion in the one case, and in the other those of the propagation of undulatory movements among the particles of an elastic fluid",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_3c3c455d4a06",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ab1db75b6c76",
+      "type": "presupposes",
+      "subject": "Реальное тождество",
+      "object": "познание",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_76b450c66973",
+          "source_id": "s_9bde58d17985",
+          "quote": "реальное тождество признается потому, что безъ него невозможно по-знаше. Въ этомъ смыслЪ оно является необходимымъ постулатомъ познатя.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_9bde58d17985",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_df1f63dcfcfa",
+      "type": "presupposes",
+      "subject": "целесообразность",
+      "object": "дух",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_549aa3a5a7a6",
+          "source_id": "s_b4c32221ecde",
+          "quote": "за всею этою цфлесообразною двятельностью лежить дух, въ которомъ возникла идея будушаго желаемаго, и который находить и употребллеть средетва для ея выполнения.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_b4c32221ecde",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_0c9deb1a6732",
+      "type": "presupposes",
+      "subject": "подражание аффектам",
+      "object": "сходство природ",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_21ddad60fae7",
+          "source_id": "s_4bec5572676c",
+          "quote": "By the very fact that we conceive a thing, which is like ourselves, and which we have not regarded with any emotion, to be affected with any emotion, we are ourselves affected with a like emotion (affectus).",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_4bec5572676c",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_abf3c56079f7",
+      "type": "opposed_to",
+      "subject": "наследственность",
+      "object": "nurture and education",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_8eabf7527c11",
+          "source_id": "s_2b2e49c44caa",
+          "quote": "yet we are unable to calculate what proportion this birth-influence bears to nurture and education.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_2b2e49c44caa",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_834e4afbca7c",
+      "type": "opposed_to",
+      "subject": "значения",
+      "object": "errors as well as truth",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_d0d58d569b2b",
+          "source_id": "s_380f92a32a70",
+          "quote": "the objective reference of meanings is complete; it is a hundred per cent affair; but it takes errors as well as truth to make up the hundred percent",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_380f92a32a70",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_eaf35dedee3d",
+      "type": "opposed_to",
+      "subject": "доктрина атеизма",
+      "object": "the earliest sentiments of men",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_4aa647527366",
+          "source_id": "s_1bbf8b55bc24",
+          "quote": "and both appear to 9-d the oppoiltes of the earlieft fentiments of men.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_1bbf8b55bc24",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_73a66c7a2c92",
+      "type": "opposed_to",
+      "subject": "inductive and hypothetic forms of inference",
+      "object": "дедукция",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_d203b247bfe5",
+          "source_id": "s_d4ecbc1d5778",
+          "quote": "The inductive and hypothetic forms of inference are essentially probable inferences, not necessary; while deduction may be either necessary or probable.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_d4ecbc1d5778",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_eef889ab3a33",
+      "type": "opposed_to",
+      "subject": "«Я мыслю»",
+      "object": "эмпирическое самосознание",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_4a360b3ba9eb",
+          "source_id": "s_4b45d843afa1",
+          "quote": "Я называю его чистымъ въ отличіе отъ опытнаго",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_4b45d843afa1",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_c97007ec5286",
+      "type": "opposed_to",
+      "subject": "plaisirs",
+      "object": "абстрактные истины",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_49d94684def1",
+          "source_id": "s_e61752c821c7",
+          "quote": "s'il se pouvait faire que nous fussions entièrement délivrés des plaisirs et des sentiments, nous serions capables de découvrir avec facilité les vérités les plus abstraites et les plus difficiles que l'on sache",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_e61752c821c7",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_7d640b21438b",
+      "type": "opposed_to",
+      "subject": "Эволюция в функциональном рассмотрении",
+      "object": "Эволюция в структурном рассмотрении",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_242888875dd3",
+          "source_id": "s_2a22d533c765",
+          "quote": "this increasingly heterogeneous distribution of motion, constitutes Evolution functionally considered; as distinguished from that increasingly heterogeneous distribution of matter, which constitutes Evolution structurally considered.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_2a22d533c765",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_036555324903",
+      "type": "opposed_to",
+      "subject": "осязание",
+      "object": "зрение, слух, вкус, обоняние",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_230ab8d4a0f9",
+          "source_id": "s_093b79af3ca8",
+          "quote": "La vue, l’ouie, le goût, l’odorat ſemblent la borner dans un organe ; mais le mouvement la répand dans toutes les parties, & fait jouir du corps dans toute ſon étendue.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_093b79af3ca8",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_fa430dd6487f",
+      "type": "opposed_to",
+      "subject": "категорическое суждение",
+      "object": "разделительное суждение",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_047012c099ad",
+          "source_id": "s_e1edbdd1961a",
+          "quote": "здѣсь доказано не категорическое сужденіе",
+          "supports": 1,
+          "lost": 0
+        },
+        {
+          "paragraph_id": "p_5bf456f3d123",
+          "source_id": "s_6ca630ba85ec",
+          "quote": "Раздфлительное же суждеше не есть сподчиненное съ прочими; потому что раздфлете, или. исчисленше членовь дфлешя вмЪсто родоваго понятйя, можеть входить въ 0б$ Формы суждения, какъ условную, такъ и категорическую",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_e1edbdd1961a",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_6ca630ba85ec",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_763a467dbb82",
+      "type": "opposed_to",
+      "subject": "роскошь",
+      "object": "скупость",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_dc1e2ee9a4b1",
+          "source_id": "s_4bec5572676c",
+          "quote": "are contraries, not by nature, but by accident",
+          "supports": 1,
+          "lost": 0
+        },
+        {
+          "paragraph_id": "p_dc1e2ee9a4b1",
+          "source_id": "s_4bec5572676c",
+          "quote": "luxury and avarice, which are both species of love, and are contraries, not by nature, but by accident",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_4bec5572676c",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_bf25d453d920",
+      "type": "criticizes",
+      "subject": "даосизм",
+      "object": "моизм",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_a22eedb1a418",
+          "source_id": "s_491a16222e07",
+          "quote": "They therefore reject the Mohist and Confucian affirmation of traditional moral norms.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_491a16222e07",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_abc9c7b06365",
+      "type": "criticizes",
+      "subject": "язык",
+      "object": "мышление",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_034104305984",
+          "source_id": "s_e1d2f330962a",
+          "quote": "the contention that language perverts and conceals thought",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_e1d2f330962a",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_20184fdeb9e0",
+      "type": "criticizes",
+      "subject": "Опыт и природа",
+      "object": "ортодоксальная традиция",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_a3817322b906",
+          "source_id": "s_380f92a32a70",
+          "quote": "There are elements of truth in this view, as against the orthodox tradition which makes consciousness architectonic, having righteous and rational conformity as the corner stone of its structure.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_380f92a32a70",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ea8e546589f2",
+      "type": "criticizes",
+      "subject": "Сенека",
+      "object": "Сенека",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_feffeb37b4de",
+          "source_id": "s_e61752c821c7",
+          "quote": "il persuade sans que l’on sache souvent ni de quoi ni comment on est persuadé",
+          "supports": 1,
+          "lost": 0
+        },
+        {
+          "paragraph_id": "p_feffeb37b4de",
+          "source_id": "s_e61752c821c7",
+          "quote": "Il y a sans doute beaucoup de force et quelque beauté dans les paroles de Sénèque, mais il y a tros-peu de force et d'évidence dans ses raisons.",
+          "supports": 1,
+          "lost": 0
+        },
+        {
+          "paragraph_id": "p_8a9046bc95d0",
+          "source_id": "s_e61752c821c7",
+          "quote": "j'en parle comme d'un homme fort imaginatif et peu judicieux",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_e61752c821c7",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_188dca48ae2c",
+      "type": "criticizes",
+      "subject": "метагеометрия",
+      "object": "рационалистическая теория",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_0406b6d2ad4f",
+          "source_id": "s_9bde58d17985",
+          "quote": "а между т6мъ метагеометр1я именно доказала возможность этого",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_9bde58d17985",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_a810ab1cc510",
+      "type": "criticizes",
+      "subject": "логика Гегеля",
+      "object": "закон тождества и противоречия",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_64fc52cfb2c1",
+          "source_id": "s_5f816d99ece3",
+          "quote": "those principles of the abstracting and separating understanding for which Hegel has so sovereign a contempt, and which his logic is meant to supersede.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_c5c6872364ce",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_5f816d99ece3",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_321116d3979c",
+      "type": "criticizes",
+      "subject": "монахи и инквизиторы",
+      "object": "коперниканская система",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_4af75a7d59e0",
+          "source_id": "s_dbd60fa77d08",
+          "quote": "yet even monks and inquisitors are now constrained to withdraw their opposition to it",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_dbd60fa77d08",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_1b2198438582",
+      "type": "criticizes",
+      "subject": "религия исключительного сциентизма",
+      "object": "nation's mind",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_ebf0331576ef",
+          "source_id": "s_5f816d99ece3",
+          "quote": "if the religion of exclusive scientificism should ever succeed in suffocating all other appetites out of a nation's mind",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_5f816d99ece3",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ff51e13ada59",
+      "type": "criticizes",
+      "subject": "современный идеализм",
+      "object": "факты",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_f7c49eaac0fa",
+          "source_id": "s_61bab72a63f2",
+          "quote": "It is far too intellectualistic.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_61bab72a63f2",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_93b5181ab51b",
+      "type": "criticizes",
+      "subject": "понятие морального прогресса",
+      "object": "понятие морального прогресса",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_977a1162f3de",
+          "source_id": "s_5f816d99ece3",
+          "quote": "Our moral horizon moves with us as we move, and never do we draw nearer to the far-off line where the black waves and the azure meet.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_5f816d99ece3",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ca0db0deccf8",
+      "type": "similar_to",
+      "subject": "идея бесконечного пространства или длительности",
+      "object": "идея движения в покое",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_8f84e441327a",
+          "source_id": "s_d12c88f8bbd3",
+          "quote": "as an idea of motion not passing on would perplex any one who should argue from such an idea, which is not better than an idea of motion at rest",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_d12c88f8bbd3",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_43618973aced",
+      "type": "similar_to",
+      "subject": "иллюзия",
+      "object": "феномен скептицизма",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_76ce9fd0e7e8",
+          "source_id": "s_f693bec3e0cb",
+          "quote": "видимость, какъ феноменъ скептицизма или явленіе идеализма, есть такая непосредственность, которая не есть нѣчто или вещь",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_f693bec3e0cb",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_c403be0c17a4",
+      "type": "similar_to",
+      "subject": "способы мышления",
+      "object": "отношение сомнения к уверенному принятию",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_7e619123d1d6",
+          "source_id": "s_dc6ef9e56dd5",
+          "quote": "a variety of modes of thinking, easily recognizable in the progress of both the race and the individual, may be identified and arranged as successive species of the relationship which doubting bears to assurance",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_dc6ef9e56dd5",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_c23e354cbc9b",
+      "type": "similar_to",
+      "subject": "справедливый человек",
+      "object": "the skilled",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_c4a8fe9d4f4a",
+          "source_id": "s_cdf02114ebd8",
+          "quote": "the skilled falls on the side of the good, and the unskilled on the side of the evil, and the just is the skilled, and the unjust is the unskilled",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_cdf02114ebd8",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_c46197391cae",
+      "type": "similar_to",
+      "subject": "эволюция",
+      "object": "подвижное равновесие",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_d5a927745eec",
+          "source_id": "s_2a22d533c765",
+          "quote": "Throughout Evolution of all kinds, there is a continual approximation to, and more or less complete maintenance of, this moving equilibrium.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_2a22d533c765",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_c1abc283eb7d",
+      "type": "similar_to",
+      "subject": "понятие реальности",
+      "object": "способ сознания",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_f278093fe1f0",
+          "source_id": "s_2a22d533c765",
+          "quote": "It seems to be forgotten that the conception of reality can be nothing more than some mode of consciousness; and that the question to be considered is—What is the relation between this mode and other modes?",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_2a22d533c765",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_c23013adeb8b",
+      "type": "similar_to",
+      "subject": "вещи Демокрита в обыденном опыте",
+      "object": "платоновский феноменальный поток",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_242100d097e6",
+          "source_id": "s_380f92a32a70",
+          "quote": "corresponding to the Platonic phenomenal flux are the Democritean things as they are in custom or ordinary experience",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_380f92a32a70",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_305f0cc2b064",
+      "type": "similar_to",
+      "subject": "число",
+      "object": "непрерывность",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_0ffe2e1abcfd",
+          "source_id": "s_7c922bd1ad7d",
+          "quote": "the points have become lines, the divisions have been blotted out, the whole displays all the characteristics of continuity.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_7c922bd1ad7d",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_da621c62047b",
+      "type": "similar_to",
+      "subject": "the State",
+      "object": "идея Церкви",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_3ade3bcd6a53",
+          "source_id": "s_cdf02114ebd8",
+          "quote": "The State is all-sufficing for the wants of man, and, like the idea of the Church in later ages, absorbs all other desires and affections.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_cdf02114ebd8",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_2982dbb0c27c",
+      "type": "similar_to",
+      "subject": "атомистическая гипотеза",
+      "object": "гипотеза всепроникающего эфира, состоящего из молекул",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_12c87d573ce3",
+          "source_id": "s_2a22d533c765",
+          "quote": "The atomic hypothesis, as well as the kindred hypothesis of an all-pervading ether consisting of molecules, is simply a necessary development of those universal forms which the actions of the Unknowable have wrought in us.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_2a22d533c765",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_553824cc29bb",
+      "type": "holds",
+      "subject": "Гай Блосий",
+      "object": "absolute obedience to a friend's will",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_2486737501cb",
+          "source_id": "s_ae11f4602cd2",
+          "quote": "\"I would have obeyed him,\" said the other.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_ae11f4602cd2",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_3a88119f2879",
+      "type": "holds",
+      "subject": "Кювье",
+      "object": "естественная история есть наука фактов",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_127675d4481a",
+          "source_id": "s_d82cd3012ee9",
+          "quote": "естественная исторйя не есть наука фактов, какъ назвалъь ее Кювье",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_d82cd3012ee9",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_1b94a069dfb5",
+      "type": "holds",
+      "subject": "Уильям Бакстер",
+      "object": "intrinsic value only to persons",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_31c7ef70145b",
+          "source_id": "s_491a16222e07",
+          "quote": "Baxter adopts a traditional view that assigns intrinsic value only to persons.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_491a16222e07",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_6d5ed0a9b4f6",
+      "type": "holds",
+      "subject": "Кант",
+      "object": "предметы должны сообразоваться с нашим познанием",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_5adc0c9d8fd2",
+          "source_id": "s_de11ebb65402",
+          "quote": "Man versuche es daher einmal, ob wir nicht in den Aufgaben der Metaphysik besser damit fortkommen, daß wir annehmen, die Gegenstände müssen sich nach unsrer Erkenntniß richten",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_42bfec189862",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_de11ebb65402",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_54616e3e3a48",
+      "type": "holds",
+      "subject": "Парменид",
+      "object": "denial of the reality of change",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_03ee954b5ad1",
+          "source_id": "s_491a16222e07",
+          "quote": "Parmenides, one of the most influential Presocratic monists, went so far as to deny the reality of change.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_491a16222e07",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_03af793b5e65",
+      "type": "holds",
+      "subject": "Платон",
+      "object": "enslavement of God to necessity",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "marginal",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_42a09385a105",
+          "source_id": "s_ae11f4602cd2",
+          "quote": "and Thales, Plato, and Pythagoras have enslaved him to necessity.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_a1a4e4c9bfa0",
+          "stance": "disputes",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_ae11f4602cd2",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_03ce8f6e1df1",
+      "type": "holds",
+      "subject": "Платон",
+      "object": "учение о непроизвольности порока",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_3fcbb7816040",
+          "source_id": "s_cdf02114ebd8",
+          "quote": "the involuntariness of vice, which is maintained by him in the Timaeus, Sophist, and Laws",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_cdf02114ebd8",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_00faa0237593",
+      "type": "holds",
+      "subject": "Цицерон",
+      "object": "метод утешения, соединяющий все эти доводы",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_76801041c6bf",
+          "source_id": "s_ae11f4602cd2",
+          "quote": "nor making a bundle of all these together, to make use of upon occasion, according to Cicero",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_ae11f4602cd2",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_d1fdb01281df",
+      "type": "holds",
+      "subject": "Кант",
+      "object": "учение о творении объективной истины рассудком",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_1ae094621e91",
+          "source_id": "s_5a9f1ac36c20",
+          "quote": "согласно точкВ зрфн!я Канта, разсудокъ творитъ объективную истину",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_f35a6bdd7974",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_5a9f1ac36c20",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_565a55b4a611",
+      "type": "holds",
+      "subject": "der Verf.",
+      "object": "Zweckbeziehung als den Dingen immanente",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_4a506f8d35fb",
+          "source_id": "s_de11ebb65402",
+          "quote": "Diese Zweckbeziehung ist aber keine äußerliche, etwa auf ein zwecksetzendes Wesen, sondern eine den Dingen selbst »immanente,« sich in sich und durch sich selbst vollendende.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_f3ae7ecb9a0a",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_de11ebb65402",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_391e21782a7b",
+      "type": "advanced",
+      "subject": "Огастес де Морган",
+      "object": "аргумент о неизбежности убытка страховой компании",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_2b96786bc577",
+          "source_id": "s_d4ecbc1d5778",
+          "quote": "De Morgan, as an actuary, might have argued that if an insurance company pays to its insured on an average more than they have ever paid it, including interest, it must lose money.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_d4ecbc1d5778",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_65f4ef9413e3",
+      "type": "advanced",
+      "subject": "Кеплер",
+      "object": "speculations (hypotheses) confirmed by observation",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_1ff249843cad",
+          "source_id": "s_85ea84ae1283",
+          "quote": "These obsenrations are made on occasion of Kepler's speculations, and are illustrated by reference to his discoveries.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_85ea84ae1283",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_5e4ae1c62d2a",
+      "type": "advanced",
+      "subject": "Бэн",
+      "object": "закон ассоциации по смежности",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_866778a1c792",
+          "source_id": "s_ff906de659ee",
+          "quote": "Compare Bain's law of Association by Contiguity : \" Actions, Sensations, and States of Feeling, occurring together or in close succession, tend to grow together, or cohere, in such a way that, when any one of them is afterwards presented to the mind, the others are apt to be brought up in idea\"",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_ff906de659ee",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_eee5ed7bdec2",
+      "type": "advanced",
+      "subject": "Вундт",
+      "object": "различение восприятия и апперцепции",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_8573dfa1812f",
+          "source_id": "s_d139690780c8",
+          "quote": "He distinguishes between two stages in the conscious reception of an impression, calling one perception, and the other apperception",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_22653a2990b3",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_d139690780c8",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_12d9d2902ca7",
+      "type": "advanced",
+      "subject": "Платон",
+      "object": "combining dissimilar natures",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "marginal",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_6aea1d4ef582",
+          "source_id": "s_cdf02114ebd8",
+          "quote": "nor yet by his other device of combining dissimilar natures (Statesman), have mankind gradually passed from the brutality and licentiousness of primitive marriage to marriage Christian and civilized",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_cdf02114ebd8",
+          "stance": "disputes",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_9eb6ab87cc3c",
+      "type": "advanced",
+      "subject": "Эпикур",
+      "object": "живи незаметно",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_af65d620d69b",
+          "source_id": "s_ae11f4602cd2",
+          "quote": "this precept of his sect, Conceal thy life",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_ae11f4602cd2",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_f11969b7f548",
+      "type": "advanced",
+      "subject": "Аристотель",
+      "object": "закон противоречия",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_11766b874f0f",
+          "source_id": "s_162c54b727ae",
+          "quote": "Аристотель точнѣе Фориулируетъ здт,сь законъ противорѣчія",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_162c54b727ae",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_6b9f80c3dfc2",
+      "type": "advanced",
+      "subject": "Цицерон",
+      "object": "аргумент от одновременных рождений",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_0a45cce68bfd",
+          "source_id": "s_9054aa255057",
+          "quote": "How does it then happen that, in the same positions, stars produce men and other beings simultaneously (as Cicero asks105)?",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_9054aa255057",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_e2dae9ae3b1e",
+      "type": "advanced",
+      "subject": "Платон",
+      "object": "различие между мышлением и чувственным восприятием",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_c3aa5712380e",
+          "source_id": "s_3f9d7626a189",
+          "quote": "У Платона мы находим рѣзкое, различіе между тѣм', что мы называем мышленіем, и тѣм, что мы называем чувственным воспріятіем",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_3f9d7626a189",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_d59cc1de1c49",
+      "type": "advanced",
+      "subject": "Аристотель",
+      "object": "Определение человека как разумного животного",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_ec56c80cdb57",
+          "source_id": "s_ca6ebea3d3b4",
+          "quote": "Aristotle make the complex idea to which he gave the name [word in Greek], or MAN, of body and the faculty of reasoning joined together",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_ca6ebea3d3b4",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_47ea43ec2d9d",
+      "type": "denotes",
+      "subject": "боль или жжение",
+      "object": "болезненное модифицирование души",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_767c33023775",
+          "source_id": "s_e61752c821c7",
+          "quote": "cette modification est pénible et toute différente de l'autre, quand ce qui se passe dans le corps est capable de l'incommoder ou de le brûler, c'est-à-dire quand les mouvements qui sont dans le corps sont capables d'en rompre quelques fibres, et elle s'appelle ordinairement douleur ou brûlure",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_e61752c821c7",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_d4ad9888eeaf",
+      "type": "denotes",
+      "subject": "«рога» силлогизма",
+      "object": "альтернативы лемматического умозаключения",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_0c979056aafc",
+          "source_id": "s_b2ad6c7dc2af",
+          "quote": "Альтернативы лемматическаго умозаключеня на: зывались въ средн | р «рогами». силлогизма",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_b2ad6c7dc2af",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_2dd1fc8ea6a7",
+      "type": "denotes",
+      "subject": "плеоназм",
+      "object": "излишество противъ надлежащей мѣры",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_493c33193f44",
+          "source_id": "s_66624ca8022a",
+          "quote": "Подъ плеоназмомъ вообще подразумѣвается такое излишество противъ надлежащей мѣры",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_66624ca8022a",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_b571b06e43d0",
+      "type": "denotes",
+      "subject": "апперцепция",
+      "object": "воображение",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "unknown",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_5742c14ea5eb",
+          "source_id": "s_ff906de659ee",
+          "quote": "With Wundt, in particular, the word Apperception (which he sets great store by) is quite interchangeable with both imagination and attention.",
+          "supports": 1,
+          "lost": 0
+        },
+        {
+          "paragraph_id": "p_7ef20b4fe783",
+          "source_id": "s_d139690780c8",
+          "quote": "With Wundt, in particular, the word Apperception (which he sets great store by) is quite interchangeable with both imagination and attention.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_f4ee6b38ade3",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_ff906de659ee",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_d139690780c8",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_adf716392aa8",
+      "type": "denotes",
+      "subject": "разделительное суждение",
+      "object": "неопределённо выраженное соединение подлежащего со сказуемым",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_edb3b24be064",
+          "source_id": "s_bb3cf8873cc4",
+          "quote": "если, наконецъ, ‘выражено неопред%ленно, то суждеше называется разделительным",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_bb3cf8873cc4",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_0ccdc9c93b98",
+      "type": "denotes",
+      "subject": "Ниуф",
+      "object": "акт неверности",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_a0eb0901e8b5",
+          "source_id": "s_ca6ebea3d3b4",
+          "quote": "and the other for the act of committing disloyalty",
+          "supports": 1,
+          "lost": 0
+        },
+        {
+          "paragraph_id": "p_a0eb0901e8b5",
+          "source_id": "s_ca6ebea3d3b4",
+          "quote": "the other for the act of committing disloyalty",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_ca6ebea3d3b4",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_33210bf403a3",
+      "type": "denotes",
+      "subject": "трансцендентальное",
+      "object": "первоначальное основание опытного знания",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_4135f0d1cb08",
+          "source_id": "s_4b45d843afa1",
+          "quote": "имѣетъ значеніе собственнаго первоначальнаго, лежащаго въ основѣ всего опытнаго",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_4ef5475af3a1",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_4b45d843afa1",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_f9318aa81a7e",
+      "type": "denotes",
+      "subject": "названия элементарных ощущений",
+      "object": "elementary sensations",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_2c7edd9b32d8",
+          "source_id": "s_3c3c455d4a06",
+          "quote": "But the names of elementary sensations, or elementary feelings of any sort, can not be defined",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_3c3c455d4a06",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ad4e5a8b586d",
+      "type": "denotes",
+      "subject": "природа",
+      "object": "ambiguous and equivocal concept",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_f2c2699648d5",
+          "source_id": "s_41c677cc9699",
+          "quote": "our answer to this question depends upon the definition of the word, Nature, than which there is none more ambiguous and equivocal",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "entity",
+          "who": "e_2cd0dcc78b00",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        },
+        {
+          "who_kind": "source",
+          "who": "s_41c677cc9699",
+          "stance": "mentions",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    },
+    {
+      "id": "st_ba7b80301ead",
+      "type": "denotes",
+      "subject": "причина",
+      "object": "безусловный неизменный антецедент",
+      "value": "null",
+      "qualifiers": {},
+      "status": "sourced",
+      "consensus": "prevailing",
+      "rank": "normal",
+      "evidence": [
+        {
+          "paragraph_id": "p_fdfa0948f34e",
+          "source_id": "s_3c3c455d4a06",
+          "quote": "As we have so often remarked, not the conditional, but the unconditional invariable antecedent is termed the cause.",
+          "supports": 1,
+          "lost": 0
+        }
+      ],
+      "attributions": [
+        {
+          "who_kind": "source",
+          "who": "s_3c3c455d4a06",
+          "stance": "asserts",
+          "place": null,
+          "hidden": 0
+        }
+      ]
+    }
+  ],
+  "human_review": "pending; это материал для ручной разметки, не приговор отдельным цитатам"
+}
