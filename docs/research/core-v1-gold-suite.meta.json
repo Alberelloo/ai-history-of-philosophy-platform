@@ -1,0 +1,47 @@
+{
+  "version": "core-v1.0-frozen-suite",
+  "positive_questions": 241,
+  "comparison_questions": 13,
+  "negative_controls": 20,
+  "answerable_total": 254,
+  "splits": {
+    "positive": {
+      "dev": 193,
+      "heldout": 48
+    },
+    "comparison": {
+      "heldout": 3,
+      "dev": 10
+    },
+    "negative": {
+      "dev": 16,
+      "heldout": 4
+    }
+  },
+  "strata": {
+    "attribution": 37,
+    "problem": 39,
+    "argument": 65,
+    "distinction": 45,
+    "definition": 37,
+    "application": 18,
+    "comparison": 13
+  },
+  "sources_positive_comparison": 91,
+  "files": {
+    "core-v1-gold-questions.v1.jsonl": {
+      "sha256": "cc55e3baa791869b12bcc68dc3903c08f5753195a2af38f3171236fa93bd908b",
+      "bytes": 401619
+    },
+    "core-v1-comparison-questions.jsonl": {
+      "sha256": "df20e35cb34bf0d84dcdc849ea591f848936d421406b8f11387a322b12efd38d",
+      "bytes": 43535
+    },
+    "core-v1-negative-controls.jsonl": {
+      "sha256": "f58fe57cf70b3c3d3032c1e8231bfc89eeaebbd6845f5f7c53f5b43026a3a119",
+      "bytes": 8091
+    }
+  },
+  "method": "GLM-5.4 generated from frozen core-v1 epistemological passages; exact quote validation; independent second GLM pass; only supported accepted; no human validation. Comparison from paired passages; negatives checked absent by exact probe.",
+  "negative_probe_hits": 0
+}
