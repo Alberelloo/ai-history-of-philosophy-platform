@@ -90,6 +90,8 @@
 
 **W2f (разбор трёх review, 27.12):** [roster-v3](../research/w2-mvp-candidate-roster-v3-2026-12-27.json) — три неоднозначных QID не допущены: «Учебник логики» Q19233142 (автор не подтверждён), «непознаваемое» Q12772446 (общее значение), «ноэсис» Q2575530 (пустое описание). Теперь по additions:21 verified_external,18 no_unambiguous_match,161 not_checked. Это не отказ от сущностей, только запрет недоказанного QID. W2g далее: оставшиеся QID, evidence positions, H2 факты.
 
+**W2g (факты якорей vs Wikidata, 28.12):** [w2-anchor-facts-wikidata-2026-12-28.json](../research/w2-anchor-facts-wikidata-2026-12-28.json) — проверено68 pre-GLM фактов у якорей: supported37, mismatch14, ambiguous1, no_wikidata_value12, not_checked4; precision **0.7255** (37/51), support_rate0.5781 — **H2 ≥95% НЕ пройден**. Главные провалы: part_of 0/12 supported (P361 отсутствует или цель не найдена), lifespan 2 mismatch (Рид pre-GLM1704 vs Wikidata1710; Кондильяк1715 vs1714), dating1 ambiguous у Античности. author11/11 supported, lifespan20/22. Только41/89 verified anchors имеют целевые pre-GLM факты; у30 verified person/work фактов нет — нужен seed из Wikidata. Это аудит, не допуск; production не менялась.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
