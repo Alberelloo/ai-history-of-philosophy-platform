@@ -1,0 +1,39 @@
+{
+  "version": "w2-h3-agreement-v1",
+  "date": "2026-12-28",
+  "n": 59,
+  "exact_agreement_count": 37,
+  "exact_agreement_rate": 0.6271,
+  "threshold_agreement": 0.85,
+  "h3_agreement_pass": false,
+  "confusion": {
+    "abstain__abstain": 7,
+    "abstain__doubtful": 1,
+    "doubtful__doubtful": 12,
+    "doubtful__supported": 14,
+    "supported__supported": 17,
+    "wrong__doubtful": 7,
+    "wrong__wrong": 1
+  },
+  "both_supported": [
+    "w2-ar-002",
+    "w2-ar-004",
+    "w2-ar-005",
+    "w2-ar-006",
+    "w2-ar-016",
+    "w2-cn-001",
+    "w2-cn-003",
+    "w2-cn-004",
+    "w2-cn-005",
+    "w2-ps-001",
+    "w2-ps-002",
+    "w2-ps-004",
+    "w2-ps-005",
+    "w2-ps-007",
+    "w2-ps-008",
+    "w2-ps-009",
+    "w2-ps-012"
+  ],
+  "both_supported_count": 17,
+  "h3_verdict": "FAIL: agreement62.7% <85%; only17/59 supported by both passes; candidate core must shrink to intersection"
+}

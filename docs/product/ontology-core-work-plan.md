@@ -114,6 +114,8 @@
 
 **W2r (карантин H3, 28.12):** [roster-v8](../research/w2-mvp-candidate-roster-v8-h3-quarantine-2026-12-28.json), [quarantine list](../research/w2-h3-quarantine-pass2-2026-12-28.json) — по pass2 из candidate-core исключены28: doubtful20, wrong1, abstain7; сохранены как периферия. Осталось **178 additions+100 anchors=278** (position17, argument8, conception6). Покрытие gold осталось **243/254=95.67%**. H3 всё ещё не пройден: нет pass1/agreement, 31 supported имеют оговорки по атрибуции; нужна финальная чистка/повторная атрибуция.
 
+**W2s (H3 agreement, 28.12):** [w2-h3-agreement-2026-12-28.json](../research/w2-h3-agreement-2026-12-28.json), [roster-v9](../research/w2-mvp-candidate-roster-v9-h3-intersection-2026-12-28.json) — pass1:17 supported/26 doubtful/8 wrong/8 abstain; pass2:31/20/1/7. Exact agreement **37/59=62.71% <85% H3**; both-supported только **17**. 14 дополнительных pass2-supported исключены в карантин (истина как общеобязательное, причинность как привычка, аргумент от сновидения, третий человек и др.). Candidate-core: **164 additions+100 anchors=264** (position8/argument5/conception4), покрытие gold осталось243/254=95.67%. H3 **не пройден**: agreement62.7%, only17 mutually supported, радикальная переатрибуция/повторные проходы нужны. Gate G2 не пройден.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.

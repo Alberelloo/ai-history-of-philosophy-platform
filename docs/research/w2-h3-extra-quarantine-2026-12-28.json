@@ -1,0 +1,103 @@
+{
+  "rows": [
+    {
+      "temp_id": "w2-ps-006",
+      "canonical_name": "истина как общеобязательное и необходимое",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-010",
+      "canonical_name": "различие лишь по живости",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-011",
+      "canonical_name": "причинность как привычка ума",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-015",
+      "canonical_name": "знание есть чувство",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-016",
+      "canonical_name": "знание есть истинное мнение",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-017",
+      "canonical_name": "знание как истинное мнение с объяснением",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-027",
+      "canonical_name": "творческая природа знания",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-032",
+      "canonical_name": "тела суть комплексы ощущений",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-033",
+      "canonical_name": "материалистическая теория познания",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-cn-006",
+      "canonical_name": "теория визуального языка",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-cn-008",
+      "canonical_name": "животная вера",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-001",
+      "canonical_name": "аргумент от сновидения",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-003",
+      "canonical_name": "аргумент от отсутствия учителей",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-007",
+      "canonical_name": "аргумент третьего человека",
+      "pass1": "doubtful",
+      "pass2": "supported",
+      "decision": "quarantine_not_core"
+    }
+  ],
+  "count": 14
+}
