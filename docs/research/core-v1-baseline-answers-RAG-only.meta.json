@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-27",
+  "kind": "answer-level lexical RAG-only baseline, GLM-5.4, no ontology",
+  "answers": 274,
+  "answerable": 254,
+  "negatives": 20,
+  "refused_total": 197,
+  "refused_answerable": 177,
+  "answered_negative": 0,
+  "prompt_tokens": 390755,
+  "completion_tokens": 23992,
+  "errors": 0,
+  "notes": [
+    "answerer GLM-5.4 thinking disabled; no human/quality judge yet",
+    "negative controls use the same top-10 lexical retrieval and empty refusal instruction",
+    "answer-level judging (quality/faithfulness/correctness/citation) not yet performed"
+  ]
+}
