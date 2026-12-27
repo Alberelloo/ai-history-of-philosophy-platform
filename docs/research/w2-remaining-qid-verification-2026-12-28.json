@@ -1,0 +1,2423 @@
+{
+  "version": "1.0",
+  "source": "w2-mvp-candidate-roster-v3-2026-12-27.json",
+  "source_sha256": "452d72581c1b0496e0a4bcd4cb7b30ac197e9877a8432ee69e452d10131653bd",
+  "checked_at": "2026-12-27T21:32:45Z",
+  "status": "partial_rate_limited",
+  "method": "Wikidata API HTTP GET: action=wbsearchentities&type=item&limit=5 (User-Agent: PhiloGraphOntologyAudit/0.1). Для 161 добавления roster-v3 с qid_status=not_checked: первичный ru-поиск по canonical_name для 107 кандидатов (успешно 107); en-поиск выполнен для кандидатов с пустой/неоднозначной/неполной ru-выдачей (успешно 53); для 53 кандидатов с однозначным ru top-1 (точная метка + описание) en не дублировался для экономии квоты. Итого полностью проверено 106 из 161. HTTP 429 — ожидание по Retry-After и ограниченный повтор; запросы серийные с паузой. После достижения дедлайна/rate-limit опрос остановлен: w2-ps-006 (ru=0, en не завершён) и следующие 54 кандидата — not_checked. verified_external — только высокая уверенность (метка/описание/тип item согласуются с ролью); needs_review — спорные/неоднозначные; no_unambiguous_match — подходящего кандидата в выданных top-5 нет. wbgetentities/claims не вызывались. Roster и старые файлы не изменялись.",
+  "results": [
+    {
+      "temp_id": "w2-w-001",
+      "canonical_name": "Менон",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q746253",
+      "label": "Менон",
+      "description": "Сократовский диалог Платона на тему обучения",
+      "candidate_qids": [
+        "Q746253",
+        "Q940580",
+        "Q28137285",
+        "Q1920691",
+        "Q89407534"
+      ],
+      "confidence": "high",
+      "reason": "Q746253 «Менон» — «Сократовский диалог Платона на тему обучения». Q28137285 — перевод/издание (отклонён), Q940580/Q1920691/Q89407534 — тёзки. high."
+    },
+    {
+      "temp_id": "w2-w-002",
+      "canonical_name": "Рассуждение о методе",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q731224",
+      "label": "Рассуждение о методе",
+      "description": "философский трактат Рене Декарта 1637 года",
+      "candidate_qids": [
+        "Q731224"
+      ],
+      "confidence": "high",
+      "reason": "Q731224 «Рассуждение о методе» — философский трактат Рене Декарта 1637 года. Метка/описание согласуются с ролью «work»."
+    },
+    {
+      "temp_id": "w2-w-003",
+      "canonical_name": "Пролегомены ко всякой будущей метафизике",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q1761342",
+      "label": "Пролегомены ко всякой будущей метафизике",
+      "description": "Книга Иммануэля Канта 1783 года",
+      "candidate_qids": [
+        "Q1761342"
+      ],
+      "confidence": "high",
+      "reason": "Q1761342 «Пролегомены ко всякой будущей метафизике» — Книга Иммануэля Канта 1783 года. Метка/описание согласуются с ролью «work»."
+    },
+    {
+      "temp_id": "w2-w-004",
+      "canonical_name": "Критика способности суждения",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q1056332",
+      "label": "Критика способности суждения",
+      "description": "Книга Иммануила Канта (1790)",
+      "candidate_qids": [
+        "Q1056332"
+      ],
+      "confidence": "high",
+      "reason": "Q1056332 «Критика способности суждения» — Книга Иммануила Канта (1790). Метка/описание согласуются с ролью «work»."
+    },
+    {
+      "temp_id": "w2-w-008",
+      "canonical_name": "Опыты об интеллектуальных способностях человека",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск по «Опыты об интеллектуальных способностях человека» — 0 hits. En-запрос по original_title не выполнялся (остановка по rate-limit); подходящего кандидата в полученной выдаче нет."
+    },
+    {
+      "temp_id": "w2-w-012",
+      "canonical_name": "Вопрос о свободе воли",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Вопрос о свободе воли» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-013",
+      "canonical_name": "Основные начала",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q4338151",
+      "label": "Основные начала (Спенсер)",
+      "description": null,
+      "candidate_qids": [
+        "Q4338151",
+        "Q1348323",
+        "Q4338152"
+      ],
+      "confidence": "high",
+      "reason": "Q4338151 — единственный релевантный hit: метка «Основные начала (Спенсер)» с указанием автора (Спенсер, w1-p-025); описание пустое. Q1348323 — геология Лайелла, Q4338152 — советское уголовное право; отклонены. Принят как работа Спенсера."
+    },
+    {
+      "temp_id": "w2-w-014",
+      "canonical_name": "Материализм и эмпириокритицизм",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q706081",
+      "label": "Материализм и эмпириокритицизм",
+      "description": "1909 essay by Lenin",
+      "candidate_qids": [
+        "Q706081"
+      ],
+      "confidence": "high",
+      "reason": "Q706081 «Материализм и эмпириокритицизм» — 1909 essay by Lenin. Метка/описание согласуются с ролью «work»."
+    },
+    {
+      "temp_id": "w2-w-015",
+      "canonical_name": "Классификация выводов",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Классификация выводов» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-017",
+      "canonical_name": "Трактат о началах человеческого знания",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Трактат о началах человеческого знания» — 0 hits. En-запрос по original_title не выполнялся (остановка по rate-limit); подходящего кандидата в полученной выдаче нет."
+    },
+    {
+      "temp_id": "w2-w-018",
+      "canonical_name": "Новый органон",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q585046",
+      "label": "Новый органон",
+      "description": "трактат Фрэнсиса Бэкона",
+      "candidate_qids": [
+        "Q585046"
+      ],
+      "confidence": "high",
+      "reason": "Q585046 «Новый органон» — трактат Фрэнсиса Бэкона. Метка/описание согласуются с ролью «work»."
+    },
+    {
+      "temp_id": "w2-w-020",
+      "canonical_name": "Начала философии",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q1195384",
+      "label": "Первоначала философии",
+      "description": "book by Descartes",
+      "candidate_qids": [
+        "Q1195384"
+      ],
+      "confidence": "high",
+      "reason": "Q1195384 — label «Первоначала философии», совпадение с canonical_name по alias «Начала философии»; описание «book by Descartes», en «Principles of Philosophy». Соответствует трактату Декарта."
+    },
+    {
+      "temp_id": "w2-w-028",
+      "canonical_name": "Логика как часть теории познания",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Логика как часть теории познания» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-029",
+      "canonical_name": "Мир как воля и представление",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q560352",
+      "label": "The World as Will and Representation",
+      "description": "non-fiction work by Arthur Schopenhauer",
+      "candidate_qids": [
+        "Q560352"
+      ],
+      "confidence": "high",
+      "reason": "Ru-поиск — 0; en-поиск (language=en, строка «Мир как воля и представление») вернул Q560352 «The World as Will and Representation», «non-fiction work by Arthur Schopenhauer» — совпадает original_title и автор. Других hits нет."
+    },
+    {
+      "temp_id": "w2-w-030",
+      "canonical_name": "Предмет знания",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Предмет знания» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-031",
+      "canonical_name": "Грамматика науки",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Грамматика науки» — 0 hits. En-запрос по original_title не выполнялся; подходящего кандидата в полученной выдаче нет."
+    },
+    {
+      "temp_id": "w2-c-001",
+      "canonical_name": "знание",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q9081",
+      "label": "знание",
+      "description": "субъективный образ реальности в форме понятий и представлений",
+      "candidate_qids": [
+        "Q9081",
+        "Q3474605",
+        "Q4192924",
+        "Q4192928",
+        "Q4192923"
+      ],
+      "confidence": "high",
+      "reason": "Q9081 «знание» — субъективный образ реальности в форме понятий и представлений. Метка/описание согласуются с ролью «concept». Прочие hits: Q3474605 «знание»; Q4192924 «Всесоюзное общество «Знание»»; Q4192928 «Знание»; Q4192923 «Знание»."
+    },
+    {
+      "temp_id": "w2-c-002",
+      "canonical_name": "познание",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q2200417",
+      "label": "познание",
+      "description": "процесс приобретения знаний",
+      "candidate_qids": [
+        "Q2200417",
+        "Q185698",
+        "Q1703964",
+        "Q113161502",
+        "Q1966031"
+      ],
+      "confidence": "high",
+      "reason": "Q2200417 «познание» — процесс приобретения знаний. Метка/описание согласуются с ролью «concept». Прочие hits: Q185698 «методология науки»; Q1703964 «Познание плоти»; Q113161502 «Познание сложного (инструментал)»; Q1966031 «Познание»."
+    },
+    {
+      "temp_id": "w2-c-003",
+      "canonical_name": "опыт",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q101965",
+        "Q164359",
+        "Q604973",
+        "Q1355387",
+        "Q19805322",
+        "Q142707910"
+      ],
+      "confidence": "medium",
+      "reason": "Ru top-1 Q101965 — «эксперимент»; Q164359 (en «experience», ru «опытное знание») — наиболее близкий, но описание не точно о философском опыте; есть конкуренция experiment/experience. needs_review."
+    },
+    {
+      "temp_id": "w2-c-004",
+      "canonical_name": "сознание",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q7087",
+        "Q16301355",
+        "Q19220770",
+        "Q15976668",
+        "Q137610302"
+      ],
+      "confidence": "medium",
+      "reason": "Ru: Q7087 «сознание — состояние внутреннего мира человека» (top-1) и Q16301355 «сознание — представление субъекта о мире и о своём месте в нём» — оба правдоподобны; needs_review."
+    },
+    {
+      "temp_id": "w2-c-005",
+      "canonical_name": "рассудок",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q1372016",
+      "label": "рассудок",
+      "description": "часть сознания, способная осмыслять действительность и систематизировать полученный опыт",
+      "candidate_qids": [
+        "Q1372016",
+        "Q19215821",
+        "Q4390523",
+        "Q19215818"
+      ],
+      "confidence": "high",
+      "reason": "Q1372016 «рассудок» — часть сознания, способная осмыслять действительность и систематизировать полученный опыт. Метка/описание согласуются с ролью «concept». Прочие hits: Q19215821 «Рассудок и страсть»; Q4390523 «Рассудок и разум»; Q19215818 «Рассудок и любовь»."
+    },
+    {
+      "temp_id": "w2-c-006",
+      "canonical_name": "разум",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q178354",
+      "label": "разум",
+      "description": "понятие в философии",
+      "candidate_qids": [
+        "Q178354",
+        "Q111994529",
+        "Q19857663",
+        "Q172618",
+        "Q274744"
+      ],
+      "confidence": "high",
+      "reason": "Q178354 «разум» — понятие в философии. Метка/описание согласуются с ролью «concept». Прочие hits: Q111994529 «ум»; Q19857663 «Разум»; Q172618 «разумный замысел»; Q274744 «Чувство и чувствительность»."
+    },
+    {
+      "temp_id": "w2-c-007",
+      "canonical_name": "рефлексия",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q4393823",
+      "label": "рефлексия",
+      "description": "в философии",
+      "candidate_qids": [
+        "Q1056451",
+        "Q1780478",
+        "Q4393823",
+        "Q4393822"
+      ],
+      "confidence": "high",
+      "reason": "Q4393823 «рефлексия — в философии» — философский кандидат; top-1 Q1056451 — рефлексия в программировании (отклонён), Q1780478 самоосмысление и Q4393822 дизамбиг — не то."
+    },
+    {
+      "temp_id": "w2-c-008",
+      "canonical_name": "мышление",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q9420",
+        "Q349047",
+        "Q114151477",
+        "Q944461",
+        "Q107622246"
+      ],
+      "confidence": "medium",
+      "reason": "Ru: Q9420 «мышление — психический процесс» и Q349047 «мышление — познавательная деятельность человека» — оба подходят; needs_review."
+    },
+    {
+      "temp_id": "w2-c-009",
+      "canonical_name": "представление",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q4504495",
+        "Q2145286",
+        "Q1329910",
+        "Q4393498",
+        "Q2145270"
+      ],
+      "confidence": "medium",
+      "reason": "Ru/en top-5: церемония награждения, политическое представительство, база данных, искусство; Q4393498 «representation» общее и Q2145270 «representation (art)». Философское «представление» (Vorstellung) однозначно не идентифицировано — needs_review."
+    },
+    {
+      "temp_id": "w2-c-010",
+      "canonical_name": "понятие",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q151885",
+      "label": "понятие",
+      "description": "представление либо абстрактный объект либо способность",
+      "candidate_qids": [
+        "Q151885",
+        "Q595523",
+        "Q96360517",
+        "Q23847174",
+        "Q33104279"
+      ],
+      "confidence": "high",
+      "reason": "Q151885 «понятие» — представление либо абстрактный объект либо способность. Метка/описание согласуются с ролью «concept». Прочие hits: Q595523 «понятие»; Q96360517 «ЭСГ/Понятие»; Q23847174 «религиозное понятие»; Q33104279 «философское понятие»."
+    },
+    {
+      "temp_id": "w2-c-011",
+      "canonical_name": "суждение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q12621536",
+      "label": "суждение",
+      "description": "мысль, в которой утверждается наличие или отсутствие каких-либо положений дел",
+      "candidate_qids": [
+        "Q108163",
+        "Q12621536",
+        "Q814441",
+        "Q843812"
+      ],
+      "confidence": "high",
+      "reason": "Q12621536 «суждение» — точная метка и логическое описание («мысль, в которой утверждается наличие или отсутствие…»). Q108163 «пропозиция» (top-1 по alias), Q814441 утверждение, Q843812 логическое утверждение — другие понятия; отклонены."
+    },
+    {
+      "temp_id": "w2-c-012",
+      "canonical_name": "умозаключение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q374182",
+      "label": "умозаключение",
+      "description": "fundamental concept in logic",
+      "candidate_qids": [
+        "Q374182"
+      ],
+      "confidence": "high",
+      "reason": "Q374182 «умозаключение» — fundamental concept in logic. Метка/описание согласуются с ролью «concept»."
+    },
+    {
+      "temp_id": "w2-c-013",
+      "canonical_name": "доказательство",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q516021",
+      "label": "доказательство",
+      "description": "рассуждение по определённым логическим правилам, обосновывающее истинность какого-либо предположения",
+      "candidate_qids": [
+        "Q11538",
+        "Q176763",
+        "Q1347572",
+        "Q516021",
+        "Q804163"
+      ],
+      "confidence": "high",
+      "reason": "Q516021 «доказательство — рассуждение по определённым логическим правилам…» — exact label и описание; Q11538 математическое доказательство (top-1 по alias), Q176763 юридическое доказательство и Q1347572 улика — отклонены."
+    },
+    {
+      "temp_id": "w2-c-014",
+      "canonical_name": "определение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q101072",
+      "label": "определение понятия",
+      "description": "установление родо-видового соответствия над понятием",
+      "candidate_qids": [
+        "Q101072",
+        "Q114425676",
+        "Q732699",
+        "Q696617",
+        "Q2303697"
+      ],
+      "confidence": "high",
+      "reason": "Q101072 «определение понятия» / en «definition» — «statement of the meaning of a word or phrase», соответствует логическому определению; Q732699 грамматический модификатор, Q114425676 математическое определение, Q2303697 сортировка и др. отклонены."
+    },
+    {
+      "temp_id": "w2-c-015",
+      "canonical_name": "дедукция",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q484284",
+      "label": "дедуктивное умозаключение",
+      "description": "метод мышления",
+      "candidate_qids": [
+        "Q484284",
+        "Q5249848"
+      ],
+      "confidence": "high",
+      "reason": "Q484284 «дедуктивное умозаключение» (alias «дедукция»), en «deductive reasoning — method of reasoning…»; остальное — мультфильм Q5249848. Отклонено."
+    },
+    {
+      "temp_id": "w2-c-016",
+      "canonical_name": "наука",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q336",
+      "label": "наука",
+      "description": "знания на основе исследований и наблюдений",
+      "candidate_qids": [
+        "Q336",
+        "Q248326",
+        "Q915319",
+        "Q999234",
+        "Q441"
+      ],
+      "confidence": "high",
+      "reason": "Q336 «наука» — знания на основе исследований и наблюдений. Метка/описание согласуются с ролью «concept». Прочие hits: Q248326 «Наука»; Q915319 «Наука»; Q999234 «научное понятие»; Q441 «ботаника»."
+    },
+    {
+      "temp_id": "w2-c-017",
+      "canonical_name": "объяснение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q7958",
+      "label": "объяснение",
+      "description": "набор утверждений, построенных для описания набора фактов",
+      "candidate_qids": [
+        "Q1156402",
+        "Q7958",
+        "Q19192479",
+        "Q19192475",
+        "Q17431067"
+      ],
+      "confidence": "high",
+      "reason": "Q7958 «объяснение — набор утверждений, построенных для описания набора фактов» — exact label; Q1156402 «рассуждение» (top-1 по alias), стихи Q19192479/Q19192475 и фильм Q17431067 отклонены."
+    },
+    {
+      "temp_id": "w2-c-018",
+      "canonical_name": "закон",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q105210",
+      "label": "закон",
+      "description": "тип универсального принципа",
+      "candidate_qids": [
+        "Q820655",
+        "Q105210",
+        "Q947596",
+        "Q185351",
+        "Q486839"
+      ],
+      "confidence": "high",
+      "reason": "Q105210 «закон — тип универсального принципа» выбран по rationale «закон природы и закон мышления»; Q820655 — юридический закон (top-1), Q947596 — фильм, Q185351 юрист, Q486839 депутат — отклонены."
+    },
+    {
+      "temp_id": "w2-c-019",
+      "canonical_name": "закон причинности",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «закон причинности» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-020",
+      "canonical_name": "эмпирический закон",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q3258494",
+      "label": "эмпирический закон",
+      "description": "принцип, обобщающий некоторый (обычно житейский) опыт",
+      "candidate_qids": [
+        "Q408891",
+        "Q3258494"
+      ],
+      "confidence": "high",
+      "reason": "Q3258494 «эмпирический закон — принцип, обобщающий некоторый опыт» — exact label/desc; Q408891 «закон природы / scientific law» (top-1 по alias) — более общий уровень, отклонён."
+    },
+    {
+      "temp_id": "w2-c-021",
+      "canonical_name": "сомнение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q34302",
+      "label": "сомнение",
+      "description": "status between belief and disbelief, involves uncertainty or distrust in an alleged fact, action, motive, or decision",
+      "candidate_qids": [
+        "Q34302",
+        "Q640450",
+        "Q5317629",
+        "Q24255831",
+        "Q21099572"
+      ],
+      "confidence": "high",
+      "reason": "Q34302 «сомнение» — status between belief and disbelief, involves uncertainty or distrust in an alleged fact, action, motive, or decision. Метка/описание согласуются с ролью «concept». Прочие hits: Q640450 «Сомнение»; Q5317629 «Сомнение»; Q24255831 «Сомнение»; Q21099572 «Сомнение»."
+    },
+    {
+      "temp_id": "w2-c-022",
+      "canonical_name": "заблуждение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q3847033",
+      "label": "заблуждение",
+      "description": "Ошибочное, ложное представление, основанное на неверных представлениях или понимании",
+      "candidate_qids": [
+        "Q13579947",
+        "Q3847033",
+        "Q11858108",
+        "Q337980",
+        "Q2658974"
+      ],
+      "confidence": "high",
+      "reason": "Q3847033 «заблуждение — ошибочное, ложное представление…» — exact; top-1 Q13579947 «ложная информация» (alias), Q11858108 ошибка, Q337980 апелляция к умеренности отклонены."
+    },
+    {
+      "temp_id": "w2-c-023",
+      "canonical_name": "убеждение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q1048607",
+      "label": "убеждение",
+      "description": "уверенность в своих взглядах на мир, знаниях и оценках реальной действительности",
+      "candidate_qids": [
+        "Q34394",
+        "Q1231428",
+        "Q1048607",
+        "Q850276",
+        "Q19357393"
+      ],
+      "confidence": "high",
+      "reason": "Q1048607 «убеждение — уверенность в своих взглядах…» — exact; top-1 Q34394 «вера» (alias), Q1231428 убеждение-воздействие, Q19357393 процесс убеждения отклонены."
+    },
+    {
+      "temp_id": "w2-c-024",
+      "canonical_name": "понимание",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q46744",
+      "label": "понимание",
+      "description": "встраивание нового знания в имеющееся",
+      "candidate_qids": [
+        "Q46744",
+        "Q7883773",
+        "Q3269423",
+        "Q1078276",
+        "Q478123"
+      ],
+      "confidence": "high",
+      "reason": "Q46744 «понимание» — встраивание нового знания в имеющееся. Метка/описание согласуются с ролью «concept». Прочие hits: Q7883773 «Понимай»; Q3269423 «Понимание текста»; Q1078276 «понимание естественного языка»; Q478123 «понимание ситуации»."
+    },
+    {
+      "temp_id": "w2-c-025",
+      "canonical_name": "очевидность",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q11303017",
+      "label": "очевидность",
+      "description": "epistemologically probative proposition that is known to be true by understanding its meaning without proof or by ordinary human reason",
+      "candidate_qids": [
+        "Q12223979",
+        "Q19357896",
+        "Q11303017"
+      ],
+      "confidence": "high",
+      "reason": "Q11303017 «очевидность / self-evidence — epistemologically probative proposition…»; Q12223979 эвиденциальность (лингвистика, top-1), Q19357896 obvious отклонены."
+    },
+    {
+      "temp_id": "w2-c-026",
+      "canonical_name": "интуиция",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q189222",
+      "label": "интуиция",
+      "description": "способность человека проникать в смысл событий",
+      "candidate_qids": [
+        "Q189222",
+        "Q971468",
+        "Q15709788",
+        "Q4202185",
+        "Q1205297"
+      ],
+      "confidence": "high",
+      "reason": "Q189222 «интуиция» — способность человека проникать в смысл событий. Метка/описание согласуются с ролью «concept». Прочие hits: Q971468 «Интуиция»; Q15709788 «Интуиция Пинки»; Q4202185 «Интуиция против соблазна»; Q1205297 «Интуиция (значения)»."
+    },
+    {
+      "temp_id": "w2-c-027",
+      "canonical_name": "память",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q492",
+      "label": "память",
+      "description": "психическая функция и вид умственной деятельности для сохранения, накопления и воспроизведения информации",
+      "candidate_qids": [
+        "Q492",
+        "Q18733",
+        "Q11140433",
+        "Q106513312",
+        "Q67087116"
+      ],
+      "confidence": "high",
+      "reason": "Q492 «память» — психическая функция и вид умственной деятельности для сохранения, накопления и воспроизведения информации. Метка/описание согласуются с ролью «concept». Прочие hits: Q18733 «вспоминание»; Q11140433 «оперативная память»; Q106513312 «Флешбэк»; Q67087116 «Память»."
+    },
+    {
+      "temp_id": "w2-c-028",
+      "canonical_name": "иллюзия",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q182593",
+      "label": "иллюзия",
+      "description": "искажённое восприятие объекта",
+      "candidate_qids": [
+        "Q182593",
+        "Q8033746",
+        "Q105943209",
+        "Q64213617",
+        "Q133159126"
+      ],
+      "confidence": "high",
+      "reason": "Q182593 «иллюзия» — искажённое восприятие объекта. Метка/описание согласуются с ролью «concept». Прочие hits: Q8033746 «Иллюзия»; Q105943209 «Иллюзия»; Q64213617 «иллюзия»; Q133159126 «Иллюзия»."
+    },
+    {
+      "temp_id": "w2-c-029",
+      "canonical_name": "явление",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q16722960",
+      "label": "phenomenon",
+      "description": "philosophical concept",
+      "candidate_qids": [
+        "Q483247",
+        "Q57199699",
+        "Q87134762",
+        "Q16722960",
+        "Q4536024"
+      ],
+      "confidence": "high",
+      "reason": "Ru — 0. En: Q16722960 «phenomenon — philosophical concept» выбран по rationale «явление и вещь в себе»; Q483247 общий phenomenon, Q57199699 apparition и фильм отклонены."
+    },
+    {
+      "temp_id": "w2-c-030",
+      "canonical_name": "материя",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q544736",
+      "label": "материя",
+      "description": "философская категория для обозначения физической субстанции вообще, в противоположность сознанию (духу)",
+      "candidate_qids": [
+        "Q1314278",
+        "Q35758",
+        "Q544736",
+        "Q556683",
+        "Q684818"
+      ],
+      "confidence": "high",
+      "reason": "Q544736 «материя — философская категория для обозначения физической субстанции…» / «matter in philosophy» выбран по rationale «материя как философская категория»; Q35758 matter (top-1; физическая материя) — другой смысл, отклонён."
+    },
+    {
+      "temp_id": "w2-c-031",
+      "canonical_name": "душа",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q9165",
+      "label": "душа",
+      "description": "бессмертная нематериальная субстанция в философии, религии и психологии",
+      "candidate_qids": [
+        "Q9165",
+        "Q64744044",
+        "Q120312205",
+        "Q611849",
+        "Q767790"
+      ],
+      "confidence": "high",
+      "reason": "Q9165 «душа» — бессмертная нематериальная субстанция в философии, религии и психологии. Метка/описание согласуются с ролью «concept». Прочие hits: Q64744044 «Душа»; Q120312205 «дух»; Q611849 «Душа»; Q767790 «Даниелла Мунстар»."
+    },
+    {
+      "temp_id": "w2-c-032",
+      "canonical_name": "субстанция",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q378078",
+      "label": "субстанция",
+      "description": "философское понятие - то, что существует самостоятельно, само по себе",
+      "candidate_qids": [
+        "Q378078",
+        "Q113380226",
+        "Q28732711",
+        "Q141498341",
+        "Q411041"
+      ],
+      "confidence": "high",
+      "reason": "Q378078 «субстанция» — философское понятие - то, что существует самостоятельно, само по себе. Метка/описание согласуются с ролью «concept». Прочие hits: Q113380226 «Субстанция»; Q28732711 «субстанция»; Q141498341 «субстанция»; Q411041 «Вещество Р»."
+    },
+    {
+      "temp_id": "w2-c-033",
+      "canonical_name": "бытие",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q203872",
+      "label": "бытие",
+      "description": "философское понятие",
+      "candidate_qids": [
+        "Q9184",
+        "Q203872",
+        "Q62267357",
+        "Q3591791",
+        "Q63192543"
+      ],
+      "confidence": "high",
+      "reason": "Q203872 «бытие» — философское понятие. Метка/описание согласуются с ролью «concept». Прочие hits: Q9184 «Книга Бытия»; Q62267357 «Бытие»; Q3591791 «существующее»; Q63192543 «Бытие»."
+    },
+    {
+      "temp_id": "w2-c-034",
+      "canonical_name": "сущность",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q190995",
+      "label": "essence",
+      "description": "property or set of properties that make an entity or substance what it fundamentally is",
+      "candidate_qids": [
+        "Q35120",
+        "Q115519012",
+        "Q190995",
+        "Q221108",
+        "Q5399453"
+      ],
+      "confidence": "high",
+      "reason": "Ru — 0. En: Q190995 «essence — property or set of properties that make an entity or substance what it fundamentally is» — сущность; Q35120 entity, Q115519012 nature, Q221108/Q5399453 episodes отклонены."
+    },
+    {
+      "temp_id": "w2-c-035",
+      "canonical_name": "необходимость",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q2301186",
+      "label": "необходимость",
+      "description": "характеристика явления, однозначно определённого некоторой областью действительности, предсказуемого в рамках знания о ней",
+      "candidate_qids": [
+        "Q2301186",
+        "Q875267",
+        "Q19189510",
+        "Q142197214",
+        "Q3679254"
+      ],
+      "confidence": "high",
+      "reason": "Q2301186 «необходимость» — характеристика явления, однозначно определённого некоторой областью действительности, предсказуемого в рамках знания о ней. Метка/описание согласуются с ролью «concept». Прочие hits: Q875267 «необходимое и достаточное условие»; Q19189510 «Необходимость или разум»; Q142197214 «необходимость или сослагательная возможность»; Q3679254 «Необходимость»."
+    },
+    {
+      "temp_id": "w2-c-036",
+      "canonical_name": "возможность",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q781546",
+        "Q21170479",
+        "Q1499569",
+        "Q107313420",
+        "Q1202653"
+      ],
+      "confidence": "medium",
+      "reason": "Ru: Q781546 «возможность — something that is logically possible to occur» и Q21170479 «возможность — quality of being possible» — два конкурирующих подходящих концепта; needs_review."
+    },
+    {
+      "temp_id": "w2-c-037",
+      "canonical_name": "Бог",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q190",
+      "label": "Бог",
+      "description": "название верховного сверхъестественного существа в монотеистических религиях",
+      "candidate_qids": [
+        "Q178885",
+        "Q190",
+        "Q6058157",
+        "Q111813052",
+        "Q17398299",
+        "Q47537720",
+        "Q21482507",
+        "Q890642",
+        "Q109743557",
+        "Q47089298"
+      ],
+      "confidence": "high",
+      "reason": "Q190 «Бог — название верховного сверхъестественного существа в монотеистических религиях» — exact и соответствует роли; en-выдача — шум (фамилии и имена), отклонена."
+    },
+    {
+      "temp_id": "w2-c-038",
+      "canonical_name": "личность",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q215627",
+      "label": "личность",
+      "description": "человек (реальный или вымышленный) со своими индивидуальными особенностями с социокультурной точки зрения",
+      "candidate_qids": [
+        "Q5",
+        "Q215627",
+        "Q795052",
+        "Q194034",
+        "Q2254571"
+      ],
+      "confidence": "high",
+      "reason": "Q215627 «личность — человек с индивидуальными особенностями с социокультурной точки зрения» — exact; Q5 «человек» (top-1 по alias), Q795052 индивид, Q194034 психика, Q2254571 тождество личности — отклонены."
+    },
+    {
+      "temp_id": "w2-c-039",
+      "canonical_name": "воля",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q1020136",
+        "Q364340",
+        "Q47488021",
+        "Q1441519",
+        "Q25485773"
+      ],
+      "confidence": "medium",
+      "reason": "Ru top-1 Q1020136 — район Варшавы; далее Q364340 «воля — феномен регуляции субъектом своей деятельности…» и Q1441519 «воля — психическая функция…» — два правдоподобных понятия; needs_review."
+    },
+    {
+      "temp_id": "w2-c-040",
+      "canonical_name": "абсолют",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q481201",
+      "label": "абсолют",
+      "description": "вечная, бесконечная духовная первооснова бытия",
+      "candidate_qids": [
+        "Q481201",
+        "Q332340",
+        "Q174102",
+        "Q4055124",
+        "Q100921141"
+      ],
+      "confidence": "high",
+      "reason": "Q481201 «абсолют» — вечная, бесконечная духовная первооснова бытия. Метка/описание согласуются с ролью «concept». Прочие hits: Q332340 «Абсолют»; Q174102 «показатель преломления»; Q4055124 «Абсолют»; Q100921141 «БСЭ1/Абсолют»."
+    },
+    {
+      "temp_id": "w2-c-041",
+      "canonical_name": "видимая фигура",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «видимая фигура» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-042",
+      "canonical_name": "врождённые идеи",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q2070614",
+      "label": "врождённые идеи",
+      "description": "представления и знания невозможные к приобретению",
+      "candidate_qids": [
+        "Q2070614"
+      ],
+      "confidence": "high",
+      "reason": "Q2070614 «врождённые идеи» — представления и знания невозможные к приобретению. Метка/описание согласуются с ролью «concept»."
+    },
+    {
+      "temp_id": "w2-c-043",
+      "canonical_name": "чистая доска",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «чистая доска» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-044",
+      "canonical_name": "тождество",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q254474",
+      "label": "тождество",
+      "description": "философская категория",
+      "candidate_qids": [
+        "Q609647",
+        "Q254474",
+        "Q190056",
+        "Q2254571",
+        "Q204819"
+      ],
+      "confidence": "high",
+      "reason": "Q254474 «тождество — философская категория» выбран по роли; top-1 Q609647 — математическое тождество, Q2254571 тождество личности, Q190056/Q204819 — математика; отклонены."
+    },
+    {
+      "temp_id": "w2-c-045",
+      "canonical_name": "априорное знание",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q178161"
+      ],
+      "confidence": "medium",
+      "reason": "Единственный hit Q178161 «апостериори и априори» (alias «априорное знание»?) — парная категория, а не отдельное «априорное знание»; отдельного кандидата нет — needs_review."
+    },
+    {
+      "temp_id": "w2-c-046",
+      "canonical_name": "гипотеза",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q41719",
+      "label": "гипотеза",
+      "description": "предлагаемое объяснение наблюдения, феномена или научной проблемы",
+      "candidate_qids": [
+        "Q41719",
+        "Q319141",
+        "Q12656492",
+        "Q2913326",
+        "Q19148170"
+      ],
+      "confidence": "high",
+      "reason": "Q41719 «гипотеза» — предлагаемое объяснение наблюдения, феномена или научной проблемы. Метка/описание согласуются с ролью «concept». Прочие hits: Q319141 «гипотеза»; Q12656492 «гипотеза»; Q2913326 «гипотеза»; Q19148170 «Гипотеза»."
+    },
+    {
+      "temp_id": "w2-c-047",
+      "canonical_name": "наблюдение",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q334401",
+      "label": "наблюдение",
+      "description": "систематическое наблюдение за людьми, объектами, деятельностью или коммуникациями с целью сбора информации",
+      "candidate_qids": [
+        "Q334401",
+        "Q193181",
+        "Q639907",
+        "Q583406",
+        "Q19055855"
+      ],
+      "confidence": "high",
+      "reason": "Q334401 «наблюдение» — систематическое наблюдение за людьми, объектами, деятельностью или коммуникациями с целью сбора информации. Метка/описание согласуются с ролью «concept». Прочие hits: Q193181 «наблюдение»; Q639907 «медицинское заключение»; Q583406 «Наблюдение»; Q19055855 «наблюдение»."
+    },
+    {
+      "temp_id": "w2-c-048",
+      "canonical_name": "эксперимент",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q101965",
+      "label": "эксперимент",
+      "description": "проверка соответствия модели действительности",
+      "candidate_qids": [
+        "Q101965",
+        "Q180416",
+        "Q923733",
+        "Q5350585",
+        "Q4530563"
+      ],
+      "confidence": "high",
+      "reason": "Q101965 «эксперимент» — проверка соответствия модели действительности. Метка/описание согласуются с ролью «concept». Прочие hits: Q180416 «Эксперимент»; Q923733 «Эксперимент»; Q5350585 «Эксперимент»; Q4530563 «Эксперимент»."
+    },
+    {
+      "temp_id": "w2-c-049",
+      "canonical_name": "аналогия",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q185816",
+      "label": "аналогия",
+      "description": "познавательная процедура",
+      "candidate_qids": [
+        "Q185816",
+        "Q1786722",
+        "Q195047",
+        "Q2630220",
+        "Q484989"
+      ],
+      "confidence": "high",
+      "reason": "Q185816 «аналогия» — познавательная процедура. Метка/описание согласуются с ролью «concept». Прочие hits: Q1786722 «аналогия»; Q195047 «аналогия»; Q2630220 «Обвинения Израиля в апартеиде»; Q484989 «Аналогия в лингвистике»."
+    },
+    {
+      "temp_id": "w2-c-050",
+      "canonical_name": "антиномия",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q262759",
+      "label": "antinomy",
+      "description": "real or apparent mutual incompatibility of two concepts",
+      "candidate_qids": [
+        "Q262759",
+        "Q25529938",
+        "Q33401"
+      ],
+      "confidence": "high",
+      "reason": "Ru — 0. En: Q262759 «antinomy — real or apparent mutual incompatibility of two concepts» exact; Q25529938 «Антиномия» без описания, Q33401 Russell's paradox (alias) отклонены."
+    },
+    {
+      "temp_id": "w2-c-051",
+      "canonical_name": "универсалии",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q3551307",
+      "label": "всеобщее",
+      "description": "in metaphysics, a repeatable or recurrent quality that can be instantiated or exemplified by many particular things",
+      "candidate_qids": [
+        "Q3551307",
+        "Q121315830",
+        "Q875797",
+        "Q25493181"
+      ],
+      "confidence": "high",
+      "reason": "Q3551307 «всеобщее / universal» (alias «универсалии») — «in metaphysics, a repeatable or recurrent quality…»; Q875797 universality, Q121315830 энциклопедическая статья, Q25493181 без описания отклонены."
+    },
+    {
+      "temp_id": "w2-c-052",
+      "canonical_name": "духовная причинность",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «духовная причинность» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-054",
+      "canonical_name": "мистическое познание",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «мистическое познание» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-055",
+      "canonical_name": "непосредственное познание",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «непосредственное познание» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-056",
+      "canonical_name": "теория познания",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q9471",
+        "Q2560959",
+        "Q116930361"
+      ],
+      "confidence": "medium",
+      "reason": "Ru/en: Q9471 эпистемология, Q2560959 гносеология, Q116930361 теория познания — три близких/синонимичных концепта; exact label у Q116930361, но однозначность невысокая — needs_review."
+    },
+    {
+      "temp_id": "w2-c-057",
+      "canonical_name": "метафизика",
+      "role": "concept",
+      "status": "verified_external",
+      "qid": "Q35277",
+      "label": "метафизика",
+      "description": "раздел философии, занимающийся исследованиями первоначальной природы реальности, мира и бытия как такового",
+      "candidate_qids": [
+        "Q35277",
+        "Q661655",
+        "Q47501693",
+        "Q21843730",
+        "Q110321369"
+      ],
+      "confidence": "high",
+      "reason": "Q35277 «метафизика» — раздел философии, занимающийся исследованиями первоначальной природы реальности, мира и бытия как такового. Метка/описание согласуются с ролью «concept». Прочие hits: Q661655 «Метафизика»; Q47501693 «Метафизика»; Q21843730 «Метафизика»; Q110321369 «БСЭ1/Метафизика»."
+    },
+    {
+      "temp_id": "w2-c-058",
+      "canonical_name": "припоминание (анамнесис)",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «припоминание (анамнесис)» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-c-059",
+      "canonical_name": "мнение (докса)",
+      "role": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «мнение (докса)» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-t-003",
+      "canonical_name": "эйдос",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q1369776",
+      "label": "эйдос",
+      "description": "термин античной философии и литературы, обозначающий математическое действие",
+      "candidate_qids": [
+        "Q1369776",
+        "Q47461261",
+        "Q1179213",
+        "Q14918554"
+      ],
+      "confidence": "high",
+      "reason": "Q1369776 «эйдос — термин античной философии и литературы…» top-1; Q47461261 альманах, Q1179213/Q14918554 дизамбиги отклонены."
+    },
+    {
+      "temp_id": "w2-t-006",
+      "canonical_name": "эпистема",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q1164521",
+      "label": "эпистема",
+      "description": "philosophical concept referring to a structure system of knowledge",
+      "candidate_qids": [
+        "Q1164521"
+      ],
+      "confidence": "high",
+      "reason": "Q1164521 «эпистема» — philosophical concept referring to a structure system of knowledge. Метка/описание согласуются с ролью «term»."
+    },
+    {
+      "temp_id": "w2-t-007",
+      "canonical_name": "категория",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q4118499",
+      "label": "категория",
+      "description": "понятие в философии Канта",
+      "candidate_qids": [
+        "Q719395",
+        "Q714737",
+        "Q21146257",
+        "Q3551307",
+        "Q4118499"
+      ],
+      "confidence": "high",
+      "reason": "Q4118499 «категория — понятие в философии Канта» соответствует rationale «категории рассудка»; Q719395 математическая категория (top-1), Q714737 общая философская категория, Q3551307 всеобщее и др. — отклонены."
+    },
+    {
+      "temp_id": "w2-t-009",
+      "canonical_name": "апперцепция",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q620995",
+      "label": "апперцепция",
+      "description": "several aspects of perception and consciousness",
+      "candidate_qids": [
+        "Q620995",
+        "Q125692307"
+      ],
+      "confidence": "high",
+      "reason": "Q620995 «апперцепция — several aspects of perception and consciousness» — единственный релевантный hit; Q125692307 — энциклопедическая статья, отклонена."
+    },
+    {
+      "temp_id": "w2-t-010",
+      "canonical_name": "ноумен",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q239581",
+      "label": "ноумен",
+      "description": "философский термин",
+      "candidate_qids": [
+        "Q239581"
+      ],
+      "confidence": "high",
+      "reason": "Q239581 «ноумен» — философский термин. Метка/описание согласуются с ролью «term»."
+    },
+    {
+      "temp_id": "w2-t-014",
+      "canonical_name": "закон достаточного основания",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q636778",
+      "label": "закон достаточного основания",
+      "description": "principle that everything must have a reason or a cause",
+      "candidate_qids": [
+        "Q636778"
+      ],
+      "confidence": "high",
+      "reason": "Q636778 «закон достаточного основания» — principle that everything must have a reason or a cause. Метка/описание согласуются с ролью «term»."
+    },
+    {
+      "temp_id": "w2-t-015",
+      "canonical_name": "эпагоге",
+      "role": "term",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «эпагоге» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-t-016",
+      "canonical_name": "средний термин",
+      "role": "term",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «средний термин» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-t-017",
+      "canonical_name": "инстанция",
+      "role": "term",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q1664689",
+        "Q437448",
+        "Q65312369"
+      ],
+      "confidence": "low",
+      "reason": "Ru/en: Q1664689 «экземпляр класса / instance» (программирование), Q437448 дизамбиг, Q65312369 без описания — не бэконовские «привилегированные инстанции». Подходящего нет."
+    },
+    {
+      "temp_id": "w2-d-001",
+      "canonical_name": "критицизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q1789540",
+      "label": "critical philosophy",
+      "description": "viewpoint according to which the primary task of philosophy is criticism (judging as to the possibilities of knowledge), rather than justification of knowledge",
+      "candidate_qids": [
+        "Q87334325",
+        "Q134738410",
+        "Q1789540"
+      ],
+      "confidence": "high",
+      "reason": "Q1789540 «critical philosophy — viewpoint according to which the primary task… is criticism» (alias «критицизм») соответствует критицизму Канта; Q87334325 и Q134738410 — энциклопедические статьи, отклонены."
+    },
+    {
+      "temp_id": "w2-d-002",
+      "canonical_name": "идеализм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q33442",
+      "label": "идеализм",
+      "description": "философское направление, утверждающее, что дух, сознание, мышление, психическое - первично.",
+      "candidate_qids": [
+        "Q33442",
+        "Q98936799",
+        "Q117887382",
+        "Q32922",
+        "Q19966154"
+      ],
+      "confidence": "high",
+      "reason": "Q33442 «идеализм» — философское направление, утверждающее, что дух, сознание, мышление, психическое - первично.. Метка/описание согласуются с ролью «doctrine». Прочие hits: Q98936799 «идеализм»; Q117887382 «ЭСГ/Идеализм»; Q32922 «Идеализм»; Q19966154 «Idealism (Turkey)»."
+    },
+    {
+      "temp_id": "w2-d-003",
+      "canonical_name": "номинализм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q202253",
+      "label": "номинализм",
+      "description": "a philosophical view which denies the existence of universals and abstract objects, but affirms the existence of general or abstract terms and predicates",
+      "candidate_qids": [
+        "Q202253"
+      ],
+      "confidence": "high",
+      "reason": "Q202253 «номинализм» — a philosophical view which denies the existence of universals and abstract objects, but affirms the existence of general or abstract terms and predicates. Метка/описание согласуются с ролью «doctrine»."
+    },
+    {
+      "temp_id": "w2-d-004",
+      "canonical_name": "реализм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q735590",
+      "label": "реализм",
+      "description": "philosophical concept",
+      "candidate_qids": [
+        "Q10857409",
+        "Q667661",
+        "Q2642826",
+        "Q735590",
+        "Q471183"
+      ],
+      "confidence": "high",
+      "reason": "Q735590 «реализм — philosophical concept» выбран по rationale; Q10857409/Q667661/Q2642826 — реализм в искусстве/литературе/живописи, Q471183 — политический реализм; отклонены."
+    },
+    {
+      "temp_id": "w2-d-005",
+      "canonical_name": "априоризм",
+      "role": "doctrine",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q12078874"
+      ],
+      "confidence": "medium",
+      "reason": "Ru/en оба вернули Q12078874 «априори» (alias), описание — знание до опыта. Это concept, а не doctrine «априоризм»; ролевого соответствия нет — needs_review."
+    },
+    {
+      "temp_id": "w2-d-006",
+      "canonical_name": "интуитивизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q1671627",
+      "label": "Интуитивизм",
+      "description": "направление в философии",
+      "candidate_qids": [
+        "Q1671627"
+      ],
+      "confidence": "high",
+      "reason": "Q1671627 «Интуитивизм» — направление в философии. Метка/описание согласуются с ролью «doctrine»."
+    },
+    {
+      "temp_id": "w2-d-007",
+      "canonical_name": "мистицизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q45996",
+      "label": "мистицизм",
+      "description": "философское и богословское учение, а также особый способ понимания и восприятия мира, основанный на эмоциях, интуиции и иррационализме",
+      "candidate_qids": [
+        "Q45996",
+        "Q111972608"
+      ],
+      "confidence": "high",
+      "reason": "Q45996 «мистицизм» — философское и богословское учение, а также особый способ понимания и восприятия мира, основанный на эмоциях, интуиции и иррационализме. Метка/описание согласуются с ролью «doctrine». Прочие hits: Q111972608 «БСЭ1/Мистицизм»."
+    },
+    {
+      "temp_id": "w2-d-008",
+      "canonical_name": "психологизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q568393",
+      "label": "Психологизм",
+      "description": "philosophical position regarding the role of psychology",
+      "candidate_qids": [
+        "Q568393",
+        "Q87019381"
+      ],
+      "confidence": "high",
+      "reason": "Q568393 «Психологизм» — philosophical position regarding the role of psychology. Метка/описание согласуются с ролью «doctrine». Прочие hits: Q87019381 «ЭСГ/Психологизм»."
+    },
+    {
+      "temp_id": "w2-d-009",
+      "canonical_name": "конвенционализм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q511706",
+      "label": "conventionalism",
+      "description": "philosophical belief that principles depend on societal agreements, not external reality",
+      "candidate_qids": [
+        "Q511706",
+        "Q135472640"
+      ],
+      "confidence": "high",
+      "reason": "Ru — 0. En: Q511706 «conventionalism — philosophical belief that principles depend on societal agreements…» exact; Q135472640 — энциклопедическая статья, отклонена."
+    },
+    {
+      "temp_id": "w2-d-010",
+      "canonical_name": "догматизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q1104973",
+      "label": "Догматизм",
+      "description": "Мнение, учение мышления формирующиеся на утвержденных решениях",
+      "candidate_qids": [
+        "Q1104973",
+        "Q620749"
+      ],
+      "confidence": "high",
+      "reason": "Q1104973 «Догматизм» — Мнение, учение мышления формирующиеся на утвержденных решениях. Метка/описание согласуются с ролью «doctrine». Прочие hits: Q620749 «догмат»."
+    },
+    {
+      "temp_id": "w2-d-011",
+      "canonical_name": "агностицизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q288928",
+      "label": "агностицизм",
+      "description": "невозможность познания объективной действительности только через субъективный опыт, любых предельных и абсолютных основ реальности",
+      "candidate_qids": [
+        "Q288928",
+        "Q101001160"
+      ],
+      "confidence": "high",
+      "reason": "Q288928 «агностицизм» — невозможность познания объективной действительности только через субъективный опыт, любых предельных и абсолютных основ реальности. Метка/описание согласуются с ролью «doctrine». Прочие hits: Q101001160 «БСЭ1/Агностицизм»."
+    },
+    {
+      "temp_id": "w2-d-012",
+      "canonical_name": "натурализм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q56000",
+      "label": "натурализм",
+      "description": "философское направление",
+      "candidate_qids": [
+        "Q55996",
+        "Q55995",
+        "Q56000",
+        "Q17125832",
+        "Q223978"
+      ],
+      "confidence": "high",
+      "reason": "Q56000 «натурализм — философское направление» выбран по rationale; Q55996/Q55995 — литература/искусство, Q17125832 — социология, Q223978 — дизамбиг; отклонены."
+    },
+    {
+      "temp_id": "w2-d-013",
+      "canonical_name": "пирронизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q1126340",
+      "label": "пирронизм",
+      "description": "философская школа скептиков",
+      "candidate_qids": [
+        "Q1126340"
+      ],
+      "confidence": "high",
+      "reason": "Q1126340 «пирронизм» — философская школа скептиков. Метка/описание согласуются с ролью «doctrine»."
+    },
+    {
+      "temp_id": "w2-d-014",
+      "canonical_name": "неокантианство",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q737560",
+      "label": "Неокантианство",
+      "description": "revival of Immanuel Kant's philosophy",
+      "candidate_qids": [
+        "Q737560"
+      ],
+      "confidence": "high",
+      "reason": "Q737560 «Неокантианство» — revival of Immanuel Kant's philosophy. Метка/описание согласуются с ролью «doctrine»."
+    },
+    {
+      "temp_id": "w2-d-015",
+      "canonical_name": "детерминизм",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q131133",
+      "label": "determinism",
+      "description": "philosophical belief that all events are determined completely by previously existing causes",
+      "candidate_qids": [
+        "Q131133",
+        "Q111031095",
+        "Q141920649",
+        "Q12559305"
+      ],
+      "confidence": "high",
+      "reason": "Ru — 0. En: Q131133 «determinism — philosophical belief that all events are determined…» — нужный концепт; Q111031095 общий детерминизм систем, Q12559305 без описания, Q141920649 статья — отклонены."
+    },
+    {
+      "temp_id": "w2-d-016",
+      "canonical_name": "спиритуализм",
+      "role": "doctrine",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q829348",
+        "Q2636432",
+        "Q7578143",
+        "Q123424475",
+        "Q355401"
+      ],
+      "confidence": "medium",
+      "reason": "Несколько правдоподобных кандидатов: Q829348 — религиозный спиритизм (top-1), Q2636432 — философское учение, Q7578143 — metaphysical belief in immaterial spirits. Однозначно выбрать нельзя — needs_review."
+    },
+    {
+      "temp_id": "w2-d-017",
+      "canonical_name": "имманентизм",
+      "role": "doctrine",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «имманентизм» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-d-018",
+      "canonical_name": "теория идей",
+      "role": "doctrine",
+      "status": "verified_external",
+      "qid": "Q1068658",
+      "label": "теория форм",
+      "description": "прообраз, идея в позднеантичной философии",
+      "candidate_qids": [
+        "Q1068658"
+      ],
+      "confidence": "high",
+      "reason": "Q1068658 «теория форм» (alias «теория идей» / «theory of forms») — «philosophical theory attributed to Plato»; соответствует теории идей Платона. Единственный hit."
+    },
+    {
+      "temp_id": "w2-ps-001",
+      "canonical_name": "методическое сомнение",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «методическое сомнение» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-002",
+      "canonical_name": "трансцендентальная идеальность пространства и времени",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «трансцендентальная идеальность пространства и времени» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-003",
+      "canonical_name": "эмпирический реализм",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «эмпирический реализм» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-004",
+      "canonical_name": "априорность закона причинности",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «априорность закона причинности» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-005",
+      "canonical_name": "непознаваемость вещи в себе",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «непознаваемость вещи в себе» — 0 hits. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-006",
+      "canonical_name": "истина как общеобязательное и необходимое",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Ru-поиск выполнен, en не завершён (HTTP 429 до дедлайна)."
+    },
+    {
+      "temp_id": "w2-ps-007",
+      "canonical_name": "тождество личности состоит в сознании",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-008",
+      "canonical_name": "быть — значит быть воспринимаемым",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-009",
+      "canonical_name": "субъективный идеализм",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-010",
+      "canonical_name": "различие лишь по живости",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-012",
+      "canonical_name": "чувства не обманывают",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-013",
+      "canonical_name": "наивный реализм",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-014",
+      "canonical_name": "знание есть ощущение",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-015",
+      "canonical_name": "знание есть чувство",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-016",
+      "canonical_name": "знание есть истинное мнение",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-017",
+      "canonical_name": "знание как истинное мнение с объяснением",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-018",
+      "canonical_name": "всё течёт",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-019",
+      "canonical_name": "отрицание выводного значения силлогизма",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-023",
+      "canonical_name": "субъективный метод",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-024",
+      "canonical_name": "объективный метод",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-025",
+      "canonical_name": "реальность психического",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-026",
+      "canonical_name": "несводимость сознания к энергии",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-027",
+      "canonical_name": "творческая природа знания",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-028",
+      "canonical_name": "гносеологизм",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-029",
+      "canonical_name": "онтологизм",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-030",
+      "canonical_name": "чистый эмпиризм",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-031",
+      "canonical_name": "критический скептицизм",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-032",
+      "canonical_name": "тела суть комплексы ощущений",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-033",
+      "canonical_name": "материалистическая теория познания",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ps-034",
+      "canonical_name": "относительность знания",
+      "role": "position",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-cn-001",
+      "canonical_name": "кантовское понятие истины",
+      "role": "conception",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-cn-002",
+      "canonical_name": "метод гипотез",
+      "role": "conception",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-cn-003",
+      "canonical_name": "теория умозаключения Милля",
+      "role": "conception",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-cn-004",
+      "canonical_name": "учение о бессознательных представлениях",
+      "role": "conception",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-cn-005",
+      "canonical_name": "учение о целостности духа",
+      "role": "conception",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-cn-006",
+      "canonical_name": "теория визуального языка",
+      "role": "conception",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-001",
+      "canonical_name": "аргумент от сновидения",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-002",
+      "canonical_name": "мыслю, следовательно, существую",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-003",
+      "canonical_name": "аргумент от отсутствия учителей",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-004",
+      "canonical_name": "аргумент от припоминания",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-005",
+      "canonical_name": "круг в определении знания",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-006",
+      "canonical_name": "аргумент о слоге как сумме элементов",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-007",
+      "canonical_name": "аргумент третьего человека",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-008",
+      "canonical_name": "аргумент от пациента Чеселдена",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-009",
+      "canonical_name": "предвосхищение основания",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-010",
+      "canonical_name": "дихотомия",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-011",
+      "canonical_name": "доказательство через меньшее число постулатов",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-012",
+      "canonical_name": "аргумент о принадлежности чувства ощущающему",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-ar-013",
+      "canonical_name": "аргумент от ошибок в правописании",
+      "role": "argument",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-001",
+      "canonical_name": "проблема индукции",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-002",
+      "canonical_name": "проблема ложного мнения",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-003",
+      "canonical_name": "определение знания",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-004",
+      "canonical_name": "спор об универсалиях",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-005",
+      "canonical_name": "реальность внешнего мира",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-006",
+      "canonical_name": "спор о происхождении знания",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-pr-007",
+      "canonical_name": "проблема свободы воли",
+      "role": "problem",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-gr-001",
+      "canonical_name": "стоики",
+      "role": "group",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-gr-002",
+      "canonical_name": "эпикурейцы",
+      "role": "group",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-gr-003",
+      "canonical_name": "Академия",
+      "role": "group",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    },
+    {
+      "temp_id": "w2-gr-004",
+      "canonical_name": "софисты",
+      "role": "group",
+      "status": "not_checked",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": null,
+      "reason": "Не проверено: остановка по rate-limit/deadline до завершения ru/en-проверки. Поиск не выполнялся (или прерван до ответа)."
+    }
+  ],
+  "counts": {
+    "total": 161,
+    "checked": 106,
+    "verified": 72,
+    "no_match": 24,
+    "review": 10,
+    "not_checked": 55,
+    "by_role": {
+      "work": {
+        "total": 16,
+        "checked": 16,
+        "verified": 9,
+        "no_match": 7,
+        "review": 0,
+        "not_checked": 0
+      },
+      "concept": {
+        "total": 58,
+        "checked": 58,
+        "verified": 42,
+        "no_match": 8,
+        "review": 8,
+        "not_checked": 0
+      },
+      "term": {
+        "total": 9,
+        "checked": 9,
+        "verified": 6,
+        "no_match": 3,
+        "review": 0,
+        "not_checked": 0
+      },
+      "doctrine": {
+        "total": 18,
+        "checked": 18,
+        "verified": 15,
+        "no_match": 1,
+        "review": 2,
+        "not_checked": 0
+      },
+      "position": {
+        "total": 30,
+        "checked": 5,
+        "verified": 0,
+        "no_match": 5,
+        "review": 0,
+        "not_checked": 25
+      },
+      "conception": {
+        "total": 6,
+        "checked": 0,
+        "verified": 0,
+        "no_match": 0,
+        "review": 0,
+        "not_checked": 6
+      },
+      "argument": {
+        "total": 13,
+        "checked": 0,
+        "verified": 0,
+        "no_match": 0,
+        "review": 0,
+        "not_checked": 13
+      },
+      "problem": {
+        "total": 7,
+        "checked": 0,
+        "verified": 0,
+        "no_match": 0,
+        "review": 0,
+        "not_checked": 7
+      },
+      "group": {
+        "total": 4,
+        "checked": 0,
+        "verified": 0,
+        "no_match": 0,
+        "review": 0,
+        "not_checked": 4
+      }
+    },
+    "http_requests_attempted": 176,
+    "http_requests_200": 160,
+    "http_429_retried": 16
+  },
+  "notes": [
+    "Скоуп W2g: только 161 добавление roster-v3 с qid_status=not_checked; 39 ранее проверенных (21 verified_external + 18 no_unambiguous_match) не перепроверялись и в results не входят.",
+    "Проверено 106 из 161: verified_external 72, no_unambiguous_match 24, needs_review 10. Не проверено 55: остановка по rate-limit/deadline. Первый незавершённый — w2-ps-006 (ru=0, en HTTP 429 не завершён); после него ps-007…ps-034, conception, argument, problem и group (по списку roster-v3) помечены not_checked.",
+    "HTTP: 176 попыток, 160 успешных (200), 16 ответов 429; все 429 ожидались по Retry-After и повторялись. После требования lead о немедленном завершении новых HTTP-запросов не было.",
+    "Ru-поиск делался для всех 107 затронутых кандидатов; en-поиск — для кандидатов с неоднозначной/пустой ru-выдачей. Для кандидатов с однозначным ru top-1 (точная метка + описание) en не дублировали.",
+    "confidence: high — verified_external; medium — needs_review; low — no_unambiguous_match; null — not_checked. Для not_checked qid/label/description/candidate_qids пустые.",
+    "no_unambiguous_match фиксирует отсутствие подходящего кандидата в полученной выдаче (не утверждение об отсутствии в Wikidata). Для части работ/терминов уточняющие запросы по original_title/переводу не выполнялись из-за остановки — это видно в reason.",
+    "candidate_qids — все уникальные QID из полученных ru/en top-5 по кандидату (включая отклонённые). qid назначен только для verified_external; для needs_review/no_unambiguous_match qid=null.",
+    "Записан только этот JSON; roster-v3, ранее созданные файлы и production не изменялись."
+  ]
+}
