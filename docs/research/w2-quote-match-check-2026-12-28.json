@@ -1,0 +1,22 @@
+{
+  "version": "w2-quote-match-check-v3",
+  "date": "2026-12-28",
+  "attempt": "match37 supported audit facts to pre-GLM evidence by statement_id",
+  "statement_ids_present_in_pre_glm_statements": 37,
+  "facts_with_at_least_one_source_quote": 27,
+  "facts_missing_quotes": 10,
+  "missing_quote_temp_ids": [
+    "w1-p-001",
+    "w1-p-002",
+    "w1-p-004",
+    "w1-p-010",
+    "w1-p-015",
+    "w1-p-017",
+    "w1-p-034",
+    "w1-p-043",
+    "w1-w-006",
+    "w1-o-003"
+  ],
+  "evidence_rows_fetched": 61,
+  "conclusion": "PARTIAL: 27/37 supported facts have at least one pre-GLM evidence quote; 10 have none (only statement rows). These10 cannot be admitted under H2. Curated evidence-backed fact candidate count27; full original had14 mismatches excluded."
+}

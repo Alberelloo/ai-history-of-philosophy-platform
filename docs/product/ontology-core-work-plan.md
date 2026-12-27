@@ -106,6 +106,8 @@
 
 **W2n (H2 seed recheck, 28.12):** [w2-h2-seed-recheck-2026-12-28.json](../research/w2-h2-seed-recheck-2026-12-28.json) — seed143 строк: **123 nonambiguous external candidate facts** (birth44/death46/author12/publication7/part_of14), 20 ambiguous rows исключены. «0 mismatch» здесь by construction (выбраны preferred/single Wikidata claims), это НЕ независимая точность. Исходный pre-GLM аудит остаётся37 supported/14 mismatch. H2 **не пройден**: для seed не проверены исходные цитаты/evidence; нужна повторная стратифицированная проверка после сопоставления с paragraph quotes. Gate G2 не пройден; H3 и полемики H4 не измерялись.
 
+**W2o (quote evidence для фактов, 28.12):** [w2-curated-facts-v1-2026-12-28.json](../research/w2-curated-facts-v1-2026-12-28.json), [quote check](../research/w2-quote-match-check-2026-12-28.json) — среди37 supported pre-GLM фактов **27 имеют≥1 цитату evidence** (61 цитата), **10 без цитат** (Кант, Платон, Аристотель, Белл, Авенариус, Юм, Мах, Гегель, Шопенгауэр, Античность). Эти10 не допускаются под H2. 14 mismatch/1 ambiguous/12 no-value исключены из candidate fact layer. **H2 не пройден на полном слое:** 27 evidence-backed кандидатов имеют Wikidata+quote, но10 без цитаты; независимый финальный аудит ещё нужен.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
