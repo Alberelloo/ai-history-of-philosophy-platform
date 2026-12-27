@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-27T17:50:22+03:00",
+  "source_manifest": "ai-history-of-philosophy-platform/docs/audit/core-baseline-manifest-2026-12-27.json",
+  "snapshot": "C:/Users/Ivano/Desktop/ai-philosophy-platform/sources-all/.stack/core-v1-2026-12-27",
+  "files": [
+    {
+      "path": "stack.knowledge.db",
+      "bytes": 157605888,
+      "sha256": "aecd6cf086d78f76b046f200fda4f1504120465eaf9bfc2b3f7e11354111042b",
+      "match": true
+    },
+    {
+      "path": "stack.library.db",
+      "bytes": 804683776,
+      "sha256": "5d05351ee685a748303a34b3871e8453b587836364cc68b90da94efd40701741",
+      "match": true
+    },
+    {
+      "path": "stack.search.db",
+      "bytes": 1179639808,
+      "sha256": "b5aef2d481ff017cb3b89db3e78cfc22f1f28cbb1b656cc6fbd187e7a713e690",
+      "match": true
+    },
+    {
+      "path": "stack.queue.db",
+      "bytes": 2863104,
+      "sha256": "f82007ab3c46d75c4083675b859946ea1add4e1921873763068ca3a45ebaedc5",
+      "match": true
+    },
+    {
+      "path": "qdrant/collection/paragraphs__demo_embeddings/storage.sqlite",
+      "bytes": 7204864,
+      "sha256": "0facb24b53127e5300ead488c7e69517396255ce8ee92a613c7a6221cf79ccd7",
+      "match": true
+    },
+    {
+      "path": "qdrant/collection/paragraphs__jina_v3/storage.sqlite",
+      "bytes": 345612288,
+      "sha256": "1ab8398bac902691f6abbcd8aef91ef0b0563cecba697e2a3295885a81c87b70",
+      "match": true
+    },
+    {
+      "path": "qdrant/meta.json",
+      "bytes": 1139,
+      "sha256": "4274eb566d114141f20d36a05ea9caaae290f518f2fd26535a82e371ecd15e26",
+      "match": true
+    }
+  ],
+  "verified": true,
+  "note": "read-only core-v1 baseline; experiments and working DBs excluded"
+}
