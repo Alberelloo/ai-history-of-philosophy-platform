@@ -51,9 +51,9 @@
 - [x] **0.4 Метрики и baseline.** Заморозить скрипт измерения H1–H5; снять RAG-only baseline на выбранном снимке. Semantic-часть не включать: она неполна. Зафиксировать начальные значения.
   - [x] **0.4a Retrieval baseline:** определения H1–H5 и lexical baseline на 254 answerable (241+13) заморожены: recall@5 **0.1929**, recall@10 0.2283, MRR 0.1724, hit@5 0.1969; dev 0.1798 / heldout 0.2451. Negative-контроли отдельно (retrieval возвращает в среднем 7.7 кандидатов — это не метрика отказа). Отчёт `docs/research/core-v1-baseline-and-metrics-2026-12-27.md`, сырые данные `core-v1-baseline-lexical-2026-12-27.json`.
   - [x] **0.4b Answer-level RAG-only baseline:** GLM-5.4 + lexical top-10 на тех же 274 вопросах. Answerable: ответили 77/254 (30.3%), отказались177; negative отказались20/20. Условно на 77: faithfulness0.9851, correctness0.9227, quality0.9429, citation_precision0.9792 (AI-судья, без человека; selection-biased). Отчёт `docs/research/core-v1-baseline-answer-level-2026-12-27.md`, сырые `core-v1-baseline-answers-RAG-only.jsonl`, `core-v1-baseline-answer-judge-RAG-only.json`.
-- [ ] **0.5 OpenSpec.** До кода оформить изменения: `curated-ontology-core` (допуск/статусы/версионирование ядра, отдельный `mention_lexicon`), `evaluation-ontology-ablation` (датасет и метрики). Никаких изменений production-БД в этой волне.
+- [x] **0.5 OpenSpec.** Оформлены и валидированы изменения `define-curated-ontology-core` и `define-core-ontology-evaluation`: версионируемое ядро и роли, name-level `mention_lexicon`, staging build, контекст только из одобренного ядра, замороженный golden suite и H1–H5. Кода и production-БД изменений нет.
 
-**Gate G0:** есть неизменяемый снимок, ≥200 замороженных вопросов с gold-разметкой и воспроизводимый baseline; main-БД не изменена; тяжёлые GLM-прогоны ещё не запускались.
+**Gate G0 — ПРОЙДЕН 27.12:** есть read-only снимок с проверенными SHA-256, 274 вопроса (254 answerable +20 negative) с gold-разметкой и сплитами, замороженный H1–H5 протокол, lexical и answer-level RAG-only baseline; OpenSpec изменения валидны; main-БД не изменена; тяжёлые extraction/пересчёты не запускались. Автоматическое расписание приостановлено на gate до отдельного решения о волне 1.
 
 ### Волна 1 — 100 якорей (примерно неделя)
 
