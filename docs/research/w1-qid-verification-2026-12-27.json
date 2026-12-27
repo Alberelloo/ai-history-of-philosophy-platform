@@ -1,0 +1,1441 @@
+{
+  "version": "1.0",
+  "source": "w1-anchor-proposal-2026-12-27.json",
+  "checked_at": "2026-12-27T18:54:37.103Z",
+  "method": "Wikidata API HTTP GET: action=wbsearchentities&type=item&limit=5, language=ru&uselang=ru (User-Agent: PhiloGraphOntologyAudit/0.1). Для пустых/неоднозначных результатов — уточняющие запросы и language=en/fr fallback (те же wbsearchentities). Кандидат выбирался по совпадению label/description с canonical_name, типу сущности, эпохе (pre_glm_dating) и автору. verified_external — только однозначный кандидат с высокой уверенностью; сомнительные — needs_review; отсутствие подходящего кандидата — no_unambiguous_match. wbgetentities и проверка утверждений (claims) не выполнялись. Исходный proposal не изменялся.",
+  "results": [
+    {
+      "temp_id": "w1-p-003",
+      "canonical_name": "Уильям Джеймс",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q125249",
+      "label": "Уильям Джеймс",
+      "description": "американский философ и психолог (1842–1910)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q125249",
+        "Q885860",
+        "Q22002311",
+        "Q8013421",
+        "Q8013422"
+      ],
+      "reason": "Top-1: Q125249 «Уильям Джеймс», «американский философ и психолог (1842–1910)». Точное имя, нужная эпоха и дисциплина; остальные 4 кандидата — тёзки (политик, художник, юристы)."
+    },
+    {
+      "temp_id": "w1-p-005",
+      "canonical_name": "Николай Бердяев",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q184656",
+      "label": "Николай Александрович Бердяев",
+      "description": "русский христианский и политический философ (1874—1948)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q184656"
+      ],
+      "reason": "Единственный результат: Q184656 «Николай Александрович Бердяев», «русский христианский и политический философ (1874—1948)»; алиас «Николай Бердяев» совпал."
+    },
+    {
+      "temp_id": "w1-p-006",
+      "canonical_name": "Александр Введенский",
+      "type": "person",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [
+        "Q1935543",
+        "Q2015846",
+        "Q396331"
+      ],
+      "reason": "Top-5 ru содержит только тёзку-поэта Q1935543 (Александр Иванович Введенский, 1904–1941) и страницу значений Q2015846; философ-психолог Александр Иванович Введенский (1856–1925) не найден. Уточняющие запросы (ru/en: «Введенский Александр Иванович», «… философ», «Alexander Vvedensky philosopher») не дали подходящих. Q1935543 использовать нельзя."
+    },
+    {
+      "temp_id": "w1-p-007",
+      "canonical_name": "Джордж Беркли",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q82049",
+      "label": "Джордж Беркли",
+      "description": "английский и ирландский философ",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q82049",
+        "Q5536929",
+        "Q5536926",
+        "Q5536928",
+        "Q18527193"
+      ],
+      "reason": "Top-1: Q82049 «Джордж Беркли», «английский и ирландский философ». Остальные — тёзки (военный, политики, писатель) и дизамбиг."
+    },
+    {
+      "temp_id": "w1-p-008",
+      "canonical_name": "Сократ",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q913",
+      "label": "Сократ",
+      "description": "древнегреческий философ из Афинского полиса",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q913",
+        "Q728261",
+        "Q61793426",
+        "Q3963888",
+        "Q7553104"
+      ],
+      "reason": "Top-1: Q913 «Сократ», «древнегреческий философ из Афинского полиса»; остальные hits — астероид, имя, фильм, аббревиатура."
+    },
+    {
+      "temp_id": "w1-p-009",
+      "canonical_name": "Томас Рид",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q316347",
+      "label": "Томас Рид",
+      "description": "Scottish philosopher (1710–1796)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1405996",
+        "Q316347",
+        "Q2094078",
+        "Q1642821"
+      ],
+      "reason": "Top-1 Q1405996 — писатель Томас Майн Рид (1818–1883), не подходит. В top-5 есть Q316347 «Томас Рид», «Scottish philosopher (1710–1796)» — точное имя, философ, дата рождения совпадает с pre_glm_dating=1710; выбор однозначен."
+    },
+    {
+      "temp_id": "w1-p-011",
+      "canonical_name": "Джон Дьюи",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q131805",
+      "label": "Джон Дьюи",
+      "description": "американский философ и педагог",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q131805",
+        "Q42328134"
+      ],
+      "reason": "Top-1: Q131805 «Джон Дьюи», «американский философ и педагог»; второй — актёр-тёзка."
+    },
+    {
+      "temp_id": "w1-p-012",
+      "canonical_name": "Фрэнсис Бэкон",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q37388",
+      "label": "Фрэнсис Бэкон",
+      "description": "английский философ, историк, политический деятель, основоположник эмпиризма",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q154340",
+        "Q37388"
+      ],
+      "reason": "Top-1 Q154340 — художник Фрэнсис Бэкон, не подходит. Q37388 «Фрэнсис Бэкон» — «английский философ, историк, политический деятель, основоположник эмпиризма», точное имя и нужный тип/эпоха."
+    },
+    {
+      "temp_id": "w1-p-013",
+      "canonical_name": "Артур Шопенгауэр",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q38193",
+      "label": "Артур Шопенгауэр",
+      "description": "немецкий философ (1788—1860)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q38193"
+      ],
+      "reason": "Единственный hit: Q38193 «Артур Шопенгауэр», «немецкий философ (1788—1860)»."
+    },
+    {
+      "temp_id": "w1-p-014",
+      "canonical_name": "Николай Страхов",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q2636293",
+      "label": "Николай Николаевич Страхов",
+      "description": "русский философ, публицист, литературный критик",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q2636293",
+        "Q52160115",
+        "Q30345559",
+        "Q18635157"
+      ],
+      "reason": "Top-1: Q2636293 «Николай Николаевич Страхов», «русский философ, публицист, литературный критик»; остальные — тёзки (сатирик, геолог)."
+    },
+    {
+      "temp_id": "w1-p-016",
+      "canonical_name": "Георгий Челпанов",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q1377656",
+      "label": "Челпанов, Георгий Иванович",
+      "description": "украинский и российский философ, логик и психолог",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1377656"
+      ],
+      "reason": "Единственный hit: Q1377656 «Челпанов, Георгий Иванович», «украинский и российский философ, логик и психолог»."
+    },
+    {
+      "temp_id": "w1-p-018",
+      "canonical_name": "Джон Стюарт Милль",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q50020",
+      "label": "Джон Стюарт Милль",
+      "description": "английский философ, экономист, политик",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q50020"
+      ],
+      "reason": "Единственный hit: Q50020 «Джон Стюарт Милль», «английский философ, экономист, политик»."
+    },
+    {
+      "temp_id": "w1-p-019",
+      "canonical_name": "Георг Вильгельм Фридрих Гегель",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q9235",
+      "label": "Георг Вильгельм Фридрих Гегель",
+      "description": "немецкий философ (1770–1831)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q9235"
+      ],
+      "reason": "Единственный hit: Q9235 «Георг Вильгельм Фридрих Гегель», «немецкий философ (1770–1831)»."
+    },
+    {
+      "temp_id": "w1-p-020",
+      "canonical_name": "Матвей Троицкий",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q4463478",
+      "label": "Матвей Михайлович Троицкий",
+      "description": "Russian philosopher (1835-1899)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q4463478"
+      ],
+      "reason": "Единственный hit: Q4463478 «Матвей Михайлович Троицкий», «Russian philosopher (1835-1899)»."
+    },
+    {
+      "temp_id": "w1-p-021",
+      "canonical_name": "Иван Киреевский",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q981960",
+      "label": "Иван Васильевич Киреевский",
+      "description": "Русский религиозный философ, литературный критик,публицист,один из главных теоретиков славянофильства",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q981960"
+      ],
+      "reason": "Единственный hit: Q981960 «Иван Васильевич Киреевский», «Русский религиозный философ, литературный критик, публицист, один из главных теоретиков славянофильства»."
+    },
+    {
+      "temp_id": "w1-p-022",
+      "canonical_name": "Николай Грот",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q4150348",
+      "label": "Николай Яковлевич Грот",
+      "description": "русский философ-идеалист, психолог",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q4150348",
+        "Q12343905"
+      ],
+      "reason": "Top-1: Q4150348 «Николай Яковлевич Грот», «русский философ-идеалист, психолог»; второй hit — датский актёр-тёзка."
+    },
+    {
+      "temp_id": "w1-p-023",
+      "canonical_name": "Яков Козельский",
+      "type": "person",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "wbsearchentities ru по «Яков Козельский» — 0 результатов; уточнения «Козельский Яков Павлович», «Яков Козельский», en «Yakov Kozelsky» — тоже 0. Кандидатов нет, QID не назначается."
+    },
+    {
+      "temp_id": "w1-p-024",
+      "canonical_name": "Лев Лопатин",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q4266616",
+      "label": "Лопатин, Лев Михайлович",
+      "description": "Русский философ, психолог",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q12118427",
+        "Q12118426",
+        "Q4266616"
+      ],
+      "reason": "Прямой ru-поиск по «Лев Лопатин» дал только Лопатинских (Q12118427, Q12118426), не подходят. По уточнению «Лопатин Лев Михайлович» найден Q4266616 «Лопатин, Лев Михайлович», «Русский философ, психолог» — точное ФИО и тип."
+    },
+    {
+      "temp_id": "w1-p-025",
+      "canonical_name": "Герберт Спенсер",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q144535",
+      "label": "Герберт Спенсер",
+      "description": "британский философ и социолог",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q144535",
+        "Q5735828",
+        "Q273201",
+        "Q4160112",
+        "Q3133504"
+      ],
+      "reason": "Top-1: Q144535 «Герберт Спенсер», «британский философ и социолог»; остальные — тёзки (композитор, физиолог, миколог, зоолог)."
+    },
+    {
+      "temp_id": "w1-p-026",
+      "canonical_name": "Плотин",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q134189",
+      "label": "Плотин",
+      "description": "римский философ, основатель неоплатонизма",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q134189",
+        "Q12323",
+        "Q98195336",
+        "Q118594159",
+        "Q172822"
+      ],
+      "reason": "Top-1: Q134189 «Плотин», «римский философ, основатель неоплатонизма»; остальные — плотина, энциклопедические статьи, плотина Гувера."
+    },
+    {
+      "temp_id": "w1-p-027",
+      "canonical_name": "Анри Пуанкаре",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q81082",
+      "label": "Анри Пуанкаре",
+      "description": "французский математик, физик, астроном и философ",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q81082"
+      ],
+      "reason": "Единственный hit: Q81082 «Анри Пуанкаре», «французский математик, физик, астроном и философ»."
+    },
+    {
+      "temp_id": "w1-p-028",
+      "canonical_name": "Этьен Бонно де Кондильяк",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q272119",
+      "label": "Этьен Бонно де Кондильяк",
+      "description": "аббат, французский философ и историк",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q272119"
+      ],
+      "reason": "Единственный hit: Q272119 «Этьен Бонно де Кондильяк», «аббат, французский философ и историк»."
+    },
+    {
+      "temp_id": "w1-p-029",
+      "canonical_name": "Михаил Владиславлев",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q4113335",
+      "label": "Михаил Иванович Владиславлев",
+      "description": "(1840—1890) — русский философ, профессор, декан историко-филологического факультета и ректор Императорского Санкт-Петербургского университета.",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q4113335"
+      ],
+      "reason": "Единственный hit: Q4113335 «Михаил Иванович Владиславлев», «(1840—1890) — русский философ, профессор…»; совпадает с русским философом-логиком."
+    },
+    {
+      "temp_id": "w1-p-030",
+      "canonical_name": "Уильям Уэвелл",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q333922",
+      "label": "Уильям Уэвелл",
+      "description": "English philosopher and historian of science (1794–1866)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q333922"
+      ],
+      "reason": "Единственный hit: Q333922 «Уильям Уэвелл», «English philosopher and historian of science (1794–1866)»."
+    },
+    {
+      "temp_id": "w1-p-031",
+      "canonical_name": "Джордж Сантаяна",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q237833",
+      "label": "Джордж Сантаяна",
+      "description": "американский философ и писатель",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q237833"
+      ],
+      "reason": "Единственный hit: Q237833 «Джордж Сантаяна», «американский философ и писатель»."
+    },
+    {
+      "temp_id": "w1-p-032",
+      "canonical_name": "Семён Франк",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q981959",
+      "label": "Семён Людвигович Франк",
+      "description": "русский философ и религиозный мыслитель",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q981959"
+      ],
+      "reason": "Единственный hit: Q981959 «Семён Людвигович Франк», «русский философ и религиозный мыслитель»."
+    },
+    {
+      "temp_id": "w1-p-033",
+      "canonical_name": "Бенедикт Спиноза",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q35802",
+      "label": "Бенедикт Спиноза",
+      "description": "нидерландский философ-рационалист и натуралист",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q35802"
+      ],
+      "reason": "Единственный hit: Q35802 «Бенедикт Спиноза», «нидерландский философ-рационалист и натуралист»."
+    },
+    {
+      "temp_id": "w1-p-035",
+      "canonical_name": "Лев Шестов",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q314189",
+      "label": "Лев Исаакович Шестов",
+      "description": "русский философ-экзистенциалист",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q314189"
+      ],
+      "reason": "Единственный hit: Q314189 «Лев Исаакович Шестов», «русский философ-экзистенциалист»."
+    },
+    {
+      "temp_id": "w1-p-036",
+      "canonical_name": "Владимир Ленин",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q1394",
+      "label": "Владимир Ильич Ленин",
+      "description": "российский и советский политик и революционер, лидер Октябрьской революции",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1394",
+        "Q137596982",
+        "Q1518001",
+        "Q55655321"
+      ],
+      "reason": "Top-1: Q1394 «Владимир Ильич Ленин», «российский и советский политик и революционер, лидер Октябрьской революции». Это именно целевая персона (автор «Материализма и эмпириокритицизма»), тёзок-философов нет; остальные hits — картина, памятники."
+    },
+    {
+      "temp_id": "w1-p-037",
+      "canonical_name": "Михаил Каринский",
+      "type": "person",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "wbsearchentities ru по «Михаил Каринский» — 0; уточнения «Каринский Михаил Иванович», «Михаил Каринский», en «Mikhail Karinsky» — 0. Кандидатов нет."
+    },
+    {
+      "temp_id": "w1-p-038",
+      "canonical_name": "Владимир Лесевич",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q12117721",
+      "label": "Лесевич, Владимир Викторович",
+      "description": "ukrainian-Russian philosopher (1837 – 1905)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q12117721"
+      ],
+      "reason": "Единственный hit: Q12117721 «Лесевич, Владимир Викторович», «ukrainian-Russian philosopher (1837 – 1905)», алиас «Владимир Лесевич»."
+    },
+    {
+      "temp_id": "w1-p-039",
+      "canonical_name": "Владимир Соловьёв",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q282280",
+      "label": "Владимир Сергеевич Соловьёв",
+      "description": "русский философ, поэт, публицист, литературный критик",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q278625",
+        "Q342274",
+        "Q47471353",
+        "Q136672609",
+        "Q77829421",
+        "Q282280"
+      ],
+      "reason": "Прямой ru top-5 — тёзки (журналист Q278625, дизамбиг, гребец, художник, инженер), философа среди них нет. Уточнение «Соловьёв Владимир Сергеевич» → Q282280 «Владимир Сергеевич Соловьёв», «русский философ, поэт, публицист, литературный критик» — нужный философ."
+    },
+    {
+      "temp_id": "w1-p-040",
+      "canonical_name": "Чарльз Сэндерс Пирс",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q187520",
+      "label": "Чарльз Сандерс Пирс",
+      "description": "American philosopher, logician, mathematician, and scientist (1839-1914)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q187520",
+        "Q490299",
+        "Q140121382",
+        "Q125990497",
+        "Q120443164"
+      ],
+      "reason": "Прямой ru-поиск — 0. Уточнение «Пирс Чарльз Сандерс» (ru) и en «Charles Sanders Peirce» → Q187520 «Чарльз Сандерс Пирс», «American philosopher, logician, mathematician, and scientist (1839-1914)»; остальные en-hits — библиография и статьи о нём."
+    },
+    {
+      "temp_id": "w1-p-041",
+      "canonical_name": "Секст Эмпирик",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q236594",
+      "label": "Секст Эмпирик",
+      "description": "древнегреческий философ и врач",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q236594"
+      ],
+      "reason": "Единственный hit: Q236594 «Секст Эмпирик», «древнегреческий философ и врач»."
+    },
+    {
+      "temp_id": "w1-p-042",
+      "canonical_name": "Пиррон",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q192313",
+      "label": "Пиррон",
+      "description": "Greek philosopher and founder of Pyrrhonism (c.360-c.270 BC)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q192313",
+        "Q125255880",
+        "Q1126340",
+        "Q40346943",
+        "Q2307169"
+      ],
+      "reason": "Top-1: Q192313 «Пиррон», «Greek philosopher and founder of Pyrrhonism (c.360-c.270 BC)»; остальные — энциклопедическая статья, пирронизм, спортсменка, музыкант."
+    },
+    {
+      "temp_id": "w1-p-044",
+      "canonical_name": "Эрнст Мах",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q93996",
+      "label": "Эрнст Мах",
+      "description": "австрийский физик и философ-позитивист",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q93996"
+      ],
+      "reason": "Единственный hit: Q93996 «Эрнст Мах», «австрийский физик и философ-позитивист»."
+    },
+    {
+      "temp_id": "w1-p-045",
+      "canonical_name": "Мишель де Монтень",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q41568",
+      "label": "Мишель де Монтень",
+      "description": "французский писатель, философ, гуманист (1533—1592)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q41568",
+        "Q65163050"
+      ],
+      "reason": "Top-1: Q41568 «Мишель де Монтень», «французский писатель, философ, гуманист (1533—1592)»; второй — экземпляр «Опытов», не персона."
+    },
+    {
+      "temp_id": "w1-p-046",
+      "canonical_name": "Фридрих Ницше",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q9358",
+      "label": "Фридрих Ницше",
+      "description": "немецкий философ и классический филолог, композитор и поэт (1844–1900)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q9358",
+        "Q1457832"
+      ],
+      "reason": "Top-1: Q9358 «Фридрих Ницше», «немецкий философ и классический филолог, композитор и поэт (1844–1900)»; второй — премия его имени."
+    },
+    {
+      "temp_id": "w1-p-047",
+      "canonical_name": "Николя Мальбранш",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q309818",
+      "label": "Николя Мальбранш",
+      "description": "французский философ",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q309818"
+      ],
+      "reason": "Единственный hit: Q309818 «Николя Мальбранш», «французский философ»."
+    },
+    {
+      "temp_id": "w1-p-048",
+      "canonical_name": "Карл Пирсон",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q310794",
+      "label": "Карл Пирсон",
+      "description": "English mathematician, biometrician, and eugenicist (1857–1936)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q310794",
+        "Q11729946"
+      ],
+      "reason": "Top-1: Q310794 «Карл Пирсон», «English mathematician, biometrician, and eugenicist (1857–1936)»; второй — американский монтажёр-тёзка."
+    },
+    {
+      "temp_id": "w1-p-049",
+      "canonical_name": "Памфил Юркевич",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q1047388",
+      "label": "Памфил Данилович Юркевич",
+      "description": "Ukrainian philosopher (1826–1874)",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1047388"
+      ],
+      "reason": "Единственный hit: Q1047388 «Памфил Данилович Юркевич», «Ukrainian philosopher (1826–1874)»."
+    },
+    {
+      "temp_id": "w1-p-050",
+      "canonical_name": "Владимир Эрн",
+      "type": "person",
+      "status": "verified_external",
+      "qid": "Q4532555",
+      "label": "Владимир Францевич Эрн",
+      "description": "русский философ",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q4532555",
+        "Q5403852",
+        "Q4460248",
+        "Q126973028"
+      ],
+      "reason": "Top-1: Q4532555 «Владимир Францевич Эрн», «русский философ»; остальные — тёзки (футболист, кинооператор и др.)."
+    },
+    {
+      "temp_id": "w1-w-001",
+      "canonical_name": "Теэтет",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q846241",
+      "label": "Теэтет",
+      "description": "диалог Платона",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q846241",
+        "Q920912",
+        "Q630608",
+        "Q28137307",
+        "Q638771"
+      ],
+      "reason": "Top-1: Q846241 «Теэтет», «диалог Платона». Остальные — математик Теэтет, кратер, перевод Карпова (Q28137307) и дизамбиг."
+    },
+    {
+      "temp_id": "w1-w-002",
+      "canonical_name": "Критика чистого разума",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q220002",
+      "label": "Критика чистого разума",
+      "description": "философский труд Иммануила Канта",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q220002"
+      ],
+      "reason": "Единственный hit: Q220002 «Критика чистого разума», «философский труд Иммануила Канта»."
+    },
+    {
+      "temp_id": "w1-w-003",
+      "canonical_name": "Опыт о человеческом разумении",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q482438",
+      "label": "Опыт о человеческом разумении",
+      "description": "book by John Locke",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q482438"
+      ],
+      "reason": "Единственный hit: Q482438 «Опыт о человеческом разумении», «book by John Locke»."
+    },
+    {
+      "temp_id": "w1-w-004",
+      "canonical_name": "Трактат о человеческой природе",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q2451675",
+      "label": "A Treatise of Human Nature",
+      "description": "work by David Hume",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q140086534",
+        "Q2451675",
+        "Q113045957",
+        "Q113015918",
+        "Q42196771"
+      ],
+      "reason": "Ru-поиск — 0. En-поиск «A Treatise of Human Nature» → Q2451675 «A Treatise of Human Nature», «work by David Hume» (искомое произведение); другие hits — глава, издания, прочее."
+    },
+    {
+      "temp_id": "w1-w-005",
+      "canonical_name": "Размышления о первой философии",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q605790",
+      "label": "Размышления о первой философии",
+      "description": "philosophy book by Descartes",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q605790"
+      ],
+      "reason": "Единственный hit: Q605790 «Размышления о первой философии», «philosophy book by Descartes»."
+    },
+    {
+      "temp_id": "w1-w-007",
+      "canonical_name": "Трактат об ощущениях",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q19235527",
+      "label": "Traité des sensations",
+      "description": "ouvrage de Condillac",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q19235527"
+      ],
+      "reason": "Ru-поиск — 0. Fr-поиск «Traité des sensations» → Q19235527 «Traité des sensations», «ouvrage de Condillac» — то самое произведение."
+    },
+    {
+      "temp_id": "w1-w-008",
+      "canonical_name": "Вторая аналитика",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q485206",
+      "label": "Posterior Analytics",
+      "description": "work by Aristotle",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q485206",
+        "Q108374708",
+        "Q138314562"
+      ],
+      "reason": "Ru-поиск — 0. En-поиск «Posterior Analytics» → Q485206 «Posterior Analytics», «work by Aristotle»; другие hits — перевод Q108374708 и работа Теофраста Q138314562."
+    },
+    {
+      "temp_id": "w1-w-009",
+      "canonical_name": "Эннеады",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q1156747",
+      "label": "Эннеады",
+      "description": "writings of Plotinus, edited and compiled by his student Porphyry",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1156747"
+      ],
+      "reason": "Единственный hit: Q1156747 «Эннеады», «writings of Plotinus, edited and compiled by his student Porphyry»."
+    },
+    {
+      "temp_id": "w1-w-010",
+      "canonical_name": "Система логики",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q4659938",
+      "label": "Система логики",
+      "description": "книга Джона Стюарта Милля",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q4659938"
+      ],
+      "reason": "Единственный hit: Q4659938 «Система логики», «книга Джона Стюарта Милля»."
+    },
+    {
+      "temp_id": "w1-w-011",
+      "canonical_name": "Наука и гипотеза",
+      "type": "work",
+      "status": "verified_external",
+      "qid": "Q3212744",
+      "label": "Наука и гипотеза",
+      "description": "work by French mathematician Henri Poincaré",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q3212744"
+      ],
+      "reason": "Единственный hit: Q3212744 «Наука и гипотеза», «work by French mathematician Henri Poincaré»."
+    },
+    {
+      "temp_id": "w1-w-012",
+      "canonical_name": "Прагматизм",
+      "type": "work",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "medium",
+      "candidate_qids": [
+        "Q126692",
+        "Q87030094",
+        "Q19044618",
+        "Q139867796",
+        "Q140118848"
+      ],
+      "reason": "Ru-поиск дал только доктрину Q126692 и словарную статью. En-поиск по полному названию: Q19044618 «Pragmatism: A New Name for Some Old Ways of Thinking» (без описания), Q139867796 — издание 1907 г. (Longmans, Green and Co), Q140118848 — рецензия. Нужно проверить сущности, чтобы отличить work-item от edition; без этого QID не назначаю (рабочий кандидат — Q19044618)."
+    },
+    {
+      "temp_id": "w1-w-013",
+      "canonical_name": "Два типа миросозерцания",
+      "type": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "wbsearchentities ru по точному названию — 0 результатов; подходящих кандидатов нет. QID не назначается."
+    },
+    {
+      "temp_id": "w1-w-014",
+      "canonical_name": "Рассуждения двух индийцев Калана и Ибрагима о человеческом познании",
+      "type": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "wbsearchentities ru по точному названию — 0 результатов; подходящих кандидатов нет."
+    },
+    {
+      "temp_id": "w1-w-015",
+      "canonical_name": "О необходимости и возможности новых начал для философии",
+      "type": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "wbsearchentities ru по точному названию — 0 результатов; подходящих кандидатов нет."
+    },
+    {
+      "temp_id": "w1-c-001",
+      "canonical_name": "причинность",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q179289",
+      "label": "причинность",
+      "description": "связь между причиной и следствием",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q179289",
+        "Q1149766",
+        "Q87027173",
+        "Q2630107",
+        "Q4159320"
+      ],
+      "reason": "Top-1: Q179289 «причинность», «связь между причиной и следствием»; Q1149766 — принцип причинности (другой уровень), остальные — статьи/тесты."
+    },
+    {
+      "temp_id": "w1-c-002",
+      "canonical_name": "истина",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q7949",
+      "label": "истина",
+      "description": "утверждение, соответствующее действительности, фактам или тому, что является или считается верным",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q7949",
+        "Q1217355",
+        "Q131523413",
+        "Q17275221",
+        "Q16751793"
+      ],
+      "reason": "Top-1: Q7949 «истина», «утверждение, соответствующее действительности, фактам…»; остальные — фильмы, картина, булево значение."
+    },
+    {
+      "temp_id": "w1-c-003",
+      "canonical_name": "пространство",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q107",
+      "label": "пространство",
+      "description": "трёхмерное пространство повседневного мира или абстрактное пространство",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q107",
+        "Q472971",
+        "Q18389644",
+        "Q2133296",
+        "Q19610143"
+      ],
+      "reason": "Top-1: Q107 «пространство», «трёхмерное пространство повседневного мира или абстрактное пространство» — общее понятие; остальные — математический термин, сериал, застройка, серия книг."
+    },
+    {
+      "temp_id": "w1-c-004",
+      "canonical_name": "время",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q11471",
+      "label": "время",
+      "description": "форма протекания физических и психических процессов",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q11471",
+        "Q177691",
+        "Q2199864",
+        "Q628082",
+        "Q641913"
+      ],
+      "reason": "Top-1: Q11471 «время», «форма протекания физических и психических процессов»; остальные — грамматическая категория, длительность, фильм, песня."
+    },
+    {
+      "temp_id": "w1-c-005",
+      "canonical_name": "вещь в себе",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q12359813",
+      "label": "вещь в себе",
+      "description": "термин",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q12359813"
+      ],
+      "reason": "Единственный hit: Q12359813 «вещь в себе», «термин»; русская фраза однозначно кантовская."
+    },
+    {
+      "temp_id": "w1-c-006",
+      "canonical_name": "идея",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q131841",
+      "label": "идея",
+      "description": "мысленный прообраз действия, предмета, явления, принципа",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q151885",
+        "Q131841",
+        "Q2007963",
+        "Q1568394",
+        "Q19688643"
+      ],
+      "reason": "Q151885 (top-1) — это «понятие» (другой термин). Нужный Q131841 «идея», «мысленный прообраз действия, предмета, явления, принципа» — точная метка «идея»."
+    },
+    {
+      "temp_id": "w1-c-007",
+      "canonical_name": "восприятие",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q160402",
+      "label": "восприятие",
+      "description": "осмысление ощущений",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q160402",
+        "Q173253",
+        "Q2632294",
+        "Q60973553",
+        "Q185961"
+      ],
+      "reason": "Top-1: Q160402 «восприятие», «осмысление ощущений»; остальные — сериал и статьи."
+    },
+    {
+      "temp_id": "w1-c-008",
+      "canonical_name": "ощущение",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q173253",
+      "label": "ощущение",
+      "description": "реакция на внешнюю и внутреннюю деятельность",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q173253",
+        "Q3955369",
+        "Q7451247",
+        "Q270952",
+        "Q87333696"
+      ],
+      "reason": "Top-1: Q173253 «ощущение», «реакция на внешнюю и внутреннюю деятельность»; Q3955369 — «бессознательная стадия восприятия» (иной оттенок), остальные — чувство/холод/словарь."
+    },
+    {
+      "temp_id": "w1-c-009",
+      "canonical_name": "воображение",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q34516",
+      "label": "воображение",
+      "description": "способность сознания создавать образы, представления, идеи и манипулировать ими",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q34516",
+        "Q96634588"
+      ],
+      "reason": "Top-1: Q34516 «воображение», «способность сознания создавать образы, представления, идеи и манипулировать ими»; второй — близкий термин Phantasie (Q96634588)."
+    },
+    {
+      "temp_id": "w1-c-010",
+      "canonical_name": "привычка",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q1299714",
+      "label": "привычка",
+      "description": "поведение, ставшее обычным или постоянным",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1299714",
+        "Q36529775",
+        "Q1217996",
+        "Q16700115",
+        "Q4378013"
+      ],
+      "reason": "Top-1: Q1299714 «привычка», «поведение, ставшее обычным или постоянным»; остальные — поведение животных, фильмы, дизамбиг."
+    },
+    {
+      "temp_id": "w1-c-011",
+      "canonical_name": "ассоциация идей",
+      "type": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "medium",
+      "candidate_qids": [
+        "Q744778",
+        "Q4809834"
+      ],
+      "reason": "Ru-поиск — 0. En «association of ideas»: Q744778 «association» («connection between ideas or mental states due to similarity or proximity in psychology») и Q4809834 «Association of Ideas» (без описания). Нужно проверить сущности; без этого QID не назначаю."
+    },
+    {
+      "temp_id": "w1-c-012",
+      "canonical_name": "первичные качества",
+      "type": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [
+        "Q29541647",
+        "Q129797587"
+      ],
+      "reason": "Ru-поиск — 0. En «primary qualities» вернул только научные статьи (Q29541647, Q129797587); en «primary secondary quality distinction» — 0. Подходящей сущности-понятия не найдено."
+    },
+    {
+      "temp_id": "w1-c-013",
+      "canonical_name": "вторичные качества",
+      "type": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [
+        "Q58519690"
+      ],
+      "reason": "Ru-поиск — 0. En «secondary qualities» → только статья Q58519690. Подходящей сущности-понятия не найдено."
+    },
+    {
+      "temp_id": "w1-c-014",
+      "canonical_name": "вера",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q34394",
+      "label": "вера",
+      "description": "психологическое состояние, при котором индивид считает предположение или предпосылку истинными",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q659189",
+        "Q34394",
+        "Q1157971",
+        "Q659974",
+        "Q18571948"
+      ],
+      "reason": "Q659189 — женское имя (top-1), не подходит. Q34394 «вера», «психологическое состояние, при котором индивид считает предположение или предпосылку истинными» — нужное понятие; остальные — топоним/имя/доверие."
+    },
+    {
+      "temp_id": "w1-c-015",
+      "canonical_name": "свобода воли",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q9476",
+      "label": "свобода воли",
+      "description": "возможность делать выбор вне зависимости от обстоятельств",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q9476",
+        "Q4411054",
+        "Q21283464"
+      ],
+      "reason": "Top-1: Q9476 «свобода воли», «возможность делать выбор вне зависимости от обстоятельств»; остальные — теологический вариант и эссе Харриса."
+    },
+    {
+      "temp_id": "w1-c-016",
+      "canonical_name": "силлогизм",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q107342",
+      "label": "силлогизм",
+      "description": "type of logical argument",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q107342",
+        "Q55661523",
+        "Q25493103"
+      ],
+      "reason": "Top-1: Q107342 «силлогизм», «type of logical argument»; остальные — Q55661523 и Q25493103 (статьи/прочее)."
+    },
+    {
+      "temp_id": "w1-c-017",
+      "canonical_name": "индукция",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q484511",
+      "label": "индуктивное умозаключение",
+      "description": "термин, логический процесс",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q484511",
+        "Q30204",
+        "Q988780",
+        "Q211504",
+        "Q1498289"
+      ],
+      "reason": "Top-1: Q484511 «индуктивное умозаключение», «термин, логический процесс» — индукция в логике; остальные — магнитная/электромагнитная индукция, дизамбиг, взаимоиндукция."
+    },
+    {
+      "temp_id": "w1-c-018",
+      "canonical_name": "атараксия",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q262568",
+      "label": "атараксия",
+      "description": "ancient Greek philosophical concept",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q262568",
+        "Q125255885"
+      ],
+      "reason": "Top-1: Q262568 «атараксия», «ancient Greek philosophical concept»; второй — статья словаря."
+    },
+    {
+      "temp_id": "w1-c-019",
+      "canonical_name": "истинное мнение",
+      "type": "concept",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "Ru «истинное мнение», «правильное мнение», «истинное мнение Платон» и en «true opinion» — 0 результатов. Подходящей сущности нет; QID не назначается."
+    },
+    {
+      "temp_id": "w1-c-020",
+      "canonical_name": "всеединство",
+      "type": "concept",
+      "status": "verified_external",
+      "qid": "Q4127320",
+      "label": "Всеединство",
+      "description": null,
+      "confidence": "high",
+      "candidate_qids": [
+        "Q4127320"
+      ],
+      "reason": "Единственный hit: Q4127320 «Всеединство» (описание пустое). Термин уникален и употребляется только как философское понятие (Соловьёв); других значений среди кандидатов нет."
+    },
+    {
+      "temp_id": "w1-d-001",
+      "canonical_name": "рационализм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q483024",
+      "label": "рационализм",
+      "description": "философско-мировоззренческая установка",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q2535546",
+        "Q483024",
+        "Q56293550",
+        "Q397462",
+        "Q115688756"
+      ],
+      "reason": "Top-1 Q2535546 — архитектурный стиль, не философия. Q483024 «рационализм», «философско-мировоззренческая установка» — нужное значение."
+    },
+    {
+      "temp_id": "w1-d-002",
+      "canonical_name": "эмпиризм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q83368",
+      "label": "эмпиризм",
+      "description": "направление в теории познания",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q83368",
+        "Q86854627",
+        "Q87029703",
+        "Q87327531"
+      ],
+      "reason": "Top-1: Q83368 «эмпиризм», «направление в теории познания»; остальные — энциклопедические статьи."
+    },
+    {
+      "temp_id": "w1-d-003",
+      "canonical_name": "сенсуализм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q651205",
+      "label": "сенсуализм",
+      "description": "направление в теории познания",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q651205"
+      ],
+      "reason": "Единственный hit: Q651205 «сенсуализм», «направление в теории познания»."
+    },
+    {
+      "temp_id": "w1-d-004",
+      "canonical_name": "скептицизм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q1395219",
+      "label": "скептицизм",
+      "description": "философское направление, выдвигающее сомнение как принцип мышления",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q1395219",
+        "Q98982188",
+        "Q125349117",
+        "Q7430847"
+      ],
+      "reason": "Top-1: Q1395219 «скептицизм», «философское направление, выдвигающее сомнение как принцип мышления»; остальные — статьи и книга Сантаяны."
+    },
+    {
+      "temp_id": "w1-d-005",
+      "canonical_name": "трансцендентальный идеализм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q2279698",
+      "label": "Трансцендентальный идеализм",
+      "description": "epistemology, proposed by Kant, in which space and time are merely formal features of how we perceive objects, not things in themselves that exist independently of us",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q2279698"
+      ],
+      "reason": "Единственный hit: Q2279698 «Трансцендентальный идеализм», «epistemology, proposed by Kant…»."
+    },
+    {
+      "temp_id": "w1-d-006",
+      "canonical_name": "прагматизм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q126692",
+      "label": "прагматизм",
+      "description": "понимание практики, как критерия истины и смысловой значимости",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q126692",
+        "Q87030094"
+      ],
+      "reason": "Top-1: Q126692 «прагматизм», «понимание практики, как критерия истины и смысловой значимости»; второй — статья словаря."
+    },
+    {
+      "temp_id": "w1-d-007",
+      "canonical_name": "позитивизм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q131015",
+      "label": "позитивизм",
+      "description": "философское направление",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q131015",
+        "Q1861716",
+        "Q7233247",
+        "Q1178109"
+      ],
+      "reason": "Top-1: Q131015 «позитивизм», «философское направление»; остальные — религия Конта, бухгалтерия, дизамбиг."
+    },
+    {
+      "temp_id": "w1-d-008",
+      "canonical_name": "эмпириокритицизм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q2733908",
+      "label": "эмпириокритицизм",
+      "description": "философское направление",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q2733908",
+        "Q87327525"
+      ],
+      "reason": "Top-1: Q2733908 «эмпириокритицизм», «философское направление»; второй — статья словаря."
+    },
+    {
+      "temp_id": "w1-d-009",
+      "canonical_name": "материализм",
+      "type": "doctrine",
+      "status": "verified_external",
+      "qid": "Q7081",
+      "label": "материализм",
+      "description": "философское направление об объективности материи",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q7081",
+        "Q122563550",
+        "Q109381271",
+        "Q706081"
+      ],
+      "reason": "Top-1: Q7081 «материализм», «философское направление об объективности материи»; остальные — статьи и книга Ленина."
+    },
+    {
+      "temp_id": "w1-d-010",
+      "canonical_name": "антропологизм",
+      "type": "doctrine",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "medium",
+      "candidate_qids": [
+        "Q13166084",
+        "Q30970259"
+      ],
+      "reason": "Два кандидата с одинаковой меткой «Антропологизм» — Q13166084 и Q30970259, у обоих описание пустое. Различить философскую доктрину без проверки сущностей нельзя; needs_review."
+    },
+    {
+      "temp_id": "w1-o-001",
+      "canonical_name": "Новое время",
+      "type": "epoch",
+      "status": "verified_external",
+      "qid": "Q3281534",
+      "label": "Новое время",
+      "description": "период истории, следующий после Средних веков",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q3281534",
+        "Q2598596",
+        "Q1357342",
+        "Q1641259",
+        "Q4051211"
+      ],
+      "reason": "Top-1: Q3281534 «Новое время», «период истории, следующий после Средних веков»; остальные — газеты, партии, журнал."
+    },
+    {
+      "temp_id": "w1-o-004",
+      "canonical_name": "скептики",
+      "type": "group",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "confidence": "low",
+      "candidate_qids": [],
+      "reason": "wbsearchentities ru «скептики» — 0; уточнения «Pyrrhonian skeptics», «ancient skepticism school» (en) — 0. Сущность-группа не найдена; доктрина Q1395219 — не группа."
+    },
+    {
+      "temp_id": "w1-o-005",
+      "canonical_name": "личная идентичность",
+      "type": "problem",
+      "status": "verified_external",
+      "qid": "Q2254571",
+      "label": "тождество личности",
+      "description": "philosophical idea of a person having a unique existence",
+      "confidence": "high",
+      "candidate_qids": [
+        "Q2254571"
+      ],
+      "reason": "Единственный hit: Q2254571 «тождество личности», «philosophical idea of a person having a unique existence» — личная идентичность."
+    }
+  ],
+  "counts": {
+    "total": 89,
+    "verified_external": 76,
+    "no_unambiguous_match": 10,
+    "needs_review": 3,
+    "by_type": {
+      "person": {
+        "verified_external": 39,
+        "no_unambiguous_match": 3,
+        "needs_review": 0,
+        "total": 42
+      },
+      "work": {
+        "verified_external": 10,
+        "no_unambiguous_match": 3,
+        "needs_review": 1,
+        "total": 14
+      },
+      "concept": {
+        "verified_external": 16,
+        "no_unambiguous_match": 3,
+        "needs_review": 1,
+        "total": 20
+      },
+      "doctrine": {
+        "verified_external": 9,
+        "no_unambiguous_match": 0,
+        "needs_review": 1,
+        "total": 10
+      },
+      "epoch": {
+        "verified_external": 1,
+        "no_unambiguous_match": 0,
+        "needs_review": 0,
+        "total": 1
+      },
+      "group": {
+        "verified_external": 0,
+        "no_unambiguous_match": 1,
+        "needs_review": 0,
+        "total": 1
+      },
+      "problem": {
+        "verified_external": 1,
+        "no_unambiguous_match": 0,
+        "needs_review": 0,
+        "total": 1
+      }
+    },
+    "proposal_total": 100,
+    "proposal_preexisting_verified_external": 11,
+    "proposal_total_verified_external_if_merged": 87
+  },
+  "notes": [
+    "Проверены все 89 anchors со qid_status=missing из w1-anchor-proposal-2026-12-27.json; 11 уже verified_external в proposal не перепроверялись и в results не входят.",
+    "Первый проход — ru-поиск top-5 для каждого canonical_name; для 25+ якорей с пустой/неоднозначной выдачей выполнены уточняющие запросы (ФИО полностью, en/fr название). Все запросы — только HTTP GET к www.wikidata.org/w/api.php, без записи в БД и без production.",
+    "verified_external ставился при высокой уверенности: точное имя (или полное ФИО/название), описание подтверждает нужный тип/эпоху/автора. Для нескольких персон верный кандидат не был top-1 (Томас Рид, Бэкон, Соловьёв, Пирс, Лопатин) — выбран по описанию, а не по позиции в выдаче.",
+    "needs_review (3): w1-w-012 (Прагматизм Джеймса: work-item Q19044618 без описания vs издание 1907 Q139867796), w1-c-011 (association of ideas: Q744778 vs Q4809834), w1-d-010 (Антропологизм: Q13166084 vs Q30970259 — оба без описания). QID для них не проставлен.",
+    "no_unambiguous_match (10): w1-p-006 (Александр Введенский 1856 — в выдаче только тёзка-поэт Q1935543, не использовать), w1-p-023, w1-p-037, w1-w-013, w1-w-014, w1-w-015, w1-c-012, w1-c-013, w1-c-019, w1-o-004. Для w1-p-006 в policy-поле reason отмечено, что Q1935543 — неверная персона.",
+    "candidate_qids — все уникальные QID из primary ru top-5 и уточняющих поисков (top-5 каждое), включая отсеянных тёзок; для no_unambiguous_match с пустой выдачей — []."
+  ]
+}
