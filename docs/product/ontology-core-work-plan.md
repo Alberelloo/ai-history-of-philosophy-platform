@@ -92,6 +92,8 @@
 
 **W2g (факты якорей vs Wikidata, 28.12):** [w2-anchor-facts-wikidata-2026-12-28.json](../research/w2-anchor-facts-wikidata-2026-12-28.json) — проверено68 pre-GLM фактов у якорей: supported37, mismatch14, ambiguous1, no_wikidata_value12, not_checked4; precision **0.7255** (37/51), support_rate0.5781 — **H2 ≥95% НЕ пройден**. Главные провалы: part_of 0/12 supported (P361 отсутствует или цель не найдена), lifespan 2 mismatch (Рид pre-GLM1704 vs Wikidata1710; Кондильяк1715 vs1714), dating1 ambiguous у Античности. author11/11 supported, lifespan20/22. Только41/89 verified anchors имеют целевые pre-GLM факты; у30 verified person/work фактов нет — нужен seed из Wikidata. Это аудит, не допуск; production не менялась.
 
+**W2h (Wikidata-seed факты, 28.12):** [w2-anchor-wikidata-seed-facts-2026-12-28.json](../research/w2-anchor-wikidata-seed-facts-2026-12-28.json) — из89 verified anchors извлечено **143 значения** из131 группы (birth50/death50/author12/publication_date7/part_of24); preferred-ранги, 9 групп помечены ambiguous из-за нескольких различных значений; deprecated исключены. Это только seed для повторной H2 и последующего разбора, **не допуск**: нужны проверка по source-цитатам, разрешение ambiguous и сверка с pre-GLM расхождениями. Production не менялась.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
