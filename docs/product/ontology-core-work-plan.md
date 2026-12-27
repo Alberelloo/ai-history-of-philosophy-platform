@@ -80,6 +80,8 @@
 
 **W2a (машинный шортлист, 27.12):** [w2-mvp-candidate-machine-2026-12-27.json](../research/w2-mvp-candidate-machine-2026-12-27.json) — к core-wave0 добавлен ровно 190 кандидатов по ролям: work17/concept70/term15/doctrine17/position25/conception15/argument16/problem9/epoch4/group2; итого 290. Это **черновой fallback по степени pre-GLM**, НЕ GLM-курация и НЕ допуск: много широких/шумных имён, QID не проверены, gold-покрытие не назначено. Нужен GLM-проход W2b и жёсткая чистка перед релизом; production не менялась.
 
+**W2b (GLM-предложение, 27.12):** [w2-mvp-candidate-proposal-2026-12-27.json](../research/w2-mvp-candidate-proposal-2026-12-27.json) — курированный GLM черновик: 200 добавлений (165 pre-GLM +35 новых) плюс 25 reserve; с якорями 300. Роли: work31/concept59/term17/doctrine18/position34/conception8/argument17/problem9/epoch2/group4/event1. Заявленное покрытие gold 236/254 (из них 2 off-domain совпадения не считать: строгое ~234). Это **candidate**, НЕ допуск. W2c должен проверить identity/QID 35 новых и фрагментированные сущности, разобрать type_change, атрибуцию позиций по evidence, off-domain вопросы и шум; только после этого H2–H4 и релиз MVP.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
