@@ -1,0 +1,236 @@
+{
+  "version": "w2-h3-quarantine-v1",
+  "date": "2026-12-28",
+  "source": "pass2 only; pass1 missing",
+  "rows": [
+    {
+      "temp_id": "w2-ps-003",
+      "canonical_name": "эмпирический реализм",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Соловьёв употребляет «точка зрения эмпирического реализма» без атрибуции Канту — в смысле натуралистического взгляда, который он опровергает. Кант в абзаце не упомянут.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-013",
+      "canonical_name": "наивный реализм",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Термин «наивный реализм» в абзацах относится к другим субъектам: Авенариус (Ленин), профессора-догматики (Шопенгауэр), собственный «хозяйственный реализм» Булгакова, русские гносеологи (Радлов). Рид не связан с термином ни в одном абзаце.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-014",
+      "canonical_name": "знание есть ощущение",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Абзац Теэтета только ставит вопрос, тождественны ли знание и ощущение; атрибуции нет, Кондильяк отсутствует. Сам тезис как ответ Теэтета звучит в p_15bd7476c69b (см. ps-015).",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-018",
+      "canonical_name": "всё течёт",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Чичерин, Булгаков и Герцен прямо приписывают «всё течёт» Гераклиту; абзац Ницше нерелевантен. Ссылки на Теэтет нет, Платон в абзацах не упомянут — родитель не подтверждён (нужна ссылка на Теэтет или родитель Гераклит).",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-019",
+      "canonical_name": "отрицание выводного значения силлогизма",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Каринский описывает «школу, вовсе отрицающую за силлогизмом значение выводного процесса», но Милль в абзаце не назван (полемика начинается с Бэкона в след. абзаце p_2146723bdf91). Милль поименован и изложен в p_0eead8281b0b (см. cn-003).",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-020",
+      "canonical_name": "прагматическая максима",
+      "role": "position",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-021",
+      "canonical_name": "фаллибилизм",
+      "role": "position",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-022",
+      "canonical_name": "прагматистская теория истины",
+      "role": "position",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-023",
+      "canonical_name": "субъективный метод",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Шопенгауэр: субъективный метод — Локк/Кант; Лавров (оба абзаца) — о собственном субъективном методе. Лопатин ни в одном абзаце не упомянут.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-024",
+      "canonical_name": "объективный метод",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Шопенгауэр — об «объективном познании» (не «метод»), Лавров — о своём объективном методе. Лопатин отсутствует.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-025",
+      "canonical_name": "реальность психического",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Челпанов: авторы, признававшие взаимодействие, «признавали самостоятельность психических явлений» — безымянные «все те авторы». Лопатин не упомянут; автор абзаца — Челпанов (w1-p-016).",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-026",
+      "canonical_name": "несводимость сознания к энергии",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Челпанов оспаривает понятие «психической энергии»; Лопатин не упомянут. Содержание близко, атрибуции нет.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-028",
+      "canonical_name": "гносеологизм",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Бердяев определяет «гносеологизм» как «философию отвлеченного рассудка» (о Хомякове и русской философии) и пишет о Несмелове; Франк не упомянут, термин ему не приписан. Родитель Бердяев подтверждён как пользователь термина, Франк — нет.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-029",
+      "canonical_name": "онтологизм",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Эрн: логизм «исповедует всесторонний онтологизм» (собственная позиция); Бердяев: русская философия онтологична (Хомяков). Франк и Юркевич не упомянуты.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-030",
+      "canonical_name": "чистый эмпиризм",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Страхов излагает «чистый опыт» и «истинного эмпирика» без имён носителей. Юм и Лесевич в абзаце отсутствуют.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-031",
+      "canonical_name": "критический скептицизм",
+      "role": "position",
+      "h3_pass2_verdict": "wrong",
+      "reason": "Фишер излагает учение Маймона о сознании как единственном начале познания; ни скептицизма, ни Секста, ни Лесевича. Текст о другом.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ps-034",
+      "canonical_name": "относительность знания",
+      "role": "position",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Плеханов: «относительности нашего знания вообще» — вывод «позитивной мысли»; Лавров цитирует Милля («знание явлений относительно»). Спенсер не упомянут.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-cn-002",
+      "canonical_name": "метод гипотез",
+      "role": "conception",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Парменид описывает упражнение «предположив бытие чего-нибудь … предполагать и небытие» — диалектическое упражнение, а не именованный «метод гипотез». Абзац Федона (p_7171eb848bd7) — автобиография Сократа, без гипотез. Менон в ссылках отсутствует.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-cn-007",
+      "canonical_name": "учение об идолах",
+      "role": "conception",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-008",
+      "canonical_name": "аргумент от пациента Чеселдена",
+      "role": "argument",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Абзац Рида: случай пациента Чеселдена — довод, что центры сетчатки соответствовали изначально, до привычки. Автор довода — Рид (w1-p-009), Беркли не упомянут; родитель не подтверждён, добавить w1-p-009.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-009",
+      "canonical_name": "предвосхищение основания",
+      "role": "argument",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-010",
+      "canonical_name": "дихотомия",
+      "role": "argument",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-011",
+      "canonical_name": "доказательство через меньшее число постулатов",
+      "role": "argument",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Ссылка — только заголовок главы 26 Второй аналитики («Superiority … Demonstration ad impossible»). Критерий «fewer postulates, or hypotheses, or propositions» — в другом абзаце того же источника p_36b779f84620; ссылку заменить.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-012",
+      "canonical_name": "аргумент о принадлежности чувства ощущающему",
+      "role": "argument",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Теэтет 160c: «мое чувство верно для меня; потому что оно всегда принадлежит моей сущности» — тезис Протагора в изложении Сократа. Кондильяк отсутствует; содержание совпадает, атрибуция — нет.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-013",
+      "canonical_name": "аргумент от ошибок в правописании",
+      "role": "argument",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Ссылка — только заключительный вопрос довода («есть и такие раскрытые решения, которых нельзя назвать знанием»). Сам пример с ошибкой в написании слова — в предшествующих абзацах (p_b7097593d82a и ранее).",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-014",
+      "canonical_name": "аргумент против врождённых идей",
+      "role": "argument",
+      "h3_pass2_verdict": "abstain",
+      "reason": "source_refs пуст.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-015",
+      "canonical_name": "аргумент от иллюзий",
+      "role": "argument",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Кант (Пролегомены, о рецензенте) и Лопатин (о свободе воли) — о другом; Беркли §70 NTV — объяснение горизонтальной луны через faintness, а не довод от иллюзий к репрезентативной теории. Довод в ссылках отсутствует.",
+      "admission": "quarantine_not_core"
+    },
+    {
+      "temp_id": "w2-ar-017",
+      "canonical_name": "аргумент воли к вере",
+      "role": "argument",
+      "h3_pass2_verdict": "doubtful",
+      "reason": "Абзац — из другого очерка того же сборника (о Майерсе и Гёрни, психические исследования); довода о живом, вынужденном и существенном выборе нет.",
+      "admission": "quarantine_not_core"
+    }
+  ],
+  "counts": {
+    "doubtful": 20,
+    "abstain": 7,
+    "wrong": 1
+  }
+}
