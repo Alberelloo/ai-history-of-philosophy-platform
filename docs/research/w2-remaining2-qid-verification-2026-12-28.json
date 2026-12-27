@@ -1,0 +1,831 @@
+{
+  "version": "1.0",
+  "source": "w2-mvp-candidate-roster-v4-2026-12-28.json",
+  "source_sha256": "6961bf94e5cca25892744eb99a4e476b4cf330c5c25ad87171ce57c1e73ee0e8",
+  "checked_at": "2026-12-27T21:57:19Z",
+  "status": "complete",
+  "method": "Wikidata API HTTP GET: action=wbsearchentities&type=item&limit=5 (User-Agent: PhiloGraphOntologyAudit/0.1). Для всех 55 добавлений roster-v4 с qid_status=not_checked выполнен ru-поиск по canonical_name и en-поиск по английскому эквиваленту (EN-запрос сохранён в checkpoint). HTTP 429 — ожидание по Retry-After и ограниченный повтор; запросы серийные с паузой ~1.2 c. Опрос завершён для всех 55: ru/en top-5 получены (HTTP 200). verified_external — только высокая уверенность (метка/описание/тип item согласуются с ролью); no_unambiguous_match — подходящего кандидата в выданных top-5 нет; needs_review среди этой партии нет. wbgetentities/claims не вызывались. roster-v4 и старые файлы не изменялись.",
+  "results": [
+    {
+      "temp_id": "w2-ps-006",
+      "canonical_name": "истина как общеобязательное и необходимое",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «истина как общеобязательное и необходимое» — 0; en-поиск «truth as universally binding and necessary» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-007",
+      "canonical_name": "тождество личности состоит в сознании",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «тождество личности состоит в сознании» — 0; en-поиск «personal identity consists in consciousness» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-008",
+      "canonical_name": "быть — значит быть воспринимаемым",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q3058713",
+      "label": "Esse est percipi",
+      "description": "Philosophical statement by George Berkeley",
+      "candidate_qids": [
+        "Q3058713",
+        "Q142630359",
+        "Q30379306",
+        "Q38233761"
+      ],
+      "confidence": "high",
+      "reason": "Q3058713 «Esse est percipi» — Philosophical statement by George Berkeley. Соответствует роли «position»; ru-запрос «быть — значит быть воспринимаемым», en-запрос «esse est percipi». Прочие hits: Q142630359 «Esse est percipi? – To be is to be accessed!»; Q30379306 «Esse est percipi & verum factum est»; Q38233761 «Esse est percipi: A Neurophilosophical Model of Psychosis»."
+    },
+    {
+      "temp_id": "w2-ps-009",
+      "canonical_name": "субъективный идеализм",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q247218",
+      "label": "субъективный идеализм",
+      "description": "отрицание действительности, не доступной сознанию и воле",
+      "candidate_qids": [
+        "Q247218",
+        "Q138569386"
+      ],
+      "confidence": "high",
+      "reason": "Q247218 «субъективный идеализм» — отрицание действительности, не доступной сознанию и воле. Соответствует роли «position»; ru-запрос «субъективный идеализм», en-запрос «subjective idealism». Прочие hits: Q138569386 «Empirical idealism»."
+    },
+    {
+      "temp_id": "w2-ps-010",
+      "canonical_name": "различие лишь по живости",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «различие лишь по живости» — 0; en-поиск «difference in vivacity» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-012",
+      "canonical_name": "чувства не обманывают",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «чувства не обманывают» — 0; en-поиск «senses do not deceive» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-013",
+      "canonical_name": "наивный реализм",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q1210968",
+      "label": "Наивный реализм",
+      "description": "philosophical theory of mind that the senses provide us with direct awareness of objects as they really are",
+      "candidate_qids": [
+        "Q1210968",
+        "Q17070465",
+        "Q131697244",
+        "Q133257927",
+        "Q83171478"
+      ],
+      "confidence": "high",
+      "reason": "Q1210968 «Наивный реализм» — «philosophical theory of mind that the senses provide us with direct awareness of objects as they really are», top-1 ru. En top-1 Q17070465 «naïve realism» — о склонности считать свой взгляд объективным (психологическая трактовка), отклонён; Q1210968 — en top-2 и соответствует философской теории восприятия (rationale)."
+    },
+    {
+      "temp_id": "w2-ps-014",
+      "canonical_name": "знание есть ощущение",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «знание есть ощущение» — 0; en-поиск «knowledge is sensation» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-015",
+      "canonical_name": "знание есть чувство",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «знание есть чувство» — 0; en-поиск «knowledge is feeling» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-016",
+      "canonical_name": "знание есть истинное мнение",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «знание есть истинное мнение» — 0; en-поиск «knowledge is true opinion» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-017",
+      "canonical_name": "знание как истинное мнение с объяснением",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «знание как истинное мнение с объяснением» — 0; en-поиск «knowledge is true opinion with an account» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-018",
+      "canonical_name": "всё течёт",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q254982",
+      "label": "panta rhei",
+      "description": "\"all flows\", aphorism of Plato or Heraclites",
+      "candidate_qids": [
+        "Q28705037",
+        "Q135023562",
+        "Q121872522",
+        "Q136086886",
+        "Q254982",
+        "Q65230817"
+      ],
+      "confidence": "high",
+      "reason": "Ru top-1 Q28705037 — повесть Гроссмана, отклонена. En-запрос «panta rhei»: Q254982 «panta rhei — \"all flows\", aphorism of Plato or Heraclites» — соответствует «всё течёт». Q135023562/Q121872522/Q136086886/Q65230817 — игра/организация/памятник/альбом, отклонены."
+    },
+    {
+      "temp_id": "w2-ps-019",
+      "canonical_name": "отрицание выводного значения силлогизма",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «отрицание выводного значения силлогизма» — 0; en-поиск «syllogism does not yield new knowledge» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-023",
+      "canonical_name": "субъективный метод",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q128628319",
+        "Q90565378",
+        "Q55725683",
+        "Q71588319"
+      ],
+      "confidence": "low",
+      "reason": "Ru-запрос «субъективный метод»; en-запрос «subjective method». Подходящего кандидата нет. Hits: Q128628319 «Subjective methods to quantify temperament in beef cattle are insensitive to the number and biases of observers» — scholarly article; Q90565378 «Subjective method for tracheal tube cuff inflation: performance of anesthesiology residents and staff anesthesiologists. Prospective observational study» — scientific article published on 19 February 2020; Q55725683 «Subjective method of refractometry and depth of focus.» — scientific article published on 5 April 2012; Q71588319 «Subjective method for evaluation of the depth of the hypnotic trance» — scientific article published on 01 October 1970."
+    },
+    {
+      "temp_id": "w2-ps-024",
+      "canonical_name": "объективный метод",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q66645969",
+        "Q78331179",
+        "Q48367732",
+        "Q46465069",
+        "Q31080181"
+      ],
+      "confidence": "low",
+      "reason": "Ru-запрос «объективный метод»; en-запрос «objective method». Подходящего кандидата нет. Hits: Q66645969 «Objective methods for characterizing physical exposures which may contribute to work-related musculoskeletal disorders in agricultural workers» — dissertation published in 2016; Q78331179 «Objective methods for determining the functional value of sensibility in the hand» — scientific article published on 01 August 1958; Q48367732 «Objective method for localization of cortical asymmetries using positron emission tomography to aid surgical resection of epileptic foci» — scientific article published in January 1998; Q46465069 «Objective method of assessing and presenting the House-Brackmann and regional grades of facial palsy by production of a facogram» — scientific article published in April 2010; Q31080181 «Objective method of comparing DNA microarray image analysis systems» — scientific article published on 01 June 2004."
+    },
+    {
+      "temp_id": "w2-ps-025",
+      "canonical_name": "реальность психического",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «реальность психического» — 0; en-поиск «reality of the mental» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-026",
+      "canonical_name": "несводимость сознания к энергии",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «несводимость сознания к энергии» — 0; en-поиск «irreducibility of consciousness to energy» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-027",
+      "canonical_name": "творческая природа знания",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «творческая природа знания» — 0; en-поиск «creative nature of knowledge» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-028",
+      "canonical_name": "гносеологизм",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «гносеологизм» — 0; en-поиск «gnoseologism» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-029",
+      "canonical_name": "онтологизм",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q4335011",
+      "label": "Онтологизм",
+      "description": "philosophical system",
+      "candidate_qids": [
+        "Q4335011"
+      ],
+      "confidence": "high",
+      "reason": "Q4335011 «Онтологизм» — philosophical system. Соответствует роли «position»; ru-запрос «онтологизм», en-запрос «ontologism»."
+    },
+    {
+      "temp_id": "w2-ps-030",
+      "canonical_name": "чистый эмпиризм",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «чистый эмпиризм» — 0; en-поиск «pure empiricism» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-031",
+      "canonical_name": "критический скептицизм",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «критический скептицизм» — 0; en-поиск «critical skepticism» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-032",
+      "canonical_name": "тела суть комплексы ощущений",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «тела суть комплексы ощущений» — 0; en-поиск «bodies are complexes of sensations» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-033",
+      "canonical_name": "материалистическая теория познания",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «материалистическая теория познания» — 0; en-поиск «materialist theory of knowledge» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ps-034",
+      "canonical_name": "относительность знания",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «относительность знания» — 0; en-поиск «relativity of knowledge» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-cn-001",
+      "canonical_name": "кантовское понятие истины",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «кантовское понятие истины» — 0; en-поиск «Kant's concept of truth» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-cn-002",
+      "canonical_name": "метод гипотез",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q128241751"
+      ],
+      "confidence": "low",
+      "reason": "Ru-запрос «метод гипотез»; en-запрос «method of hypotheses». Подходящего кандидата нет. Hits: Q128241751 «Method of Hypotheses Proving Based on Statistical Processing of Heterogeneous EEG Data» — scholarly article."
+    },
+    {
+      "temp_id": "w2-cn-003",
+      "canonical_name": "теория умозаключения Милля",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «теория умозаключения Милля» — 0; en-поиск «Mill's theory of syllogism» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-cn-004",
+      "canonical_name": "учение о бессознательных представлениях",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «учение о бессознательных представлениях» — 0; en-поиск «doctrine of unconscious representations» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-cn-005",
+      "canonical_name": "учение о целостности духа",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «учение о целостности духа» — 0; en-поиск «wholeness of spirit» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-cn-006",
+      "canonical_name": "теория визуального языка",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «теория визуального языка» — 0; en-поиск «theory of visual language» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-001",
+      "canonical_name": "аргумент от сновидения",
+      "role": "argument",
+      "status": "verified_external",
+      "qid": "Q2861080",
+      "label": "dream argument",
+      "description": "argument that the act of dreaming provides preliminary evidence that the senses should not be fully truste",
+      "candidate_qids": [
+        "Q2861080"
+      ],
+      "confidence": "high",
+      "reason": "Q2861080 «dream argument» — argument that the act of dreaming provides preliminary evidence that the senses should not be fully truste. Соответствует роли «argument»; ru-запрос «аргумент от сновидения», en-запрос «dream argument»."
+    },
+    {
+      "temp_id": "w2-ar-002",
+      "canonical_name": "мыслю, следовательно, существую",
+      "role": "argument",
+      "status": "verified_external",
+      "qid": "Q192325",
+      "label": "cogito ergo sum",
+      "description": "philosophical statement made by René Descartes",
+      "candidate_qids": [
+        "Q192325",
+        "Q87346949",
+        "Q122079647",
+        "Q75661367",
+        "Q92026805"
+      ],
+      "confidence": "high",
+      "reason": "Q192325 «cogito ergo sum» — philosophical statement made by René Descartes. Соответствует роли «argument»; ru-запрос «мыслю, следовательно, существую», en-запрос «cogito ergo sum». Прочие hits: Q87346949 «Cogito Ergo Sum»; Q122079647 «Cogito ergo sum»; Q75661367 «Cogito ergo sum»; Q92026805 «Cogito ergo sum»."
+    },
+    {
+      "temp_id": "w2-ar-003",
+      "canonical_name": "аргумент от отсутствия учителей",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент от отсутствия учителей» — 0; en-поиск «argument from lack of teachers» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-004",
+      "canonical_name": "аргумент от припоминания",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент от припоминания» — 0; en-поиск «argument from recollection» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-005",
+      "canonical_name": "круг в определении знания",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «круг в определении знания» — 0; en-поиск «circle in the definition of knowledge» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-006",
+      "canonical_name": "аргумент о слоге как сумме элементов",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент о слоге как сумме элементов» — 0; en-поиск «syllable as a sum of elements» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-007",
+      "canonical_name": "аргумент третьего человека",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент третьего человека» — 0; en-поиск «third man argument» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-008",
+      "canonical_name": "аргумент от пациента Чеселдена",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент от пациента Чеселдена» — 0; en-поиск «Cheselden's patient» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-009",
+      "canonical_name": "предвосхищение основания",
+      "role": "argument",
+      "status": "verified_external",
+      "qid": "Q219429",
+      "label": "порочный круг",
+      "description": "тип логической ошибки, при которой утверждение принимается как посылка, хотя само требует доказательства и напрямую приводит к заключению",
+      "candidate_qids": [
+        "Q219429",
+        "Q66498633",
+        "Q83212837",
+        "Q45748314",
+        "Q72169828"
+      ],
+      "confidence": "high",
+      "reason": "Ru: Q219429 «порочный круг — тип логической ошибки, при которой утверждение принимается как посылка…» (alias «предвосхищение основания»); en: Q219429 «begging the question — type of fallacy…». Соответствует petitio principii по rationale. Остальные hits — статьи и xkcd, отклонены."
+    },
+    {
+      "temp_id": "w2-ar-010",
+      "canonical_name": "дихотомия",
+      "role": "argument",
+      "status": "verified_external",
+      "qid": "Q10361123",
+      "label": "дихотомия",
+      "description": "деление целого ровно на две непересекающиеся части",
+      "candidate_qids": [
+        "Q10361123",
+        "Q243754",
+        "Q142207291",
+        "Q4162564",
+        "Q3363327",
+        "Q134968912",
+        "Q134995252",
+        "Q21220032",
+        "Q5272536"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en: Q10361123 «дихотомия» / «dichotomy — splitting of a whole into exactly two non-overlapping parts». Q3363327 — апория Зенона, Q4162564 — Восток–Запад, Q243754 — двоичный поиск; отклонены. Для роли argument подходит как логический приём дихотомии по rationale."
+    },
+    {
+      "temp_id": "w2-ar-011",
+      "canonical_name": "доказательство через меньшее число постулатов",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «доказательство через меньшее число постулатов» — 0; en-поиск «proof from fewer postulates» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-012",
+      "canonical_name": "аргумент о принадлежности чувства ощущающему",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент о принадлежности чувства ощущающему» — 0; en-поиск «sensation belongs to the sentient» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-013",
+      "canonical_name": "аргумент от ошибок в правописании",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «аргумент от ошибок в правописании» — 0; en-поиск «argument from spelling errors» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-pr-001",
+      "canonical_name": "проблема индукции",
+      "role": "problem",
+      "status": "verified_external",
+      "qid": "Q1570367",
+      "label": "Проблема индукции",
+      "description": "epistemological question of whether inductive reasoning leads to definitive knowledge understood in the classic philosophical sense",
+      "candidate_qids": [
+        "Q1570367",
+        "Q39181017",
+        "Q78546284"
+      ],
+      "confidence": "high",
+      "reason": "Q1570367 «Проблема индукции» — epistemological question of whether inductive reasoning leads to definitive knowledge understood in the classic philosophical sense. Соответствует роли «problem»; ru-запрос «проблема индукции», en-запрос «problem of induction». Прочие hits: Q39181017 «Problem of induction anesthesia in modern anesthesiology»; Q78546284 «Problem of induction and influencing of elastic vibrations in straited muscles by nerve impulses»."
+    },
+    {
+      "temp_id": "w2-pr-002",
+      "canonical_name": "проблема ложного мнения",
+      "role": "problem",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «проблема ложного мнения» — 0; en-поиск «problem of false opinion» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-pr-003",
+      "canonical_name": "определение знания",
+      "role": "problem",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «определение знания» — 0; en-поиск «definition of knowledge» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-pr-004",
+      "canonical_name": "спор об универсалиях",
+      "role": "problem",
+      "status": "verified_external",
+      "qid": "Q6092032",
+      "label": "problem of universals",
+      "description": "philosophical question of whether properties exist, and if so, what they are",
+      "candidate_qids": [
+        "Q6092032"
+      ],
+      "confidence": "high",
+      "reason": "Q6092032 «problem of universals» — philosophical question of whether properties exist, and if so, what they are. Соответствует роли «problem»; ru-запрос «спор об универсалиях», en-запрос «problem of universals»."
+    },
+    {
+      "temp_id": "w2-pr-005",
+      "canonical_name": "реальность внешнего мира",
+      "role": "problem",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q119532338"
+      ],
+      "confidence": "low",
+      "reason": "Ru-запрос «реальность внешнего мира»; en-запрос «external world». Подходящего кандидата нет. Hits: Q119532338 «External-world recognition system» — US patent 11195349."
+    },
+    {
+      "temp_id": "w2-pr-006",
+      "canonical_name": "спор о происхождении знания",
+      "role": "problem",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q129080789"
+      ],
+      "confidence": "low",
+      "reason": "Ru-запрос «спор о происхождении знания»; en-запрос «origin of knowledge». Подходящего кандидата нет. Hits: Q129080789 «Origin of knowledge is about elements of organic agriculture in Ukraine» — scholarly article."
+    },
+    {
+      "temp_id": "w2-pr-007",
+      "canonical_name": "проблема свободы воли",
+      "role": "problem",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru-поиск «проблема свободы воли» — 0; en-поиск «problem of free will» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-gr-001",
+      "canonical_name": "стоики",
+      "role": "group",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q48235",
+        "Q97051508",
+        "Q11872",
+        "Q43185102",
+        "Q2986197",
+        "Q135045791",
+        "Q142733589",
+        "Q136223441",
+        "Q139766981"
+      ],
+      "confidence": "low",
+      "reason": "Ru/en top-5: единственный релевантный — Q48235 «стоицизм / stoicism — school of Hellenistic philosophy» (alias «стоики/Stoics»), но это доктрина/философская школа, а не сущность-группа. По конвенции W1 (w1-o-004 «скептики»: доктрина не группа) — no_unambiguous_match. Остальные hits — сказка/болезнь/футболист/игра/статьи, отклонены."
+    },
+    {
+      "temp_id": "w2-gr-002",
+      "canonical_name": "эпикурейцы",
+      "role": "group",
+      "status": "verified_external",
+      "qid": "Q1347083",
+      "label": "Epicureans",
+      "description": "followers of Epicurus",
+      "candidate_qids": [
+        "Q179541",
+        "Q1347083",
+        "Q126877919",
+        "Q132054126"
+      ],
+      "confidence": "high",
+      "reason": "Ru-поиск дал Q179541 «эпикуреизм — школа» (alias «эпикурейцы») — это доктрина/школа. En-поиск: Q1347083 «Epicureans — followers of Epicurus» (label) — сущность группы последователей, выбрана для роли group. Q179541 как доктрина и шум Q126877919/Q132054126 отклонены."
+    },
+    {
+      "temp_id": "w2-gr-003",
+      "canonical_name": "Академия",
+      "role": "group",
+      "status": "verified_external",
+      "qid": "Q193093",
+      "label": "Platonic Academy",
+      "description": "ancient philosophical, research and educative center, founded by Plato in Athens",
+      "candidate_qids": [
+        "Q162633",
+        "Q1564644",
+        "Q2630880",
+        "Q753894",
+        "Q893149",
+        "Q193093",
+        "Q4579791"
+      ],
+      "confidence": "high",
+      "reason": "Ru-запрос «Академия» дал только общие/футбольные академии и азимовские «Основания» — не то. En-запрос «Platonic Academy»: Q193093 «Platonic Academy — ancient philosophical, research and educative center, founded by Plato in Athens» — подходит по rationale (Платоновская Академия). Q4579791 — флорентийская Академия XV в., отклонена."
+    },
+    {
+      "temp_id": "w2-gr-004",
+      "canonical_name": "софисты",
+      "role": "group",
+      "status": "verified_external",
+      "qid": "Q3750514",
+      "label": "софист",
+      "description": "teachers of 5th century BC Greece",
+      "candidate_qids": [
+        "Q3750514",
+        "Q166955",
+        "Q87028834",
+        "Q120737372",
+        "Q129073803"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en: Q3750514 «софист» / «sophist» (alias «софисты» / «Sophists»), описание «teachers of 5th century BC Greece» — группа софистов. Q166955 «софистика — древнегреческая философская школа» (доктрина/школа) и Q87028834 статья отклонены; прочие hits — научные статьи."
+    }
+  ],
+  "counts": {
+    "total": 55,
+    "checked": 55,
+    "verified": 14,
+    "no_match": 41,
+    "review": 0,
+    "not_checked": 0,
+    "by_role": {
+      "position": {
+        "total": 25,
+        "checked": 25,
+        "verified": 5,
+        "no_match": 20,
+        "review": 0,
+        "not_checked": 0
+      },
+      "conception": {
+        "total": 6,
+        "checked": 6,
+        "verified": 0,
+        "no_match": 6,
+        "review": 0,
+        "not_checked": 0
+      },
+      "argument": {
+        "total": 13,
+        "checked": 13,
+        "verified": 4,
+        "no_match": 9,
+        "review": 0,
+        "not_checked": 0
+      },
+      "problem": {
+        "total": 7,
+        "checked": 7,
+        "verified": 2,
+        "no_match": 5,
+        "review": 0,
+        "not_checked": 0
+      },
+      "group": {
+        "total": 4,
+        "checked": 4,
+        "verified": 3,
+        "no_match": 1,
+        "review": 0,
+        "not_checked": 0
+      }
+    },
+    "needs_review_ids": [],
+    "http_requests_attempted": 120,
+    "http_requests_200": 110,
+    "http_429_retried": 10
+  },
+  "notes": [
+    "W2j: проверены все 55 добавлений roster-v4 с qid_status=not_checked. checked=55, verified=14, no_match=41, review=0, not_checked=0.",
+    "Все 55 получили ru- и en-поиск (110 успешных HTTP 200). HTTP-лог: 120 попыток, 110×200, 10×429; все 429 ожидались по Retry-After и повторялись успешно.",
+    "w2-gr-001 «стоики» отмечен no_unambiguous_match: найден только Q48235 «стоицизм/stoicism» (доктрина/философская школа, alias «стоики»), но не сущность-группа; по конвенции W1 (w1-o-004 «скептики») доктрина не считается группой. Это единственный пограничный случай; needs_review не назначался.",
+    "Для группы w2-gr-002 «эпикурейцы» выбран Q1347083 «Epicureans — followers of Epicurus» (группа последователей), а не Q179541 Epicureanism (доктрина).",
+    "confidence: high — verified_external; low — no_unambiguous_match. qid/label/description назначены только для verified_external; candidate_qids — все уникальные QID из полученных ru/en top-5.",
+    "Записан итоговый файл w2-remaining2-qid-verification-2026-12-28.json; чекпоинт с сырыми ответами — w2-remaining2-qid-checkpoint-2026-12-28.json. roster-v4 и production не изменялись."
+  ]
+}

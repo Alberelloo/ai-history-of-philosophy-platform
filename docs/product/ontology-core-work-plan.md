@@ -96,6 +96,8 @@
 
 **W2i (оставшиеся QID, 28.12):** [w2-remaining-qid-verification-2026-12-28.json](../research/w2-remaining-qid-verification-2026-12-28.json), merged [roster-v4](../research/w2-mvp-candidate-roster-v4-2026-12-28.json). Из161 not_checked проверено106: **verified_external72**, no_unambiguous_match24, needs_review10, not_checked55 (rate-limit/deadline). Итого по200 additions: **93 verified_external,42 no_match,10 needs_review,55 not_checked**. Спорные10: опыт, сознание, мышление, представление, возможность, воля, априорное знание, теория познания, априоризм, спиритуализм. G2 не пройден: 55 не проверены,10 review; H3/H4 не проверялись; факты H2 требуют seed/adjudication.
 
+**W2j (добиты оставшиеся QID, 28.12):** [w2-remaining2-qid-verification-2026-12-28.json](../research/w2-remaining2-qid-verification-2026-12-28.json), merged [roster-v5](../research/w2-mvp-candidate-roster-v5-2026-12-28.json). Все55 проверены: verified_external14, no_unambiguous_match41, review0, not_checked0. **QID-проверка всех200 additions завершена:** 107 verified_external,83 no_unambiguous_match,10 needs_review. Verified среди новых: cogito ergo sum Q192325, dream argument Q2861080, problem of induction Q1570367, problem of universals Q6092032, sophists Q3750514 и др. G2 не пройден: 10 review, H2 seed/adjudication, H3/H4 не проверялись.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
