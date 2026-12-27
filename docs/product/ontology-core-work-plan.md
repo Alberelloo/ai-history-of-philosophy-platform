@@ -84,6 +84,8 @@
 
 **W2c (структурный аудит, 27.12):** [w2-mvp-structural-audit-2026-12-27.json](../research/w2-mvp-structural-audit-2026-12-27.json) — 200 добавлений, 165 pre-GLM id +35 новых; только 4 QID, 196 без QID; union gold ids с якорями **236/254**. Найдено: 2 pre-GLM id (`w2-ar-009`,`w2-ar-010`) указывают на retired_run/mig entities без primary — непригодны; 7 type-mismatch против pre-GLM (ожидаемые type_change + два отсутствующих id). Дублей имени/QID с якорями нет. Кандидаты НЕ допущены; W2d должен заменить/исключить два аргумента, подтвердить type_change, верифицировать QID/identity новых и фрагментированных, затем факты/позиции H2–H4.
 
+**W2d (исправленный roster, 27.12):** [w2-mvp-candidate-roster-v1-2026-12-27.json](../research/w2-mvp-candidate-roster-v1-2026-12-27.json) — 200 добавлений ровно по ролям work31/concept59/term17/doctrine18/position34/conception8/argument17/problem9/epoch2/event1/group4. Два retired аргумента заменены валидными pre-GLM: «предвосхищение основания» e_f9e5afcb3ee8 и «дихотомия» e_2eba21a4dd66. Все pre-GLM id снова active; 200 уникальных имён, 4 QID, union покрытия236/254. Пять осознанных type_change помечены candidate-only. Это структурно исправленный кандидатский roster, **НЕ допуск**: QID 196, identity новых, evidence позиций и H2–H4 ещё впереди.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
