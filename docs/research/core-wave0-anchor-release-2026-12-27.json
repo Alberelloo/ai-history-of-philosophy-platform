@@ -1,0 +1,2622 @@
+{
+  "version": "core-wave0",
+  "status": "anchor_release_frozen",
+  "frozen_at": "2026-12-27",
+  "scope": "W1 anchor identities only; not yet ontology_core DB release and not enabled in search/cards/assistant",
+  "counts": {
+    "count": 100,
+    "by_type": {
+      "person": 50,
+      "work": 15,
+      "concept": 20,
+      "doctrine": 10,
+      "epoch": 3,
+      "group": 1,
+      "problem": 1
+    },
+    "qid_unique": true,
+    "name_unique": true,
+    "qid_status": {
+      "verified_external": 89,
+      "no_unambiguous_match": 11
+    },
+    "new_candidates": 6
+  },
+  "coverage": {
+    "gold_questions_with_anchor": 225,
+    "total_answerable_gold": 254,
+    "note": "coverage is by at least one anchor; gaps tracked for W2"
+  },
+  "anchors": [
+    {
+      "temp_id": "w1-p-001",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Иммануил Кант",
+      "qid": "Q9312",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_42bfec189862",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Узел всей эпистемологии: пространство/время, вещь в себе, априори; партнёр Юма, Лейбница, Локка и русского кантианства.",
+      "gold_questions": [
+        "core-cmp-003",
+        "core-cmp-004",
+        "core-cmp-007",
+        "core-v1-0008",
+        "core-v1-0009",
+        "core-v1-0010",
+        "core-v1-0011",
+        "core-v1-0032",
+        "core-v1-0033",
+        "core-v1-0036",
+        "core-v1-0053",
+        "core-v1-0054",
+        "core-v1-0055",
+        "core-v1-0108",
+        "core-v1-0109",
+        "core-v1-0110",
+        "core-v1-0161",
+        "core-v1-0162",
+        "core-v1-0163",
+        "core-v1-0164",
+        "core-v1-0195",
+        "core-v1-0211",
+        "core-v1-0237"
+      ],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-p-034",
+        "w1-p-017",
+        "w1-p-007",
+        "w1-p-019",
+        "w1-p-006",
+        "w1-p-050",
+        "w1-p-049"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-002",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Платон",
+      "qid": "Q859",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_296ecb788a2c",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Теэтет и Менон — ядро античной эпистемологии (знание vs истинное мнение); партнёр Сократа, Аристотеля, Протагора.",
+      "gold_questions": [
+        "core-cmp-005",
+        "core-cmp-007",
+        "core-cmp-013",
+        "core-v1-0012",
+        "core-v1-0013",
+        "core-v1-0014",
+        "core-v1-0015",
+        "core-v1-0029",
+        "core-v1-0030",
+        "core-v1-0031",
+        "core-v1-0056",
+        "core-v1-0057",
+        "core-v1-0108",
+        "core-v1-0109",
+        "core-v1-0175",
+        "core-v1-0176",
+        "core-v1-0177",
+        "core-v1-0178",
+        "core-v1-0207",
+        "core-v1-0210"
+      ],
+      "partner_temp_ids": [
+        "w1-p-008",
+        "w1-p-010",
+        "w1-p-043",
+        "w1-p-026",
+        "w1-p-049"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-003",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Уильям Джеймс",
+      "qid": "Q125249",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_22653a2990b3",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Прагматизм, воля к вере, психология: 4 источника в корпусе; центр линии Пирс–Джеймс–Дьюи–Сантаяна.",
+      "gold_questions": [
+        "core-v1-0073",
+        "core-v1-0074",
+        "core-v1-0075",
+        "core-v1-0138",
+        "core-v1-0139",
+        "core-v1-0140",
+        "core-v1-0141",
+        "core-v1-0142",
+        "core-v1-0143",
+        "core-v1-0144",
+        "core-v1-0145",
+        "core-v1-0219",
+        "core-v1-0220",
+        "core-v1-0240",
+        "core-v1-0241"
+      ],
+      "partner_temp_ids": [
+        "w1-p-040",
+        "w1-p-011",
+        "w1-p-031",
+        "w1-p-025"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "primary name в БД — «Джеймс» (омонимично Генри Джеймсу); нужна полная форма"
+    },
+    {
+      "temp_id": "w1-p-004",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Рене Декарт",
+      "qid": "Q9191",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_5eddea760a2f",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Рационализм, cogito, ясные и отчётливые идеи; партнёр Лейбница, Спинозы, Мальбранша, Локка.",
+      "gold_questions": [
+        "core-v1-0069",
+        "core-v1-0070",
+        "core-v1-0071",
+        "core-v1-0072",
+        "core-v1-0084",
+        "core-v1-0097",
+        "core-v1-0098",
+        "core-v1-0099",
+        "core-v1-0100",
+        "core-v1-0128",
+        "core-v1-0185",
+        "core-v1-0221",
+        "core-v1-0222"
+      ],
+      "partner_temp_ids": [
+        "w1-p-034",
+        "w1-p-033",
+        "w1-p-047",
+        "w1-p-017",
+        "w1-p-012"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-005",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Николай Бердяев",
+      "qid": "Q184656",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_461e1457f98c",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Автор «Двух типов миросозерцания» (11 вопросов) — самый частый русский источник gold-набора.",
+      "gold_questions": [
+        "core-cmp-001",
+        "core-cmp-004",
+        "core-cmp-005",
+        "core-cmp-006",
+        "core-cmp-009",
+        "core-cmp-010",
+        "core-cmp-011",
+        "core-v1-0101",
+        "core-v1-0102",
+        "core-v1-0103",
+        "core-v1-0104"
+      ],
+      "partner_temp_ids": [
+        "w1-p-039",
+        "w1-p-032",
+        "w1-p-050",
+        "w1-p-014"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-006",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Александр Введенский",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_5ced51bab0f0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Критика мистицизма Соловьёва, учение Канта о пространстве, логика как теория познания (11 вопросов).",
+      "gold_questions": [
+        "core-cmp-004",
+        "core-v1-0008",
+        "core-v1-0009",
+        "core-v1-0010",
+        "core-v1-0011",
+        "core-v1-0151",
+        "core-v1-0152",
+        "core-v1-0153",
+        "core-v1-0154",
+        "core-v1-0232",
+        "core-v1-0233"
+      ],
+      "partner_temp_ids": [
+        "w1-p-039",
+        "w1-p-001",
+        "w1-p-024",
+        "w1-p-022",
+        "w1-p-016"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-007",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Джордж Беркли",
+      "qid": "Q82049",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_356c07da4cda",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Субъективный идеализм, критика первичных/вторичных качеств, новая теория зрения; 10 вопросов.",
+      "gold_questions": [
+        "core-v1-0007",
+        "core-v1-0165",
+        "core-v1-0166",
+        "core-v1-0167",
+        "core-v1-0168",
+        "core-v1-0169",
+        "core-v1-0170",
+        "core-v1-0171",
+        "core-v1-0228",
+        "core-v1-0229"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-015",
+        "w1-p-009",
+        "w1-p-004"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-008",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Сократ",
+      "qid": "Q913",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_d7ff1d6d8eee",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Собеседник в Теэтете и Меноне (8 вопросов); наводящий метод, знание о незнании.",
+      "gold_questions": [
+        "core-cmp-005",
+        "core-v1-0012",
+        "core-v1-0013",
+        "core-v1-0014",
+        "core-v1-0015",
+        "core-v1-0029",
+        "core-v1-0030",
+        "core-v1-0031",
+        "core-v1-0056",
+        "core-v1-0057",
+        "core-v1-0175",
+        "core-v1-0176",
+        "core-v1-0177",
+        "core-v1-0178",
+        "core-v1-0210"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-043"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-009",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Томас Рид",
+      "qid": "Q316347",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_8ec616a35cd7",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Философия здравого смысла, критика «теории идей»; 2 источника, 8 вопросов; партнёр Юма и Беркли.",
+      "gold_questions": [
+        "core-v1-0041",
+        "core-v1-0042",
+        "core-v1-0043",
+        "core-v1-0044",
+        "core-v1-0125",
+        "core-v1-0126",
+        "core-v1-0127",
+        "core-v1-0128"
+      ],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-p-007",
+        "w1-p-017"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-010",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Аристотель",
+      "qid": "Q868",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_3432734d0c7b",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Вторая аналитика, Об истолковании, О душе; силлогистика и знание как знание причин.",
+      "gold_questions": [
+        "core-v1-0039",
+        "core-v1-0040",
+        "core-v1-0115",
+        "core-v1-0116",
+        "core-v1-0117",
+        "core-v1-0118",
+        "core-v1-0215"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-018",
+        "w1-p-026"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-011",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Джон Дьюи",
+      "qid": "Q131805",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": null,
+      "new_candidate": true,
+      "decision": "create_new_candidate",
+      "rationale": "Инструментализм, опыт и природа, как мы мыслим: 3 источника (6 вопросов). В pre-GLM отсутствует.",
+      "gold_questions": [
+        "core-v1-0062",
+        "core-v1-0063",
+        "core-v1-0064",
+        "core-v1-0225",
+        "core-v1-0230",
+        "core-v1-0231"
+      ],
+      "partner_temp_ids": [
+        "w1-p-003",
+        "w1-p-040",
+        "w1-p-031"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "new candidate; post-GLM непригоден: «Дьюи» резолвится в Мальбранша e_339367bffad2 (merge:model_pair)"
+    },
+    {
+      "temp_id": "w1-p-012",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Фрэнсис Бэкон",
+      "qid": "Q37388",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_016dc19863cb",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Новым органон: идолы, индукция, допрос природы; 6 вопросов; партнёр Декарта и Милля.",
+      "gold_questions": [
+        "core-v1-0085",
+        "core-v1-0086",
+        "core-v1-0087",
+        "core-v1-0088",
+        "core-v1-0159",
+        "core-v1-0160"
+      ],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-p-018",
+        "w1-p-030"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-013",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Артур Шопенгауэр",
+      "qid": "Q38193",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_80e5d51a2e6b",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "О четверояком корне достаточного основания (3 вопроса), мир как воля и представление; партнёр Канта и Ницше.",
+      "gold_questions": [
+        "core-cmp-006",
+        "core-cmp-011",
+        "core-v1-0189",
+        "core-v1-0190",
+        "core-v1-0214",
+        "core-v1-0215"
+      ],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-p-046"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-014",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Николай Страхов",
+      "qid": "Q2636293",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_518b83bcbba0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Три источника (Главная черта мышления, чисто-эмпирический метод): эмпирический метод.",
+      "gold_questions": [
+        "core-v1-0184",
+        "core-v1-0194",
+        "core-v1-0195",
+        "core-v1-0196",
+        "core-v1-0197",
+        "core-v1-0223"
+      ],
+      "partner_temp_ids": [
+        "w1-p-005",
+        "w1-p-039"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-015",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Давид Юм",
+      "qid": "Q37160",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_2cd0dcc78b00",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Причинность как привычка, скептицизм, личная идентичность; 3 источника, 11 вопросов; партнёр Локка, Беркли, Рида, Канта.",
+      "gold_questions": [
+        "core-v1-0080",
+        "core-v1-0081",
+        "core-v1-0082",
+        "core-v1-0083",
+        "core-v1-0203",
+        "core-v1-0224"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-007",
+        "w1-p-009",
+        "w1-p-001",
+        "w1-p-045"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-016",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Георгий Челпанов",
+      "qid": "Q1377656",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_3b8f74eebfc5",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Учебник логики и курс лекций (9 вопросов) — главный источник по силлогизмам и классификации выводов.",
+      "gold_questions": [
+        "core-cmp-002",
+        "core-v1-0130",
+        "core-v1-0131",
+        "core-v1-0132",
+        "core-v1-0146",
+        "core-v1-0147",
+        "core-v1-0148",
+        "core-v1-0149",
+        "core-v1-0191",
+        "core-v1-0204"
+      ],
+      "partner_temp_ids": [
+        "w1-p-006",
+        "w1-p-020",
+        "w1-p-037"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-017",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Джон Локк",
+      "qid": "Q9353",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_fe1f27a4e678",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Опыт о человеческом разумении: идеи, рефлексия, критика врождённых идей; 5 вопросов.",
+      "gold_questions": [
+        "core-v1-0127",
+        "core-v1-0128",
+        "core-v1-0212",
+        "core-v1-0213",
+        "core-v1-0218"
+      ],
+      "partner_temp_ids": [
+        "w1-p-034",
+        "w1-p-007",
+        "w1-p-015",
+        "w1-p-028"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-018",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Джон Стюарт Милль",
+      "qid": "Q50020",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_932807d13c5a",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Система логики: индукция, ассоциация; 5 вопросов; партнёр Бэкона, Уэвелла, Спенсера, Джеймса.",
+      "gold_questions": [
+        "core-v1-0065",
+        "core-v1-0066",
+        "core-v1-0067",
+        "core-v1-0068",
+        "core-v1-0186"
+      ],
+      "partner_temp_ids": [
+        "w1-p-012",
+        "w1-p-030",
+        "w1-p-025",
+        "w1-p-003"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-019",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Георг Вильгельм Фридрих Гегель",
+      "qid": "Q9235",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_c5c6872364ce",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Феноменология духа и Наука логики; 5 вопросов; партнёр Канта, Спинозы, Шопенгауэра.",
+      "gold_questions": [
+        "core-v1-0001",
+        "core-v1-0005",
+        "core-v1-0006",
+        "core-v1-0238",
+        "core-v1-0239"
+      ],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-p-033",
+        "w1-p-013"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-020",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Матвей Троицкий",
+      "qid": "Q4463478",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_d254330416a3",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Элементы логики (5 вопросов); немецкая и английская логика в русском изложении.",
+      "gold_questions": [
+        "core-cmp-008",
+        "core-v1-0089",
+        "core-v1-0090",
+        "core-v1-0091",
+        "core-v1-0092"
+      ],
+      "partner_temp_ids": [
+        "w1-p-016",
+        "w1-p-029",
+        "w1-p-022"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-021",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Иван Киреевский",
+      "qid": "Q981960",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_82b3b92f3cb4",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "О необходимости и возможности новых начал для философии (5 вопросов); целостное знание против рассудка.",
+      "gold_questions": [
+        "core-cmp-001",
+        "core-v1-0001",
+        "core-v1-0002",
+        "core-v1-0003",
+        "core-v1-0004"
+      ],
+      "partner_temp_ids": [
+        "w1-p-039",
+        "w1-p-049",
+        "w1-p-050"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-022",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Николай Грот",
+      "qid": "Q4150348",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_9f9a2bb9f0f6",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Значение чувства в познании (5 вопросов); психология мышления.",
+      "gold_questions": [
+        "core-cmp-009",
+        "core-v1-0058",
+        "core-v1-0059",
+        "core-v1-0060",
+        "core-v1-0061"
+      ],
+      "partner_temp_ids": [
+        "w1-p-006",
+        "w1-p-024",
+        "w1-p-020"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-023",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Яков Козельский",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_de20d6f05a65",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Рассуждения двух индийцев (8 вопросов) — второй по частоте русский источник; популяризация Локка и Бэкона.",
+      "gold_questions": [
+        "core-cmp-003",
+        "core-cmp-007",
+        "core-cmp-008",
+        "core-cmp-012",
+        "core-cmp-013",
+        "core-v1-0135",
+        "core-v1-0136",
+        "core-v1-0137"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-012"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-024",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Лев Лопатин",
+      "qid": "Q4266616",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_ec2bd41c9cc0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Вопрос о свободе воли (5 вопросов); партнёр Грота и Введенского.",
+      "gold_questions": [
+        "core-cmp-006",
+        "core-v1-0187",
+        "core-v1-0188",
+        "core-v1-0189",
+        "core-v1-0190"
+      ],
+      "partner_temp_ids": [
+        "w1-p-022",
+        "w1-p-006",
+        "w1-p-016"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "в каталоге опечатка «Лопарин, Лев Михайлович» (s_9681f25a27e9)"
+    },
+    {
+      "temp_id": "w1-p-025",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Герберт Спенсер",
+      "qid": "Q144535",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_753d23ef2dbc",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Первые начала (4 вопроса): эволюция, относительность знания, непознаваемое.",
+      "gold_questions": [
+        "core-v1-0049",
+        "core-v1-0050",
+        "core-v1-0051",
+        "core-v1-0052"
+      ],
+      "partner_temp_ids": [
+        "w1-p-018",
+        "w1-p-003",
+        "w1-p-038"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-026",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Плотин",
+      "qid": "Q134189",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_7b5e4372719c",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Эннеады (4 вопроса): созерцание, эманация, знание как тождество; партнёр Платона.",
+      "gold_questions": [
+        "core-v1-0179",
+        "core-v1-0180",
+        "core-v1-0181",
+        "core-v1-0182"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-010"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-027",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Анри Пуанкаре",
+      "qid": "Q81082",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_3a3f03f98869",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Наука и гипотеза (4 вопроса): конвенционализм, аксиомы как определения; партнёр Пирсона и Уэвелла.",
+      "gold_questions": [
+        "core-v1-0111",
+        "core-v1-0112",
+        "core-v1-0113",
+        "core-v1-0114"
+      ],
+      "partner_temp_ids": [
+        "w1-p-048",
+        "w1-p-030",
+        "w1-p-018"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-028",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Этьен Бонно де Кондильяк",
+      "qid": "Q272119",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_6b5b8b684294",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Трактат об ощущениях (4 вопроса): сенсуализм, статуя; партнёр Локка, Юма, Рида.",
+      "gold_questions": [
+        "core-v1-0016",
+        "core-v1-0017",
+        "core-v1-0018",
+        "core-v1-0019"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-015",
+        "w1-p-009"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-029",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Михаил Владиславлев",
+      "qid": "Q4113335",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_b33b06c8c182",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Учебник логики 1905 (4 вопроса); слабая pre-GLM сущность (2 statements), но источник в gold.",
+      "gold_questions": [
+        "core-cmp-002",
+        "core-v1-0023",
+        "core-v1-0024",
+        "core-v1-0025",
+        "core-v1-0146",
+        "core-v1-0147",
+        "core-v1-0148",
+        "core-v1-0149"
+      ],
+      "partner_temp_ids": [
+        "w1-p-020",
+        "w1-p-016"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "слабая evidence; в БД есть «Учебник логики» Троицкого (другой автор) — не путать"
+    },
+    {
+      "temp_id": "w1-p-030",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Уильям Уэвелл",
+      "qid": "Q333922",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_db81ef64e95b",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Философия индуктивных наук (3 вопроса): консилиенция, история науки; партнёр Бэкона, Милля, Пуанкаре.",
+      "gold_questions": [
+        "core-v1-0172",
+        "core-v1-0173",
+        "core-v1-0174"
+      ],
+      "partner_temp_ids": [
+        "w1-p-012",
+        "w1-p-018",
+        "w1-p-027"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-031",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Джордж Сантаяна",
+      "qid": "Q237833",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": null,
+      "new_candidate": true,
+      "decision": "create_new_candidate",
+      "rationale": "Scepticism and animal faith (3 вопроса): животная вера, критика Джеймса. В pre-GLM отсутствует.",
+      "gold_questions": [
+        "core-v1-0105",
+        "core-v1-0106",
+        "core-v1-0107"
+      ],
+      "partner_temp_ids": [
+        "w1-p-003",
+        "w1-p-011",
+        "w1-p-040",
+        "w1-p-015"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "new candidate; post-GLM непригоден: имя резолвится в Мальбранша e_339367bffad2"
+    },
+    {
+      "temp_id": "w1-p-032",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Семён Франк",
+      "qid": "Q981959",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_7a13828fef4e",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Предмет знания, интуитивизм; 3 required_entities; партнёр Соловьёва, Бердяева, Эрна, Шестова.",
+      "gold_questions": [
+        "core-cmp-001",
+        "core-v1-0101",
+        "core-v1-0102"
+      ],
+      "partner_temp_ids": [
+        "w1-p-039",
+        "w1-p-005",
+        "w1-p-050",
+        "w1-p-035"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "pre-GLM сущность содержит алиасы «Sebastian Franck/себастьян франк» (конкатенация с мистиком XVI в.) — чистка до допуска"
+    },
+    {
+      "temp_id": "w1-p-033",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Бенедикт Спиноза",
+      "qid": "Q35802",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_24e8762618ee",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Этика: субстанция, адекватные идеи; партнёр Декарта, Лейбница, Гегеля.",
+      "gold_questions": [
+        "core-v1-0119",
+        "core-v1-0120",
+        "core-v1-0121"
+      ],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-p-034",
+        "w1-p-019"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "pre-GLM work «Этика» e_162d30d80c9c: два автора (Спиноза, Фихте), dating 1850 — не использовать до разделения"
+    },
+    {
+      "temp_id": "w1-p-034",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Готфрид Вильгельм Лейбниц",
+      "qid": "Q9047",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_27c1e074a37d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Новые опыты против Локка (QID, verified-утверждения), монадология; партнёр Декарта, Спинозы, Локка, Канта.",
+      "gold_questions": [
+        "core-v1-0132",
+        "core-v1-0226",
+        "core-v1-0227"
+      ],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-p-033",
+        "w1-p-017",
+        "w1-p-001"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-035",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Лев Шестов",
+      "qid": "Q314189",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_999723915d8d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Философия и теория познания (3 вопроса): критика разума; партнёр Бердяева, Франка, Соловьёва.",
+      "gold_questions": [
+        "core-cmp-010",
+        "core-v1-0216",
+        "core-v1-0217"
+      ],
+      "partner_temp_ids": [
+        "w1-p-005",
+        "w1-p-032",
+        "w1-p-039"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-036",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Владимир Ленин",
+      "qid": "Q1394",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_cd30edef5b38",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Материализм и эмпириокритицизм (3 вопроса): теория отражения, критика Маха и Авенариуса.",
+      "gold_questions": [
+        "core-v1-0032",
+        "core-v1-0033",
+        "core-v1-0034"
+      ],
+      "partner_temp_ids": [
+        "w1-p-044"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-037",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Михаил Каринский",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_5f81dead4bbe",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Классификация выводов (3 вопроса): логика, классификация умозаключений.",
+      "gold_questions": [
+        "core-v1-0122",
+        "core-v1-0123",
+        "core-v1-0124"
+      ],
+      "partner_temp_ids": [
+        "w1-p-016",
+        "w1-p-020",
+        "w1-p-018"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-038",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Владимир Лесевич",
+      "qid": "Q12117721",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_fc52fb2b1f9d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Что такое научная философия? (4 вопроса): позитивизм в России; партнёр Милля, Спенсера.",
+      "gold_questions": [
+        "core-v1-0183",
+        "core-v1-0184",
+        "core-v1-0185",
+        "core-v1-0186"
+      ],
+      "partner_temp_ids": [
+        "w1-p-018",
+        "w1-p-025"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-039",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Владимир Соловьёв",
+      "qid": "Q282280",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_69b38ae0a924",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Мистицизм и критицизм (4 вопроса), 288 statements — центр русской религиозной эпистемологии.",
+      "gold_questions": [
+        "core-v1-0151",
+        "core-v1-0152",
+        "core-v1-0153",
+        "core-v1-0154"
+      ],
+      "partner_temp_ids": [
+        "w1-p-005",
+        "w1-p-032",
+        "w1-p-050",
+        "w1-p-021",
+        "w1-p-006",
+        "w1-p-014",
+        "w1-p-035"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-040",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Чарльз Сэндерс Пирс",
+      "qid": "Q187520",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": null,
+      "new_candidate": true,
+      "decision": "create_new_candidate",
+      "rationale": "Chance, Love, and Logic (2 вопроса): сомнение–вера–исследование, прагматическая максима. В pre-GLM отсутствует.",
+      "gold_questions": [
+        "core-v1-0221",
+        "core-v1-0222"
+      ],
+      "partner_temp_ids": [
+        "w1-p-003",
+        "w1-p-011",
+        "w1-p-031"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "new candidate"
+    },
+    {
+      "temp_id": "w1-p-041",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Секст Эмпирик",
+      "qid": "Q236594",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_50699743bbe5",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Тропы, эпохе, изостения (4 вопроса через книгу Патрик); партнёр Пиррона, Монтеня, Юма.",
+      "gold_questions": [
+        "core-v1-0076",
+        "core-v1-0077",
+        "core-v1-0078",
+        "core-v1-0079"
+      ],
+      "partner_temp_ids": [
+        "w1-p-042",
+        "w1-p-045",
+        "w1-p-015"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "post-GLM непригоден: имя резолвится в Мальбранша; pre-GLM id использовать после проверки алиасов"
+    },
+    {
+      "temp_id": "w1-p-042",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Пиррон",
+      "qid": "Q192313",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_68bb54f8c3b0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Замыкание скептической линии: основатель пирронизма, атараксия; в gold напрямую не назван.",
+      "gold_questions": [
+        "core-v1-0076",
+        "core-v1-0077",
+        "core-v1-0078",
+        "core-v1-0079"
+      ],
+      "partner_temp_ids": [
+        "w1-p-041",
+        "w1-p-045"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-043",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Протагор",
+      "qid": "Q169243",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_49b022943042",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Гомо-менсура и тайнета в Теэтете (в required_entities не назван); QID verified.",
+      "gold_questions": [
+        "core-cmp-005",
+        "core-v1-0029",
+        "core-v1-0030",
+        "core-v1-0031",
+        "core-v1-0056",
+        "core-v1-0057",
+        "core-v1-0175",
+        "core-v1-0176",
+        "core-v1-0177",
+        "core-v1-0178"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-008"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-044",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Эрнст Мах",
+      "qid": "Q93996",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_02172340a7ae",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "80 statements; главный объект критики Ленина; партнёр Пирсона.",
+      "gold_questions": [
+        "core-v1-0032",
+        "core-v1-0033",
+        "core-v1-0034"
+      ],
+      "partner_temp_ids": [
+        "w1-p-036",
+        "w1-p-048"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-045",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Мишель де Монтень",
+      "qid": "Q41568",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_a1a4e4c9bfa0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Опыты (2 вопроса): апология Раймунда Сабундского, скептицизм; мост к Декарту и Юму.",
+      "gold_questions": [
+        "core-v1-0201",
+        "core-v1-0202"
+      ],
+      "partner_temp_ids": [
+        "w1-p-041",
+        "w1-p-004",
+        "w1-p-015",
+        "w1-p-042"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-046",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Фридрих Ницше",
+      "qid": "Q9358",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_5925455f149d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Человеческое, слишком человеческое; 3 вопроса упоминают; партнёр Шопенгауэра.",
+      "gold_questions": [
+        "core-cmp-010",
+        "core-v1-0216"
+      ],
+      "partner_temp_ids": [
+        "w1-p-013"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-047",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Николя Мальбранш",
+      "qid": "Q309818",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_339367bffad2",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "De la recherche de la vérité (2 вопроса): окказионализм; партнёр Декарта, Лейбница, Локка, Беркли.",
+      "gold_questions": [
+        "core-v1-0234",
+        "core-v1-0235"
+      ],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-p-034",
+        "w1-p-007"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "известный случай merge:model_pair (алиасы Я/I/Дьюи в post-GLM) — до отката использовать только pre-GLM id после проверки алиасов"
+    },
+    {
+      "temp_id": "w1-p-048",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Карл Пирсон",
+      "qid": "Q310794",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_0a35afc96cf6",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Грамматика науки (2 вопроса): научный метод, конвенции; партнёр Пуанкаре, Маха.",
+      "gold_questions": [
+        "core-v1-0208",
+        "core-v1-0209"
+      ],
+      "partner_temp_ids": [
+        "w1-p-027",
+        "w1-p-044"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-049",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Памфил Юркевич",
+      "qid": "Q1047388",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_aa586fc3aa5f",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Разум по учению Платона и опыт по учению Канта (2 вопроса); партнёр Киреевского, Соловьёва, Канта.",
+      "gold_questions": [
+        "core-cmp-013",
+        "core-v1-0207"
+      ],
+      "partner_temp_ids": [
+        "w1-p-021",
+        "w1-p-039",
+        "w1-p-001",
+        "w1-p-002"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-p-050",
+      "role": "anchor",
+      "type": "person",
+      "canonical_name": "Владимир Эрн",
+      "qid": "Q4532555",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_5c422f4aff40",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Критика кантовского понятия истины (4 вопроса); партнёр Соловьёва, Бердяева, Франка, Киреевского.",
+      "gold_questions": [
+        "core-v1-0035",
+        "core-v1-0036",
+        "core-v1-0037",
+        "core-v1-0038"
+      ],
+      "partner_temp_ids": [
+        "w1-p-039",
+        "w1-p-005",
+        "w1-p-032",
+        "w1-p-001"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-001",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Теэтет",
+      "qid": "Q846241",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_d5a7c8e02366",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "13 вопросов по 3 источникам; знание vs истинное мнение, учения Протагора и Гераклита.",
+      "gold_questions": [
+        "core-cmp-005",
+        "core-v1-0029",
+        "core-v1-0030",
+        "core-v1-0031",
+        "core-v1-0056",
+        "core-v1-0057",
+        "core-v1-0175",
+        "core-v1-0176",
+        "core-v1-0177",
+        "core-v1-0178"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-008",
+        "w1-p-043",
+        "w1-c-019"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-002",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Критика чистого разума",
+      "qid": "Q220002",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_796721f8fb77",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "7 вопросов; априорные формы, трансцендентальный идеализм.",
+      "gold_questions": [
+        "core-cmp-003",
+        "core-cmp-007",
+        "core-v1-0053",
+        "core-v1-0054",
+        "core-v1-0108",
+        "core-v1-0109",
+        "core-v1-0110",
+        "core-v1-0211",
+        "core-v1-0237"
+      ],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-d-005",
+        "w1-c-003",
+        "w1-c-004"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-003",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Опыт о человеческом разумении",
+      "qid": "Q482438",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_2a4b26bc5584",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "3 вопроса (2 тома); идеи, рефлексия, качества.",
+      "gold_questions": [
+        "core-v1-0212",
+        "core-v1-0213",
+        "core-v1-0218"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-c-006",
+        "w1-c-013",
+        "w1-c-014",
+        "w1-w-004"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-004",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Трактат о человеческой природе",
+      "qid": "Q2451675",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_a3fb5db0c65b",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; причинность-привычка, ассоциация идей.",
+      "gold_questions": [
+        "core-v1-0080",
+        "core-v1-0081",
+        "core-v1-0082",
+        "core-v1-0083"
+      ],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-c-001",
+        "w1-c-010",
+        "w1-c-011",
+        "w1-w-003"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-005",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Размышления о первой философии",
+      "qid": "Q605790",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_72f355ce2a9d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "1 вопрос (Six Metaphysical Meditations), но канонический текст сомнения и cogito.",
+      "gold_questions": [
+        "core-v1-0084"
+      ],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-c-002"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "только 1 gold-вопрос; включён как канонический якорь линии Декарт–Лейбниц–Мальбранш"
+    },
+    {
+      "temp_id": "w1-w-006",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Исследование человеческого ума на принципах здравого смысла",
+      "qid": "Q107264104",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_0f6ab7d3ab0b",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; QID verified; здравый смысл против теории идей.",
+      "gold_questions": [
+        "core-v1-0125",
+        "core-v1-0126",
+        "core-v1-0127",
+        "core-v1-0128"
+      ],
+      "partner_temp_ids": [
+        "w1-p-009",
+        "w1-c-007"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-007",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Трактат об ощущениях",
+      "qid": "Q19235527",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_e6e1837c1b2e",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; сенсуализм, статуя, ощущение как единственный источник.",
+      "gold_questions": [
+        "core-v1-0016",
+        "core-v1-0017",
+        "core-v1-0018",
+        "core-v1-0019"
+      ],
+      "partner_temp_ids": [
+        "w1-p-028",
+        "w1-d-003",
+        "w1-c-008"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-008",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Вторая аналитика",
+      "qid": "Q485206",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_795acb9a18c6",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; знание как знание причин, демонстративное знание.",
+      "gold_questions": [
+        "core-v1-0115",
+        "core-v1-0116",
+        "core-v1-0117",
+        "core-v1-0118"
+      ],
+      "partner_temp_ids": [
+        "w1-p-010",
+        "w1-c-016",
+        "w1-c-017"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-009",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Эннеады",
+      "qid": "Q1156747",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_fef51a438338",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; созерцание, эманация, знание-тождество.",
+      "gold_questions": [
+        "core-v1-0179",
+        "core-v1-0180",
+        "core-v1-0181",
+        "core-v1-0182"
+      ],
+      "partner_temp_ids": [
+        "w1-p-026",
+        "w1-p-002"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-010",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Система логики",
+      "qid": "Q4659938",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_6f1f2c1e618e",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; индукция, эмпирические законы.",
+      "gold_questions": [
+        "core-v1-0065",
+        "core-v1-0066",
+        "core-v1-0067",
+        "core-v1-0068"
+      ],
+      "partner_temp_ids": [
+        "w1-p-018",
+        "w1-c-017",
+        "w1-c-011"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-011",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Наука и гипотеза",
+      "qid": "Q3212744",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_bbf6a766f9bd",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 вопроса; конвенционализм, аксиомы, индукция.",
+      "gold_questions": [
+        "core-v1-0111",
+        "core-v1-0112",
+        "core-v1-0113",
+        "core-v1-0114"
+      ],
+      "partner_temp_ids": [
+        "w1-p-027",
+        "w1-p-048",
+        "w1-p-030"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-w-012",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Прагматизм",
+      "qid": "Q19044618",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": null,
+      "new_candidate": true,
+      "decision": "create_new_candidate",
+      "rationale": "4 вопроса; прагматический метод, истина как работоспособность. pre-GLM work отсутствует (в post-GLM e_e49c0b06d8b8 — не использовать).",
+      "gold_questions": [
+        "core-v1-0075",
+        "core-v1-0142",
+        "core-v1-0143",
+        "core-v1-0144",
+        "core-v1-0145"
+      ],
+      "partner_temp_ids": [
+        "w1-p-003",
+        "w1-d-006",
+        "w1-p-040",
+        "w1-p-011"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "new candidate; дата/издание не заполнены — взять из каталога при создании"
+    },
+    {
+      "temp_id": "w1-w-013",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Два типа миросозерцания",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": null,
+      "new_candidate": true,
+      "decision": "create_new_candidate",
+      "rationale": "11 вопросов — самый частый русский источник; в pre-GLM есть только source e_5c8804e288a3, work-сущности нет.",
+      "gold_questions": [
+        "core-cmp-001",
+        "core-cmp-004",
+        "core-cmp-005",
+        "core-cmp-006",
+        "core-cmp-009",
+        "core-cmp-010",
+        "core-cmp-011",
+        "core-v1-0101",
+        "core-v1-0102",
+        "core-v1-0103",
+        "core-v1-0104"
+      ],
+      "partner_temp_ids": [
+        "w1-p-005",
+        "w1-d-010",
+        "w1-p-039"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "new candidate (work); в каталоге 1916"
+    },
+    {
+      "temp_id": "w1-w-014",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "Рассуждения двух индийцев Калана и Ибрагима о человеческом познании",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": null,
+      "new_candidate": true,
+      "decision": "create_new_candidate",
+      "rationale": "8 вопросов; в pre-GLM только source e_2f54aff3145b, work-сущности нет.",
+      "gold_questions": [
+        "core-cmp-003",
+        "core-cmp-007",
+        "core-cmp-008",
+        "core-cmp-012",
+        "core-cmp-013",
+        "core-v1-0135",
+        "core-v1-0136",
+        "core-v1-0137"
+      ],
+      "partner_temp_ids": [
+        "w1-p-023",
+        "w1-p-017"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "new candidate (work); в каталоге 1788"
+    },
+    {
+      "temp_id": "w1-w-015",
+      "role": "anchor",
+      "type": "work",
+      "canonical_name": "О необходимости и возможности новых начал для философии",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_ecd3f23c1c6f",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "5 вопросов; целостное знание против рассудка.",
+      "gold_questions": [
+        "core-cmp-001",
+        "core-v1-0001",
+        "core-v1-0002",
+        "core-v1-0003",
+        "core-v1-0004"
+      ],
+      "partner_temp_ids": [
+        "w1-p-021",
+        "w1-p-039",
+        "w1-p-049"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "dating в БД 1852 vs каталог 1856"
+    },
+    {
+      "temp_id": "w1-c-001",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "причинность",
+      "qid": "Q179289",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_5ae0eadee160",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Юм, Кант, Милль: причинная связь; 651 упоминание.",
+      "gold_questions": [
+        "core-cmp-006",
+        "core-v1-0188",
+        "core-v1-0190",
+        "core-v1-0194"
+      ],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-p-001",
+        "w1-c-011"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-002",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "истина",
+      "qid": "Q7949",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_23105fd2de9b",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "6 required_entities; Теэтет, Эрн, Джеймс, Кант — общий узел сравнения.",
+      "gold_questions": [
+        "core-v1-0035",
+        "core-v1-0038",
+        "core-v1-0045",
+        "core-v1-0073",
+        "core-v1-0143",
+        "core-v1-0144",
+        "core-v1-0145"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-050",
+        "w1-p-003",
+        "w1-p-001"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-003",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "пространство",
+      "qid": "Q107",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_e0c7c93d34b0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "7 required_entities; Кант (трансцендентальная эстетика), Введенский, Беркли.",
+      "gold_questions": [
+        "core-cmp-004",
+        "core-v1-0008",
+        "core-v1-0009",
+        "core-v1-0010",
+        "core-v1-0011",
+        "core-v1-0112",
+        "core-v1-0161",
+        "core-v1-0237"
+      ],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-p-006",
+        "w1-c-004"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-004",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "время",
+      "qid": "Q11471",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_cad6287c72ca",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "3 required_entities; Кант, Джеймс, Бергсон.",
+      "gold_questions": [
+        "core-v1-0005",
+        "core-v1-0070",
+        "core-v1-0211",
+        "core-v1-0219"
+      ],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-c-003"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-005",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "вещь в себе",
+      "qid": "Q12359813",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_4d136c869259",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "71 statements; Кант и его критики.",
+      "gold_questions": [
+        "core-v1-0033"
+      ],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-d-005"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-006",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "идея",
+      "qid": "Q131841",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_88541e283502",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "5 required_entities; Локк, Декарт, Беркли, Платон — требует дизамбигуации с платоновскими идеями.",
+      "gold_questions": [
+        "core-v1-0168",
+        "core-v1-0170"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-007",
+        "w1-p-004"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-007",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "восприятие",
+      "qid": "Q160402",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_8489a073f456",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 required_entities; Беркли, Рид, Локк, Кондильяк.",
+      "gold_questions": [
+        "core-cmp-011",
+        "core-v1-0061",
+        "core-v1-0117",
+        "core-v1-0118",
+        "core-v1-0151",
+        "core-v1-0152",
+        "core-v1-0154",
+        "core-v1-0214"
+      ],
+      "partner_temp_ids": [
+        "w1-p-007",
+        "w1-p-009",
+        "w1-c-008"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-008",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "ощущение",
+      "qid": "Q173253",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_5bd6271ef507",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "3 required_entities; Кондильяк, Локк, Юм.",
+      "gold_questions": [
+        "core-v1-0165",
+        "core-v1-0177",
+        "core-v1-0178"
+      ],
+      "partner_temp_ids": [
+        "w1-p-028",
+        "w1-c-007"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-009",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "воображение",
+      "qid": "Q34516",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_ccd57e0316d4",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "3 required_entities; Юм, Локк, Козельский.",
+      "gold_questions": [
+        "core-v1-0083",
+        "core-v1-0162",
+        "core-v1-0203"
+      ],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-p-017"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-010",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "привычка",
+      "qid": "Q1299714",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_0316628f9d34",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "5 required_entities; Юм: причинность как привычка.",
+      "gold_questions": [
+        "core-v1-0017",
+        "core-v1-0111",
+        "core-v1-0194",
+        "core-v1-0203",
+        "core-v1-0233"
+      ],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-c-001"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-011",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "ассоциация идей",
+      "qid": "Q744778",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_895f48a33896",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Локк и Юм; ядро ассоцианистской психологии.",
+      "gold_questions": [
+        "core-v1-0111"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-015",
+        "w1-w-010"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-012",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "первичные качества",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_19f8f3268bc2",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Локк vs Беркли — ключевая полемика о качествах.",
+      "gold_questions": [
+        "core-v1-0171"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-007",
+        "w1-c-013"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-013",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "вторичные качества",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_8f3682908222",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Локк vs Беркли — парная сущность для полярных позиций.",
+      "gold_questions": [
+        "core-v1-0171"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-007",
+        "w1-c-012"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-014",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "вера",
+      "qid": "Q34394",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_af93e93e1fc0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "2 required_entities; Джеймс (воля к вере), Соловьёв; различение веры/знания.",
+      "gold_questions": [
+        "core-v1-0062",
+        "core-v1-0063",
+        "core-v1-0106",
+        "core-v1-0143"
+      ],
+      "partner_temp_ids": [
+        "w1-p-003",
+        "w1-p-039",
+        "w1-p-036"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-015",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "свобода воли",
+      "qid": "Q9476",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_b687d180c3dd",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "88 statements; Лопатин, Джеймс, Кант; 2 required_entities «свободная воля» не совпали точно.",
+      "gold_questions": [
+        "core-v1-0187"
+      ],
+      "partner_temp_ids": [
+        "w1-p-024",
+        "w1-p-003",
+        "w1-p-001"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-016",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "силлогизм",
+      "qid": "Q107342",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_37321872f41f",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "4 required_entities; Аристотель, Челпанов, Троицкий, Каринский — логический блок.",
+      "gold_questions": [
+        "core-cmp-002",
+        "core-v1-0024",
+        "core-v1-0025",
+        "core-v1-0091"
+      ],
+      "partner_temp_ids": [
+        "w1-p-016",
+        "w1-p-020",
+        "w1-p-010",
+        "w1-p-037"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-017",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "индукция",
+      "qid": "Q484511",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_12d8f48ea341",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Бэкон, Милль, Уэвелл — индуктивный блок.",
+      "gold_questions": [
+        "core-v1-0131"
+      ],
+      "partner_temp_ids": [
+        "w1-p-012",
+        "w1-p-018",
+        "w1-p-030",
+        "w1-w-008"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-018",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "атараксия",
+      "qid": "Q262568",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_9f0297bb77b4",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Секст, Пиррон — скептическая линия; в required_entities греч. ἀταραξία.",
+      "gold_questions": [
+        "core-v1-0078"
+      ],
+      "partner_temp_ids": [
+        "w1-p-041",
+        "w1-p-042"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-c-019",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "истинное мнение",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_56add599285a",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Теэтет и Менон: знание ≠ истинное мнение.",
+      "gold_questions": [
+        "core-v1-0012",
+        "core-v1-0013",
+        "core-v1-0056"
+      ],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-w-001",
+        "w1-c-002"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": "в gold поверхность «правильное мнение»/«ложное мнение»; в pre-GLM только «истинное мнение» — нужна сверка/алиас"
+    },
+    {
+      "temp_id": "w1-c-020",
+      "role": "anchor",
+      "type": "concept",
+      "canonical_name": "всеединство",
+      "qid": "Q4127320",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_2a743340c9ba",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "3 required_entities; Соловьёв и русская религиозная эпистемология.",
+      "gold_questions": [
+        "core-cmp-001",
+        "core-v1-0101",
+        "core-v1-0103"
+      ],
+      "partner_temp_ids": [
+        "w1-p-039",
+        "w1-p-005",
+        "w1-p-032",
+        "w1-p-050"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-001",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "рационализм",
+      "qid": "Q483024",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_0a1ab17f3dd2",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Декарт–Лейбниц–Спиноза; 103 statements.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-p-034",
+        "w1-p-033"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-002",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "эмпиризм",
+      "qid": "Q83368",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_26e61e2a0e1d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Локк–Беркли–Юм; 53 statements.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-007",
+        "w1-p-015"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-003",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "сенсуализм",
+      "qid": "Q651205",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_5af25b8f7bf8",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Кондильяк, Локк; 39 statements.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-028",
+        "w1-p-017",
+        "w1-w-007"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-004",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "скептицизм",
+      "qid": "Q1395219",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_b36b5df714e1",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Секст, Пиррон, Монтень, Юм; 50 statements, 26 sources.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-041",
+        "w1-p-042",
+        "w1-p-045",
+        "w1-p-015"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-005",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "трансцендентальный идеализм",
+      "qid": "Q2279698",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_979237c2a198",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Кант; 27 statements, 11 sources; точнее общего «критицизма».",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-001",
+        "w1-c-003",
+        "w1-c-004",
+        "w1-c-005"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-006",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "прагматизм",
+      "qid": "Q126692",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_4b18feaeeea8",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Пирс–Джеймс–Дьюи–Сантаяна; 3 required_entities.",
+      "gold_questions": [
+        "core-v1-0075",
+        "core-v1-0143",
+        "core-v1-0145"
+      ],
+      "partner_temp_ids": [
+        "w1-p-003",
+        "w1-p-040",
+        "w1-p-011",
+        "w1-w-012"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-007",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "позитивизм",
+      "qid": "Q131015",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_6e6687a2beec",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Конт–Милль–Спенсер–Лесевич; 136 statements.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-018",
+        "w1-p-025",
+        "w1-p-038",
+        "w1-p-027"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-008",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "эмпириокритицизм",
+      "qid": "Q2733908",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_c1315d7ad5dc",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Мах и Авенариус; объект критики Ленина.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-044",
+        "w1-p-036"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-009",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "материализм",
+      "qid": "Q7081",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_beb97fbf6fd0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Ленин, теория отражения; 225 statements.",
+      "gold_questions": [
+        "core-v1-0189"
+      ],
+      "partner_temp_ids": [
+        "w1-p-036",
+        "w1-p-044"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-d-010",
+      "role": "anchor",
+      "type": "doctrine",
+      "canonical_name": "антропологизм",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_dce49031aa25",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "5 required_entities; Фейербах/Чернышевский, обсуждение у Бердяева.",
+      "gold_questions": [
+        "core-cmp-004",
+        "core-cmp-005",
+        "core-cmp-006",
+        "core-cmp-009",
+        "core-cmp-010",
+        "core-v1-0104"
+      ],
+      "partner_temp_ids": [
+        "w1-p-005",
+        "w1-p-039"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-o-001",
+      "role": "anchor",
+      "type": "epoch",
+      "canonical_name": "Новое время",
+      "qid": "Q3281534",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_ddf7726886fd",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Эпоха Декарта–Канта; 29 statements.",
+      "gold_questions": [
+        "core-v1-0005"
+      ],
+      "partner_temp_ids": [
+        "w1-p-004",
+        "w1-p-001",
+        "w1-p-017"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-o-002",
+      "role": "anchor",
+      "type": "epoch",
+      "canonical_name": "Античность",
+      "qid": "Q486761",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_b90f39a0b70d",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Эпоха Платона–Аристотеля–Секста; QID verified.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-002",
+        "w1-p-010",
+        "w1-p-041"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-o-003",
+      "role": "anchor",
+      "type": "epoch",
+      "canonical_name": "Просвещение",
+      "qid": "Q12539",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_1e2582d57fca",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "Эпоха Юма–Рида–Кондильяка; QID verified, слабая evidence.",
+      "gold_questions": [],
+      "partner_temp_ids": [
+        "w1-p-015",
+        "w1-p-009",
+        "w1-p-028"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-o-004",
+      "role": "anchor",
+      "type": "group",
+      "canonical_name": "скептики",
+      "qid": null,
+      "qid_status": "no_unambiguous_match",
+      "pre_glm_entity_id": "e_a6148b439de0",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "2 required_entities; замыкание Секст–Пиррон.",
+      "gold_questions": [
+        "core-v1-0076",
+        "core-v1-0077"
+      ],
+      "partner_temp_ids": [
+        "w1-p-041",
+        "w1-p-042"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    },
+    {
+      "temp_id": "w1-o-005",
+      "role": "anchor",
+      "type": "problem",
+      "canonical_name": "личная идентичность",
+      "qid": "Q2254571",
+      "qid_status": "verified_external",
+      "pre_glm_entity_id": "e_f8826a2d17d2",
+      "new_candidate": false,
+      "decision": "include_anchor",
+      "rationale": "3 required_entities («личное тождество», «личная идентичность»); Локк–Юм–Рид.",
+      "gold_questions": [
+        "core-v1-0083"
+      ],
+      "partner_temp_ids": [
+        "w1-p-017",
+        "w1-p-015",
+        "w1-p-009"
+      ],
+      "alias_policy": "canonical_only; all DB aliases quarantined pending review",
+      "risk": null
+    }
+  ],
+  "alias_policy": {
+    "canonical_names_only": true,
+    "db_aliases_quarantined": true,
+    "note": "Ни один алиас из pre/post-GLM БД не допущен этим релизом. Для mention_lexicon допустимы только canonical_name до отдельного alias review."
+  },
+  "g1": {
+    "passed": true,
+    "criteria": [
+      "100 anchors exact role quota",
+      "89 verified_external QIDs unique; 11 explicit no_unambiguous_match",
+      "no duplicate canonical names or QIDs",
+      "6 new candidates explicitly decided create with QID or explicit absence",
+      "all risky DB aliases quarantined, canonical names unambiguous",
+      "partner closure exists"
+    ]
+  },
+  "next": "W2: candidate extensions to MVP, facts/positions, gate H2–H4; no alias auto-approval"
+}
