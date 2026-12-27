@@ -1,0 +1,283 @@
+{
+  "version": "core-v1.0-reviewed",
+  "generated_at": "2026-12-27T18:05:17+0300",
+  "generator": {
+    "model": "glm-5.4",
+    "temperature": 0,
+    "thinking": "disabled",
+    "batch": 5,
+    "seed": 20261227,
+    "extra_seed": 20261228,
+    "parallel": 4
+  },
+  "passages": 157,
+  "valid_questions": 285,
+  "rejected": {
+    "quote_not_found": 14,
+    "invalid_item": 7
+  },
+  "by_stratum": {
+    "attribution": 41,
+    "problem": 48,
+    "argument": 76,
+    "distinction": 55,
+    "definition": 44,
+    "application": 21
+  },
+  "sources": 96,
+  "note": "AI-only two-pass generation/review; supported does not mean human-verified truth",
+  "usage": [
+    {
+      "completion_tokens": 2335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 376
+      },
+      "prompt_tokens": 1977,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4312
+    },
+    {
+      "completion_tokens": 2909,
+      "completion_tokens_details": {
+        "reasoning_tokens": 547
+      },
+      "prompt_tokens": 1590,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4499
+    },
+    null,
+    {
+      "completion_tokens": 2453,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2452
+      },
+      "prompt_tokens": 2336,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4789
+    },
+    {
+      "completion_tokens": 2569,
+      "completion_tokens_details": {
+        "reasoning_tokens": 768
+      },
+      "prompt_tokens": 2690,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5259
+    },
+    {
+      "completion_tokens": 2097,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      },
+      "prompt_tokens": 2749,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4846
+    },
+    {
+      "completion_tokens": 2275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 43
+      },
+      "prompt_tokens": 2321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4596
+    },
+    {
+      "completion_tokens": 2148,
+      "completion_tokens_details": {
+        "reasoning_tokens": 4
+      },
+      "prompt_tokens": 1950,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4098
+    },
+    {
+      "completion_tokens": 2166,
+      "completion_tokens_details": {
+        "reasoning_tokens": 2165
+      },
+      "prompt_tokens": 2530,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4696
+    },
+    {
+      "completion_tokens": 1946,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1945
+      },
+      "prompt_tokens": 1772,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3718
+    },
+    {
+      "completion_tokens": 2338,
+      "completion_tokens_details": {
+        "reasoning_tokens": 655
+      },
+      "prompt_tokens": 2081,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4419
+    },
+    {
+      "completion_tokens": 1954,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      },
+      "prompt_tokens": 3321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5275
+    },
+    {
+      "completion_tokens": 1924,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1923
+      },
+      "prompt_tokens": 1549,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3473
+    },
+    {
+      "completion_tokens": 2325,
+      "completion_tokens_details": {
+        "reasoning_tokens": 540
+      },
+      "prompt_tokens": 2100,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4425
+    },
+    {
+      "completion_tokens": 2731,
+      "completion_tokens_details": {
+        "reasoning_tokens": 669
+      },
+      "prompt_tokens": 2599,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5330
+    },
+    {
+      "completion_tokens": 1937,
+      "completion_tokens_details": {
+        "reasoning_tokens": 103
+      },
+      "prompt_tokens": 2022,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3959
+    },
+    {
+      "completion_tokens": 2974,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1112
+      },
+      "prompt_tokens": 3025,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 5999
+    },
+    {
+      "completion_tokens": 926,
+      "completion_tokens_details": {
+        "reasoning_tokens": 925
+      },
+      "prompt_tokens": 1089,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2015
+    },
+    {
+      "completion_tokens": 2051,
+      "completion_tokens_details": {
+        "reasoning_tokens": 131
+      },
+      "prompt_tokens": 1781,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 3832
+    },
+    {
+      "completion_tokens": 2399,
+      "completion_tokens_details": {
+        "reasoning_tokens": 319
+      },
+      "prompt_tokens": 2221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 4620
+    }
+  ],
+  "initial_passages": 97,
+  "extra_passages": 60,
+  "extra_rejects": {
+    "quote_not_found": 21,
+    "invalid_item": 10
+  },
+  "draft_count": 285,
+  "accepted_supported": 241,
+  "review_verdicts": {
+    "supported": 241,
+    "doubtful": 42,
+    "wrong": 2
+  },
+  "review_by_stratum": {
+    "application": {
+      "supported": 18,
+      "doubtful": 3
+    },
+    "argument": {
+      "supported": 65,
+      "doubtful": 11
+    },
+    "attribution": {
+      "supported": 37,
+      "doubtful": 4
+    },
+    "definition": {
+      "supported": 37,
+      "doubtful": 7
+    },
+    "distinction": {
+      "supported": 45,
+      "doubtful": 9,
+      "wrong": 1
+    },
+    "problem": {
+      "supported": 39,
+      "doubtful": 8,
+      "wrong": 1
+    }
+  },
+  "review_model": "glm-5.4 second pass temperature0.3"
+}
