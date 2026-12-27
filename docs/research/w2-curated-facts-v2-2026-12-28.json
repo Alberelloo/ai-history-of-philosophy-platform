@@ -1,0 +1,1753 @@
+{
+  "version": "w2-curated-facts-v2",
+  "date": "2026-12-28",
+  "status": "candidate_fact_layer_NOT_deployed",
+  "facts": [
+    {
+      "temp_id": "w1-p-001",
+      "canonical_name": "Иммануил Кант",
+      "qid": "Q9312",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_df2bfc543ed6",
+        "statement_status": "verified",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1724–1804",
+        "earliest_start": 1724,
+        "latest_start": 1724,
+        "earliest_end": 1804,
+        "latest_end": 1804,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1724,
+            1724
+          ],
+          "end": [
+            1804,
+            1804
+          ]
+        }
+      },
+      "statement_id": "st_df2bfc543ed6",
+      "wikidata_claim_ids": [
+        "q9312$7B26DE92-C66D-4EF9-9409-00869A5D8F2A",
+        "q9312$00E7B2EC-9A0A-4878-9BFF-A828FF8D6965"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_3f5c18b1efe5",
+          "source_id": "s_491a16222e07",
+          "quote": "Immanuel Kant (1724–1804)"
+        },
+        {
+          "paragraph_id": "p_8dfd50d774a1",
+          "source_id": "s_491a16222e07",
+          "quote": "The Enlightenment philosopher Immanuel Kant (1724–1804)"
+        },
+        {
+          "paragraph_id": "p_199a0ad9231b",
+          "source_id": "s_491a16222e07",
+          "quote": "Immanuel Kant (1724–1804)"
+        },
+        {
+          "paragraph_id": "p_1a7821ee7cb7",
+          "source_id": "s_491a16222e07",
+          "quote": "Immanuel Kant (1724–1804)"
+        }
+      ],
+      "evidence_provenance": "recovered from main knowledge DB evidence"
+    },
+    {
+      "temp_id": "w1-p-002",
+      "canonical_name": "Платон",
+      "qid": "Q859",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_5d5905d0db7f",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "428-е до н. э. – 348-е до н. э.",
+        "earliest_start": -436,
+        "latest_start": -427,
+        "earliest_end": -356,
+        "latest_end": -347,
+        "precision": "decade",
+        "normalized_astronomical_intervals": {
+          "start": [
+            -436,
+            -427
+          ],
+          "end": [
+            -356,
+            -347
+          ]
+        }
+      },
+      "statement_id": "st_5d5905d0db7f",
+      "wikidata_claim_ids": [
+        "Q859$e17c45cd-41c6-3bc9-b650-cf9f35fd03b6",
+        "Q859$6cadcbdc-45ea-90f1-122b-8e2d48b03633"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": []
+    },
+    {
+      "temp_id": "w1-p-004",
+      "canonical_name": "Рене Декарт",
+      "qid": "Q9191",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_4edbd5da1a25",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1596–1650",
+        "earliest_start": 1596,
+        "latest_start": 1596,
+        "earliest_end": 1650,
+        "latest_end": 1650,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1596,
+            1596
+          ],
+          "end": [
+            1650,
+            1650
+          ]
+        }
+      },
+      "statement_id": "st_4edbd5da1a25",
+      "wikidata_claim_ids": [
+        "q9191$4B517FD6-3E48-44C3-BF51-A57026E55B7C",
+        "q9191$263E4148-86A2-40BF-90D8-42E6777D0F96"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_e92d0c4cf07d",
+          "source_id": "s_491a16222e07",
+          "quote": "The French philosopher René Descartes (1596–1650) offered a very influential version of substance dualism in his 1641 work Meditations on First Philosophy."
+        },
+        {
+          "paragraph_id": "p_982c66f79976",
+          "source_id": "s_491a16222e07",
+          "quote": "French philosopher René Descartes (1596–1650) was a foundationalist"
+        },
+        {
+          "paragraph_id": "p_48d1bada5f80",
+          "source_id": "s_491a16222e07",
+          "quote": "René Descartes (1596–1650)"
+        },
+        {
+          "paragraph_id": "p_c63459e46891",
+          "source_id": "s_aadb5a73f106",
+          "quote": "отъ Декарта (1596 —1650 гг.)"
+        }
+      ],
+      "evidence_provenance": "recovered from main knowledge DB evidence"
+    },
+    {
+      "temp_id": "w1-p-004",
+      "canonical_name": "Рене Декарт",
+      "qid": "Q9191",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_7d45aba20b63",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1596-1650",
+        "earliest_start": 1596,
+        "latest_start": 1596,
+        "earliest_end": 1650,
+        "latest_end": 1650,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1596,
+            1596
+          ],
+          "end": [
+            1650,
+            1650
+          ]
+        }
+      },
+      "statement_id": "st_7d45aba20b63",
+      "wikidata_claim_ids": [
+        "q9191$4B517FD6-3E48-44C3-BF51-A57026E55B7C",
+        "q9191$263E4148-86A2-40BF-90D8-42E6777D0F96"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_317848af62fc",
+          "source_id": "s_7a55fb54c0b2",
+          "quote": "Descartes (1596-1650)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-004",
+      "canonical_name": "Рене Декарт",
+      "qid": "Q9191",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_a1430dfef3dc",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1596—1650",
+        "earliest_start": 1596,
+        "latest_start": 1596,
+        "earliest_end": 1650,
+        "latest_end": 1650,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1596,
+            1596
+          ],
+          "end": [
+            1650,
+            1650
+          ]
+        }
+      },
+      "statement_id": "st_a1430dfef3dc",
+      "wikidata_claim_ids": [
+        "q9191$4B517FD6-3E48-44C3-BF51-A57026E55B7C",
+        "q9191$263E4148-86A2-40BF-90D8-42E6777D0F96"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_b2f85b54368e",
+          "source_id": "s_1d1247ed416e",
+          "quote": "его младший современник Декарт (1596—1650)"
+        },
+        {
+          "paragraph_id": "p_7e373836fbda",
+          "source_id": "s_6566b1a74d9f",
+          "quote": "Декарта (1596—1650)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-009",
+      "canonical_name": "Томас Рид",
+      "qid": "Q316347",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_8cd465f68814",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1710—1796",
+        "earliest_start": 1710,
+        "latest_start": 1710,
+        "earliest_end": 1796,
+        "latest_end": 1796,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1710,
+            1710
+          ],
+          "end": [
+            1796,
+            1796
+          ]
+        }
+      },
+      "statement_id": "st_8cd465f68814",
+      "wikidata_claim_ids": [
+        "q316347$D5948371-C239-45FA-A474-9CB5602D8492",
+        "q316347$1B93516E-AE6E-4D23-AD4D-E552CE159818"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_5053532bec33",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "Выдающиеся сочинения Томаса Рида (1710—1796)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-010",
+      "canonical_name": "Аристотель",
+      "qid": "Q868",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_9443dbb3fd65",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "384 до н. э. – 322 до н. э.",
+        "earliest_start": -383,
+        "latest_start": -383,
+        "earliest_end": -321,
+        "latest_end": -321,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            -383,
+            -383
+          ],
+          "end": [
+            -321,
+            -321
+          ]
+        }
+      },
+      "statement_id": "st_9443dbb3fd65",
+      "wikidata_claim_ids": [
+        "Q868$C6F4D0A8-7E25-45BA-BA81-AD3182A3CA80",
+        "Q868$E65C543F-5565-4997-9D59-114B5AB99E6A"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": []
+    },
+    {
+      "temp_id": "w1-p-012",
+      "canonical_name": "Фрэнсис Бэкон",
+      "qid": "Q37388",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_338e573c6bd7",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1561-1626",
+        "earliest_start": 1561,
+        "latest_start": 1561,
+        "earliest_end": 1626,
+        "latest_end": 1626,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1561,
+            1561
+          ],
+          "end": [
+            1626,
+            1626
+          ]
+        }
+      },
+      "statement_id": "st_338e573c6bd7",
+      "wikidata_claim_ids": [
+        "q37388$2717678F-8B6E-4C5C-B095-049388361C30",
+        "q37388$01BE3FE1-64EE-4729-A917-DCE2FB85B3EF"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_25019f87d3bd",
+          "source_id": "s_7a55fb54c0b2",
+          "quote": "Francis Bacon (1561-1626)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-012",
+      "canonical_name": "Фрэнсис Бэкон",
+      "qid": "Q37388",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_9712e3f55388",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1561—1626",
+        "earliest_start": 1561,
+        "latest_start": 1561,
+        "earliest_end": 1626,
+        "latest_end": 1626,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1561,
+            1561
+          ],
+          "end": [
+            1626,
+            1626
+          ]
+        }
+      },
+      "statement_id": "st_9712e3f55388",
+      "wikidata_claim_ids": [
+        "q37388$2717678F-8B6E-4C5C-B095-049388361C30",
+        "q37388$01BE3FE1-64EE-4729-A917-DCE2FB85B3EF"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_7e373836fbda",
+          "source_id": "s_6566b1a74d9f",
+          "quote": "Бэкон (1561—1626)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-015",
+      "canonical_name": "Давид Юм",
+      "qid": "Q37160",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_76f7f28e0112",
+        "statement_status": "verified",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1711–1776",
+        "earliest_start": 1711,
+        "latest_start": 1711,
+        "earliest_end": 1776,
+        "latest_end": 1776,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1711,
+            1711
+          ],
+          "end": [
+            1776,
+            1776
+          ]
+        }
+      },
+      "statement_id": "st_76f7f28e0112",
+      "wikidata_claim_ids": [
+        "Q37160$860bc99c-4602-3b22-73f2-1f52523699a0",
+        "q37160$D06645F0-DF4F-4E93-A387-CDE9E17A02C4"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_4ba8c02301f7",
+          "source_id": "s_491a16222e07",
+          "quote": "Scottish philosopher David Hume (1711–1776)"
+        },
+        {
+          "paragraph_id": "p_d8c2ef765adc",
+          "source_id": "s_491a16222e07",
+          "quote": "David Hume (1711–1776) took British empiricism to its logical extreme."
+        },
+        {
+          "paragraph_id": "p_937fcc38ee56",
+          "source_id": "s_491a16222e07",
+          "quote": "Scottish Enlightenment philosopher David Hume (1711–1776) explained"
+        },
+        {
+          "paragraph_id": "p_b53f91111253",
+          "source_id": "s_491a16222e07",
+          "quote": "David Hume (1711–1776)"
+        }
+      ],
+      "evidence_provenance": "recovered from main knowledge DB evidence"
+    },
+    {
+      "temp_id": "w1-p-017",
+      "canonical_name": "Джон Локк",
+      "qid": "Q9353",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_705de602299d",
+        "statement_status": "verified",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1632–1704",
+        "earliest_start": 1632,
+        "latest_start": 1632,
+        "earliest_end": 1704,
+        "latest_end": 1704,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1632,
+            1632
+          ],
+          "end": [
+            1704,
+            1704
+          ]
+        }
+      },
+      "statement_id": "st_705de602299d",
+      "wikidata_claim_ids": [
+        "Q9353$5fd60855-40b8-102e-db6e-0540ded9d288",
+        "Q9353$9fb1f94a-433d-6ceb-5f29-13b7bf15bfb1"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_4ba8c02301f7",
+          "source_id": "s_491a16222e07",
+          "quote": "British philosopher John Locke (1632–1704)"
+        },
+        {
+          "paragraph_id": "p_8ce826ad39ed",
+          "source_id": "s_491a16222e07",
+          "quote": "English philosopher John Locke (1632–1704)"
+        },
+        {
+          "paragraph_id": "p_7f011536519f",
+          "source_id": "s_491a16222e07",
+          "quote": "John Locke (1632–1704)"
+        },
+        {
+          "paragraph_id": "p_98b958680ff9",
+          "source_id": "s_491a16222e07",
+          "quote": "John Locke (1632–1704)"
+        }
+      ],
+      "evidence_provenance": "recovered from main knowledge DB evidence"
+    },
+    {
+      "temp_id": "w1-p-018",
+      "canonical_name": "Джон Стюарт Милль",
+      "qid": "Q50020",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_3265bc0d4032",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1806—1873",
+        "earliest_start": 1806,
+        "latest_start": 1806,
+        "earliest_end": 1873,
+        "latest_end": 1873,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1806,
+            1806
+          ],
+          "end": [
+            1873,
+            1873
+          ]
+        }
+      },
+      "statement_id": "st_3265bc0d4032",
+      "wikidata_claim_ids": [
+        "q50020$DA67E315-42BA-40FE-8974-5054A02C4583",
+        "q50020$11766012-1A2B-4526-AA4E-91A1A5CD2409",
+        "Q50020$7E4C92E5-49CD-4D76-B223-E7D3AB0C83BA"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_22e0b8684d77",
+          "source_id": "s_aaa935a7a8e3",
+          "quote": "Джон Стюарт Милль (1806—1873)"
+        },
+        {
+          "paragraph_id": "p_7e373836fbda",
+          "source_id": "s_6566b1a74d9f",
+          "quote": "Д. С. Милль (1806—1873)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-024",
+      "canonical_name": "Лев Лопатин",
+      "qid": "Q4266616",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_b341b3a22673",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1855—1920",
+        "earliest_start": 1855,
+        "latest_start": 1855,
+        "earliest_end": 1920,
+        "latest_end": 1920,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1855,
+            1855
+          ],
+          "end": [
+            1920,
+            1920
+          ]
+        }
+      },
+      "statement_id": "st_b341b3a22673",
+      "wikidata_claim_ids": [
+        "Q4266616$2CE94755-C287-4852-AD4E-54E870AC5EC2",
+        "Q4266616$2BF38845-0C79-42DC-81C6-62E84DFE81B5"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_c6436a6863b4",
+          "source_id": "s_465a6e992185",
+          "quote": "Лопатин Лев Михайлович (1855—1920) — русский философ и психолог."
+        },
+        {
+          "paragraph_id": "p_a1d9d5f7c305",
+          "source_id": "s_aaa935a7a8e3",
+          "quote": "Лев Михайлович Лопатин (1855—1920) — философ и психолог"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-025",
+      "canonical_name": "Герберт Спенсер",
+      "qid": "Q144535",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_5572a893410e",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1820—1903",
+        "earliest_start": 1820,
+        "latest_start": 1820,
+        "earliest_end": 1903,
+        "latest_end": 1903,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1820,
+            1820
+          ],
+          "end": [
+            1903,
+            1903
+          ]
+        }
+      },
+      "statement_id": "st_5572a893410e",
+      "wikidata_claim_ids": [
+        "q144535$0AB211B6-9142-40A5-936C-6F26AB220BA9",
+        "Q144535$F0BC10BD-5827-4D29-9063-12668F64FEA3",
+        "q144535$7343A0B6-A235-4894-9FB5-ECD9FC916087"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_89040287297e",
+          "source_id": "s_aaa935a7a8e3",
+          "quote": "Герберт Спенсер (1820—1903)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-033",
+      "canonical_name": "Бенедикт Спиноза",
+      "qid": "Q35802",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_55c58840acd4",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1632—1677",
+        "earliest_start": 1632,
+        "latest_start": 1632,
+        "earliest_end": 1677,
+        "latest_end": 1677,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1632,
+            1632
+          ],
+          "end": [
+            1677,
+            1677
+          ]
+        }
+      },
+      "statement_id": "st_55c58840acd4",
+      "wikidata_claim_ids": [
+        "q35802$644A4EB4-9EBA-4A9C-8314-B57E85909622",
+        "q35802$166B9BD1-5577-49E3-8CC0-1C0203C8E6F3"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_b97d725e09d2",
+          "source_id": "s_1d1247ed416e",
+          "quote": "Бенедикт Спиноза (1632—1677)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-034",
+      "canonical_name": "Готфрид Вильгельм Лейбниц",
+      "qid": "Q9047",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_2718e6177cc6",
+        "statement_status": "verified",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1646–1716",
+        "earliest_start": 1646,
+        "latest_start": 1646,
+        "earliest_end": 1716,
+        "latest_end": 1716,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1646,
+            1646
+          ],
+          "end": [
+            1716,
+            1716
+          ]
+        }
+      },
+      "statement_id": "st_2718e6177cc6",
+      "wikidata_claim_ids": [
+        "Q9047$5471E173-28F1-45AC-B420-0F4140DF3347",
+        "q9047$DA4EE4AA-5AAA-4D98-B104-DBCD64582630"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": []
+    },
+    {
+      "temp_id": "w1-p-043",
+      "canonical_name": "Протагор",
+      "qid": "Q169243",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_326c607af35c",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "490 до н. э. – 420 до н. э.",
+        "earliest_start": -489,
+        "latest_start": -489,
+        "earliest_end": -419,
+        "latest_end": -419,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            -489,
+            -489
+          ],
+          "end": [
+            -419,
+            -419
+          ]
+        }
+      },
+      "statement_id": "st_326c607af35c",
+      "wikidata_claim_ids": [
+        "Q169243$2ab57986-4d6e-e094-5344-7df823f937d0",
+        "Q169243$9030662a-42a5-1abf-acff-651b2dbbe721"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": []
+    },
+    {
+      "temp_id": "w1-p-045",
+      "canonical_name": "Мишель де Монтень",
+      "qid": "Q41568",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_95bbc99685ee",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1533—1592",
+        "earliest_start": 1533,
+        "latest_start": 1533,
+        "earliest_end": 1592,
+        "latest_end": 1592,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1533,
+            1533
+          ],
+          "end": [
+            1592,
+            1592
+          ]
+        }
+      },
+      "statement_id": "st_95bbc99685ee",
+      "wikidata_claim_ids": [
+        "Q41568$071901b1-463d-bf34-d9f0-0a7ebd716c38",
+        "q41568$6C64640C-DC31-4D16-9F8A-8924DBB7D5F8"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_581dd07c5b0d",
+          "source_id": "s_d6e340252544",
+          "quote": "Монтень Мишель(1533—1592)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-047",
+      "canonical_name": "Николя Мальбранш",
+      "qid": "Q309818",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_37fffe10ffa7",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1638—1715",
+        "earliest_start": 1638,
+        "latest_start": 1638,
+        "earliest_end": 1715,
+        "latest_end": 1715,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1638,
+            1638
+          ],
+          "end": [
+            1715,
+            1715
+          ]
+        }
+      },
+      "statement_id": "st_37fffe10ffa7",
+      "wikidata_claim_ids": [
+        "q309818$085766CD-3610-4892-986E-AAA71A6118AF",
+        "q309818$AC8976C2-E944-4D37-84E8-98BB019B54E8"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_b19f53081d30",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "Николая Мальбранша (1638—1715)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-p-050",
+      "canonical_name": "Владимир Эрн",
+      "qid": "Q4532555",
+      "relation": "lifespan",
+      "pre_glm_value": {
+        "statement_id": "st_a10487b7dc87",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1882—1917",
+        "earliest_start": 1882,
+        "latest_start": 1882,
+        "earliest_end": 1917,
+        "latest_end": 1917,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1882,
+            1882
+          ],
+          "end": [
+            1917,
+            1917
+          ]
+        }
+      },
+      "statement_id": "st_a10487b7dc87",
+      "wikidata_claim_ids": [
+        "Q4532555$81DBB058-C594-4D54-B9C2-83833B387E78",
+        "Q4532555$3DA6B1A7-E085-47E5-BD79-D67858FACE99"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_ab7e68cb4666",
+          "source_id": "s_1325c2890024",
+          "quote": "Эрн Владимир Францевич (1882—1917) — философ, публицист, религиозный деятель."
+        },
+        {
+          "paragraph_id": "p_f993b52aaba1",
+          "source_id": "s_17d7ddc4e6da",
+          "quote": "Эрн Владимир Францевич (1882—1917)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-001",
+      "canonical_name": "Теэтет",
+      "qid": "Q846241",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_367b544ab241",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_296ecb788a2c",
+        "object_label": "Платон",
+        "target_qid": "Q859",
+        "target_anchor_temp_id": "w1-p-002",
+        "target_anchor_canonical_name": "Платон"
+      },
+      "statement_id": "st_367b544ab241",
+      "wikidata_claim_ids": [
+        "Q846241$2A5212FB-432E-4E98-911D-966828A0FD9C"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_f209402e89de",
+          "source_id": "s_09abd541de83",
+          "quote": "В своих беседах «Теэтет» и «Федон» и в трактате о государстве Платон смотрит на все чувственные явления — как на зло"
+        },
+        {
+          "paragraph_id": "p_a82a4bbc5f59",
+          "source_id": "s_345b453111ca",
+          "quote": "Платонъ въ Теэтетѣ (145, Е) отождествляетъ философію съ истиннымъ знаніемъ"
+        },
+        {
+          "paragraph_id": "p_89f574af3ee9",
+          "source_id": "s_741b8998f76a",
+          "quote": "с тех пор как Платон дал картинное решение вопроса примером голубятни"
+        },
+        {
+          "paragraph_id": "p_22d8966f639b",
+          "source_id": "s_23fda3ea1911",
+          "quote": "Theaetet. p. 76."
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-002",
+      "canonical_name": "Критика чистого разума",
+      "qid": "Q220002",
+      "relation": "dating",
+      "pre_glm_value": {
+        "statement_id": "st_a2f64f7e203e",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1781",
+        "earliest_start": 1781,
+        "latest_start": 1781,
+        "earliest_end": 1781,
+        "latest_end": 1781,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1781,
+            1781
+          ],
+          "end": [
+            1781,
+            1781
+          ]
+        }
+      },
+      "statement_id": "st_a2f64f7e203e",
+      "wikidata_claim_ids": [
+        "Q220002$69F6C2D7-06B8-4742-BEA4-FD10505B9BBB"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_4f329aa4fa92",
+          "source_id": "s_345b453111ca",
+          "quote": "Критики чистаго разума (1781)"
+        },
+        {
+          "paragraph_id": "p_b6aba3ea6a2e",
+          "source_id": "s_741b8998f76a",
+          "quote": "он отпечатал ее в указанном II-м томе по первому изданию 1781 года"
+        },
+        {
+          "paragraph_id": "p_4cdd7b01e643",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "до 1781 г., когда издал свою знаменитую «Критику чистого разума»"
+        },
+        {
+          "paragraph_id": "p_cafe11bf2aa9",
+          "source_id": "s_f3cf9469e0df",
+          "quote": "Знаменитость Канта начинается собственно со времени появления его «Критики чистого разума» (1781)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-002",
+      "canonical_name": "Критика чистого разума",
+      "qid": "Q220002",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_fa1a2a5a4689",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_42bfec189862",
+        "object_label": "Кант",
+        "target_qid": "Q9312",
+        "target_anchor_temp_id": "w1-p-001",
+        "target_anchor_canonical_name": "Иммануил Кант"
+      },
+      "statement_id": "st_fa1a2a5a4689",
+      "wikidata_claim_ids": [
+        "q220002$87152039-406F-4CAD-AB0E-EE3495FC2F21"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_3bc0241de203",
+          "source_id": "s_6666b17f832c",
+          "quote": "которое с точки зрения «Критики чистого разума» признается невозможным"
+        },
+        {
+          "paragraph_id": "p_eb743cb74c84",
+          "source_id": "s_2bc3e07a5561",
+          "quote": "В \"Критике чистого разума\" Кант говорит:"
+        },
+        {
+          "paragraph_id": "p_0792f7c3039d",
+          "source_id": "s_9bcce43ffcb6",
+          "quote": "Он в своей «Критике чистого рассудка» рассуждает о сем так"
+        },
+        {
+          "paragraph_id": "p_e0571714e156",
+          "source_id": "s_a00e9f423849",
+          "quote": "Такъ у Канта, въ «Критикѣ чистаго разума», все объективное бытіе, весь дѣйствительный міръ полагался равнымъ X"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-003",
+      "canonical_name": "Опыт о человеческом разумении",
+      "qid": "Q482438",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_01691dfaa70c",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_fe1f27a4e678",
+        "object_label": "Локк",
+        "target_qid": "Q9353",
+        "target_anchor_temp_id": "w1-p-017",
+        "target_anchor_canonical_name": "Джон Локк"
+      },
+      "statement_id": "st_01691dfaa70c",
+      "wikidata_claim_ids": [
+        "q482438$4A8688B6-F696-4021-9754-1790D3EE5EE3"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_28cf482a8f1f",
+          "source_id": "s_cb1c605e6cdb",
+          "quote": "его «Опыт о человеческом разумении» способствовал С."
+        },
+        {
+          "paragraph_id": "p_feb62b6c2c3b",
+          "source_id": "s_501f0681a6b1",
+          "quote": "the second book of Locke's \"Essay on the Human Understanding.\""
+        },
+        {
+          "paragraph_id": "p_66b265016d24",
+          "source_id": "s_d19eb644be8b",
+          "quote": "Из перечисленных трактатов только «Опыт» Д.Локка имеется в библиотеке Чаадаева"
+        },
+        {
+          "paragraph_id": "p_c557946390ab",
+          "source_id": "s_741b8998f76a",
+          "quote": "превосходный Локк, в своем Опыте о человеческом разуме"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-004",
+      "canonical_name": "Трактат о человеческой природе",
+      "qid": "Q2451675",
+      "relation": "dating",
+      "pre_glm_value": {
+        "statement_id": "st_61cd7539febf",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1739",
+        "earliest_start": 1739,
+        "latest_start": 1739,
+        "earliest_end": 1739,
+        "latest_end": 1739,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1739,
+            1739
+          ],
+          "end": [
+            1739,
+            1739
+          ]
+        }
+      },
+      "statement_id": "st_61cd7539febf",
+      "wikidata_claim_ids": [
+        "Q2451675$D03BD62A-E575-45FA-98C8-C8A908A35FBF"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_0d0ea30fa1c4",
+          "source_id": "s_501f0681a6b1",
+          "quote": "until the Treatise of Human Nature was published in the year 1739"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-004",
+      "canonical_name": "Трактат о человеческой природе",
+      "qid": "Q2451675",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_d1bfae6a703e",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_2cd0dcc78b00",
+        "object_label": "Юм",
+        "target_qid": "Q37160",
+        "target_anchor_temp_id": "w1-p-015",
+        "target_anchor_canonical_name": "Давид Юм"
+      },
+      "statement_id": "st_d1bfae6a703e",
+      "wikidata_claim_ids": [
+        "Q2451675$12692555-2644-4C87-82BE-1D22D66BD6F1"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_0d0ea30fa1c4",
+          "source_id": "s_501f0681a6b1",
+          "quote": "The ingenious author of that treatise"
+        },
+        {
+          "paragraph_id": "p_ee6f5c0f8238",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "во 2-й части трактата «О человеческой природе»"
+        },
+        {
+          "paragraph_id": "p_c6944ce74a6e",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "вернулся в Англию с рукописью своего впоследствии знаменитого «Трактата о человеческой природе»"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-005",
+      "canonical_name": "Размышления о первой философии",
+      "qid": "Q605790",
+      "relation": "dating",
+      "pre_glm_value": {
+        "statement_id": "st_c19cecf515f2",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1641",
+        "earliest_start": 1641,
+        "latest_start": 1641,
+        "earliest_end": 1641,
+        "latest_end": 1641,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1641,
+            1641
+          ],
+          "end": [
+            1641,
+            1641
+          ]
+        }
+      },
+      "statement_id": "st_c19cecf515f2",
+      "wikidata_claim_ids": [
+        "Q605790$1447bb4f-41ef-1db8-8450-2865b66fcfea"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_3ae124ca0815",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "«Meditationes de prima philosophia» (1641)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-005",
+      "canonical_name": "Размышления о первой философии",
+      "qid": "Q605790",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_16bf71d3b37e",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_5eddea760a2f",
+        "object_label": "Рене Декарт",
+        "target_qid": "Q9191",
+        "target_anchor_temp_id": "w1-p-004",
+        "target_anchor_canonical_name": "Рене Декарт"
+      },
+      "statement_id": "st_16bf71d3b37e",
+      "wikidata_claim_ids": [
+        "Q605790$E7C2673B-61B9-412A-A3D6-702C074F5F01"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_3ae124ca0815",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "«Meditationes de prima philosophia» (1641)"
+        },
+        {
+          "paragraph_id": "p_3be3fcc97d93",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "который обнаруживается в „Размышлениях“ Декарта"
+        },
+        {
+          "paragraph_id": "p_1a1863a1e456",
+          "source_id": "s_cb5ff40808aa",
+          "quote": "В Meditationibus de prima philosophia (responsio ad secundas objectiones, axioma I) он говорит"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-006",
+      "canonical_name": "Исследование человеческого ума на принципах здравого смысла",
+      "qid": "Q107264104",
+      "relation": "dating",
+      "pre_glm_value": {
+        "statement_id": "st_eb7b47073464",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "1764",
+        "earliest_start": 1764,
+        "latest_start": 1764,
+        "earliest_end": 1764,
+        "latest_end": 1764,
+        "precision": "year",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1764,
+            1764
+          ],
+          "end": [
+            1764,
+            1764
+          ]
+        }
+      },
+      "statement_id": "st_eb7b47073464",
+      "wikidata_claim_ids": [
+        "Q107264104$c5b21d53-4157-bc7b-fcc3-40ff165c3d1f"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": []
+    },
+    {
+      "temp_id": "w1-w-006",
+      "canonical_name": "Исследование человеческого ума на принципах здравого смысла",
+      "qid": "Q107264104",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_ed4608893a72",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_8ec616a35cd7",
+        "object_label": "Томас Рид",
+        "target_qid": "Q316347",
+        "target_anchor_temp_id": "w1-p-009",
+        "target_anchor_canonical_name": "Томас Рид"
+      },
+      "statement_id": "st_ed4608893a72",
+      "wikidata_claim_ids": [
+        "Q107264104$d23e6e55-4a08-679b-7c44-1efbd8b9536e"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_9f24b0fecc8e",
+          "source_id": "s_501f0681a6b1",
+          "quote": "Thomas Reid, An Inquiry into the Human Mind: on the Principles of Common Sense (1764)."
+        },
+        {
+          "paragraph_id": "p_4cdd7b01e643",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "немецкий перевод исследования Рида «О человеческом духе на началах здравого смысла» появился только в 1782 г."
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-007",
+      "canonical_name": "Трактат об ощущениях",
+      "qid": "Q19235527",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_2b0da449e107",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_6b5b8b684294",
+        "object_label": "Кондильяк",
+        "target_qid": "Q272119",
+        "target_anchor_temp_id": "w1-p-028",
+        "target_anchor_canonical_name": "Этьен Бонно де Кондильяк"
+      },
+      "statement_id": "st_2b0da449e107",
+      "wikidata_claim_ids": [
+        "Q19235527$819D8E50-4FA6-43A9-8C6D-5418060FA83D"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_28cf482a8f1f",
+          "source_id": "s_cb1c605e6cdb",
+          "quote": "Кондильяк в своем «Traité des sensations» (гл. I, § 2) заявляет"
+        },
+        {
+          "paragraph_id": "p_2b06f35980dd",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "в «Traité des sensations» аббата Кондильяка"
+        },
+        {
+          "paragraph_id": "p_6c136abdaef3",
+          "source_id": "s_b1c79a3e1240",
+          "quote": "и особенно „Traité des sensations“ (1754)"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-008",
+      "canonical_name": "Вторая аналитика",
+      "qid": "Q485206",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_83511fffc46e",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_3432734d0c7b",
+        "object_label": "Аристотель",
+        "target_qid": "Q868",
+        "target_anchor_temp_id": "w1-p-010",
+        "target_anchor_canonical_name": "Аристотель"
+      },
+      "statement_id": "st_83511fffc46e",
+      "wikidata_claim_ids": [
+        "Q485206$D4B5B305-6C0E-4DD9-AFDD-F8EA645796AD"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_6a35bbfa3ce4",
+          "source_id": "s_741b8998f76a",
+          "quote": "Аристотель прекрасно говорит в Analyt. post. I, 27"
+        },
+        {
+          "paragraph_id": "p_e66bcd113365",
+          "source_id": "s_cb5ff40808aa",
+          "quote": "Аристотель в своей Analyt. post. 1, 2 до известной степени устанавливает закон достаточного основания"
+        },
+        {
+          "paragraph_id": "p_fe1f725593fa",
+          "source_id": "s_cb5ff40808aa",
+          "quote": "приложимы слова Аристотеля: «Они ищут основания того, что не имеет основания, ибо основа доказательства не есть доказательство»; ср. с этим Analyt. post. I, 3"
+        },
+        {
+          "paragraph_id": "p_0f838266e6ba",
+          "source_id": "s_cb5ff40808aa",
+          "quote": "Ср. Arist. Anal. post. I, 4"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-008",
+      "canonical_name": "Вторая аналитика",
+      "qid": "Q485206",
+      "relation": "work_part_of",
+      "pre_glm_value": {
+        "statement_id": "st_e90034b17062",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_cdd75c19e2eb",
+        "object_label": "Органон",
+        "target_qid": null,
+        "target_anchor_temp_id": null,
+        "target_anchor_canonical_name": null
+      },
+      "statement_id": "st_e90034b17062",
+      "wikidata_claim_ids": [
+        "Q485206$0af94652-4c09-90d7-5ed3-c6f9fc738b5f"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_7e08cbbf171f",
+          "source_id": "s_741b8998f76a",
+          "quote": "а именно 7-я глава 2-й книги Anal. post."
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-009",
+      "canonical_name": "Эннеады",
+      "qid": "Q1156747",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_e481909220ef",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_7b5e4372719c",
+        "object_label": "Плотин",
+        "target_qid": "Q134189",
+        "target_anchor_temp_id": "w1-p-026",
+        "target_anchor_canonical_name": "Плотин"
+      },
+      "statement_id": "st_e481909220ef",
+      "wikidata_claim_ids": [
+        "Q1156747$69A1C442-2208-4FD9-BD78-21343E0AE69E"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_20cb57432d28",
+          "source_id": "s_fe03e8b6fbad",
+          "quote": "См. Plotin «Enneaden»."
+        },
+        {
+          "paragraph_id": "p_c3cfb56e4b23",
+          "source_id": "s_741b8998f76a",
+          "quote": "Плотину (Enneas II ib. 4, гл. 8 и 9)"
+        },
+        {
+          "paragraph_id": "p_31a63912657f",
+          "source_id": "s_741b8998f76a",
+          "quote": "в Эннеадах Плотина"
+        },
+        {
+          "paragraph_id": "p_2586ff0bd8c0",
+          "source_id": "s_9fa2ef469af8",
+          "quote": "Плотин. Эннеады"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-010",
+      "canonical_name": "Система логики",
+      "qid": "Q4659938",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_f2d58c69dfc2",
+        "statement_status": "sourced",
+        "statement_consensus": "accepted",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_932807d13c5a",
+        "object_label": "Милль",
+        "target_qid": "Q50020",
+        "target_anchor_temp_id": "w1-p-018",
+        "target_anchor_canonical_name": "Джон Стюарт Милль"
+      },
+      "statement_id": "st_f2d58c69dfc2",
+      "wikidata_claim_ids": [
+        "Q4659938$C4A051FF-92DE-47D9-8A72-264FAD68A3A6"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_4b8c8dc66992",
+          "source_id": "s_42280d115455",
+          "quote": "О понятіи доказательства и непосредственной очевидности см. Милль «Логика»"
+        },
+        {
+          "paragraph_id": "p_194bc2634626",
+          "source_id": "s_90ff8b9c445f",
+          "quote": "уже тогда, когда у него были написаны труднѣйшія главы Системы"
+        },
+        {
+          "paragraph_id": "p_491991e3f1ca",
+          "source_id": "s_4d7344691f4b",
+          "quote": "Милль в своей «Логике» доказывает"
+        },
+        {
+          "paragraph_id": "p_84d0a7b478b8",
+          "source_id": "s_4d7344691f4b",
+          "quote": "всего отчетливее выражены в известной системе логики Д. С. Милля"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-w-011",
+      "canonical_name": "Наука и гипотеза",
+      "qid": "Q3212744",
+      "relation": "author",
+      "pre_glm_value": {
+        "statement_id": "st_dc3bab304ad9",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "entity",
+        "object_entity_id": "e_3a3f03f98869",
+        "object_label": "Пуанкаре",
+        "target_qid": "Q81082",
+        "target_anchor_temp_id": "w1-p-027",
+        "target_anchor_canonical_name": "Анри Пуанкаре"
+      },
+      "statement_id": "st_dc3bab304ad9",
+      "wikidata_claim_ids": [
+        "Q3212744$88caad30-41f8-d123-f11c-afdcc8052227"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": [
+        {
+          "paragraph_id": "p_310a60c75191",
+          "source_id": "s_fe03e8b6fbad",
+          "quote": "См. его «Наука и Гипотеза»."
+        },
+        {
+          "paragraph_id": "p_f50bd0ebd84e",
+          "source_id": "s_f8933efffa39",
+          "quote": "Пуанкаре. Наука и гипотеза"
+        },
+        {
+          "paragraph_id": "p_dc326c909bac",
+          "source_id": "s_f8933efffa39",
+          "quote": "Анри Пуанкаре. Наука и гипотеза"
+        }
+      ],
+      "evidence_provenance": "pre-GLM backup evidence"
+    },
+    {
+      "temp_id": "w1-o-003",
+      "canonical_name": "Просвещение",
+      "qid": "Q12539",
+      "relation": "dating",
+      "pre_glm_value": {
+        "statement_id": "st_6579fa0fc3a1",
+        "statement_status": "sourced",
+        "statement_consensus": "prevailing",
+        "statement_rank": "normal",
+        "statement_scope": "public",
+        "pre_glm_qualifiers": {},
+        "kind": "date",
+        "original": "XVII в. – XIX в.",
+        "earliest_start": 1601,
+        "latest_start": 1700,
+        "earliest_end": 1801,
+        "latest_end": 1900,
+        "precision": "century",
+        "normalized_astronomical_intervals": {
+          "start": [
+            1601,
+            1700
+          ],
+          "end": [
+            1801,
+            1900
+          ]
+        }
+      },
+      "statement_id": "st_6579fa0fc3a1",
+      "wikidata_claim_ids": [
+        "Q12539$0b1e08b4-4e2e-16a7-0336-4e7d8cb248dd",
+        "Q12539$247fb3ef-4ea0-251f-7633-f5b09eb847c4"
+      ],
+      "status": "curated_supported_for_candidate_core",
+      "evidence": []
+    }
+  ],
+  "summary": {
+    "facts": 37,
+    "with_source_quote": 31,
+    "missing_quotes": [
+      "w1-p-002",
+      "w1-p-010",
+      "w1-p-034",
+      "w1-p-043",
+      "w1-w-006",
+      "w1-o-003"
+    ],
+    "by_relation": {
+      "lifespan": 20,
+      "author": 11,
+      "dating": 5,
+      "work_part_of": 1
+    },
+    "audit_supported": 37,
+    "excluded_from_this_layer": {
+      "mismatch": 14,
+      "ambiguous": 1,
+      "no_wikidata_value": 12,
+      "not_checked": 4
+    },
+    "recovered_quotes_from_main": [
+      "w1-p-001",
+      "w1-p-004",
+      "w1-p-015",
+      "w1-p-017"
+    ],
+    "evidence_backed_by_relation": {
+      "lifespan": 16,
+      "author": 11,
+      "dating": 3,
+      "work_part_of": 1
+    }
+  },
+  "h2_claim": "H2 on curated candidate layer: 31 admitted facts each have Wikidata match and >=1 source quote;6 supported facts omitted for missing quote; original14 mismatches excluded. Independent final audit pending.",
+  "note": "Candidate layer only. Need final independent stratified audit and alias/evidence review before production admission."
+}
