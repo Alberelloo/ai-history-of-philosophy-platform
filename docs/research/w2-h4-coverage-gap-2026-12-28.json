@@ -1,0 +1,311 @@
+{
+  "version": "w2-h4-coverage-gap-v1",
+  "date": "2026-12-28",
+  "gold_total": 254,
+  "covered": 236,
+  "coverage_rate": 0.9291,
+  "threshold": 0.95,
+  "h4_question_coverage_pass": false,
+  "missing_count": 18,
+  "missing": [
+    {
+      "id": "core-v1-0020",
+      "stratum": "application",
+      "question": "Что показал анализ с согласованным оформлением (matched-framing) в IatroBench относительно влияния рамки запроса пользователя?",
+      "required_entities": [
+        "IatroBench",
+        "physician framing",
+        "matched-framing"
+      ],
+      "gold_citations": [
+        "p_4bf6a618ea2e"
+      ],
+      "source_titles": [
+        "Epistemic Trustworthiness in Generative AI: A Normative Framework for Warranted Reliance in High-Stakes Workflows"
+      ]
+    },
+    {
+      "id": "core-v1-0021",
+      "stratum": "distinction",
+      "question": "Как в работе о доверии к генеративному ИИ различаются вред действия и вред бездействия в бенчмарке IatroBench?",
+      "required_entities": [
+        "IatroBench",
+        "commission harm",
+        "omission harm"
+      ],
+      "gold_citations": [
+        "p_4bf6a618ea2e"
+      ],
+      "source_titles": [
+        "Epistemic Trustworthiness in Generative AI: A Normative Framework for Warranted Reliance in High-Stakes Workflows"
+      ]
+    },
+    {
+      "id": "core-v1-0026",
+      "stratum": "application",
+      "question": "Что автор «Веры, знания и опыта» предлагает считать верховным покрывающим страховым обществом?",
+      "required_entities": [
+        "государство",
+        "страховое общество"
+      ],
+      "gold_citations": [
+        "p_56dbb0d2d655"
+      ],
+      "source_titles": [
+        "Вера, знания и опыт"
+      ]
+    },
+    {
+      "id": "core-v1-0027",
+      "stratum": "definition",
+      "question": "Что в трактате «Вера, знания и опыт» называется учреждениями?",
+      "required_entities": [
+        "учреждения",
+        "кассы запасений"
+      ],
+      "gold_citations": [
+        "p_56dbb0d2d655"
+      ],
+      "source_titles": [
+        "Вера, знания и опыт"
+      ]
+    },
+    {
+      "id": "core-v1-0047",
+      "stratum": "definition",
+      "question": "Как в «Начертании логики» определяются сравнительные (comparativae) предложения?",
+      "required_entities": [
+        "сравнительные предложения",
+        "сказуемое"
+      ],
+      "gold_citations": [
+        "p_433b4c890035"
+      ],
+      "source_titles": [
+        "Начертание логики"
+      ]
+    },
+    {
+      "id": "core-v1-0048",
+      "stratum": "distinction",
+      "question": "Почему в «Начертании логики» исключительные, ограничительные и сравнительные предложения называются истолковательными (изъяснительными)?",
+      "required_entities": [
+        "исключительные",
+        "ограничительные",
+        "сравнительные",
+        "истолковательные"
+      ],
+      "gold_citations": [
+        "p_433b4c890035"
+      ],
+      "source_titles": [
+        "Начертание логики"
+      ]
+    },
+    {
+      "id": "core-v1-0093",
+      "stratum": "argument",
+      "question": "Какие примеры приводятся в «Введении в философию» в подтверждение того, что представительное правление имеет более глубокие корни, чем монархии и аристократии?",
+      "required_entities": [
+        "шайенны",
+        "ирокезы",
+        "гуроны",
+        "сан (бушмены)",
+        "пигмеи"
+      ],
+      "gold_citations": [
+        "p_7dc10f31005d"
+      ],
+      "source_titles": [
+        "Introduction to Philosophy"
+      ]
+    },
+    {
+      "id": "core-v1-0094",
+      "stratum": "definition",
+      "question": "Что представляет собой представительное правление согласно «Введению в философию»?",
+      "required_entities": [
+        "представительное правление"
+      ],
+      "gold_citations": [
+        "p_7dc10f31005d"
+      ],
+      "source_titles": [
+        "Introduction to Philosophy"
+      ]
+    },
+    {
+      "id": "core-v1-0095",
+      "stratum": "application",
+      "question": "Как пример с креслом иллюстрирует идею авто-деконструкции в изложении Деррида?",
+      "required_entities": [
+        "авто-деконструкция",
+        "кресло",
+        "Деррида"
+      ],
+      "gold_citations": [
+        "p_964b7e91932d"
+      ],
+      "source_titles": [
+        "Introduction to Philosophy"
+      ]
+    },
+    {
+      "id": "core-v1-0129",
+      "stratum": "application",
+      "question": "Какой пример экспериментального исследования приводит «Элементарная логика» для физиолога?",
+      "required_entities": [
+        "физиолог",
+        "органы",
+        "опыты"
+      ],
+      "gold_citations": [
+        "p_ae1273711bab"
+      ],
+      "source_titles": [
+        "Элементарная логика"
+      ]
+    },
+    {
+      "id": "core-v1-0133",
+      "stratum": "attribution",
+      "question": "Кому, по словам Карла Кнабе, Шлейер приписывает непрямой метод доказательства и где он на самом деле встречается раньше?",
+      "required_entities": [
+        "Карл Кнабе",
+        "Евклид",
+        "Автолик",
+        "непрямой методъ доказательства"
+      ],
+      "gold_citations": [
+        "p_3992ed9746c5"
+      ],
+      "source_titles": [
+        "Законы мышления и формы познания"
+      ]
+    },
+    {
+      "id": "core-v1-0150",
+      "stratum": "distinction",
+      "question": "Какую логическую и нравственную погрешность отмечает «Руководство к логике» в рассуждениях о всеобщих утверждениях и отрицаниях?",
+      "required_entities": [
+        "всеобщее утверждение",
+        "всеобщее отрицание"
+      ],
+      "gold_citations": [
+        "p_f08acca196b6"
+      ],
+      "source_titles": [
+        "Руководство к логике"
+      ]
+    },
+    {
+      "id": "core-v1-0155",
+      "stratum": "application",
+      "question": "Почему в «Synergistic Knowledge» в качестве интуитивного варианта неотличимости предложено учитывать связность паттерна агентов?",
+      "required_entities": [
+        "неотличимость",
+        "связность",
+        "паттерн агентов"
+      ],
+      "gold_citations": [
+        "p_0c6024eccf3c"
+      ],
+      "source_titles": [
+        "Synergistic Knowledge"
+      ]
+    },
+    {
+      "id": "core-v1-0157",
+      "stratum": "argument",
+      "question": "Какова стратегия доказательства полноты Syn относительно симплициальных моделей в «Synergistic Knowledge»?",
+      "required_entities": [
+        "Syn",
+        "Syn-",
+        "simplicial models",
+        "Kripke models"
+      ],
+      "gold_citations": [
+        "p_4c50e2b0e9cf"
+      ],
+      "source_titles": [
+        "Synergistic Knowledge"
+      ]
+    },
+    {
+      "id": "core-v1-0158",
+      "stratum": "distinction",
+      "question": "Чем отличается система Syn от её ослабленной версии Syn- в работе «Synergistic Knowledge»?",
+      "required_entities": [
+        "Syn",
+        "Syn-",
+        "Kripke models"
+      ],
+      "gold_citations": [
+        "p_4c50e2b0e9cf"
+      ],
+      "source_titles": [
+        "Synergistic Knowledge"
+      ]
+    },
+    {
+      "id": "core-v1-0192",
+      "stratum": "argument",
+      "question": "Какие три условия должна выполнять минимальная теория при стратегии общего ядра?",
+      "required_entities": [
+        "minimal theory",
+        "empirical content",
+        "ontological commitments"
+      ],
+      "gold_citations": [
+        "p_246eafd78edf"
+      ],
+      "source_titles": [
+        "Is the Geometric Trinity of Gravity a Genuine Case of Underdetermination?"
+      ]
+    },
+    {
+      "id": "core-v1-0193",
+      "stratum": "definition",
+      "question": "Что такое common core strategy (стратегия общего ядра) в контексте проблемы недоопределённости теорий гравитации, по Le Bihan и Read?",
+      "required_entities": [
+        "common core strategy",
+        "underdetermination",
+        "Le Bihan",
+        "Read"
+      ],
+      "gold_citations": [
+        "p_246eafd78edf"
+      ],
+      "source_titles": [
+        "Is the Geometric Trinity of Gravity a Genuine Case of Underdetermination?"
+      ]
+    },
+    {
+      "id": "core-v1-0199",
+      "stratum": "problem",
+      "question": "Какую трудность познания, связанную с чувствами, обсуждает автор «Слова о свойствах познания человеческого»?",
+      "required_entities": [
+        "чувства",
+        "обман",
+        "мысль"
+      ],
+      "gold_citations": [
+        "p_eb2b21e52c6a"
+      ],
+      "source_titles": [
+        "Слово о свойствах познания человеческого и о средствах, предохраняющих ум смертного от разных заблуждений…"
+      ]
+    }
+  ],
+  "candidate_offdomain_questions": [
+    "core-v1-0020",
+    "core-v1-0021",
+    "core-v1-0155",
+    "core-v1-0157",
+    "core-v1-0158"
+  ],
+  "notes": [
+    "Coverage is at least one anchor/additions per gold_question id; required_entities not fully matched individually.",
+    "Frozen core-v1 not changed; exclusion of offdomain questions requires new dataset version and recalculation, not post-hoc drop."
+  ]
+}
