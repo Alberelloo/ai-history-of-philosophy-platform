@@ -1,0 +1,132 @@
+{
+  "version": "w2-h2-seed-recheck-v1",
+  "date": "2026-12-28",
+  "initial_pre_glm_audit": {
+    "facts_total": 68,
+    "supported": 37,
+    "mismatch": 14,
+    "ambiguous": 1,
+    "no_wikidata_value": 12,
+    "not_checked": 4,
+    "not_checked_or_no_wikidata_value": 16,
+    "precision": 0.7255,
+    "precision_fraction": "37/51",
+    "precision_definition": "supported/(supported+mismatch); ambiguous и no_wikidata_value в знаменатель не входят",
+    "ambiguous_rate_of_comparable": 0.0192,
+    "support_rate_of_verified_facts": 0.5781,
+    "facts_with_verified_qid": 64,
+    "facts_with_accepted_wikidata_value": 52,
+    "facts_without_verified_qid": 4,
+    "facts_unique_normalized": 65,
+    "duplicate_extra_rows": 3,
+    "precision_deduplicated_normalized": 0.7083,
+    "by_relation": {
+      "lifespan": {
+        "total": 23,
+        "supported": 20,
+        "mismatch": 2,
+        "ambiguous": 0,
+        "no_wikidata_value": 0,
+        "not_checked": 1
+      },
+      "dating": {
+        "total": 8,
+        "supported": 5,
+        "mismatch": 0,
+        "ambiguous": 1,
+        "no_wikidata_value": 1,
+        "not_checked": 1
+      },
+      "author": {
+        "total": 12,
+        "supported": 11,
+        "mismatch": 0,
+        "ambiguous": 0,
+        "no_wikidata_value": 0,
+        "not_checked": 1
+      },
+      "part_of": {
+        "total": 23,
+        "supported": 0,
+        "mismatch": 12,
+        "ambiguous": 0,
+        "no_wikidata_value": 10,
+        "not_checked": 1
+      },
+      "work_part_of": {
+        "total": 2,
+        "supported": 1,
+        "mismatch": 0,
+        "ambiguous": 0,
+        "no_wikidata_value": 1,
+        "not_checked": 0
+      },
+      "translated_as": {
+        "total": 0,
+        "supported": 0,
+        "mismatch": 0,
+        "ambiguous": 0,
+        "no_wikidata_value": 0,
+        "not_checked": 0
+      }
+    },
+    "by_anchor_type": {
+      "person": {
+        "supported": 20,
+        "not_checked": 1,
+        "mismatch": 2
+      },
+      "work": {
+        "supported": 16,
+        "no_wikidata_value": 2,
+        "not_checked": 2
+      },
+      "concept": {
+        "no_wikidata_value": 8,
+        "mismatch": 5,
+        "not_checked": 1
+      },
+      "doctrine": {
+        "mismatch": 7,
+        "no_wikidata_value": 2
+      },
+      "epoch": {
+        "ambiguous": 1,
+        "supported": 1
+      }
+    },
+    "coverage": {
+      "facts_with_verified_qid_rate": 0.9412,
+      "facts_comparable_rate_of_verified": 0.8125,
+      "facts_comparable_rate_of_total": 0.7647,
+      "verified_anchors_total": 89,
+      "verified_anchors_with_target_fact": 41,
+      "verified_anchors_with_target_fact_rate": 0.4607,
+      "verified_anchors_with_comparable_fact": 36,
+      "verified_anchors_without_target_fact": 48,
+      "verified_person_work_anchors_total": 59,
+      "verified_person_work_anchors_with_target_fact": 29,
+      "verified_person_work_anchors_with_target_fact_rate": 0.4915,
+      "verified_person_work_anchors_with_comparable_fact": 29,
+      "verified_person_work_anchors_without_target_fact": 30
+    },
+    "facts_with_caveats": 10,
+    "facts_with_disputed_wikidata_value": 1
+  },
+  "seed_recheck": {
+    "facts_rows": 143,
+    "nonambiguous_external_candidate_facts": 123,
+    "ambiguous_rows": 20,
+    "counts_by_relation_nonambiguous": {
+      "birth": 44,
+      "death": 46,
+      "author": 12,
+      "publication_date": 7,
+      "part_of": 14
+    },
+    "mismatches_against_wikidata": "0 by construction: rows are preferred/single non-deprecated Wikidata claims; this is NOT independent precision",
+    "source_quote_status": "not_checked — external anchor verified, no core-v1 quote matched yet"
+  },
+  "conclusion": "H2 still NOT passed: old sources have 14 mismatches; new seed has123 externally anchored candidate facts but source quote verification is absent and ambiguous20 rows excluded. Do not admit facts until quote/evidence check and fresh stratified audit.",
+  "next": "W2o: match seed facts to core-v1 paragraphs/quotes or cite Wikidata directly as external anchor; then freeze curated facts and re-audit."
+}
