@@ -1,0 +1,337 @@
+{
+  "version": "w2-structural-audit-v0",
+  "date": "2026-12-27",
+  "scope": "candidate proposal only; no admission",
+  "counts": {
+    "additions": 200,
+    "by_role": {
+      "work": 31,
+      "concept": 59,
+      "term": 17,
+      "doctrine": 18,
+      "position": 34,
+      "conception": 8,
+      "argument": 17,
+      "problem": 9,
+      "epoch": 2,
+      "event": 1,
+      "group": 4
+    },
+    "pre_glm": 165,
+    "new_no_pre_glm": 35,
+    "with_qid": 4,
+    "without_qid": 196
+  },
+  "checks": {
+    "pre_glm_ids_missing": [
+      "w2-ar-009",
+      "w2-ar-010"
+    ],
+    "pre_glm_type_mismatch": [
+      [
+        "w2-c-059",
+        "concept",
+        "term"
+      ],
+      [
+        "w2-t-006",
+        "term",
+        "concept"
+      ],
+      [
+        "w2-d-011",
+        "doctrine",
+        "position"
+      ],
+      [
+        "w2-cn-005",
+        "conception",
+        "doctrine"
+      ],
+      [
+        "w2-cn-006",
+        "conception",
+        "position"
+      ],
+      [
+        "w2-ar-009",
+        "argument",
+        null
+      ],
+      [
+        "w2-ar-010",
+        "argument",
+        null
+      ],
+      [
+        "w2-ev-001",
+        "event",
+        "epoch"
+      ]
+    ],
+    "duplicate_canonical_names": [],
+    "pre_glm_ids_already_anchors": [],
+    "qid_intersects_anchor": []
+  },
+  "gold_question_ids_union": 179,
+  "new_candidates": [
+    {
+      "temp_id": "w2-w-005",
+      "role": "work",
+      "canonical_name": "О четверояком корне закона достаточного основания",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-006",
+      "role": "work",
+      "canonical_name": "Воля к вере",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-007",
+      "role": "work",
+      "canonical_name": "Смысл истины",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-009",
+      "role": "work",
+      "canonical_name": "Философия индуктивных наук",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-010",
+      "role": "work",
+      "canonical_name": "Скептицизм и животная вера",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-011",
+      "role": "work",
+      "canonical_name": "Секст Эмпирик и греческий скептицизм",
+      "qid": null,
+      "reason": "автор (Г. М. Патрик) не является якорем; включено как источник gold-блока"
+    },
+    {
+      "temp_id": "w2-w-016",
+      "role": "work",
+      "canonical_name": "Три диалога между Гиласом и Филонусом",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-021",
+      "role": "work",
+      "canonical_name": "Критика кантовского понятия истины",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-022",
+      "role": "work",
+      "canonical_name": "Учение Канта о пространстве",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-023",
+      "role": "work",
+      "canonical_name": "Опыт и природа",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-024",
+      "role": "work",
+      "canonical_name": "О мистицизме и критицизме в теории познания В. С. Соловьёва",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-025",
+      "role": "work",
+      "canonical_name": "Значение чувства в познании и деятельности человека",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-026",
+      "role": "work",
+      "canonical_name": "Элементы логики",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-w-027",
+      "role": "work",
+      "canonical_name": "Учебник логики",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-c-053",
+      "role": "concept",
+      "canonical_name": "непознаваемое",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-t-001",
+      "role": "term",
+      "canonical_name": "априори",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-t-002",
+      "role": "term",
+      "canonical_name": "апостериори",
+      "qid": null,
+      "reason": [
+        {
+          "entity_id": "e_d50f2f5f461c",
+          "primary_name": "апостериорное познание",
+          "type": "position"
+        }
+      ]
+    },
+    {
+      "temp_id": "w2-t-004",
+      "role": "term",
+      "canonical_name": "ноэма",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-t-005",
+      "role": "term",
+      "canonical_name": "ноэсис",
+      "qid": null,
+      "reason": [
+        {
+          "entity_id": "e_d28ddbebad0c",
+          "primary_name": "мысль",
+          "type": "term"
+        }
+      ]
+    },
+    {
+      "temp_id": "w2-t-008",
+      "role": "term",
+      "canonical_name": "трансцендентальный",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-t-011",
+      "role": "term",
+      "canonical_name": "тропы",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-t-012",
+      "role": "term",
+      "canonical_name": "эпохе",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-t-013",
+      "role": "term",
+      "canonical_name": "изостения",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-ps-011",
+      "role": "position",
+      "canonical_name": "причинность как привычка ума",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-ps-020",
+      "role": "position",
+      "canonical_name": "прагматическая максима",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-ps-021",
+      "role": "position",
+      "canonical_name": "фаллибилизм",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-ps-022",
+      "role": "position",
+      "canonical_name": "прагматистская теория истины",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-cn-007",
+      "role": "conception",
+      "canonical_name": "учение об идолах",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-cn-008",
+      "role": "conception",
+      "canonical_name": "животная вера",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-ar-014",
+      "role": "argument",
+      "canonical_name": "аргумент против врождённых идей",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-ar-015",
+      "role": "argument",
+      "canonical_name": "аргумент от иллюзий",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-ar-016",
+      "role": "argument",
+      "canonical_name": "аргумент от неразличимости первичных и вторичных качеств",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-ar-017",
+      "role": "argument",
+      "canonical_name": "аргумент воли к вере",
+      "qid": null,
+      "reason": ""
+    },
+    {
+      "temp_id": "w2-pr-008",
+      "role": "problem",
+      "canonical_name": "проблема причинности",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    },
+    {
+      "temp_id": "w2-pr-009",
+      "role": "problem",
+      "canonical_name": "проблема критерия",
+      "qid": null,
+      "reason": "0 gold-вопросов по required_entities/источникам — проверить релевантность"
+    }
+  ],
+  "verdict": "W2 candidates NOT admitted; identity/QID/evidence/H2-H4 still required"
+}
