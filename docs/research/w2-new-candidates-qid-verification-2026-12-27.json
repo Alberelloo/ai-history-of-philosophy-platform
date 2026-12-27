@@ -1,0 +1,665 @@
+{
+  "version": "1.0",
+  "source": "w2-mvp-candidate-roster-v1-2026-12-27.json",
+  "checked_at": "2026-12-27T21:00:26Z",
+  "method": "Wikidata API HTTP GET: action=wbsearchentities&type=item&limit=5, language=ru/uselang=ru и language=en/uselang=en (User-Agent: PhiloGraphOntologyAudit/0.1). Первичный проход ru/en по canonical_name для всех 39 кандидатов (35 missing + 4 предзаполненных unverified); 29 уточняющих wbsearchentities для 29 кандидатов с пустой/неоднозначной выдачей (en original_title/термин, ru автор+название). Для 4 предзаполненных QID — один пакетный wbgetentities (props=labels|descriptions|claims, languages=ru|en): сверены метка, описание, P31. HTTP 429 — пауза по Retry-After, ограниченный retry; запросы серийные. verified_external — только однозначное совпадение метки/описания/типа с высокой уверенностью; сомнительные — needs_review; без подходящего кандидата — no_unambiguous_match. wbgetentities для новых QID не вызывался, claims новых QID не проверялись. Roster и production не изменялись.",
+  "results": [
+    {
+      "temp_id": "w2-w-005",
+      "canonical_name": "О четверояком корне закона достаточного основания",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q1762229",
+      "label": "О четверояком корне закона достаточного основания",
+      "description": "work by Arthur Schopenhauer",
+      "candidate_qids": [
+        "Q1762229"
+      ],
+      "confidence": "high",
+      "reason": "Ru-поиск top-1: Q1762229 «О четверояком корне закона достаточного основания»; en-поиск по той же строке дал Q1762229 «On the Fourfold Root of the Principle of Sufficient Reason», описание «work by Arthur Schopenhauer». Совпадают русская метка, оригинальное название (Über die vierfache Wurzel…) и автор Шопенгауэр (w1-p-013); других кандидатов нет."
+    },
+    {
+      "temp_id": "w2-w-006",
+      "canonical_name": "Воля к вере",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q1666123",
+      "label": "The Will to Believe",
+      "description": "1896 lecture by William James",
+      "candidate_qids": [
+        "Q139867339",
+        "Q1666123",
+        "Q139994340",
+        "Q19102353",
+        "Q104233875"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по «Воля к вере» — 0. Уточняющий en-запрос «The Will to Believe»: Q1666123 «The Will to Believe», описание «1896 lecture by William James» — именно лекция-первоисточник Джеймса. Q19102353 — сборник «The Will to Believe and Other Essays in Popular Philosophy», Q139994340 — его вариант без описания, Q139867339 — без описания, Q104233875 — научная статья; отклонены. Выбран work-элемент лекции, не сборник/статья."
+    },
+    {
+      "temp_id": "w2-w-007",
+      "canonical_name": "Смысл истины",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q120516944"
+      ],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Смысл истины» — 0. En-запрос «The Meaning of Truth»: единственный Q120516944 «The Meaning of Truth», описание «scholarly article in Journal of Lanzhou University (Social Sciences), no. 2, 1998» — научная статья 1998 г., а не книга Джеймса; отклонено. Подходящего work-QID нет."
+    },
+    {
+      "temp_id": "w2-w-009",
+      "canonical_name": "Философия индуктивных наук",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Философия индуктивных наук» — 0; уточняющий en-запрос «The Philosophy of the Inductive Sciences» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-010",
+      "canonical_name": "Скептицизм и животная вера",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q7430847",
+      "label": "Scepticism and Animal Faith",
+      "description": "book by George Santayana",
+      "candidate_qids": [
+        "Q7430847",
+        "Q139895622",
+        "Q60266246"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «Scepticism and Animal Faith»: Q7430847 «Scepticism and Animal Faith», описание «book by George Santayana» — книга Сантаяны (w1-p-031). Q60266246 — научная статья в Nature, Q139895622 — без описания; отклонены."
+    },
+    {
+      "temp_id": "w2-w-011",
+      "canonical_name": "Секст Эмпирик и греческий скептицизм",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Секст Эмпирик и греческий скептицизм» — 0; уточняющий en-запрос «Sextus Empiricus and Greek Scepticism» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-016",
+      "canonical_name": "Три диалога между Гиласом и Филонусом",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q3110883",
+      "label": "Three Dialogues between Hylas and Philonous",
+      "description": "treatise by George Berkeley",
+      "candidate_qids": [
+        "Q3110883"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «Three Dialogues Between Hylas and Philonous»: единственный hit Q3110883 «Three Dialogues between Hylas and Philonous», описание «treatise by George Berkeley» — трактат Беркли (w1-p-007), совпадает с original_title."
+    },
+    {
+      "temp_id": "w2-w-019",
+      "canonical_name": "Новые опыты о человеческом разумении",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q2720221",
+      "label": "Новые опыты о человеческом разумении",
+      "description": "1765 essay by Gottfried Wilhelm Leibniz",
+      "candidate_qids": [
+        "Q2720221"
+      ],
+      "confidence": "high",
+      "reason": "Предзаполненный QID сверен через wbgetentities: Q2720221 — ru-метка «Новые опыты о человеческом разумении», en «New Essays on Human Understanding», описание «1765 essay by Gottfried Wilhelm Leibniz», P31=[Q7725634]; wbsearchentities ru/en top-1 — Q2720221. Соответствует роли work, не издание/рецензия."
+    },
+    {
+      "temp_id": "w2-w-021",
+      "canonical_name": "Критика кантовского понятия истины",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Критика кантовского понятия истины» — 0; уточняющий ru-запрос с «Эрн» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-022",
+      "canonical_name": "Учение Канта о пространстве",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Учение Канта о пространстве» — 0; уточняющий ru-запрос с «Введенский» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-023",
+      "canonical_name": "Опыт и природа",
+      "role": "work",
+      "status": "verified_external",
+      "qid": "Q42189749",
+      "label": "Experience and Nature",
+      "description": "1925 book by John Dewey",
+      "candidate_qids": [
+        "Q42189749",
+        "Q60277127"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «Experience and Nature»: Q42189749 «Experience and Nature», описание «1925 book by John Dewey» — книга Дьюи (w1-p-011). Q60277127 — статья в Nature; отклонено."
+    },
+    {
+      "temp_id": "w2-w-024",
+      "canonical_name": "О мистицизме и критицизме в теории познания В. С. Соловьёва",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск по полному названию — 0; уточняющий ru-запрос по началу «О мистицизме и критицизме в теории познания» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-025",
+      "canonical_name": "Значение чувства в познании и деятельности человека",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск по полному названию — 0; уточняющий ru-запрос с «Грот» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-026",
+      "canonical_name": "Элементы логики",
+      "role": "work",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «Элементы логики» — 0; уточняющий ru-запрос «Элементы логики Троицкий» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-w-027",
+      "canonical_name": "Учебник логики",
+      "role": "work",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q19233142"
+      ],
+      "confidence": "medium",
+      "reason": "Ru/en-поиск «Учебник логики»: единственный hit Q19233142 «Учебник логики» без описания. Уточняющий ru-запрос «Учебник логики Челпанов» — 0. По метке это может быть учебник Челпанова, его отдельное издание или учебник другого автора; без описания/авторства/сущности высокую уверенность дать нельзя. needs_review, рабочий кандидат Q19233142."
+    },
+    {
+      "temp_id": "w2-c-053",
+      "canonical_name": "непознаваемое",
+      "role": "concept",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q12772446",
+        "Q133271840",
+        "Q133271841",
+        "Q142723966",
+        "Q123129334"
+      ],
+      "confidence": "medium",
+      "reason": "Ru/en-поиск «непознаваемое» — 0. En-запрос «Unknowable»: Q12772446 «Unknowable», описание «fact that can not be known but that is the basis of other knowledge or beliefs, e.g. in science, philosophy or religion» — общее понятие, не однозначно именно спенсеровское «непознаваемое». Остальные — песни/треки C418, статья о памяти Катыни, статья о цветовых фактах; отклонены. needs_review, рабочий кандидат Q12772446."
+    },
+    {
+      "temp_id": "w2-t-001",
+      "canonical_name": "априори",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q12078874",
+      "label": "априори",
+      "description": "знание, полученное до опыта и независимо от него",
+      "candidate_qids": [
+        "Q12078874",
+        "Q513511",
+        "Q2562379",
+        "Q25522129"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск, top-1 Q12078874: «априори» / «a priori», описание «знание, полученное до опыта и независимо от него» / «knowledge or justification independent of experience». Остальные — алгоритм Apriori Q513511, a priori probability Q2562379, казахская пара Q25522129; отклонены."
+    },
+    {
+      "temp_id": "w2-t-002",
+      "canonical_name": "апостериори",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q300637",
+      "label": "Апостериори",
+      "description": "знание, полученное из опыта",
+      "candidate_qids": [
+        "Q300637",
+        "Q178161",
+        "Q13166106"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск, top-1 Q300637: «Апостериори» / «a posteriori», описание «знание, полученное из опыта» / «dependent on experience or empirical evidence». Q178161 — общая пара a priori/a posteriori (другой уровень), Q13166106 — казахская пара; отклонены."
+    },
+    {
+      "temp_id": "w2-t-004",
+      "canonical_name": "ноэма",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q3345699",
+      "label": "Ноэма",
+      "description": "мысленное представление о предмете",
+      "candidate_qids": [
+        "Q3345699",
+        "Q28477875",
+        "Q27688397",
+        "Q28491506",
+        "Q26207914",
+        "Q7047327",
+        "Q18123899",
+        "Q112527721",
+        "Q50811049"
+      ],
+      "confidence": "high",
+      "reason": "Ru-поиск, top-1 Q3345699 «Ноэма», описание «мысленное представление о предмете» — совпадает с философским термином noema. Другие ru-hits: компания Q28477875, альбом Q27688397, дизамбиг Q28491506. Уточняющий en-запрос «noema» философского пункта не вернул (село Q26207914, род насекомых Q7047327, обсерватория Q18123899, журнал/издание Q112527721 и Q50811049); ru-метка и философское описание дают высокую уверенность."
+    },
+    {
+      "temp_id": "w2-t-005",
+      "canonical_name": "ноэсис",
+      "role": "term",
+      "status": "needs_review",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q2167206",
+        "Q11235937",
+        "Q135842990",
+        "Q2575530",
+        "Q1044005"
+      ],
+      "confidence": "medium",
+      "reason": "Ru/en-поиск «ноэсис» — 0. En-запрос «noesis»: Q2575530 «noesis» без описания; прочие — философский журнал Q2167206, визуальная новелла Q11235937, компания Q135842990, журнал Q1044005. Без описания значение/тип Q2575530 не подтверждены с высокой уверенностью. needs_review, рабочий кандидат Q2575530."
+    },
+    {
+      "temp_id": "w2-t-008",
+      "canonical_name": "трансцендентальный",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q288121",
+      "label": "трансцендентальное",
+      "description": "философское понятие",
+      "candidate_qids": [
+        "Q288121",
+        "Q2279698",
+        "Q8843614"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск: Q288121 «трансцендентальное» / «transcendental», описание «философское понятие» / «philosophical concept», совпадение с canonical_name по alias «трансцендентальный». Q2279698 — трансцендентальный идеализм (доктрина), Q8843614 — этюд Листа; отклонены. Форма слова отличается, значение термина то же."
+    },
+    {
+      "temp_id": "w2-t-011",
+      "canonical_name": "тропы",
+      "role": "term",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q7831579",
+        "Q747936",
+        "Q1891393",
+        "Q4463782",
+        "Q16927867",
+        "Q42530",
+        "Q4463780"
+      ],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «тропы» дал только фильмы Q7831579, Q747936, Q1891393, Q4463782, YouTube-серию Q16927867, тропики Q42530 и альбом Q4463780 — не скептические тропы. Уточняющий en-запрос «tropes skepticism» — 0. Подходящего термина нет."
+    },
+    {
+      "temp_id": "w2-t-012",
+      "canonical_name": "эпохе",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q1153422",
+      "label": "Эпохе",
+      "description": "принцип рассуждения в философии",
+      "candidate_qids": [
+        "Q1153422"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск: единственный hit Q1153422 «Эпохе» / «epoché», описание «принцип рассуждения в философии» / «theoretical moment where all judgments about the existence of the external world is suspended». Однозначное совпадение термина."
+    },
+    {
+      "temp_id": "w2-t-013",
+      "canonical_name": "изостения",
+      "role": "term",
+      "status": "verified_external",
+      "qid": "Q1602460",
+      "label": "isostheneia",
+      "description": null,
+      "candidate_qids": [
+        "Q1602460"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск «изостения» — 0. Уточняющий en-запрос «isostheneia»: единственный hit Q1602460 «isostheneia» (описание пустое). Термин уникален, это чистая транслитерация греческого isostheneia; других значений и кандидатов нет. По аналогии с w1-c-020 (уникальный технический термин без описания) — verified_external."
+    },
+    {
+      "temp_id": "w2-ps-011",
+      "canonical_name": "причинность как привычка ума",
+      "role": "position",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «причинность как привычка ума» — 0; уточняющий en-запрос «causation habit of mind» — 0. Подходящей отдельной позиции нет; общим causality/Юмом не подменяю."
+    },
+    {
+      "temp_id": "w2-ps-020",
+      "canonical_name": "прагматическая максима",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q1780130",
+      "label": "pragmatic maxim",
+      "description": "maxim of logic formulated by Charles Sanders Peirce",
+      "candidate_qids": [
+        "Q1780130",
+        "Q58473723"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «pragmatic maxim»: Q1780130 «pragmatic maxim», описание «maxim of logic formulated by Charles Sanders Peirce» — прагматическая максима Пирса (w1-p-040). Q58473723 — статья о юридической интерпретации, отклонена."
+    },
+    {
+      "temp_id": "w2-ps-021",
+      "canonical_name": "фаллибилизм",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q192600",
+      "label": "фаллибилизм",
+      "description": "Направление о незаконченности научных знаний",
+      "candidate_qids": [
+        "Q192600"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск: единственный hit Q192600 «фаллибилизм» / «fallibilism»; ru-описание «Направление о незаконченности научных знаний», en — «philosophical principle that human beings could be wrong about their beliefs…». Однозначное совпадение термина/позиции."
+    },
+    {
+      "temp_id": "w2-ps-022",
+      "canonical_name": "прагматистская теория истины",
+      "role": "position",
+      "status": "verified_external",
+      "qid": "Q7237641",
+      "label": "pragmatic theory of truth",
+      "description": "theory of truth within pragmatism",
+      "candidate_qids": [
+        "Q7237641"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «pragmatic theory of truth»: единственный hit Q7237641 «pragmatic theory of truth», описание «theory of truth within pragmatism» — точно искомая прагматистская теория истины."
+    },
+    {
+      "temp_id": "w2-cn-007",
+      "canonical_name": "учение об идолах",
+      "role": "conception",
+      "status": "verified_external",
+      "qid": "Q106874630",
+      "label": "Francis Bacon's Idola",
+      "description": "types of thinking described by Francis Bacon that leads to fallacious reasoning",
+      "candidate_qids": [
+        "Q106874630"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «idols of the mind»: единственный hit Q106874630 «Francis Bacon's Idola», alias «idols of the mind»; описание «types of thinking described by Francis Bacon that leads to fallacious reasoning» — учение об идолах Бэкона (w1-p-012)."
+    },
+    {
+      "temp_id": "w2-cn-008",
+      "canonical_name": "животная вера",
+      "role": "conception",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [
+        "Q25326611"
+      ],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «животная вера» — 0. En-запрос «animal faith»: единственный Q25326611 «animal faith», описание «study of animal behaviours that suggest proto-religious faith» — другое понятие (этология/религия животных), не концепция Сантаяны; отклонено. Подходящего нет."
+    },
+    {
+      "temp_id": "w2-ar-014",
+      "canonical_name": "аргумент против врождённых идей",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «аргумент против врождённых идей» — 0; уточняющий en-запрос «argument against innate ideas» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-015",
+      "canonical_name": "аргумент от иллюзий",
+      "role": "argument",
+      "status": "verified_external",
+      "qid": "Q4354764",
+      "label": "argument from illusion",
+      "description": "argument for the existence of sense-data",
+      "candidate_qids": [
+        "Q4354764",
+        "Q120746160"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «argument from illusion»: Q4354764 «argument from illusion», описание «argument for the existence of sense-data» — искомый аргумент. Q120746160 — научная статья об аргументе, отклонена."
+    },
+    {
+      "temp_id": "w2-ar-016",
+      "canonical_name": "аргумент от неразличимости первичных и вторичных качеств",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск по полному русскому названию — 0; уточняющий en-запрос «primary and secondary qualities indistinguishability» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-ar-017",
+      "canonical_name": "аргумент воли к вере",
+      "role": "argument",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «аргумент воли к вере» — 0; уточняющий en-запрос «will to believe argument» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-pr-008",
+      "canonical_name": "проблема причинности",
+      "role": "problem",
+      "status": "no_unambiguous_match",
+      "qid": null,
+      "label": null,
+      "description": null,
+      "candidate_qids": [],
+      "confidence": "low",
+      "reason": "Ru/en-поиск «проблема причинности» — 0; уточняющий en-запрос «problem of causation» — 0. Подходящего кандидата нет."
+    },
+    {
+      "temp_id": "w2-pr-009",
+      "canonical_name": "проблема критерия",
+      "role": "problem",
+      "status": "verified_external",
+      "qid": "Q7246962",
+      "label": "problem of the criterion",
+      "description": "philosophical problem about knowledge",
+      "candidate_qids": [
+        "Q7246962"
+      ],
+      "confidence": "high",
+      "reason": "Ru/en-поиск по русскому названию — 0. En-запрос «problem of the criterion»: единственный hit Q7246962 «problem of the criterion», описание «philosophical problem about knowledge» — искомая проблема критерия."
+    },
+    {
+      "temp_id": "w2-ep-001",
+      "canonical_name": "Средние века",
+      "role": "epoch",
+      "status": "verified_external",
+      "qid": "Q12554",
+      "label": "Средние века",
+      "description": "период европейской истории, следующий за Античностью и предшествующий Новому времени",
+      "candidate_qids": [
+        "Q12554",
+        "Q96735792",
+        "Q23579307",
+        "Q5260655",
+        "Q124761189"
+      ],
+      "confidence": "high",
+      "reason": "Предзаполненный QID сверен через wbgetentities: Q12554 — ru «Средние века», en «Middle Ages», описание «период европейской истории, следующий за Античностью и предшествующий Новому времени», P31=[Q17522177,Q11514315]; wbsearchentities ru/en top-1 — Q12554. Роль epoch подтверждена; Q96735792 — журнал, Q5260655 — массовая культура, Q124761189 — дизамбиг, Q23579307 — геология; отклонены."
+    },
+    {
+      "temp_id": "w2-ep-002",
+      "canonical_name": "Возрождение",
+      "role": "epoch",
+      "status": "verified_external",
+      "qid": "Q4692",
+      "label": "Возрождение",
+      "description": "эпоха в истории культуры Европы",
+      "candidate_qids": [
+        "Q4692",
+        "Q23731823",
+        "Q128593",
+        "Q23789296",
+        "Q1480392",
+        "Q12139010"
+      ],
+      "confidence": "high",
+      "reason": "Предзаполненный QID сверен через wbgetentities: Q4692 — ru «Возрождение», en «Renaissance», описание «эпоха в истории культуры Европы», P31=[Q968159,Q2198855]; wbsearchentities ru/en top-1 — Q4692. Остальные — политические партии, реинкарнация, буддийское понятие; отклонены."
+    },
+    {
+      "temp_id": "w2-ev-001",
+      "canonical_name": "Научная революция",
+      "role": "event",
+      "status": "verified_external",
+      "qid": "Q214078",
+      "label": "Революция в науке",
+      "description": "events that marked the emergence of modern science in the early modern period",
+      "candidate_qids": [
+        "Q214078"
+      ],
+      "confidence": "high",
+      "reason": "Предзаполненный QID сверен через wbgetentities: Q214078 — ru-метка «Революция в науке» (canonical_name «Научная революция» совпал по alias), en «Scientific Revolution», описание «events that marked the emergence of modern science in the early modern period», P31=[Q6428674]; wbsearchentities ru/en — Q214078, match alias. Роль event подтверждена; type_change epoch→event остаётся candidate-only, здесь не меняю."
+    }
+  ],
+  "counts": {
+    "total": 39,
+    "verified_external": 21,
+    "no_unambiguous_match": 15,
+    "needs_review": 3,
+    "not_checked": 0,
+    "by_role": {
+      "work": {
+        "total": 15,
+        "verified_external": 6,
+        "no_unambiguous_match": 8,
+        "needs_review": 1,
+        "not_checked": 0
+      },
+      "concept": {
+        "total": 1,
+        "verified_external": 0,
+        "no_unambiguous_match": 0,
+        "needs_review": 1,
+        "not_checked": 0
+      },
+      "term": {
+        "total": 8,
+        "verified_external": 6,
+        "no_unambiguous_match": 1,
+        "needs_review": 1,
+        "not_checked": 0
+      },
+      "position": {
+        "total": 4,
+        "verified_external": 3,
+        "no_unambiguous_match": 1,
+        "needs_review": 0,
+        "not_checked": 0
+      },
+      "conception": {
+        "total": 2,
+        "verified_external": 1,
+        "no_unambiguous_match": 1,
+        "needs_review": 0,
+        "not_checked": 0
+      },
+      "argument": {
+        "total": 4,
+        "verified_external": 1,
+        "no_unambiguous_match": 3,
+        "needs_review": 0,
+        "not_checked": 0
+      },
+      "problem": {
+        "total": 2,
+        "verified_external": 1,
+        "no_unambiguous_match": 1,
+        "needs_review": 0,
+        "not_checked": 0
+      },
+      "epoch": {
+        "total": 2,
+        "verified_external": 2,
+        "no_unambiguous_match": 0,
+        "needs_review": 0,
+        "not_checked": 0
+      },
+      "event": {
+        "total": 1,
+        "verified_external": 1,
+        "no_unambiguous_match": 0,
+        "needs_review": 0,
+        "not_checked": 0
+      }
+    },
+    "scope_missing_qid_checked": 35,
+    "scope_preexisting_unverified_qid_checked": 4,
+    "roster_additions_total": 200,
+    "roster_additions_verified_external_after_pass": 21,
+    "roster_additions_without_verified_external_qid": 179,
+    "http_requests_attempted": 117,
+    "http_requests_succeeded": 108,
+    "http_429_retried": 9
+  },
+  "notes": [
+    "Скоуп: 35 добавлений с new_entity=true или pre_glm_entity_id=null (qid_status=missing) + 4 добавления с предзаполненным qid_status=unverified (Q2720221, Q12554, Q4692, Q214078); итого 39 в results. Остальные 161 добавление вне W2e (pre-GLM) не проверялись.",
+    "Проверка выполнена для всех 39 кандидатов: все получили ru/en wbsearchentities (HTTP 200); 29 уточняющих запросов; для 4 предзаполненных — wbgetentities. not_checked=0. После остановки по требованию lead новых HTTP-запросов не было; файл собран из уже полученных ответов.",
+    "HTTP-статистика: 117 попыток, 108 успешных (200), 9 ответов HTTP 429; все 429 повторены после Retry-After, результаты получены без потери. Никаких записей в БД/production не было; записан только этот JSON.",
+    "verified_external — высокая уверенность: QID, метка и описание (для 4 предзаполненных также P31) согласуются с ролью. needs_review (3) — правдоподобный, но неоднозначный кандидат; no_unambiguous_match (15) — ни один из top-5 ru/en и follow-up не подошёл (это не утверждение об отсутствии в Wikidata).",
+    "Произведение/издание/рецензия: Q120516944 (статья 1998) для «Смысла истины», Q60266246 и Q60277127 (статьи Nature), Q60266246, Q104233875 отклонены; для «Воли к вере» выбран Q1666123 (лекция 1896), а не сборник Q19102353.",
+    "candidate_qids — все уникальные QID из первичных ru/en top-5 и уточняющих поисков по этому кандидату, включая отклонённых тёзок; для no_unambiguous_match с пустой выдачей — []."
+  ]
+}

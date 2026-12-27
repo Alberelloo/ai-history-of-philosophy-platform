@@ -86,6 +86,8 @@
 
 **W2d (исправленный roster, 27.12):** [w2-mvp-candidate-roster-v1-2026-12-27.json](../research/w2-mvp-candidate-roster-v1-2026-12-27.json) — 200 добавлений ровно по ролям work31/concept59/term17/doctrine18/position34/conception8/argument17/problem9/epoch2/event1/group4. Два retired аргумента заменены валидными pre-GLM: «предвосхищение основания» e_f9e5afcb3ee8 и «дихотомия» e_2eba21a4dd66. Все pre-GLM id снова active; 200 уникальных имён, 4 QID, union покрытия236/254. Пять осознанных type_change помечены candidate-only. Это структурно исправленный кандидатский roster, **НЕ допуск**: QID 196, identity новых, evidence позиций и H2–H4 ещё впереди.
 
+**W2e (QID новых, 27.12):** [w2-new-candidates-qid-verification-2026-12-27.json](../research/w2-new-candidates-qid-verification-2026-12-27.json), merged [roster-v2](../research/w2-mvp-candidate-roster-v2-2026-12-27.json). Проверено 39 targeted additions (35 missing +4 preexisting): **21 verified_external**, 15 no_unambiguous_match, **3 needs_review** (Учебник логики, непознаваемое, ноэсис), 0 not_checked. По additions всего: 21 verified,15 no-match,3 review,161 not_checked. W1 anchors по-прежнему89 verified. Gate G2 ещё не пройден: остаются QID остальных161, identity fragments, evidence-атрибуция позиций/аргументов, факты Wikidata H2 и coverage H4.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
