@@ -88,6 +88,8 @@
 
 **W2e (QID новых, 27.12):** [w2-new-candidates-qid-verification-2026-12-27.json](../research/w2-new-candidates-qid-verification-2026-12-27.json), merged [roster-v2](../research/w2-mvp-candidate-roster-v2-2026-12-27.json). Проверено 39 targeted additions (35 missing +4 preexisting): **21 verified_external**, 15 no_unambiguous_match, **3 needs_review** (Учебник логики, непознаваемое, ноэсис), 0 not_checked. По additions всего: 21 verified,15 no-match,3 review,161 not_checked. W1 anchors по-прежнему89 verified. Gate G2 ещё не пройден: остаются QID остальных161, identity fragments, evidence-атрибуция позиций/аргументов, факты Wikidata H2 и coverage H4.
 
+**W2f (разбор трёх review, 27.12):** [roster-v3](../research/w2-mvp-candidate-roster-v3-2026-12-27.json) — три неоднозначных QID не допущены: «Учебник логики» Q19233142 (автор не подтверждён), «непознаваемое» Q12772446 (общее значение), «ноэсис» Q2575530 (пустое описание). Теперь по additions:21 verified_external,18 no_unambiguous_match,161 not_checked. Это не отказ от сущностей, только запрет недоказанного QID. W2g далее: оставшиеся QID, evidence positions, H2 факты.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
