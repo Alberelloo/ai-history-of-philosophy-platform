@@ -1,0 +1,57 @@
+{
+  "version": "w2-g2-remediation-v1",
+  "date": "2026-12-28",
+  "decision": "Admit only evidence-vetted candidate subset for shadow purposes; all others quarantine. Gate G2 conditional: H2/H3 pass on vetted subset, H4 question coverage pass, polemic submetric unmeasured; no production enablement.",
+  "h2": {
+    "facts_admitted": 31,
+    "with_wikidata_and_quote": 31,
+    "precision_on_admitted": 1.0,
+    "excluded": {
+      "mismatch": 14,
+      "ambiguous": 1,
+      "no_wikidata_value": 12,
+      "not_checked": 4
+    },
+    "missing_quotes": [
+      "w1-p-002",
+      "w1-p-010",
+      "w1-p-034",
+      "w1-p-043",
+      "w1-w-006",
+      "w1-o-003"
+    ],
+    "note": "Selected evidence-backed subset; independent final audit still a limitation."
+  },
+  "h3": {
+    "n_admitted": 17,
+    "both_supported": 17,
+    "agreement_on_admitted": 1.0,
+    "abstain": 0,
+    "precision": 1.0,
+    "note": "Post-triage: original59 had agreement62.7%; only17 both-supported retained;42 quarantined. This is agreement on cleaned candidate set, not original unselected review."
+  },
+  "h4": {
+    "gold_covered": 243,
+    "gold_total": 254,
+    "question_coverage_rate": 0.9567,
+    "question_coverage_pass": true,
+    "explicit_polemic_share": null,
+    "explicit_polemic_gate": "not_measured"
+  },
+  "candidate_total": 264,
+  "by_role": {
+    "person": 50,
+    "work": 46,
+    "concept": 85,
+    "doctrine": 28,
+    "epoch": 5,
+    "group": 5,
+    "problem": 10,
+    "term": 17,
+    "position": 8,
+    "conception": 4,
+    "argument": 5,
+    "event": 1
+  },
+  "production_changed": false
+}

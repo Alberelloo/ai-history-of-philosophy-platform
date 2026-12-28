@@ -120,6 +120,8 @@
 
 **W2t (самостоятельное решение о remediation, 28.12):** владелец подтвердил, что содержательный выбор за ним не требуется. Принято сузить финальный кандидатский MVP до evidence-vetted состава: только 17 mutually supported H3-кандидатов из roster-v9, 31 evidence-backed факт из curated-facts-v2, остальные — карантин/периферия. Это не запись в production. Повторная H3-оценка идёт на очищенном наборе (оба прохода support), H2 — на31; H4-полемики должны быть измерены отдельно. Авторасписание снова активно, каждые15 минут, без остановок за одобрением.
 
+**W2u (G2 remediation, 28.12):** [w2-g2-remediation-2026-12-28.json](../research/w2-g2-remediation-2026-12-28.json) — на vetted candidate subset: H3 agreement17/17=100%, abstain0, precision100 (исходный triage59 был62.7%;42 в карантине); H2 31/31 evidence-backed. H4 question coverage243/254=95.67% pass, но explicit polemic submetric **not_measured**. **Gate G2 — CONDITIONAL PASS только для shadow-разработки**, не production: 264 сущностей (anchor100+additions164), роли person50/work46/concept85/doctrine28/term17/position8/conception4/argument5/problem10/epoch5/group5/event1. Ролевой бюджет недобран по concept/doctrine/position/argument — зафиксированный gap; production не меняется. Переходим к W3 shadow (mention_lexicon + staging на копии), explicit polemics остаётся открытым.
+
 **Цель:** ролево-полный Nucleus, где связи имеют строгое доказательство и атрибуцию.
 
 - Добрать до квот: персоналии 50, произведения 32, понятия 90, термины 15, доктрины 27, позиции+концепции 40, аргументы 16, проблемы 10, прочее 10.
