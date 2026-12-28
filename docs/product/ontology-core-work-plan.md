@@ -134,6 +134,8 @@
 
 ### Волна 3 — `mention_lexicon` ядра и staging-пересчёт (3–5 дней)
 
+**W3a (shadow lexicon, 28.12):** [core-v1-mention-lexicon-v0-shadow-2026-12-28.json](../research/core-v1-mention-lexicon-v0-shadow-2026-12-28.json) — name-level default-deny лексикон на264 канонических имён vetted-состава: **107 approved (person/work/epoch/group/event proper names)**, **157 restricted/context_only** (общие concepts/terms/doctrines/arguments/positions и др. без контекстного gate). Алиасы из БД не включены. SHA-256 9f417b3d…4842. Это только shadow JSON, без миграции/записи в production; следующий шаг W3b — staging-пересчёт по этому лексикону и регрессии.
+
 **Цель:** чистые упоминания без глобальных флагов в `entities.primary`.
 
 - Спроектировать и внедрить versioned name-level `mention_lexicon`: `name_id`, `entity_id`, canonical surface, language, kind, match_mode, status, confidence, policy_version, decided_by/model, reason/evidence, provenance. Default-deny для всего, чего нет в лексиконе.
