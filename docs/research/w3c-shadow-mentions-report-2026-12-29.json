@@ -1,0 +1,21 @@
+{
+  "version": "w3c-shadow-build-v1",
+  "date": "2026-12-29",
+  "build_id": "shadow-w3-b8598b03baa0",
+  "snapshot": "core-v1-2026-12-27",
+  "lexicon_sha256": "b8598b03baa07e34996dee32d78aab080d109498223f3acb5cebfcf8d21bb509",
+  "approved_names": 92,
+  "active_docs_scanned": 395526,
+  "mentions_total": 6085,
+  "entities_with_mentions": 53,
+  "mentions_by_role": {
+    "person": 5917,
+    "work": 168
+  },
+  "excluded_names_emitted": 0,
+  "shape_violations": 0,
+  "seconds": 109.7,
+  "shadow_db": "C:\\Users\\Ivano\\Desktop\\ai-philosophy-platform\\sources-all\\.stack\\core-v1-shadow-w3\\mentions_shadow_v1.db",
+  "production_changed": false,
+  "note": "Shadow only exact canonical-name matching. Restricted/context_only names and all DB aliases are never emitted. No staging swap or production write performed."
+}
