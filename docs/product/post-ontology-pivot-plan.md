@@ -1,0 +1,52 @@
+# После H1 NO-GO: автономный план semantic-first
+
+**Дата:** 29.12.2026. **Статус:** активен; production-БД/поиск/ассистент не меняются без отдельного пройденного gate.
+
+## Почему
+
+Две ограниченные онтологические гипотезы на frozen core-v1 дали отрицательный H1:
+- core-mention priority: recall@5 0.1929→0.1673 (Δ−0.0256);
+- one-hop query expansion: 0.1929→0.1870 (Δ−0.0059).
+
+Расширять ядро до1000 и включать ontology expansion в production не оправдано. При этом lexical baseline слабый (recall@5≈19.3%), а jina-v3 semantic намеренно был отключён и неполон. Следующий проверяемый приоритет — semantic retrieval; онтология допускается только как надстройка после успешного H1.
+
+## Phase S0 — инвентаризация semantic-слоя (только чтение/копии)
+
+1. На core-v1 snapshot зафиксировать: активные docs по источникам, `docs.embedded` (34758 из395526≈8.8%, но проверить, сколько это реально jina-v3 vs demo 8-мерных векторов), коллекции Qdrant, dimension/model/collection names, `vectors_done`, hash/index version.
+2. Найти актуальные скрипты DirectML jina-v3 (`embed_server_dml.py`, `embeddings_catchup.py`), проверить совместимость dim1024, task_id passage/query, pooling/L2, id mapping paragraph_id, unique constraints.
+3. Заморозить operational protocol S1: те же254 answerable +20 negative, snapshot core-v1, lexical baseline0.1929, semantic-only и hybrid RRF отчёты раздельно. H1 primary: hybrid (lexical+semantic) recall@5 Δ≥+0.05 vs lexical, paired test p<0.05; secondary recall@10/MRR/hit@5, per-stratum и negative candidate counts. Порог не менять после результатов.
+4. Оценить время/память/GPU и объём недостающих векторов. Работать на копии search DB+Qdrant, production не писать. Если DirectML недоступен, использовать CPU/иной разрешённый runtime с замером, не менять production.
+
+**Gate S0:** протокол заморожен, известны реальная semantic coverage, модель/размерность, план досчёта; estimated cost/time приемлемы.
+
+## Phase S1 — досчёт/восстановление semantic индекса на копии
+
+1. Запустить идемпотентный catch-up только для active docs с отсутствующими/несовпадающими jina-v3 векторами; checkpoint/batch, пропуск уже корректных, логи прогресса/ошибок.
+2. Проверить полноту: активные docs с корректным вектором → стремимся к100% (или зафиксированному допустимому порогу≥95% с объяснением); размерность1024, id mapping, отсутствие demo-векторов в индексе jina-v3. Перезапуск не дублирует точки.
+3. Сохранить отчёт покрытия/скорости/ошибок; никаких production-записей.
+
+**Gate S1:** semantic index досчитан на копии, покрытие/целостность подтверждены, ошибок/дублей нет.
+
+## Phase S2 — H1 semantic/hybrid baseline и сравнение
+
+1. Реализовать/прогнать evaluation harness (можно поверх Searcher.search с local Jina или retrieval semantic rankings) на тех же254: lexical-only, semantic-only, hybrid RRF lexical+semantic. Сохранить per-question found/recall/MRR/latency и параметры.
+2. Primary H1 = hybrid vs lexical Δrecall@5≥+0.05, paired p<0.05. Отдельно отчитаться semantic-only; проверить stratified и negative controls. Приемлемо, если semantic улучшает часть вопросов без деградации; итог — честный go/no-go.
+3. Если H1 semantic PASS: зафиксировать новый baseline, далее отдельно проверить добавляет ли curated core signal поверх hybrid (priority и/или expansion, один ограниченный эксперимент с тем же Δ≥+0.05). Только при incremental PASS рассматривать ontology.
+4. Если H1 semantic FAIL: остановить semantic-first без расширения ядра; отчёт с причинами/метриками; сохранить стенд и отрицательный результат; следующий приоритет — продуктовая полезность/качество B2G контента, не онтология.
+
+## Phase S3 — только при обоих PASS
+
+- Обновить OpenSpec/design, добавить тесты, чистка, shadow-swap и production gate отдельным изменением; измерить H5 answer-level на том же golden suite (coverage/refusal/faithfulness/correctness/citations), не заявлять человеческую валидацию.
+- Если включение production требует дополнительных ресурсов/времени, зафиксировать план и не включать без данных.
+
+## Параллельный трек (не блокирует semantic)
+
+- **B2G-полезность без онтологии:** проверить, какие ответы/карточки/источники реально нужны; можно улучшать качество цитат/отказов/prompt на RAG-only с замороженным A/B по тем же274 и не менять онтологию.
+- **Долги доказательности:** хранить открытыми H2/H3/H4 (6 фактов без цитат, 7 полемик не измерено, 42 H3-кандидата в карантине); не выдавать карантин за ядро.
+
+## Управление очередью
+
+- Расписание активное, каждые15 минут; после каждого S-шага обновить план/OpenSpec progress, коммит/push.
+- Содержательные решения (какой runtime, порог покрытия≥95%, остановиться/продолжить по результату) принимать самостоятельно по данным, не спрашивая владельца.
+- Останавливаться только: при объективной невозможности (нет GPU/модели/данных), после чёткого FAIL-вердикта semantic-first или после выполнения выбранного ограниченного цикла с итоговым отчётом.
+- Production-БД и текущий default RAG-only none не менять до всех применимых gates.
