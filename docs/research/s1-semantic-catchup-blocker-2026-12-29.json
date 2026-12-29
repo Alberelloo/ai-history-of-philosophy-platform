@@ -1,0 +1,28 @@
+{
+  "version": "s1-semantic-catchup-blocker-v1",
+  "date": "2026-12-29",
+  "status": "S1 BLOCKED on available local runtime performance",
+  "work_copy": "sources-all/.stack/core-v1-semantic-work",
+  "embedded_at_stop": 309,
+  "jina_distinct_hashes_at_stop": 304,
+  "remaining_active_docs": 395217,
+  "elapsed_s_to_300": 873.2,
+  "observed_docs_per_s": 0.344,
+  "estimated_remaining_days": 13.3,
+  "attempts": [
+    {
+      "chunk": 32,
+      "result": "DirectML UnicodeDecodeError/EP error -> CPU fallback; stopped"
+    },
+    {
+      "chunk": 8,
+      "result": "DirectML failed on large source after first4 docs, CPU fallback; stopped"
+    },
+    {
+      "chunk": 1,
+      "result": "DirectML stable,309 embedded before stop, but ~0.34 docs/s (source loading + per-doc Qdrant/SQLite overhead); ~13.5 days remaining"
+    }
+  ],
+  "production_changed": false,
+  "decision": "Do not wait weeks or treat partial semantic index as valid H1. Stop catch-up and semantic-first rollout. A fair hybrid H1 on <1% coverage would be biased. Next options are infrastructure change (Qdrant server/remote embedding, batched indexer) or non-ontology product work; no additional owner permission needed to choose, but this local runtime cannot complete S1 within reasonable cycle."
+}
