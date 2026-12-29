@@ -1,0 +1,57 @@
+{
+  "version": "s0-semantic-inventory-v1",
+  "date": "2026-12-29",
+  "snapshot": "sources-all/.stack/core-v1-2026-12-27",
+  "active_docs": 395526,
+  "docs_with_real_jina_hash": 27750,
+  "jina_active_coverage": 0.07016,
+  "docs_marked_embedded": 34758,
+  "embedded_flag_not_jina": 8727,
+  "demo_hashes_total": 7920,
+  "jina_hashes_distinct": 25465,
+  "qdrant_jina_points": 33446,
+  "qdrant_jina_points_excess_over_active_jina_hashes": 5696,
+  "missing_active_docs_for_jina": 367776,
+  "collections": {
+    "demo": {
+      "name": "paragraphs__demo_embeddings",
+      "dim": 8,
+      "distance": "Cosine"
+    },
+    "jina": {
+      "name": "paragraphs__jina_v3",
+      "dim": 1024,
+      "distance": "Cosine"
+    }
+  },
+  "state": {
+    "active_collection": "paragraphs__jina_v3",
+    "active_model": "jina-v3"
+  },
+  "runtime": "Intel Arc DirectML prior bench ~19 docs/s after warmup but earlier catchup4d failed UnicodeDecodeError and fell back CPU; runtime health must be smoke-tested in S1",
+  "estimated_gpu_time_hours_at_19_docs_s": 5.38,
+  "protocol": {
+    "questions": 254,
+    "negatives": 20,
+    "baseline_recall5": 0.1929,
+    "variants": [
+      "lexical-only",
+      "semantic-only",
+      "hybrid RRF lexical+semantic"
+    ],
+    "h1_primary": "hybrid vs lexical Δrecall@5 >= +0.05 and paired p<0.05",
+    "secondary": [
+      "recall@10",
+      "MRR",
+      "hit@5",
+      "by_stratum",
+      "negative_candidate_count"
+    ],
+    "semantic_model": "jina-v3 dim1024",
+    "region": "RU",
+    "top_k": 10,
+    "per_chapter": 10,
+    "no_ontology": true
+  },
+  "conclusion": "S0 PASS: inventory done; protocol frozen; real semantic coverage only7.02%; Qdrant33446 vs active jina hashes27750 discrepancy means S1 must reconcile/reindex from clean copy before trusting semantic results."
+}
