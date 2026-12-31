@@ -115,6 +115,8 @@
 
 **I2. Stable embedding worker.** Реализовать/поднять отдельный CPU embedding worker для query (CPU уже даёт~0.2с/вопрос) с health/retry/queue; убедиться, что HTTP-поиск не зависит от in-process DirectML. Прогнать smoke на254 вопросах.
 
+- **31.12 I2 PASS (shadow):** [i2-cpu-worker-2026-12-31.json](../research/i2-cpu-worker-2026-12-31.json). Поднят отдельный stdlib HTTP worker `sources-all/.stack/i2_cpu_embed_worker.py` на127.0.0.1:8765: jina-v3 dim1024, CPUExecutionProvider, task_id0, `/health` ok (load5.4с), `/embed` only task=query. Все254 вопроса прогнаны батчами8: total151с, mean request4.665с, **0.583с/вопрос**, maxdiff к эталонным S2 CPU-векторам **0.0**. Worker не зависит от DirectML/GPU и production не меняет; остаётся запущенным для shadow. Следующий I3 — код semantic-only/fail-open lexical и тесты.
+
 **I3. Код semantic-only/fail-open lexical.** Реализовать в рабочей ветке по OpenSpec `enable-semantic-retrieval-rollout`: semantic-only режим, lexical fallback для19366 missing/при недоступности semantic, health/degradation, без онтологии. Добавить сценарные/нормативные тесты, ruff/lint-imports/затронутые pytest, verification/progress. Сначала shadow/staging копия, production не трогать до gate.
 
 **I4. Shadow/staging gate.** На фактическом HTTP-сервисе/semantic-only shadow прогнать254+20, сверить recall/H5, latency/error; только при PASS — production gate/включение. Если latency/worker/код не готовы — фиксировать точный blocker и не включать production.

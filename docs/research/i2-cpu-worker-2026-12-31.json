@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-31",
+  "worker": "i2_cpu_embed_worker.py",
+  "url": "http://127.0.0.1:8765",
+  "health": {
+    "status": "ok",
+    "model": "jina-v3",
+    "dimension": 1024,
+    "provider": "CPUExecutionProvider",
+    "task_id": 0,
+    "backend": "onnxruntime-local",
+    "load_seconds": 5.4
+  },
+  "n_queries": 254,
+  "batch_size": 8,
+  "requests": 32,
+  "total_seconds": 151.0,
+  "mean_request_seconds": 4.665,
+  "mean_per_query_seconds": 0.583,
+  "maxdiff_vs_cached_cpu_vectors": 0.0,
+  "note": "CPU-only stable shadow worker; task_id0 query embeddings; no GPU/DirectML dependency; production unchanged"
+}
