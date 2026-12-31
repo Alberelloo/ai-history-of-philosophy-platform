@@ -12,7 +12,7 @@ from philograph.platform.health import Health
 from philograph.platform.queue import Job, Queue
 from philograph.platform.web import create_app
 from philograph.search.indexing import Indexer
-from philograph.search.searching import Query, Searcher
+from philograph.search.searching import Query, Searcher, SearchMode
 
 EVENTS = ("source.published", "source.unpublished", "source.deleted", "source.access_changed")
 
@@ -29,6 +29,7 @@ class SearchBody(BaseModel):
     per_chapter: int = Field(default=3, ge=1, le=20)
     limit: int = Field(default=10, ge=1, le=50)
     region: str | None = None  # регион читателя; нет значения — неизвестный регион
+    mode: SearchMode = "hybrid"  # semantic_only — только смысл с lexical fallback, без онтологии
 
 
 def build_app(searcher: Searcher, indexer: Indexer, health: Health | None = None) -> FastAPI:
