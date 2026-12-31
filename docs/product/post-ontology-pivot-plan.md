@@ -123,6 +123,10 @@
 
 **I4. Shadow/staging gate.** На фактическом HTTP-сервисе/semantic-only shadow прогнать254+20, сверить recall/H5, latency/error; только при PASS — production gate/включение. Если latency/worker/код не готовы — фиксировать точный blocker и не включать production.
 
+- **31.12 I3 PASS:** реализован `semantic_only` в `Searcher`/HTTP SearchBody: только cosine ranking, extra_terms/priority игнорируются, default hybrid не изменён; fail-open lexical при недоступности/недостатке semantic, uncovered docs доступны lexical-хвостом; добавлены event mode и coverage cache. Оптимизация: при полной semantic-странице lexical не считается (lazy fast path), иначе latency включала медленный lexical SQLite. `tests/search` 50 passed, ruff passed, lint-imports 3 kept/0 broken (проверки исполнителя I3; основные tests/search повторно подтверждены). Коммит `7eac217`; lazy fast path — следующий коммит.
+
+- **31.12 I4 shadow PASS:** [i4-shadow-e2e-2026-12-31.json](../research/i4-shadow-e2e-2026-12-31.json). Реальный `Searcher.search(mode='semantic_only')` + CPU worker8765 + Qdrant1.21 server6333 на work DB,254 вопроса: latency **mean0.782с**, p50 0.754, **p95 1.053с**, max2.998с (SLA p95≤2с PASS); recall@5 **0.3189**, MRR0.2645, hit5 0.3740; semantic_used true253/254, pure-semantic found_by253; exact set parity с S2 206/254; errors0. Coverage warm один раз14с (383600 scroll), затем кэш. Shadow gate PASS; production не включался: нужно подключить CPU worker/Qdrant server к сервисной конфигурации и пройти отдельный production gate. Ontology выключена.
+
 **Автономность:** расписание бесконечно/по необходимости; при сбоях делать retry, искать portable/альтернативный путь, фиксировать прогресс. Содержательные решения принимать самостоятельно, пользователя не спрашивать. Онтология выключена.
 
 **R3. Production gate.** Только после R1 PASS и R2 тестов: shadow-включение semantic-only, замер latency/ошибок, отчёт; затем отдельный production gate. Онтология остаётся выключенной.

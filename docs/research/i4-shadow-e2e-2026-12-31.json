@@ -1,0 +1,6376 @@
+{
+  "version": "i4-shadow-e2e-v1",
+  "date": "2026-12-31",
+  "mode": "semantic_only",
+  "questions": 254,
+  "coverage_paragraphs": 376160,
+  "coverage_warm_seconds": 212.7,
+  "latency": {
+    "mean": 0.782,
+    "p50": 0.754,
+    "p95": 1.053,
+    "max": 2.998
+  },
+  "recall5": 0.3189,
+  "mrr": 0.2645,
+  "hit5": 0.374,
+  "semantic_used_true": 253,
+  "pure_semantic_found_by_only": 253,
+  "matched_s2_exact_found_set": 206,
+  "rows": [
+    {
+      "id": "core-v1-0001",
+      "stratum": "attribution",
+      "found": [
+        "p_2863b392a9cb",
+        "p_361b010812a5",
+        "p_4706422aa4d2",
+        "p_95996fe1c312",
+        "p_c88b138a1d28",
+        "p_ff858e097539",
+        "p_011ec0bb309e",
+        "p_0a87c6e3a559",
+        "p_fe343c4c9a20",
+        "p_f7cbe7a6fb74"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.308,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0002",
+      "stratum": "problem",
+      "found": [
+        "p_c95407a0c118",
+        "p_b7ad20e8f1a2",
+        "p_cbf4ddfcbb8e",
+        "p_c119c1d26c59",
+        "p_2863b392a9cb",
+        "p_7eac4aaa61cb",
+        "p_6b9dd5178b57",
+        "p_9661170b51a7",
+        "p_b72c17de2d04",
+        "p_5df070ddb7dd"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.406,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0003",
+      "stratum": "argument",
+      "found": [
+        "p_70dde43dc8bf",
+        "p_a1f9a417dd0d",
+        "p_2cb95d7357bd",
+        "p_6e9f66d60a73",
+        "p_aa60d7004a9c",
+        "p_d135b981199d",
+        "p_fbe84062767a",
+        "p_b325e75d023e",
+        "p_e330dca5a96c",
+        "p_7bbc52e90ce4"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.551,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0004",
+      "stratum": "distinction",
+      "found": [
+        "p_343dc5296a83",
+        "p_3580fce4485d",
+        "p_502d3e715ca7",
+        "p_33de45540c2f",
+        "p_2d19a7bea179",
+        "p_41c46f9fd050",
+        "p_7e0576e58f20",
+        "p_15d2c331f327",
+        "p_7c0259534480",
+        "p_5405211da8e9"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.776,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0005",
+      "stratum": "attribution",
+      "found": [
+        "p_37d010decbc1",
+        "p_9616242a1638",
+        "p_7af05fc1194a",
+        "p_7b8002594707",
+        "p_e6aec1701d1f",
+        "p_bf83734c6f6e",
+        "p_b6fba7d57a75",
+        "p_6ee4b9a0ca21",
+        "p_b38419ba0bef",
+        "p_189a0e093316"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.546,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0006",
+      "stratum": "definition",
+      "found": [
+        "p_379823c74e16",
+        "p_66aa5fe7ca03",
+        "p_41bc7d80ea8d",
+        "p_bdfa9bf3d969",
+        "p_e6aec1701d1f",
+        "p_fe5c400af64b",
+        "p_a77be2872e4a",
+        "p_b76e419ece5f",
+        "p_5a948f99a1d4",
+        "p_8fb9dea18b60"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.645,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0007",
+      "stratum": "application",
+      "found": [
+        "p_a4e45c33b874",
+        "p_d4ac410785b9",
+        "p_b2bb083e8940",
+        "p_2bea6d50b216",
+        "p_81c6d48e0b96",
+        "p_8cabb21764c4",
+        "p_9ca2da5c5fc1",
+        "p_0b9b07439053",
+        "p_de44a2529cf1",
+        "p_96da623d13ce"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.592,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0008",
+      "stratum": "attribution",
+      "found": [
+        "p_5c32b6475f90",
+        "p_edf3668b91fe",
+        "p_d51c28b885b1",
+        "p_7fed2ed250b7",
+        "p_0ccb2ea79a31",
+        "p_41bbac3020b7",
+        "p_24f3db13d60a",
+        "p_5d4a6f503bbd",
+        "p_a241860cca6d",
+        "p_631bc59effed"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.662,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0009",
+      "stratum": "problem",
+      "found": [
+        "p_5c32b6475f90",
+        "p_eb743cb74c84",
+        "p_0ccb2ea79a31",
+        "p_d51c28b885b1",
+        "p_edf3668b91fe",
+        "p_6d1e502543aa",
+        "p_c055820ee3c0",
+        "p_47a90ff77cd6",
+        "p_24f3db13d60a",
+        "p_23c14cee69aa"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.554,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0010",
+      "stratum": "argument",
+      "found": [
+        "p_60d30e02b93f",
+        "p_5c32b6475f90",
+        "p_b422c219c981",
+        "p_1c5ab96c4a20",
+        "p_d78f2a321895",
+        "p_854dffcb1a4f",
+        "p_d51c28b885b1",
+        "p_ef59ed88bc0d",
+        "p_631bc59effed",
+        "p_f9bf453c1d44"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.2,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.819,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0011",
+      "stratum": "distinction",
+      "found": [
+        "p_5c32b6475f90",
+        "p_631bc59effed",
+        "p_fdba042e7fe9",
+        "p_d51c28b885b1",
+        "p_edf3668b91fe",
+        "p_3e888866af99",
+        "p_7fed2ed250b7",
+        "p_0ccb2ea79a31",
+        "p_4865655aa864",
+        "p_24f3db13d60a"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.962,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0012",
+      "stratum": "argument",
+      "found": [
+        "p_c77cb8398cb3",
+        "p_99dee66da7b2",
+        "p_796410ba7722",
+        "p_2740a58fb381",
+        "p_595f2a8ace87",
+        "p_1440d894d787",
+        "p_2bf8344fd23f",
+        "p_5da6340c4045",
+        "p_3d93c7f10fd1",
+        "p_d5fe6933079c"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.16666666666666666,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.748,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0013",
+      "stratum": "definition",
+      "found": [
+        "p_df732fe1be59",
+        "p_16f113859e68",
+        "p_e6e6e814ccb1",
+        "p_e868983e261a",
+        "p_7318867cd200",
+        "p_0dd8b83e9266",
+        "p_429a20d8e5c7",
+        "p_ee6e55db3c6d",
+        "p_ab8699bebaf0",
+        "p_d07d87eaaa7e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.708,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0014",
+      "stratum": "argument",
+      "found": [
+        "p_a6e0815affe8",
+        "p_1375b4ff9e45",
+        "p_346a4a36e009",
+        "p_97aaa6de6f13",
+        "p_d630400b58dc",
+        "p_33e25eb23b6f",
+        "p_570b35ad055c",
+        "p_f94bca180ee5",
+        "p_f8a5eb942a43",
+        "p_351b14d4253f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.835,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0015",
+      "stratum": "attribution",
+      "found": [
+        "p_94de48e54351",
+        "p_f8a5eb942a43",
+        "p_113b677ed312",
+        "p_346a4a36e009",
+        "p_215ad5b63fde",
+        "p_33e25eb23b6f",
+        "p_e042ec6ca11a",
+        "p_c7ac13c6fb74",
+        "p_aa7bfb31ae5e",
+        "p_a6e0815affe8"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.596,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0016",
+      "stratum": "application",
+      "found": [
+        "p_21f5c1e31b82",
+        "p_234da015c4b9",
+        "p_dc6ae01ce3c6",
+        "p_274c11560952",
+        "p_d46cdbfc112b",
+        "p_c1b0384dc7b9",
+        "p_8eb7b18d6044",
+        "p_f4afb17363b5",
+        "p_4922364777a9",
+        "p_18f5f8d976d0"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.754,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0017",
+      "stratum": "problem",
+      "found": [
+        "p_28f0147b6d7b",
+        "p_954c5dbcefae",
+        "p_4ba3e4167bc0",
+        "p_922a7354d491",
+        "p_e388addfa9fc",
+        "p_2e5f78c66cfb",
+        "p_c4ee4eb03422",
+        "p_105c0cde2c29",
+        "p_5e8ea0eb5d3f",
+        "p_9999aec74480"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.654,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0018",
+      "stratum": "argument",
+      "found": [
+        "p_0cf079a18a0c",
+        "p_b435c3369cf7",
+        "p_124b992bdcbb",
+        "p_71a097cdd46a",
+        "p_0242224c1f12",
+        "p_83459e6a70a7",
+        "p_ee7f86dd9aca",
+        "p_4d4d5939e649",
+        "p_a8cc23ea37ea",
+        "p_f4d8a86b4a81"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.766,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0019",
+      "stratum": "problem",
+      "found": [
+        "p_85ed5ea8ad43",
+        "p_71a097cdd46a",
+        "p_dc0023ab3993",
+        "p_83459e6a70a7",
+        "p_0a1999cd1870",
+        "p_ce96987c7b01",
+        "p_8fb1d8943b62",
+        "p_f65cf8ad75e4",
+        "p_0cf079a18a0c",
+        "p_c6dbfcc399d5"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.803,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0020",
+      "stratum": "application",
+      "found": [
+        "p_4bf6a618ea2e",
+        "p_3f1a01d0811b",
+        "p_21a01924a641",
+        "p_3f6164db3f85",
+        "p_0edf45d4963d",
+        "p_8ef032e3372d",
+        "p_af7e6638edd1",
+        "p_611810b6c715",
+        "p_aa687a2978b4",
+        "p_7b675fcdc876"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": false,
+      "seconds": 2.998,
+      "found_by": [
+        "lexical",
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0021",
+      "stratum": "distinction",
+      "found": [
+        "p_2fcd9ea5d926",
+        "p_0067bbec8574",
+        "p_0065108bfee5",
+        "p_41658d445696",
+        "p_26603893436a",
+        "p_e73cdc7f2e5f",
+        "p_b47791eb0ca2",
+        "p_cc206a2c0817",
+        "p_0b26f755acb6",
+        "p_bb92466a3641"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.146,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0022",
+      "stratum": "argument",
+      "found": [
+        "p_ad0126046a0c",
+        "p_dd069085ca5a",
+        "p_6aecb62cb3da",
+        "p_051af18ed04c",
+        "p_472835303927",
+        "p_5d6397833f81",
+        "p_e938135feb1f",
+        "p_11a72dfea960",
+        "p_7bcb1f3290a3",
+        "p_2bd4dfbd8b67"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.772,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0023",
+      "stratum": "argument",
+      "found": [
+        "p_aac491bf2ec6",
+        "p_629b83c2709c",
+        "p_7f3e4edf0c39",
+        "p_b78173bc2491",
+        "p_db3cae951f7f",
+        "p_e59a545b55e8",
+        "p_5b3812a2a439",
+        "p_7ac8aba79057",
+        "p_acf93f51b2c9",
+        "p_fbfefb98f28f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.627,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0024",
+      "stratum": "definition",
+      "found": [
+        "p_46aaddb4e53c",
+        "p_fec301851401",
+        "p_7b8ead628e25",
+        "p_9c8d986ae813",
+        "p_93e8b52f7a6f",
+        "p_f4114235fb24",
+        "p_336bdb84a5f2",
+        "p_5b40f91a5dfc",
+        "p_1386e24eaac7",
+        "p_9865ba471112"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.643,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0025",
+      "stratum": "definition",
+      "found": [
+        "p_91ff68d4838e",
+        "p_aae25892787e",
+        "p_ff32aea4b47b",
+        "p_43c86bf12b9a",
+        "p_f389f528b7f8",
+        "p_0f6fbc2d2748",
+        "p_9625032eb565",
+        "p_c62efad30d38",
+        "p_dd4e8001fbb6",
+        "p_bdaaa9c21ca7"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.14285714285714285,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.614,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0026",
+      "stratum": "application",
+      "found": [
+        "p_27688b853578",
+        "p_56dbb0d2d655",
+        "p_c8e436fe0329",
+        "p_3ebe65c0fefe",
+        "p_341281e60652",
+        "p_d5dc06b04e46",
+        "p_d8875e9e2839",
+        "p_e01e3eae0616",
+        "p_dea27b061aac",
+        "p_5bc4d3c7213c"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.609,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0027",
+      "stratum": "definition",
+      "found": [
+        "p_656dfe37cb82",
+        "p_2af449f7ecdd",
+        "p_41bb776be90c",
+        "p_dcf3358d25ab",
+        "p_166923e7ba76",
+        "p_90088606ecdc",
+        "p_c54a992b2559",
+        "p_27465b115f84",
+        "p_2a5d9ddf7d28",
+        "p_95fa9f9c6b16"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.542,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0028",
+      "stratum": "attribution",
+      "found": [
+        "p_8289ebc168cb",
+        "p_814a9276397f",
+        "p_d2627ad28413",
+        "p_3b87b57aa304",
+        "p_e6859ca06d4a",
+        "p_632d951b630e",
+        "p_d90cbbf60b0b",
+        "p_a08fa1d88795",
+        "p_451f7cb2af65",
+        "p_3a997643ad2b"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.8,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0029",
+      "stratum": "application",
+      "found": [
+        "p_0b16cf461bf9",
+        "p_34e016947b92",
+        "p_b109f72a3457",
+        "p_b1a58fc5deda",
+        "p_4280fc873f06",
+        "p_ca263e258f71",
+        "p_fbb37ed67f36",
+        "p_b2072df80047",
+        "p_fcb09411328e",
+        "p_058f3e2b4c6e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.711,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0030",
+      "stratum": "attribution",
+      "found": [
+        "p_b109f72a3457",
+        "p_d84332b2444b",
+        "p_0b16cf461bf9",
+        "p_b1a58fc5deda",
+        "p_05cb51007bc8",
+        "p_bb0de9107be5",
+        "p_34e016947b92",
+        "p_2c0ad908c304",
+        "p_f8858d8a4c8f",
+        "p_d9e561b74b8f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.598,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0031",
+      "stratum": "distinction",
+      "found": [
+        "p_5f41e935c68b",
+        "p_bb0de9107be5",
+        "p_fbb37ed67f36",
+        "p_f60bcb9fb610",
+        "p_7ffbc0a59a2b",
+        "p_b2072df80047",
+        "p_fcf631264fd7",
+        "p_058f3e2b4c6e",
+        "p_8fb68d5f2c0c",
+        "p_823ed157c62e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.621,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0032",
+      "stratum": "attribution",
+      "found": [
+        "p_ec52c5a17008",
+        "p_309392a5c6b7",
+        "p_27ecaa933385",
+        "p_d9dea1211645",
+        "p_0f5a4b627f8b",
+        "p_4c0d36bf58f9",
+        "p_b443c645f8b4",
+        "p_e2deca8607f1",
+        "p_730d75a749f0",
+        "p_14c26bca480d"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.72,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0033",
+      "stratum": "distinction",
+      "found": [
+        "p_309392a5c6b7",
+        "p_ec52c5a17008",
+        "p_aae0cb737a97",
+        "p_7bce897644ee",
+        "p_529c38236c60",
+        "p_e2deca8607f1",
+        "p_8e7d3cc69bbc",
+        "p_0061470ab0e0",
+        "p_eb743cb74c84",
+        "p_792e65b28f5e"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.723,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0034",
+      "stratum": "attribution",
+      "found": [
+        "p_4a4afda38a25",
+        "p_010306b2947f",
+        "p_5157cb54a2ee",
+        "p_4d5788d50557",
+        "p_605449c5e8f0",
+        "p_82965f3b9ffe",
+        "p_10ba08f900ce",
+        "p_48d903eb892d",
+        "p_036c2ea118c4",
+        "p_26cd72acc449"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.844,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0035",
+      "stratum": "definition",
+      "found": [
+        "p_b677ba5845d8",
+        "p_1cf392d78625",
+        "p_cde87c6d28de",
+        "p_abe343818fd8",
+        "p_6c84800fd202",
+        "p_46481e8e800e",
+        "p_14a357e7acee",
+        "p_b8eacac6d7c2",
+        "p_9c3e36712f21",
+        "p_1b05c0fc3537"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.891,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0036",
+      "stratum": "problem",
+      "found": [
+        "p_1cf392d78625",
+        "p_789f13a6f9f9",
+        "p_1b05c0fc3537",
+        "p_abe343818fd8",
+        "p_24fe252b483a",
+        "p_0d666444cc76",
+        "p_14a357e7acee",
+        "p_dfcfcc9810d0",
+        "p_095db2c47560",
+        "p_682f7e2b2132"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.003,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0037",
+      "stratum": "attribution",
+      "found": [
+        "p_b203ef7786d3",
+        "p_72dbf0167b33",
+        "p_3e48df9d5e3c",
+        "p_303de9543953",
+        "p_d2d1e7f12c6a",
+        "p_30b020b11cb8",
+        "p_5ecda150fdb3",
+        "p_eb743cb74c84",
+        "p_0fb0e86fa51e",
+        "p_afdaa0f0b92e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.593,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0038",
+      "stratum": "distinction",
+      "found": [
+        "p_072e8692f55f",
+        "p_c7f1bf9927eb",
+        "p_0d666444cc76",
+        "p_a01055f45929",
+        "p_377568f9ebb9",
+        "p_ca7677721e60",
+        "p_d63207df9a2b",
+        "p_ca402562b840",
+        "p_4c0d04c4a6e0",
+        "p_00a97d54bc90"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.628,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0039",
+      "stratum": "attribution",
+      "found": [
+        "p_8a8259d30b4c",
+        "p_6971351659b1",
+        "p_fb0adba9149a",
+        "p_c8ce496c7a7f",
+        "p_e2fe975a3b9a",
+        "p_14eb6029e5d6",
+        "p_3d17ac24b06c",
+        "p_2b9f157ecb93",
+        "p_07edd769b7bf",
+        "p_f7a6c8e3f00d"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.715,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0040",
+      "stratum": "problem",
+      "found": [
+        "p_359ec165c0d6",
+        "p_c47a42c7d44a",
+        "p_c8ce496c7a7f",
+        "p_3598db242586",
+        "p_d0489d45e529",
+        "p_c7edd78b6f41",
+        "p_cef9f13a4ec4",
+        "p_374d86b307ae",
+        "p_23656ad17947",
+        "p_6453362c2554"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.635,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0041",
+      "stratum": "argument",
+      "found": [
+        "p_981e549e1bb0",
+        "p_9ff75c7f60da",
+        "p_a845b395ab84",
+        "p_c577801db02f",
+        "p_b3c794494c1d",
+        "p_ab2c5cd6ae8d",
+        "p_7e64aff18a2d",
+        "p_923dd8858402",
+        "p_4ed78db61996",
+        "p_5531ab17c74f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.754,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0042",
+      "stratum": "distinction",
+      "found": [
+        "p_4a60a285cfde",
+        "p_7e64aff18a2d",
+        "p_b3c794494c1d",
+        "p_141f103fbc30",
+        "p_d1e4a31e5de4",
+        "p_9b53bf7c39c1",
+        "p_b3ef961f30fc",
+        "p_923dd8858402",
+        "p_e912d5b29560",
+        "p_ab2c5cd6ae8d"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.654,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0043",
+      "stratum": "application",
+      "found": [
+        "p_e912d5b29560",
+        "p_b3c794494c1d",
+        "p_5b4b161d914f",
+        "p_aa3ba845573a",
+        "p_06f6e2a14977",
+        "p_038080c2e765",
+        "p_7111300aa80e",
+        "p_ea81ff067b45",
+        "p_15b74c17a46c",
+        "p_a36b506fbfef"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.125,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.702,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0044",
+      "stratum": "argument",
+      "found": [
+        "p_eb743cb74c84",
+        "p_10571160b15d",
+        "p_08452c03af27",
+        "p_e912d5b29560",
+        "p_ab8b7198b928",
+        "p_f0ae11449dfe",
+        "p_30676ce09584",
+        "p_a6ea144bf78e",
+        "p_215e2eae5a91",
+        "p_ad87e7b136a9"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.826,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0045",
+      "stratum": "argument",
+      "found": [
+        "p_4043616b8df8",
+        "p_a8a88bfc734d",
+        "p_442064ad58f0",
+        "p_919340edfd85",
+        "p_6b6abc3c3af6",
+        "p_bcde25619fee",
+        "p_39a8ba7a06f6",
+        "p_c28cc2c33a0c",
+        "p_be4fc99dcd7b",
+        "p_b6c992fc6c0e"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.628,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0046",
+      "stratum": "definition",
+      "found": [
+        "p_4043616b8df8",
+        "p_ec0c83038a2c",
+        "p_18d2d23afb99",
+        "p_6bf683c87a8a",
+        "p_fa1c1a11d1cb",
+        "p_e35d143106d1",
+        "p_1dc0d2a3f391",
+        "p_919340edfd85",
+        "p_22e83c9c19d5",
+        "p_358a0bbb8701"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.711,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0047",
+      "stratum": "definition",
+      "found": [
+        "p_433b4c890035",
+        "p_51b4de02b96e",
+        "p_89d4f420e68a",
+        "p_31106ab58c52",
+        "p_fa6a0c9196e5",
+        "p_a6548fb42591",
+        "p_47527d44203f",
+        "p_4247917b446c",
+        "p_3539304aa25d",
+        "p_6f2bee181956"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.677,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0048",
+      "stratum": "distinction",
+      "found": [
+        "p_433b4c890035",
+        "p_a6548fb42591",
+        "p_cb03f75312b2",
+        "p_00d597f937dc",
+        "p_3e8498d5596b",
+        "p_31106ab58c52",
+        "p_091ac330dd60",
+        "p_b0a62a8c9c83",
+        "p_47527d44203f",
+        "p_131cd73924e0"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.777,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0049",
+      "stratum": "application",
+      "found": [
+        "p_0f7469a46cd4",
+        "p_f7379c79a7ba",
+        "p_e9d90632a103",
+        "p_2a4780745596",
+        "p_b0cc628dcc9c",
+        "p_b4a24c0509de",
+        "p_4135dda6226b",
+        "p_bbef713cf602",
+        "p_ccb333f05628",
+        "p_cb7c6b400ff0"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.943,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0050",
+      "stratum": "argument",
+      "found": [
+        "p_c6f688450fff",
+        "p_ac95b731ce3e",
+        "p_cb7c6b400ff0",
+        "p_687df5fdc7e8",
+        "p_d21b088fb546",
+        "p_1ba10a50d17c",
+        "p_a181f9968808",
+        "p_0cb828fcb0cf",
+        "p_6235eb28af89",
+        "p_879d673b6c86"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.879,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0051",
+      "stratum": "argument",
+      "found": [
+        "p_a114e85403f4",
+        "p_1077fb290bf0",
+        "p_1296e8aede4f",
+        "p_b443c645f8b4",
+        "p_a6ea144bf78e",
+        "p_fd002b232ded",
+        "p_d432dc5e83a6",
+        "p_7adac0f0973e",
+        "p_273d88c0840d",
+        "p_836355f04751"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.676,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0052",
+      "stratum": "definition",
+      "found": [
+        "p_7b1ac7eddd1c",
+        "p_b5f10880856f",
+        "p_cdf6cab492a6",
+        "p_56a7c4ab1cbd",
+        "p_48e55c304ea4",
+        "p_778eabed0165",
+        "p_5d7769a33756",
+        "p_d035b1b15c2f",
+        "p_947cbf5b4395",
+        "p_67fa1d223ce5"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.698,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0053",
+      "stratum": "attribution",
+      "found": [
+        "p_89151936aeca",
+        "p_4b57665fc366",
+        "p_59c9f95a59cb",
+        "p_011e9e3b984e",
+        "p_d821295184c1",
+        "p_24c5fe0f46e8",
+        "p_52246f43a04f",
+        "p_06fd9e138144",
+        "p_daa38a2b8698",
+        "p_12c070a07fdc"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.601,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0054",
+      "stratum": "problem",
+      "found": [
+        "p_2474a7cf597c",
+        "p_254bfc4cd5cb",
+        "p_d821295184c1",
+        "p_4b57665fc366",
+        "p_2f1ea88242a7",
+        "p_0e1a8867f53d",
+        "p_bb3451ec511b",
+        "p_6a83243b6f87",
+        "p_271d60258148",
+        "p_60740dfef4a2"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.785,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0055",
+      "stratum": "problem",
+      "found": [
+        "p_b6d312fe00b3",
+        "p_7a858d5e64e0",
+        "p_93bb046598c9",
+        "p_a2eb2cdaa20a",
+        "p_eac86dcdf1ab",
+        "p_f7ec4362c0e8",
+        "p_9fca2bb2627a",
+        "p_63858466b479",
+        "p_e2688e168523",
+        "p_d8af711ddb78"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.616,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0056",
+      "stratum": "argument",
+      "found": [
+        "p_cd906abc5f03",
+        "p_32ec9b4c6e5f",
+        "p_ada266e29b43",
+        "p_1a77fdd5dd14",
+        "p_e4346c04ca0f",
+        "p_c77b6741398d",
+        "p_f05b2548d303",
+        "p_c3f7af1b99f3",
+        "p_9d2749e8719b",
+        "p_a29465334284"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.763,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0057",
+      "stratum": "problem",
+      "found": [
+        "p_c01d04791b43",
+        "p_a6ea144bf78e",
+        "p_686caf5dd5c2",
+        "p_29b7ed54591d",
+        "p_bc42d401daa5",
+        "p_da52a44346e8",
+        "p_0d3eee971148",
+        "p_3f74c74f4fb3",
+        "p_5ff305a2f9a0",
+        "p_1cb3a497c4eb"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.76,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0058",
+      "stratum": "distinction",
+      "found": [
+        "p_1d55c6fe17ca",
+        "p_0fe9ab786e78",
+        "p_eba336805e63",
+        "p_22dcf9a55215",
+        "p_fff79ddae142",
+        "p_2db5be016212",
+        "p_e33a411cf08c",
+        "p_54de781fa3a7",
+        "p_3bd9533fe6e1",
+        "p_c3f5c36b4309"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.579,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0059",
+      "stratum": "problem",
+      "found": [
+        "p_14d5ad6412b3",
+        "p_d6a85054ffce",
+        "p_8b6c77408535",
+        "p_eba336805e63",
+        "p_589a52531779",
+        "p_b1e159f051c3",
+        "p_82d8cdb782d1",
+        "p_607930427ffa",
+        "p_6bbf7b8b96a3",
+        "p_1d55c6fe17ca"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.719,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0060",
+      "stratum": "argument",
+      "found": [
+        "p_0229c4726e48",
+        "p_b73138f868bb",
+        "p_074d3430e9df",
+        "p_1128fca7bb89",
+        "p_5d4a72c83186",
+        "p_c132781eabac",
+        "p_eb743cb74c84",
+        "p_2db5be016212",
+        "p_f0aa3bf6d33b",
+        "p_704706e2e4cf"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.591,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0061",
+      "stratum": "definition",
+      "found": [
+        "p_31b4e5285cb7",
+        "p_40c1d256969c",
+        "p_20341e586467",
+        "p_92d5889e94dd",
+        "p_8cec15e8c6fd",
+        "p_be9d641c12ba",
+        "p_61b2385590ca",
+        "p_0b09dd66e1f3",
+        "p_df60a2021118",
+        "p_16087f40cd10"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.7,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0062",
+      "stratum": "distinction",
+      "found": [
+        "p_a1c25d2ffca1",
+        "p_d5e2b6c22bf8",
+        "p_c492a1a24162",
+        "p_b16cff307fea",
+        "p_b405a3488c62",
+        "p_3d8c4b02b567",
+        "p_a6ea144bf78e",
+        "p_e2378444697c",
+        "p_fb910aec3001",
+        "p_005cbd85a702"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.826,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0063",
+      "stratum": "problem",
+      "found": [
+        "p_7aac9ba0c743",
+        "p_4130e96d6a95",
+        "p_1d7f7c046e62",
+        "p_a313fa675fe1",
+        "p_ab3e1517ba9b",
+        "p_194bedddbe00",
+        "p_a6ea144bf78e",
+        "p_827a3f643446",
+        "p_c9e2bee76cd9",
+        "p_2b597a47dc7d"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.005,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0064",
+      "stratum": "distinction",
+      "found": [
+        "p_4a372658a846",
+        "p_ea4e2cc75ef6",
+        "p_8390f576cd72",
+        "p_38ecd1fb8ae2",
+        "p_7e0f755ca291",
+        "p_b443c645f8b4",
+        "p_5fbb9bad589c",
+        "p_31e36720aad0",
+        "p_c04385a04f64",
+        "p_7f927df1d55a"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.879,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0065",
+      "stratum": "argument",
+      "found": [
+        "p_25f201c40df6",
+        "p_d487fc514cfe",
+        "p_70c6d7adbab2",
+        "p_574b9d541e4f",
+        "p_45af9b891521",
+        "p_9237d56a3564",
+        "p_8e8479339d8b",
+        "p_0eead8281b0b",
+        "p_6b5dc990e11e",
+        "p_b0249536c4cb"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.843,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0066",
+      "stratum": "definition",
+      "found": [
+        "p_13004687cb55",
+        "p_8e0cd89cbdab",
+        "p_dc9866aae124",
+        "p_4254cb88bb5f",
+        "p_568b2ca4efef",
+        "p_ee41aadb4e74",
+        "p_8c4cc9557f5e",
+        "p_df21632f206a",
+        "p_d46c13886ab3",
+        "p_6d9b8a2979ea"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.709,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0067",
+      "stratum": "argument",
+      "found": [
+        "p_8967e5a6875d",
+        "p_70c6d7adbab2",
+        "p_195b23185d5f",
+        "p_551ab17af868",
+        "p_c8b443aa61b1",
+        "p_c315f999f5a0",
+        "p_9411c0737697",
+        "p_2104dcf3a19c",
+        "p_711ddea2783d",
+        "p_adbee040642e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.65,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0068",
+      "stratum": "definition",
+      "found": [
+        "p_195b23185d5f",
+        "p_c8b443aa61b1",
+        "p_8967e5a6875d",
+        "p_551ab17af868",
+        "p_95c81f8a6ef2",
+        "p_adbee040642e",
+        "p_d9abbceef6e0",
+        "p_6725d0127ddd",
+        "p_b125d086b65e",
+        "p_f8152dd10394"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.14285714285714285,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.761,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0069",
+      "stratum": "argument",
+      "found": [
+        "p_5c9384860c85",
+        "p_a60f14b3117b",
+        "p_1bd97893a049",
+        "p_59e1b3739a41",
+        "p_2678c8c7b6e3",
+        "p_37d30e585913",
+        "p_1d1f4bce5867",
+        "p_6f24b046224d",
+        "p_9141a6c448ec",
+        "p_129dfd8aecf1"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.1,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.66,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0070",
+      "stratum": "definition",
+      "found": [
+        "p_8ce380546a7f",
+        "p_9597cb4e79e8",
+        "p_68cf26f78993",
+        "p_ae457f8e7287",
+        "p_76dea95746d2",
+        "p_693399a932bc",
+        "p_51f289b71978",
+        "p_ce72c33fb455",
+        "p_192937266d24",
+        "p_cd581daa558e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.727,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0071",
+      "stratum": "argument",
+      "found": [
+        "p_7af63f33db27",
+        "p_319bc3eaa6a4",
+        "p_1a1863a1e456",
+        "p_6f826542b745",
+        "p_0a86d73972db",
+        "p_822abd46c68d",
+        "p_6e49d3cd57c3",
+        "p_c0d4427ab244",
+        "p_12d044ae3c07",
+        "p_6e14617dbb22"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.62,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0072",
+      "stratum": "distinction",
+      "found": [
+        "p_48dd87a68b7a",
+        "p_e1f1309194c5",
+        "p_904a6969fa72",
+        "p_bce551d8b86e",
+        "p_76fd634916c9",
+        "p_2c6f20583edd",
+        "p_2acad57eebc1",
+        "p_d6ccfca839e3",
+        "p_f17096cf22ce",
+        "p_2b06f35980dd"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.743,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0073",
+      "stratum": "attribution",
+      "found": [
+        "p_0fbdfcb9ae0c",
+        "p_0fbc9ec547e1",
+        "p_b6f025ac450b",
+        "p_eb743cb74c84",
+        "p_203f146534e4",
+        "p_abf08d048272",
+        "p_e2311c6dbe99",
+        "p_c9c827ae86a6",
+        "p_bbbbf514ca5a",
+        "p_a2e488bb2973"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.1,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.686,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0074",
+      "stratum": "attribution",
+      "found": [
+        "p_e2311c6dbe99",
+        "p_ed5fe5d39f38",
+        "p_bf52b299914e",
+        "p_8374c83ca739",
+        "p_a5dc4db09911",
+        "p_8f94017d96e3",
+        "p_e8b9fb9577db",
+        "p_f48319bf9d45",
+        "p_17b547d50fc9",
+        "p_45c31b9ee7c5"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.723,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0075",
+      "stratum": "problem",
+      "found": [
+        "p_ed5fe5d39f38",
+        "p_f472654e91df",
+        "p_55318e337ed1",
+        "p_f3315d0e8dd9",
+        "p_a5dc4db09911",
+        "p_9179c81069f8",
+        "p_f2cb1e479da1",
+        "p_e8b9fb9577db",
+        "p_9db90c19e711",
+        "p_8374c83ca739"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.839,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0076",
+      "stratum": "definition",
+      "found": [
+        "p_824c483542e2",
+        "p_d0923e58973e",
+        "p_c2bc21d4ed60",
+        "p_81fd51187c9e",
+        "p_ef806cc5f0b2",
+        "p_72c9723e699e",
+        "p_c71e1f41f321",
+        "p_fc5e7051e00e",
+        "p_a9f22810cd70",
+        "p_a37fa13a4033"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.002,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0077",
+      "stratum": "distinction",
+      "found": [
+        "p_824c483542e2",
+        "p_1dad6d091164",
+        "p_c2bc21d4ed60",
+        "p_71b1d29a77c5",
+        "p_543e753452ac",
+        "p_2a1a53568131",
+        "p_d0923e58973e",
+        "p_72f97536b6ef",
+        "p_f1b61b8cd368",
+        "p_e6b4470043eb"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.789,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0078",
+      "stratum": "definition",
+      "found": [
+        "p_e331ec3b5983",
+        "p_408922511a9b",
+        "p_cd9c04076104",
+        "p_2b6caabf76b2",
+        "p_fc5e7051e00e",
+        "p_ec02aa5f517a",
+        "p_c65bc61ebcb4",
+        "p_3eac1fc9efe5",
+        "p_7faa04ada6cd",
+        "p_3e6686fcf2a6"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.75,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0079",
+      "stratum": "distinction",
+      "found": [
+        "p_46bb7176b0d2",
+        "p_db81a4ae5f6a",
+        "p_f33f25366fb1",
+        "p_65b78afc5108",
+        "p_f421423b66c3",
+        "p_153c8d95a107",
+        "p_b707daf7abf1",
+        "p_b74cac7d6de4",
+        "p_ba26aa3bbc91",
+        "p_f083f349c941"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.683,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0080",
+      "stratum": "argument",
+      "found": [
+        "p_866f76fa5ee7",
+        "p_bc4100400c56",
+        "p_f4c553ce2f13",
+        "p_4c50dd2ac0a0",
+        "p_fe8dd95842b9",
+        "p_3ef883dc3663",
+        "p_a248712abe61",
+        "p_00acba6f3792",
+        "p_f706d182ed36",
+        "p_bb39f7461e37"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.829,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0081",
+      "stratum": "problem",
+      "found": [
+        "p_866f76fa5ee7",
+        "p_f4c553ce2f13",
+        "p_4c50dd2ac0a0",
+        "p_092b986cdaa8",
+        "p_ac2317a0a485",
+        "p_be4c3ec25c56",
+        "p_a24738e56b7a",
+        "p_8d818b23cebb",
+        "p_bc4100400c56",
+        "p_b802a60fc857"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.636,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0082",
+      "stratum": "argument",
+      "found": [
+        "p_91d5b5d92101",
+        "p_3340fb86f6eb",
+        "p_7c6201f45508",
+        "p_18daaef2ba32",
+        "p_03e99f662489",
+        "p_996abbefb6ea",
+        "p_db04b9bcbb61",
+        "p_eb743cb74c84",
+        "p_1c3007e0871e",
+        "p_445973973c8a"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.721,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0083",
+      "stratum": "distinction",
+      "found": [
+        "p_8082115acf39",
+        "p_952c682f31bb",
+        "p_e9d4937fb870",
+        "p_445973973c8a",
+        "p_d5718b78563a",
+        "p_c985a167606d",
+        "p_d230d3906620",
+        "p_c2a686fada0b",
+        "p_47da580894b2",
+        "p_d0644b03c13b"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.796,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0084",
+      "stratum": "attribution",
+      "found": [
+        "p_f13997641042",
+        "p_861220caa5be",
+        "p_ceeb1f17dee3",
+        "p_2df936300e1a",
+        "p_c7827c57b5e3",
+        "p_af37ed6ae74b",
+        "p_c5e87c81ed29",
+        "p_48ba3c7b6be2",
+        "p_eceddf21f4b0",
+        "p_d2afadb2e374"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.659,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0085",
+      "stratum": "argument",
+      "found": [
+        "p_792afd13ef23",
+        "p_73b9c07b4ae1",
+        "p_a6ea144bf78e",
+        "p_ec442ff42809",
+        "p_b443c645f8b4",
+        "p_39d08670bf7b",
+        "p_7e3492ed2e0c",
+        "p_7d88e09adc25",
+        "p_4158dceebdce",
+        "p_8e3e1f848c2f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.795,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0086",
+      "stratum": "problem",
+      "found": [
+        "p_1d42cbefe61a",
+        "p_8e3e1f848c2f",
+        "p_8a08f50c15f9",
+        "p_7e3492ed2e0c",
+        "p_ec442ff42809",
+        "p_7d88e09adc25",
+        "p_792afd13ef23",
+        "p_b7c7b85dd6c8",
+        "p_39d08670bf7b",
+        "p_6c575d4c186c"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.724,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0087",
+      "stratum": "argument",
+      "found": [
+        "p_64c490fe0231",
+        "p_2538e2da0dec",
+        "p_01c0436b612b",
+        "p_d4f2487fd527",
+        "p_dabd12456b85",
+        "p_deb1b2600ec6",
+        "p_e35e5acebcd9",
+        "p_ab40201f032c",
+        "p_df9f2fc08544",
+        "p_d616a3d1ced1"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.615,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0088",
+      "stratum": "attribution",
+      "found": [
+        "p_225f66092fb3",
+        "p_2538e2da0dec",
+        "p_8e3e1f848c2f",
+        "p_0d1fd1d1a707",
+        "p_1d42cbefe61a",
+        "p_49acdc60c47e",
+        "p_1ff249843cad",
+        "p_b7010747965e",
+        "p_dc202450cd56",
+        "p_60df681cd4b0"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.703,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0089",
+      "stratum": "definition",
+      "found": [
+        "p_9b755712a243",
+        "p_1443e8de9781",
+        "p_a789c0fd5b87",
+        "p_3182b6d78004",
+        "p_8551d8d4bd26",
+        "p_4628b11ec9cd",
+        "p_db551952ea94",
+        "p_98ee98de3016",
+        "p_dba94874c455",
+        "p_d7d1aa420f46"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.931,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0090",
+      "stratum": "distinction",
+      "found": [
+        "p_fb33d2a955c1",
+        "p_7924db4385b3",
+        "p_4254cb88bb5f",
+        "p_3d45c8b8e148",
+        "p_d3d0275cf3e1",
+        "p_05d54a6b4913",
+        "p_a04399c97b18",
+        "p_74843eb89061",
+        "p_111e9a9fcf11",
+        "p_dc7acc2c2df2"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.987,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0091",
+      "stratum": "argument",
+      "found": [
+        "p_dc9866aae124",
+        "p_111e9a9fcf11",
+        "p_ee41aadb4e74",
+        "p_4470a83c194b",
+        "p_672582daa18f",
+        "p_10c6d1eee854",
+        "p_5f3b0d7e7469",
+        "p_0032f036101e",
+        "p_89709858826e",
+        "p_066571e5d805"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.727,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0092",
+      "stratum": "definition",
+      "found": [
+        "p_ed1cf3ecfa28",
+        "p_06b9369170c8",
+        "p_38752435cf97",
+        "p_12899f330bb6",
+        "p_6ad86784275f",
+        "p_098b95bd3073",
+        "p_b1a54af29790",
+        "p_8176df2c4907",
+        "p_aede0b6539ef",
+        "p_e4c0174243a5"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.665,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0093",
+      "stratum": "argument",
+      "found": [
+        "p_7effc6963c81",
+        "p_ae2a66edb5c1",
+        "p_7af11ce7574b",
+        "p_3b3b376e548a",
+        "p_99bf0b3bbe8e",
+        "p_d248d8112d14",
+        "p_4b3cc55a0969",
+        "p_44c3f82dc5d8",
+        "p_e242727e21cc",
+        "p_3a010d8c9041"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.774,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0094",
+      "stratum": "definition",
+      "found": [
+        "p_e40163077f1b",
+        "p_cb168a08c09e",
+        "p_186f54b323b6",
+        "p_8746308967f1",
+        "p_bf983b5e7cf3",
+        "p_1803d9ed96ee",
+        "p_5f7296c0bf0a",
+        "p_340f73355352",
+        "p_68a6f38546e5",
+        "p_44c3f82dc5d8"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.631,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0095",
+      "stratum": "application",
+      "found": [
+        "p_964b7e91932d",
+        "p_016f0d806635",
+        "p_aec650c5d1e2",
+        "p_ad688695b856",
+        "p_ac16beaa7c21",
+        "p_1e33b0972428",
+        "p_cc3fdc97e5b5",
+        "p_7952f9f6feed",
+        "p_570980addcfd",
+        "p_fa20b7dc85f0"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.729,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0096",
+      "stratum": "definition",
+      "found": [
+        "p_964b7e91932d",
+        "p_016f0d806635",
+        "p_ad688695b856",
+        "p_b3416506768f",
+        "p_76fd634916c9",
+        "p_fb20bf15420f",
+        "p_48dd87a68b7a",
+        "p_95f4f361c879",
+        "p_3008d05852f4",
+        "p_61635ffd2a02"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.608,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0097",
+      "stratum": "argument",
+      "found": [
+        "p_a018a5ec3e16",
+        "p_75e4f83adfe3",
+        "p_b31202e868e4",
+        "p_76ee540fe37e",
+        "p_e148f597489c",
+        "p_5c814c7a8824",
+        "p_47a35b38545d",
+        "p_4f18c4d46ddc",
+        "p_8146151ae1d9",
+        "p_7af63f33db27"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.812,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0098",
+      "stratum": "attribution",
+      "found": [
+        "p_7af63f33db27",
+        "p_76ee540fe37e",
+        "p_e148f597489c",
+        "p_0390619a7464",
+        "p_7b50684a2851",
+        "p_34c50031212a",
+        "p_c0d4427ab244",
+        "p_9c247122b24d",
+        "p_a018a5ec3e16",
+        "p_8de0b5fee580"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.71,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0099",
+      "stratum": "attribution",
+      "found": [
+        "p_10d4db158d00",
+        "p_d4f85f8218c9",
+        "p_c9cdb116d743",
+        "p_ca706711d679",
+        "p_00ba80901c4a",
+        "p_820c74d69f93",
+        "p_ebcec6b27eae",
+        "p_0c77efd1b280",
+        "p_c47c879dcc45",
+        "p_9e1b27b688be"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.719,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0100",
+      "stratum": "definition",
+      "found": [
+        "p_02b638735c87",
+        "p_07e029826ff7",
+        "p_f83fb521b6ed",
+        "p_b19a58457ac7",
+        "p_b3416506768f",
+        "p_e69eeeaa73ba",
+        "p_af44ba8b6c10",
+        "p_a6dff95d0e5e",
+        "p_ae30c55c6b14",
+        "p_99e10b73c8f4"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.701,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0101",
+      "stratum": "argument",
+      "found": [
+        "p_4d9af3359780",
+        "p_0d0c87efa211",
+        "p_f4d38ef2bd3f",
+        "p_446be5c0f32c",
+        "p_e8223783473d",
+        "p_d49af838b427",
+        "p_bd758fa084b7",
+        "p_9dd636e38a1a",
+        "p_1e2d12d32baa",
+        "p_22b7547f9531"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.718,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0102",
+      "stratum": "definition",
+      "found": [
+        "p_1ccf0c8d3e84",
+        "p_ecc432799edf",
+        "p_af0d499bea59",
+        "p_0209f35c4c5d",
+        "p_d9401973a2ba",
+        "p_b7f05dc2494b",
+        "p_de44a2529cf1",
+        "p_88e10df41ada",
+        "p_48853c507247",
+        "p_4073e3ee524a"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.85,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0103",
+      "stratum": "argument",
+      "found": [
+        "p_dc328ca915b6",
+        "p_a7513690c559",
+        "p_c33e7d70b089",
+        "p_3f932e4d00b0",
+        "p_bfc3a709c653",
+        "p_05e3ce47907b",
+        "p_f94d1ea0f2cb",
+        "p_39dae68c1fbf",
+        "p_7558e1e0a331",
+        "p_5465f3731124"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.12,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0104",
+      "stratum": "distinction",
+      "found": [
+        "p_875fa4a65d86",
+        "p_cd9fee3238be",
+        "p_254a0afee000",
+        "p_9e8d62dcd74a",
+        "p_7c939aacb298",
+        "p_d135b981199d",
+        "p_26160ada2314",
+        "p_dc328ca915b6",
+        "p_891d9e801c0a",
+        "p_f2840bd96dd3"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.857,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0105",
+      "stratum": "distinction",
+      "found": [
+        "p_7780af24cc36",
+        "p_dd233959a66e",
+        "p_0754e8791b92",
+        "p_a65b27b25c95",
+        "p_3731a9786a3d",
+        "p_d91fe5e12588",
+        "p_a4c49a2b23ab",
+        "p_f479c9f6d0ad",
+        "p_06f2a02f9e00",
+        "p_1161653119e6"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.681,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0106",
+      "stratum": "argument",
+      "found": [
+        "p_e77a81d17358",
+        "p_7780af24cc36",
+        "p_c207bda74425",
+        "p_dd233959a66e",
+        "p_c5945e86ac43",
+        "p_a4c49a2b23ab",
+        "p_f0358bfe0739",
+        "p_5e7634a1c3ff",
+        "p_06f2a02f9e00",
+        "p_113c568cd33c"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.806,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0107",
+      "stratum": "distinction",
+      "found": [
+        "p_3fff43b4639a",
+        "p_dd233959a66e",
+        "p_e77a81d17358",
+        "p_0f1e5eda6134",
+        "p_4cbeaa2901bf",
+        "p_06f2a02f9e00",
+        "p_a65b27b25c95",
+        "p_9e5c62edd451",
+        "p_c5945e86ac43",
+        "p_7780af24cc36"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.125,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.742,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0108",
+      "stratum": "attribution",
+      "found": [
+        "p_04d69ed0547f",
+        "p_dfcfcc9810d0",
+        "p_6028bf7cf997",
+        "p_667a6e050baa",
+        "p_7e4f0f3e1a42",
+        "p_cad9b2e357de",
+        "p_ef97bd514f0f",
+        "p_5846986e5cd6",
+        "p_1cfeed1b139d",
+        "p_fdad53cb827a"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.731,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0109",
+      "stratum": "attribution",
+      "found": [
+        "p_51413f31c142",
+        "p_52e0e1c464e6",
+        "p_aba46f0c6453",
+        "p_257eaca47a1d",
+        "p_eaf5782068f6",
+        "p_a00716c04b9b",
+        "p_960f87da6006",
+        "p_60b32a16d0fa",
+        "p_28757f0eb50b",
+        "p_e3136c3aa074"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.603,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0110",
+      "stratum": "definition",
+      "found": [
+        "p_c8adc51b9b5a",
+        "p_9c8ecd9f6d3a",
+        "p_5e0bacea4b69",
+        "p_3d1833d5d99f",
+        "p_e6c7930bb056",
+        "p_aeb78e6df6df",
+        "p_b2602525290d",
+        "p_9f11da2f7787",
+        "p_05f362f39768",
+        "p_415292683f9d"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.753,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0111",
+      "stratum": "definition",
+      "found": [
+        "p_f30cac64cfc1",
+        "p_023ec7528c94",
+        "p_229d82568673",
+        "p_9e9365dcfeac",
+        "p_b7f95b1aa948",
+        "p_84c297ac9ecb",
+        "p_cb675cf19663",
+        "p_3652a9c9307f",
+        "p_345a8562677c",
+        "p_71aa11858fcd"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.651,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0112",
+      "stratum": "distinction",
+      "found": [
+        "p_97569fa993f7",
+        "p_4a22d2eba4b8",
+        "p_ccb318d77cae",
+        "p_4de1927f2126",
+        "p_d32581483814",
+        "p_8c713e51dea4",
+        "p_d993c53befaf",
+        "p_67b317b669aa",
+        "p_8f02baf50eda",
+        "p_d874df91e9d4"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.741,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0113",
+      "stratum": "attribution",
+      "found": [
+        "p_7676dbecfa84",
+        "p_3bf3429d9746",
+        "p_962edb516fa8",
+        "p_d58f7ef1e06f",
+        "p_4fbd9ff2b07c",
+        "p_4c75c326c705",
+        "p_7230450d11c5",
+        "p_c06cbac1f4ed",
+        "p_6e233a707f6a",
+        "p_38467780b734"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.669,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0114",
+      "stratum": "distinction",
+      "found": [
+        "p_0145fb9818ac",
+        "p_9d2e38152f63",
+        "p_2aaedb888042",
+        "p_491da4d23e17",
+        "p_f1b51181daec",
+        "p_b1eabf0ff7a8",
+        "p_bb4893d30521",
+        "p_bcc6b55543b2",
+        "p_5e491ab4f711",
+        "p_c5c67f385739"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.757,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0115",
+      "stratum": "argument",
+      "found": [
+        "p_af4de58b79e5",
+        "p_6dbd4ba3e3f5",
+        "p_80f35f631cf4",
+        "p_6284e835790d",
+        "p_87b82b990884",
+        "p_24adf0e8ed1c",
+        "p_473eabd5ee66",
+        "p_7caf4be0892e",
+        "p_d40fe8162e92",
+        "p_a4af61f7c801"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.783,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0116",
+      "stratum": "distinction",
+      "found": [
+        "p_0ae6ab9476bc",
+        "p_2aa27f4fcbe5",
+        "p_6370872688c8",
+        "p_ebf1eda72d9c",
+        "p_7900045fc851",
+        "p_d50027600c0e",
+        "p_600edada389d",
+        "p_0af13ede4895",
+        "p_8b2dc4041bba",
+        "p_ccd958e4ad5e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.037,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0117",
+      "stratum": "application",
+      "found": [
+        "p_38ee9f74bd8e",
+        "p_fbcd315e20a0",
+        "p_670e3df8e066",
+        "p_60dd6f057d7a",
+        "p_ef05fee9811d",
+        "p_1661a4b6d53e",
+        "p_6c3f9f1bb043",
+        "p_5124e1a90b52",
+        "p_2cd8e0218700",
+        "p_e38064abeee5"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.975,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0118",
+      "stratum": "argument",
+      "found": [
+        "p_762f70fb82cc",
+        "p_8b2dc4041bba",
+        "p_5e60d9096547",
+        "p_b70356e3de29",
+        "p_10aa603aa97e",
+        "p_69813685716a",
+        "p_d50027600c0e",
+        "p_503da8b3045c",
+        "p_19cc93f4db12",
+        "p_473eabd5ee66"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.772,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0119",
+      "stratum": "argument",
+      "found": [
+        "p_653317359670",
+        "p_36cc8e0e6700",
+        "p_5ef51aea7e4a",
+        "p_0a61ac6f596a",
+        "p_46570f27c03a",
+        "p_1028877d4607",
+        "p_eea00fb34e0a",
+        "p_34ec1597e899",
+        "p_554c1c94242a",
+        "p_e2850961d40f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.607,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0120",
+      "stratum": "definition",
+      "found": [
+        "p_5ef51aea7e4a",
+        "p_9194ca237a03",
+        "p_1028877d4607",
+        "p_1cd247af8645",
+        "p_a91ae2d1329e",
+        "p_34ec1597e899",
+        "p_46570f27c03a",
+        "p_a6ea144bf78e",
+        "p_23a9ca4637b6",
+        "p_36cc8e0e6700"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.834,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0121",
+      "stratum": "problem",
+      "found": [
+        "p_e0becdfa97c8",
+        "p_8b113d6730f7",
+        "p_dc0f8a260b5d",
+        "p_bcac618c3426",
+        "p_5ef51aea7e4a",
+        "p_43d00886d565",
+        "p_3893e4c9b3a8",
+        "p_1fd15ead4f1f",
+        "p_66c7ee3b03e0",
+        "p_135afb4f59f1"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.692,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0122",
+      "stratum": "problem",
+      "found": [
+        "p_0fcce8bb7fcf",
+        "p_9f176a71134f",
+        "p_9fe9e4da2f0d",
+        "p_3b4b9f5072fb",
+        "p_bf5cf9dd9e07",
+        "p_ff7a2689333c",
+        "p_39bb2e261eaf",
+        "p_4fea57e9ca80",
+        "p_69d8deba72fe",
+        "p_458733785102"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.806,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0123",
+      "stratum": "argument",
+      "found": [
+        "p_60a90e05a087",
+        "p_58a81c13ea15",
+        "p_0a5eada24034",
+        "p_a14a60ec906f",
+        "p_0b4eac6d4fed",
+        "p_21c646114681",
+        "p_501f77d32be1",
+        "p_0b5fbb37732b",
+        "p_00418b64dae9",
+        "p_bf62828b3cb9"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.581,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0124",
+      "stratum": "distinction",
+      "found": [
+        "p_865e87f6515b",
+        "p_e8df22a2d176",
+        "p_534ed4258b84",
+        "p_419fb4a8f99c",
+        "p_29b8a0e29035",
+        "p_727ecfa27b0e",
+        "p_8ec79535b489",
+        "p_bb2986fffd02",
+        "p_9466f273974d",
+        "p_dd2872f5e861"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.723,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0125",
+      "stratum": "application",
+      "found": [
+        "p_49686725f48d",
+        "p_15708ec8d81f",
+        "p_f864e45d2f11",
+        "p_63b56df19d08",
+        "p_0037cf78c1d5",
+        "p_060c5837b171",
+        "p_d0ffaceb9c09",
+        "p_4d51eec59757",
+        "p_4c0a0b82cdb7",
+        "p_786821c9f22c"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.699,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0126",
+      "stratum": "argument",
+      "found": [
+        "p_247eb57e752e",
+        "p_e17ba12e3db4",
+        "p_ffdad34cc66c",
+        "p_40197136b097",
+        "p_ebc24c5b276b",
+        "p_fb02bb2d29de",
+        "p_8aeff2a2a5a7",
+        "p_628d2d94771a",
+        "p_c0a9797b6667",
+        "p_dd45520ec9a5"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.748,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0127",
+      "stratum": "argument",
+      "found": [
+        "p_7e64aff18a2d",
+        "p_143349203f3d",
+        "p_da157950bb57",
+        "p_af14c3811749",
+        "p_dc8412af837f",
+        "p_d83c51b938b0",
+        "p_7c47ab9d1b2c",
+        "p_788ebb8d6679",
+        "p_f7f05ae20a34",
+        "p_b06ba5a90307"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.714,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0128",
+      "stratum": "attribution",
+      "found": [
+        "p_15d4811b3ee7",
+        "p_9d83c762f052",
+        "p_2b06f35980dd",
+        "p_5bb05b48666a",
+        "p_78fe88114b32",
+        "p_3008d05852f4",
+        "p_d6ccfca839e3",
+        "p_6afd46e79c59",
+        "p_5641b852760f",
+        "p_689eb1388b1a"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.988,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0129",
+      "stratum": "application",
+      "found": [
+        "p_eb743cb74c84",
+        "p_fe7207ea3291",
+        "p_bf45214cee49",
+        "p_f8a2760f87d4",
+        "p_bd579d3be29c",
+        "p_c9cdb116d743",
+        "p_4443305e3494",
+        "p_2fe67145c6d8",
+        "p_615e127b3237",
+        "p_bd0822a340da"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.865,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0130",
+      "stratum": "application",
+      "found": [
+        "p_0096c2359ae1",
+        "p_46bb7176b0d2",
+        "p_16a5c45e12a9",
+        "p_ac979d5a06d5",
+        "p_796440b6dfaf",
+        "p_221434a43e9e",
+        "p_4443305e3494",
+        "p_6d953cb2784f",
+        "p_8cfa5270e40c",
+        "p_c595f4cdc625"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.883,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0131",
+      "stratum": "definition",
+      "found": [
+        "p_0096c2359ae1",
+        "p_221434a43e9e",
+        "p_ac979d5a06d5",
+        "p_6c70fc1ea356",
+        "p_8047862ae63c",
+        "p_6d953cb2784f",
+        "p_174ad1628db1",
+        "p_19befdc750cc",
+        "p_68cc1ed4e54c",
+        "p_6620b2867fa8"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.678,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0132",
+      "stratum": "attribution",
+      "found": [
+        "p_08628573e4c3",
+        "p_a6ea144bf78e",
+        "p_b7f05dc2494b",
+        "p_5f4ab4ffd415",
+        "p_b16738dbc37b",
+        "p_dd3e93423d95",
+        "p_31057324ebad",
+        "p_428306d5e4c9",
+        "p_617dc9172553",
+        "p_847d65633f4b"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.844,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0133",
+      "stratum": "attribution",
+      "found": [
+        "p_3992ed9746c5",
+        "p_24ef49cc265e",
+        "p_f6e427bc0e87",
+        "p_f98aeaf6fdee",
+        "p_dad93c01efbe",
+        "p_a98391bb2882",
+        "p_8b977876b5a7",
+        "p_13af438bfdaa",
+        "p_34ef34b9f2fb",
+        "p_0754ae81eb7c"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.666,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0134",
+      "stratum": "problem",
+      "found": [
+        "p_3992ed9746c5",
+        "p_a98391bb2882",
+        "p_e7a2129bd49e",
+        "p_0754ae81eb7c",
+        "p_6bba5fe72c9a",
+        "p_c46e9bb6c544",
+        "p_87c640467a33",
+        "p_4f38b96deae7",
+        "p_13af438bfdaa",
+        "p_52b7ee4acfd5"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.706,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0135",
+      "stratum": "attribution",
+      "found": [
+        "p_9da30307408a",
+        "p_61cd8ddb26c6",
+        "p_3da2f2b4e506",
+        "p_2f066dfafb06",
+        "p_8176c4ababe2",
+        "p_8603d288897f",
+        "p_8baa8a05a470",
+        "p_733c82de502b",
+        "p_4f0adc074e8b",
+        "p_446be5c0f32c"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.627,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0136",
+      "stratum": "argument",
+      "found": [
+        "p_f5e2b484e98f",
+        "p_f3ac48c58375",
+        "p_61cd8ddb26c6",
+        "p_75dfcc05a64f",
+        "p_50b7a7826cbe",
+        "p_5f6e96605f36",
+        "p_83ba36302723",
+        "p_0f7469a46cd4",
+        "p_35313a92f3a6",
+        "p_0109c4ca25c0"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.829,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0137",
+      "stratum": "problem",
+      "found": [
+        "p_f5e2b484e98f",
+        "p_f3ac48c58375",
+        "p_47f5d48710d4",
+        "p_35313a92f3a6",
+        "p_b4a6435ae1ac",
+        "p_a9bb8b99755e",
+        "p_215d4bd3692b",
+        "p_fdff2d3f1b00",
+        "p_9da30307408a",
+        "p_7ed4c477aabe"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.673,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0138",
+      "stratum": "argument",
+      "found": [
+        "p_604ffcf8d10b",
+        "p_71c63687ef08",
+        "p_163865462741",
+        "p_bf5f9264f17d",
+        "p_9e7d0f8a2b3c",
+        "p_5fa462ba4f0b",
+        "p_6aafbaf7e322",
+        "p_4587e322e133",
+        "p_1c838ea3604a",
+        "p_69f6f9627600"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.851,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0139",
+      "stratum": "attribution",
+      "found": [
+        "p_201ddf49eb8a",
+        "p_cf0a7825b4e3",
+        "p_70c6d7adbab2",
+        "p_e7f631194a31",
+        "p_03dd3169fd64",
+        "p_eb743cb74c84",
+        "p_837fef7c49ba",
+        "p_77299dae768d",
+        "p_e41963bc3279",
+        "p_53bb2b0465be"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.73,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0140",
+      "stratum": "definition",
+      "found": [
+        "p_b773610722ce",
+        "p_7466de47bf01",
+        "p_9049a7dcf0d9",
+        "p_5ef47db50730",
+        "p_986b0327d3c4",
+        "p_44600293a0f2",
+        "p_998e2cef5fb0",
+        "p_ff1bb9744002",
+        "p_c5bbd0d5ba0a",
+        "p_4ce4ef6c37ae"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.639,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0141",
+      "stratum": "problem",
+      "found": [
+        "p_7e5e58892460",
+        "p_a6ea144bf78e",
+        "p_064483df2832",
+        "p_9c7f9d09072a",
+        "p_eb743cb74c84",
+        "p_7bad94e29e26",
+        "p_a440af6daee9",
+        "p_996abbefb6ea",
+        "p_a1c25d2ffca1",
+        "p_ff1bb9744002"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.07,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0142",
+      "stratum": "application",
+      "found": [
+        "p_e2311c6dbe99",
+        "p_dbfbafecd891",
+        "p_e8b9fb9577db",
+        "p_9109646cbd27",
+        "p_019243d77e9b",
+        "p_1e81559b92e3",
+        "p_09b6c553bfb4",
+        "p_c121caabb587",
+        "p_74d8ee6780f5",
+        "p_f8348ff685db"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.96,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0143",
+      "stratum": "argument",
+      "found": [
+        "p_74d8ee6780f5",
+        "p_a3b404e4efed",
+        "p_1d4d76f779b6",
+        "p_6773603d445c",
+        "p_bf52b299914e",
+        "p_f6329426ec7c",
+        "p_f3315d0e8dd9",
+        "p_e9d3006213fd",
+        "p_9db90c19e711",
+        "p_e2311c6dbe99"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.926,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0144",
+      "stratum": "argument",
+      "found": [
+        "p_9e6cb3291c33",
+        "p_f4befddd2b18",
+        "p_65133b4aa7e8",
+        "p_fa891695c721",
+        "p_fd20873b7d37",
+        "p_4c82a222b917",
+        "p_8e51475025bc",
+        "p_c1d330d45915",
+        "p_e534c119adf2",
+        "p_f0e500c125ff"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.684,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0145",
+      "stratum": "definition",
+      "found": [
+        "p_100c0cdf68bc",
+        "p_99b3ca4b822b",
+        "p_ed5fe5d39f38",
+        "p_6f30be5b465c",
+        "p_e2311c6dbe99",
+        "p_e8b9fb9577db",
+        "p_6b0445e0aaeb",
+        "p_7a34d72eaca1",
+        "p_90a9bc2e632c",
+        "p_a458bb52fc53"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.685,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0146",
+      "stratum": "argument",
+      "found": [
+        "p_3e1ea2499f12",
+        "p_dc4e8ada11b1",
+        "p_24e2f643e5f3",
+        "p_4443305e3494",
+        "p_221434a43e9e",
+        "p_3ec670d36452",
+        "p_bb76a177b3d6",
+        "p_0096c2359ae1",
+        "p_16a5c45e12a9",
+        "p_19befdc750cc"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.741,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0147",
+      "stratum": "problem",
+      "found": [
+        "p_0096c2359ae1",
+        "p_af29dd7b4ce4",
+        "p_19befdc750cc",
+        "p_75aefaf51448",
+        "p_7567fc0c7eec",
+        "p_1e8cf0c6c70e",
+        "p_796440b6dfaf",
+        "p_ff69789c0676",
+        "p_dfd89602b1c7",
+        "p_098950524064"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.587,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0148",
+      "stratum": "application",
+      "found": [
+        "p_1e7e524ef01f",
+        "p_6f0a22e43f09",
+        "p_817683fa775a",
+        "p_850d1b107739",
+        "p_e58853844d58",
+        "p_d10aed27323b",
+        "p_963d86be32ab",
+        "p_6a118badeab0",
+        "p_307cfc697972",
+        "p_65ed3d0447c2"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.758,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0149",
+      "stratum": "definition",
+      "found": [
+        "p_60616ebfc0ce",
+        "p_bf1e257a31e6",
+        "p_d30a15bd4938",
+        "p_921c34840a92",
+        "p_fefac394ad9e",
+        "p_20d751f52b6d",
+        "p_03380e10fa24",
+        "p_fd98f4ea0b27",
+        "p_3247b2077261",
+        "p_49687c16ab1f"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.2,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.654,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0150",
+      "stratum": "distinction",
+      "found": [
+        "p_f08acca196b6",
+        "p_425bb161b433",
+        "p_733b5f62c3d3",
+        "p_5105a1d59cf9",
+        "p_60003fe9fe52",
+        "p_4e9ec8fb0f2c",
+        "p_465db549a8b7",
+        "p_c78bd12b6a46",
+        "p_34977f05813c",
+        "p_01dd2958bdfd"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.901,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0151",
+      "stratum": "argument",
+      "found": [
+        "p_662114ed1f09",
+        "p_3efacca52d8f",
+        "p_99328dfe4bb3",
+        "p_6fa6d8230b37",
+        "p_af90e19a5124",
+        "p_55c901a27d8c",
+        "p_071a4ccf6ee6",
+        "p_67e52f77fee1",
+        "p_4a98b380b33a",
+        "p_03056d302acd"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.1111111111111111,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.596,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0152",
+      "stratum": "problem",
+      "found": [
+        "p_6fa6d8230b37",
+        "p_a9151fffb807",
+        "p_662114ed1f09",
+        "p_99328dfe4bb3",
+        "p_3efacca52d8f",
+        "p_d026d6687a23",
+        "p_e432765c784c",
+        "p_7c1ba88dfccf",
+        "p_bda8ba8330ba",
+        "p_697d4b7d84d4"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.864,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0153",
+      "stratum": "attribution",
+      "found": [
+        "p_55c901a27d8c",
+        "p_a9151fffb807",
+        "p_f5237d3524ec",
+        "p_2fa79a56f6bf",
+        "p_c14f475ed75c",
+        "p_cc03aaa12f02",
+        "p_3d4f97ec45c2",
+        "p_3a3fa05b0b8f",
+        "p_6655467933da",
+        "p_733bc5a0e989"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.675,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0154",
+      "stratum": "problem",
+      "found": [
+        "p_697d4b7d84d4",
+        "p_6fa6d8230b37",
+        "p_14ee494a4039",
+        "p_a9151fffb807",
+        "p_debc68db2489",
+        "p_c14f475ed75c",
+        "p_7c1ba88dfccf",
+        "p_5b9bfd4bbf9b",
+        "p_e432765c784c",
+        "p_d026d6687a23"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.1111111111111111,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.013,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0155",
+      "stratum": "application",
+      "found": [
+        "p_0c6024eccf3c",
+        "p_3607dfb2aad8",
+        "p_2d254286adf0",
+        "p_a7f5b87a054c",
+        "p_26f241152705",
+        "p_228a1bee28ed",
+        "p_161359e35334",
+        "p_dd7284a2e0b2",
+        "p_c55ab139f42f",
+        "p_8bff46719561"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.019,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0156",
+      "stratum": "problem",
+      "found": [
+        "p_0c6024eccf3c",
+        "p_2d254286adf0",
+        "p_3607dfb2aad8",
+        "p_a7f5b87a054c",
+        "p_2bc1d6de1cdb",
+        "p_8bff46719561",
+        "p_c55ab139f42f",
+        "p_26f241152705",
+        "p_84ddfaeac1e1",
+        "p_f1ff97142d1a"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.83,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0157",
+      "stratum": "argument",
+      "found": [
+        "p_0a6a53ccacd9",
+        "p_4c50e2b0e9cf",
+        "p_c55ab139f42f",
+        "p_be46106b0043",
+        "p_161359e35334",
+        "p_228a1bee28ed",
+        "p_5724a88ad4f8",
+        "p_f2f7c08bbb94",
+        "p_dd7284a2e0b2",
+        "p_421a3476bf6b"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.627,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0158",
+      "stratum": "distinction",
+      "found": [
+        "p_c55ab139f42f",
+        "p_be46106b0043",
+        "p_161359e35334",
+        "p_b3d89cae93ec",
+        "p_45382b49e1cd",
+        "p_228a1bee28ed",
+        "p_2c8049beb54f",
+        "p_49698cd89b66",
+        "p_789f3fa5af51",
+        "p_dd7284a2e0b2"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.757,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0159",
+      "stratum": "argument",
+      "found": [
+        "p_f04bdd918b34",
+        "p_792afd13ef23",
+        "p_ec442ff42809",
+        "p_8f3380d98cba",
+        "p_f62c2691457e",
+        "p_9a7cb457ffc5",
+        "p_5f2b0b1fd60c",
+        "p_4158dceebdce",
+        "p_09547a9b4e9f",
+        "p_39d08670bf7b"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.645,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0160",
+      "stratum": "attribution",
+      "found": [
+        "p_c4bf6aeca916",
+        "p_f04bdd918b34",
+        "p_1d42cbefe61a",
+        "p_d9340ab48124",
+        "p_392e2b2fecb7",
+        "p_a8c4a50264f1",
+        "p_03b08689c924",
+        "p_8e3e1f848c2f",
+        "p_03c120519158",
+        "p_56435898b12a"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.634,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0161",
+      "stratum": "problem",
+      "found": [
+        "p_12f147e584ea",
+        "p_7d0fe4d99965",
+        "p_589ebfd9907a",
+        "p_4b0d674705c5",
+        "p_51da9759eb69",
+        "p_b6e57af054b8",
+        "p_213855508163",
+        "p_499b6f0d447a",
+        "p_8b95e6f2c629",
+        "p_e262e3915155"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.806,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0162",
+      "stratum": "argument",
+      "found": [
+        "p_11680ca77aad",
+        "p_039405645abf",
+        "p_0c8931e4f00c",
+        "p_6bcc7a583d69",
+        "p_5deb58f33f75",
+        "p_229d82568673",
+        "p_08cd0f344ac0",
+        "p_d1aebb1ad2fe",
+        "p_60917eb82dbf",
+        "p_80c82c1f24d7"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.677,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0163",
+      "stratum": "distinction",
+      "found": [
+        "p_6bcc7a583d69",
+        "p_0977b2fb6b15",
+        "p_d1aebb1ad2fe",
+        "p_e6b12416f0d3",
+        "p_039405645abf",
+        "p_4fac9f63fbf9",
+        "p_b06e0a108f95",
+        "p_ccfd2629f111",
+        "p_78bb0dc533c4",
+        "p_efff37ea6c6e"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.709,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0164",
+      "stratum": "definition",
+      "found": [
+        "p_e1179b32dbbf",
+        "p_cd97e819e7e7",
+        "p_c88361f8db7c",
+        "p_e0953f746d08",
+        "p_d8beb7391e4e",
+        "p_2de0d145c7b9",
+        "p_c52c117d142b",
+        "p_d3a66954cc52",
+        "p_b166c0d9ab06",
+        "p_c5f9c9619b25"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.571,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0165",
+      "stratum": "argument",
+      "found": [
+        "p_029bde053da7",
+        "p_d489a9a8adb2",
+        "p_79a98bed07bf",
+        "p_90a7cae89051",
+        "p_3f9779e48f96",
+        "p_274733a021a4",
+        "p_23c69607cf46",
+        "p_44454c32fd13",
+        "p_691731de310a",
+        "p_9283bb4a2bbe"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.769,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0166",
+      "stratum": "distinction",
+      "found": [
+        "p_1b1f7290baff",
+        "p_796ec4e3bc5e",
+        "p_2da61dc050fd",
+        "p_4d31e2978379",
+        "p_9eee8b12cc67",
+        "p_7745a0fe638f",
+        "p_685333ebbdcc",
+        "p_1091c2120829",
+        "p_59235463cde4",
+        "p_b3f17db2c5f8"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.661,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0167",
+      "stratum": "argument",
+      "found": [
+        "p_2648f64d60bc",
+        "p_0e9ee9a629af",
+        "p_341a19a830ee",
+        "p_c8b393051d75",
+        "p_9ac62ac1e553",
+        "p_17ff9504c527",
+        "p_7badf9244f83",
+        "p_e9e74ca5ff78",
+        "p_1afe4c0a2cee",
+        "p_b6551dcee107"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.824,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0168",
+      "stratum": "distinction",
+      "found": [
+        "p_24461b232fa2",
+        "p_796ec4e3bc5e",
+        "p_86fdd216bb9d",
+        "p_45ecb102a419",
+        "p_86019a150d31",
+        "p_0445b6f9a0a6",
+        "p_7a43d89b6966",
+        "p_eba5c4b20d81",
+        "p_78a539d3fb42",
+        "p_bff4c78e8d80"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.926,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0169",
+      "stratum": "definition",
+      "found": [
+        "p_de44a2529cf1",
+        "p_19addecbabdd",
+        "p_005d6fbbda8c",
+        "p_308096557f7b",
+        "p_1335090a1cb1",
+        "p_3ce4f8a65d7c",
+        "p_81c6d48e0b96",
+        "p_96da623d13ce",
+        "p_dad41ab3c711",
+        "p_7737975ee716"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.982,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0170",
+      "stratum": "argument",
+      "found": [
+        "p_9a0421fcb8b6",
+        "p_ac6899d8791f",
+        "p_45b8a1cafb96",
+        "p_7db1b77c7621",
+        "p_fd5056808832",
+        "p_bff4c78e8d80",
+        "p_753527b98b8e",
+        "p_8864da1fe390",
+        "p_b203998f7ba7",
+        "p_bf7410cdcbd3"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.606,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0171",
+      "stratum": "distinction",
+      "found": [
+        "p_d34f4c4cecb2",
+        "p_befdae844a6c",
+        "p_de44a2529cf1",
+        "p_308096557f7b",
+        "p_143349203f3d",
+        "p_19addecbabdd",
+        "p_005d6fbbda8c",
+        "p_bff4c78e8d80",
+        "p_1335090a1cb1",
+        "p_a0b4a6969000"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.806,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0172",
+      "stratum": "distinction",
+      "found": [
+        "p_7f9c1a59884d",
+        "p_a86caae56872",
+        "p_ad053044bd62",
+        "p_2c345d7056d1",
+        "p_75f8ff912200",
+        "p_d13de7fcf0fc",
+        "p_fe44b3574188",
+        "p_8ca428041ff2",
+        "p_a692b30ee6c8",
+        "p_8e40a1e64487"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.774,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0173",
+      "stratum": "problem",
+      "found": [
+        "p_40941c61abd5",
+        "p_e4aaf04cf7e0",
+        "p_1296e8aede4f",
+        "p_daa5ac23c2f9",
+        "p_0c78ec9bf995",
+        "p_c8c5446a503c",
+        "p_5bcf1ee32343",
+        "p_f739592a097e",
+        "p_d9dea1211645",
+        "p_3b110e1d5e66"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.687,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0174",
+      "stratum": "problem",
+      "found": [
+        "p_ff5dee12749b",
+        "p_8ca428041ff2",
+        "p_31edd5fa2299",
+        "p_9f6f268bb2b5",
+        "p_e1de981cbe1e",
+        "p_9264b1c5fc71",
+        "p_12c6f34ec7f2",
+        "p_1ee11a5f125d",
+        "p_0d4992814932",
+        "p_7541271fee92"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.842,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0175",
+      "stratum": "argument",
+      "found": [
+        "p_430210d21dc0",
+        "p_ceb6767b1931",
+        "p_fd6bc10fbdf3",
+        "p_2c3c3df8326c",
+        "p_ff94b1811d25",
+        "p_cac0b391313c",
+        "p_600c1b741170",
+        "p_fc91cd3d688f",
+        "p_56118d2f0016",
+        "p_c96ccd9701be"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.752,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0176",
+      "stratum": "problem",
+      "found": [
+        "p_87f02d1cd8f0",
+        "p_0d33a79964e4",
+        "p_ca304d0fe1cf",
+        "p_092867c1af7c",
+        "p_ff94b1811d25",
+        "p_82566d4b1f19",
+        "p_0e39a97b0c77",
+        "p_0c9cf44fd8e8",
+        "p_430210d21dc0",
+        "p_40888b5d888f"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.602,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0177",
+      "stratum": "attribution",
+      "found": [
+        "p_45d5e6e36683",
+        "p_946f7e33221c",
+        "p_8e2841a0c1a0",
+        "p_b9507babd466",
+        "p_ebf8ffb35a61",
+        "p_636c7e294061",
+        "p_b3d65077939e",
+        "p_1379b6f17a04",
+        "p_b98d8a5fa034",
+        "p_9e07b2f7f36d"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.757,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0178",
+      "stratum": "distinction",
+      "found": [
+        "p_22a154518857",
+        "p_bc8d85e1ac19",
+        "p_8dd8f3115feb",
+        "p_636c7e294061",
+        "p_894de433250d",
+        "p_7e4f0f3e1a42",
+        "p_c7b796edcfa3",
+        "p_946f7e33221c",
+        "p_1440a25d2007",
+        "p_9838ca92cf6d"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.804,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0179",
+      "stratum": "argument",
+      "found": [
+        "p_2f25d930fea3",
+        "p_808c19ea309f",
+        "p_49003a119d41",
+        "p_9a50ebb73f63",
+        "p_8e0b9da2a831",
+        "p_8f1804ed208c",
+        "p_c47adba9f431",
+        "p_f25d3e8425ff",
+        "p_2001f433f8dc",
+        "p_3ccdd52cf4f1"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.68,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0180",
+      "stratum": "problem",
+      "found": [
+        "p_fb6a1e43dce2",
+        "p_6dfc4765db4d",
+        "p_fb5769cad249",
+        "p_e53fe47b7582",
+        "p_0c71b98ca496",
+        "p_816f44e3568c",
+        "p_d2fdae89275d",
+        "p_da02678ab6f4",
+        "p_cfdb1a5962e9",
+        "p_676952ad1978"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.789,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0181",
+      "stratum": "argument",
+      "found": [
+        "p_34f089bc4a28",
+        "p_1b971d58806c",
+        "p_21aa3c4dea02",
+        "p_2001f433f8dc",
+        "p_7e0d201ad70e",
+        "p_e326d0d31a1e",
+        "p_37bea421b801",
+        "p_57824341db67",
+        "p_8802b64838cc",
+        "p_479000d72ac9"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.831,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0182",
+      "stratum": "distinction",
+      "found": [
+        "p_34f089bc4a28",
+        "p_644c7848e3b7",
+        "p_e326d0d31a1e",
+        "p_479000d72ac9",
+        "p_57824341db67",
+        "p_7e0d201ad70e",
+        "p_f12c61a37a4e",
+        "p_848b32c5de5d",
+        "p_21aa3c4dea02",
+        "p_f9297f2b6bda"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.982,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0183",
+      "stratum": "distinction",
+      "found": [
+        "p_608ae279c4dc",
+        "p_dcc046651bb0",
+        "p_e260e38c594d",
+        "p_9f460dfe5e67",
+        "p_65eb76b5a5a6",
+        "p_54f87f1badd1",
+        "p_9f7922ae8689",
+        "p_55b2036790c1",
+        "p_b3b78ca00cd3",
+        "p_6c216aeae877"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.807,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0184",
+      "stratum": "problem",
+      "found": [
+        "p_608ae279c4dc",
+        "p_9f4b82d0f0c0",
+        "p_cd928eeac7e6",
+        "p_56820e2761c9",
+        "p_477687f8bbc1",
+        "p_9f460dfe5e67",
+        "p_c6e21ae54359",
+        "p_dcc046651bb0",
+        "p_7acf7ef717a7",
+        "p_6c5761d01581"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.689,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0185",
+      "stratum": "application",
+      "found": [
+        "p_69668552ab35",
+        "p_6dd731cfa1d7",
+        "p_4683f71e19e0",
+        "p_907261fca512",
+        "p_9f5c49384f10",
+        "p_d487fc514cfe",
+        "p_bca0bf0c8fce",
+        "p_f46c5028aa55",
+        "p_1a3d7f546017",
+        "p_5c2f9f92b768"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.853,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0186",
+      "stratum": "attribution",
+      "found": [
+        "p_69668552ab35",
+        "p_f16a65f85efb",
+        "p_851cc31d7cdc",
+        "p_6dd731cfa1d7",
+        "p_914fb4770ef7",
+        "p_c433f65085bb",
+        "p_4f730491af76",
+        "p_a6da2bce7e8b",
+        "p_b125d086b65e",
+        "p_bd758fa084b7"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.599,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0187",
+      "stratum": "argument",
+      "found": [
+        "p_624a18d7776a",
+        "p_2382a6f663c1",
+        "p_ecbac8287468",
+        "p_c3bfd36ba010",
+        "p_0e3a040af124",
+        "p_f1cf35a09d41",
+        "p_f0c4cda9e7a1",
+        "p_2e6f7fb38a7a",
+        "p_e91239af94cc",
+        "p_c354ec59d3f6"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.767,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0188",
+      "stratum": "distinction",
+      "found": [
+        "p_624a18d7776a",
+        "p_10976ceda954",
+        "p_4fd82f0f9be8",
+        "p_b1f74ff25419",
+        "p_b848409e839e",
+        "p_39818b9d4b23",
+        "p_189d06a2b325",
+        "p_b6ffc6b1f260",
+        "p_ecbac8287468",
+        "p_362a5d1a30cb"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.757,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0189",
+      "stratum": "argument",
+      "found": [
+        "p_5bdb0e3d82f4",
+        "p_cdb31a31a052",
+        "p_bb7fcccbeb27",
+        "p_2c55ff4c9edf",
+        "p_407e703540e2",
+        "p_41d75e1612cd",
+        "p_84951566863a",
+        "p_9fecc6ca63cd",
+        "p_b772c130f4ec",
+        "p_97b956f49549"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.723,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0190",
+      "stratum": "problem",
+      "found": [
+        "p_0071654c2021",
+        "p_830fc9a78613",
+        "p_9f70993ef002",
+        "p_3bbf9c32f9cd",
+        "p_3205a068231b",
+        "p_069496c41ca4",
+        "p_9e6c7b2ec67c",
+        "p_41d75e1612cd",
+        "p_8bbbf7d01651",
+        "p_f410e19a8f6c"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.62,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0191",
+      "stratum": "distinction",
+      "found": [
+        "p_fc6bbf2832ec",
+        "p_593b24c70a98",
+        "p_5818e68b1fdd",
+        "p_4f1e4913dc3d",
+        "p_4865655aa864",
+        "p_1964a8932225",
+        "p_6e08d3584e2d",
+        "p_b5de30b4b6b6",
+        "p_d06c47986451",
+        "p_ae5b7ea2e807"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.748,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0192",
+      "stratum": "argument",
+      "found": [
+        "p_2d1a82fbe1c2",
+        "p_16e8cacc1647",
+        "p_496b829eb1d1",
+        "p_44b8463cacdd",
+        "p_05cb8eb3462c",
+        "p_334ceb2da8f3",
+        "p_44a21b22e68a",
+        "p_c44908bbeb43",
+        "p_1a07df25760c",
+        "p_d0288147cfc2"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.577,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0193",
+      "stratum": "definition",
+      "found": [
+        "p_6e4b866a5bf4",
+        "p_9a0e4204cd09",
+        "p_4a766e103911",
+        "p_058941dd6645",
+        "p_a00eb007f644",
+        "p_9e590ff1fe83",
+        "p_e09397bcd39c",
+        "p_7b728a8b31b0",
+        "p_6d0e25d1bf45",
+        "p_88c1b0b65fc2"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.783,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0194",
+      "stratum": "argument",
+      "found": [
+        "p_cc857d8bcc8d",
+        "p_c7a3a26683f0",
+        "p_092b986cdaa8",
+        "p_a5e342915f3d",
+        "p_a5706059b329",
+        "p_78d73e3e3e29",
+        "p_288f714a0289",
+        "p_ea3d6672c3de",
+        "p_0ec9a1e281ea",
+        "p_a4e11e520c7a"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.8,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0195",
+      "stratum": "attribution",
+      "found": [
+        "p_8281976d7f8a",
+        "p_f231624cae62",
+        "p_b6b6ff1ea72d",
+        "p_4e1983af59d7",
+        "p_3032980f7e7b",
+        "p_6c4027bbd708",
+        "p_6d8237982582",
+        "p_bb16ec1554ff",
+        "p_c3e72b1bf3dc",
+        "p_f15ac0d8a0f9"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.972,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0196",
+      "stratum": "attribution",
+      "found": [
+        "p_ea3d6672c3de",
+        "p_1a860cfcb1b5",
+        "p_c1d330d45915",
+        "p_c7a3a26683f0",
+        "p_cc857d8bcc8d",
+        "p_a24738e56b7a",
+        "p_288f714a0289",
+        "p_7a606c4732df",
+        "p_092b986cdaa8",
+        "p_ca1635eb0a66"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.811,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0197",
+      "stratum": "definition",
+      "found": [
+        "p_ea3d6672c3de",
+        "p_1a860cfcb1b5",
+        "p_cc857d8bcc8d",
+        "p_9df6e50695d1",
+        "p_092b986cdaa8",
+        "p_a24738e56b7a",
+        "p_288f714a0289",
+        "p_c1d330d45915",
+        "p_ca1635eb0a66",
+        "p_a2b57daacf94"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.706,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0198",
+      "stratum": "distinction",
+      "found": [
+        "p_932520667642",
+        "p_95e6e7a146e5",
+        "p_eba336805e63",
+        "p_b7b4df2496d8",
+        "p_51998e908d66",
+        "p_6fbb629c9028",
+        "p_1bbf48097df8",
+        "p_d91aef9a7935",
+        "p_6ce3559c235e",
+        "p_402aac7c061e"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.741,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0199",
+      "stratum": "problem",
+      "found": [
+        "p_136b3f9f7ee1",
+        "p_eb743cb74c84",
+        "p_8b6c77408535",
+        "p_1d55c6fe17ca",
+        "p_22d8966f639b",
+        "p_519a38e91dbd",
+        "p_e6d28e09477c",
+        "p_ac7084c030a9",
+        "p_822f3945f734",
+        "p_6c40de7545fe"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.674,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0200",
+      "stratum": "distinction",
+      "found": [
+        "p_e551debe19de",
+        "p_348c56f0148a",
+        "p_d45228553c1b",
+        "p_dfa71dd92d64",
+        "p_0f8abc97f477",
+        "p_35ab9492bf2a",
+        "p_335bd0631b79",
+        "p_81c33f2b48f0",
+        "p_83acbc50c756",
+        "p_94c43129c455"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.774,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0201",
+      "stratum": "argument",
+      "found": [
+        "p_0fbdfcb9ae0c",
+        "p_8b82e2463cf3",
+        "p_03d1f3ee0dc8",
+        "p_592ac396d359",
+        "p_7f2007d49f08",
+        "p_159bc3cf6abd",
+        "p_5f0e9d8cebed",
+        "p_b3dd14160dee",
+        "p_ce9d7d1fea1f",
+        "p_c4247419a309"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.767,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0202",
+      "stratum": "distinction",
+      "found": [
+        "p_e4fe0d1ab4c2",
+        "p_300e76dfa39f",
+        "p_787fafaa0f38",
+        "p_8679c9e2390a",
+        "p_94e1e4506b06",
+        "p_5ccd6c7864c3",
+        "p_95c2498ea065",
+        "p_9426dbfb4c39",
+        "p_210b87048991",
+        "p_83e531fe43bf"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.712,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0203",
+      "stratum": "definition",
+      "found": [
+        "p_cc857d8bcc8d",
+        "p_c7a3a26683f0",
+        "p_092b986cdaa8",
+        "p_ea3d6672c3de",
+        "p_d785b39269cb",
+        "p_767791fc8826",
+        "p_c1d330d45915",
+        "p_a24738e56b7a",
+        "p_0ec9a1e281ea",
+        "p_656998b4d106"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.681,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0204",
+      "stratum": "distinction",
+      "found": [
+        "p_afb9609a1dd8",
+        "p_7b617b97fc52",
+        "p_2b63f771a651",
+        "p_85282285868b",
+        "p_35ab9492bf2a",
+        "p_d45228553c1b",
+        "p_335bd0631b79",
+        "p_126311d96aa9",
+        "p_dfa71dd92d64",
+        "p_a24077575105"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.622,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0205",
+      "stratum": "argument",
+      "found": [
+        "p_147c7b405cfb",
+        "p_ef41132e0753",
+        "p_11386d271e2e",
+        "p_091812bf8258",
+        "p_f47bae7ddc36",
+        "p_6dd6287b3e55",
+        "p_3a76fa083ea9",
+        "p_b5dcdcb2aac7",
+        "p_cb9a21433c02",
+        "p_0164e9dc94fe"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.799,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0206",
+      "stratum": "distinction",
+      "found": [
+        "p_fac0bf5c2818",
+        "p_3d47abd8a3d4",
+        "p_04ee694cbe48",
+        "p_01057d8593d4",
+        "p_956308aaf248",
+        "p_b852b711074e",
+        "p_d3a9ea575c2d",
+        "p_e453b86d8e49",
+        "p_1d37951b1a98",
+        "p_361393924abb"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.656,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0207",
+      "stratum": "attribution",
+      "found": [
+        "p_de4c272eae5c",
+        "p_b4ff2425a0e3",
+        "p_39ccfb42bb6c",
+        "p_eb5bb66055cb",
+        "p_36bdb5df1c97",
+        "p_ed4ff6e0840c",
+        "p_b01dc8d8d230",
+        "p_3fda1d635c39",
+        "p_772060a0dcf1",
+        "p_d5ccf73827f8"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.747,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0208",
+      "stratum": "argument",
+      "found": [
+        "p_a0c3df322980",
+        "p_323a93c672d5",
+        "p_8d16d4da4955",
+        "p_2c086a0b3de6",
+        "p_f93a8c236628",
+        "p_42a966f8e29b",
+        "p_9dacf92c486c",
+        "p_dfc4d7b7778a",
+        "p_5e06ce592fb3",
+        "p_39326d18f1dc"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.053,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0209",
+      "stratum": "problem",
+      "found": [
+        "p_8799c481f82d",
+        "p_71738723e3b6",
+        "p_5a42044dd3b1",
+        "p_02ff69158f7b",
+        "p_b6041abd765a",
+        "p_265e5deaf9bf",
+        "p_c0a95fb5b77c",
+        "p_e5160459e39c",
+        "p_8d721b1e87be",
+        "p_38eab4322df7"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.966,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0210",
+      "stratum": "attribution",
+      "found": [
+        "p_94de48e54351",
+        "p_1375b4ff9e45",
+        "p_346a4a36e009",
+        "p_5c960c3bc302",
+        "p_13c2156d0400",
+        "p_f8a5eb942a43",
+        "p_7318867cd200",
+        "p_33e25eb23b6f",
+        "p_e80c5110eee7",
+        "p_1f8a9b183294"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.615,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0211",
+      "stratum": "argument",
+      "found": [
+        "p_8b95e6f2c629",
+        "p_3ca715d576fa",
+        "p_0f838266e6ba",
+        "p_f91d8c27b05b",
+        "p_499b6f0d447a",
+        "p_0792f7c3039d",
+        "p_1a14c3eedca1",
+        "p_ac22e248a1d0",
+        "p_281683ae084e",
+        "p_b6e57af054b8"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.8,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0212",
+      "stratum": "definition",
+      "found": [
+        "p_b06ba5a90307",
+        "p_143349203f3d",
+        "p_af14c3811749",
+        "p_0dcea1e6ddce",
+        "p_3a6c6ae1a5fc",
+        "p_2b1b2cedfec3",
+        "p_aceb3f1c7ed0",
+        "p_5c959b06c0ff",
+        "p_dd2b5ff1979c",
+        "p_eb225fd27968"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.603,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0213",
+      "stratum": "problem",
+      "found": [
+        "p_bed9c794d8f6",
+        "p_5015ecc770c7",
+        "p_8082023e889d",
+        "p_d8d23e48e936",
+        "p_53c64523ffb1",
+        "p_be640c0fbc5d",
+        "p_c433f65085bb",
+        "p_788ebb8d6679",
+        "p_06fb221a780d",
+        "p_f1b685e14822"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.824,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0214",
+      "stratum": "argument",
+      "found": [
+        "p_e171b26ef89f",
+        "p_215393ded324",
+        "p_4177fec1a0f3",
+        "p_5edaa4ea6159",
+        "p_9f70993ef002",
+        "p_7ccebc6d4086",
+        "p_37932287d725",
+        "p_afb3eee474cf",
+        "p_e96d1d0a38cc",
+        "p_8eaaaf56f565"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.715,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0215",
+      "stratum": "attribution",
+      "found": [
+        "p_e2cc392e515d",
+        "p_7484190427eb",
+        "p_7a05b6264689",
+        "p_f94036d68ff8",
+        "p_966a3fdcc00c",
+        "p_c28f51a8b05e",
+        "p_4367b0de9005",
+        "p_b00dd690d632",
+        "p_5178d28d1499",
+        "p_491b81479f94"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.803,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0216",
+      "stratum": "attribution",
+      "found": [
+        "p_648b547eed45",
+        "p_c861015d3950",
+        "p_db97893dc018",
+        "p_b443c645f8b4",
+        "p_eb743cb74c84",
+        "p_de42bb06fbd7",
+        "p_1eacc5cce925",
+        "p_28ab42968b89",
+        "p_a6ea144bf78e",
+        "p_7cedea950aea"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.125,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.79,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0217",
+      "stratum": "problem",
+      "found": [
+        "p_28ab42968b89",
+        "p_8a7ec3886594",
+        "p_a4aba1515d2e",
+        "p_2505bbaac453",
+        "p_0613c9101019",
+        "p_e9bcaba4990f",
+        "p_7c8ceb1336ee",
+        "p_3ed209ddb60c",
+        "p_6c94af1ae6b2",
+        "p_6fd53fb67719"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.812,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0218",
+      "stratum": "definition",
+      "found": [
+        "p_af14c3811749",
+        "p_15969d153cff",
+        "p_3fcc3e67df11",
+        "p_8d01cc6e0f88",
+        "p_d83c51b938b0",
+        "p_b7c554c782c7",
+        "p_b06ba5a90307",
+        "p_cb7e8c6fff78",
+        "p_ad8ec9722e5d",
+        "p_6d939b77c947"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.847,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0219",
+      "stratum": "definition",
+      "found": [
+        "p_05caaf65278e",
+        "p_e26651a4d793",
+        "p_626166d6301d",
+        "p_9357741bafed",
+        "p_513ef876cbc3",
+        "p_6fa340c9941e",
+        "p_f9879bdc2a08",
+        "p_b97f058525c7",
+        "p_55f1acc61bcb",
+        "p_5fb3b473b05a"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.657,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0220",
+      "stratum": "problem",
+      "found": [
+        "p_641b5665cf2d",
+        "p_fc4a9326bf14",
+        "p_c8f239f90a69",
+        "p_25468f5f82a0",
+        "p_21aecb79962f",
+        "p_4d367cdc123d",
+        "p_ad49c6aa8ea5",
+        "p_a65f260947e6",
+        "p_1d026fb7ee03",
+        "p_43308fec1adf"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.072,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0221",
+      "stratum": "attribution",
+      "found": [
+        "p_350b9ae4623f",
+        "p_54d899f2b09b",
+        "p_b19a58457ac7",
+        "p_d7e8413fc308",
+        "p_78fe88114b32",
+        "p_bb60da5204c8",
+        "p_20b9883d6be1",
+        "p_94bf972914d2",
+        "p_a6dff95d0e5e",
+        "p_0936334bf085"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.172,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0222",
+      "stratum": "distinction",
+      "found": [
+        "p_349e23bd7e3a",
+        "p_34c50031212a",
+        "p_4e8521c89faf",
+        "p_350b9ae4623f",
+        "p_78fe88114b32",
+        "p_b19a58457ac7",
+        "p_21ff2e7ef54f",
+        "p_dd5431f652f4",
+        "p_76ee540fe37e",
+        "p_dcff64a5a5de"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.067,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0223",
+      "stratum": "argument",
+      "found": [
+        "p_f767c0bd4b6d",
+        "p_a6f3b812db99",
+        "p_9d3af793f83f",
+        "p_6dbad0231c4d",
+        "p_712af8d5dd44",
+        "p_be178e6348d5",
+        "p_92b99fda9616",
+        "p_b2a8271fbb1d",
+        "p_10010873195b",
+        "p_66b111ccbdac"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.822,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0224",
+      "stratum": "argument",
+      "found": [
+        "p_6c7cc72acb2a",
+        "p_0e9ee9a629af",
+        "p_96c8130304bd",
+        "p_029bde053da7",
+        "p_53a44e6f9dab",
+        "p_f5ab8ae63cba",
+        "p_e56599097635",
+        "p_057211aa98f8",
+        "p_d16407915555",
+        "p_1211f4e2165b"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.883,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0225",
+      "stratum": "distinction",
+      "found": [
+        "p_dfff833598d2",
+        "p_76479d3757a5",
+        "p_6f1c3c4a7d7f",
+        "p_dcda7782d6a4",
+        "p_afd815e33d8c",
+        "p_7be0f95ada35",
+        "p_64dec73de1fa",
+        "p_b1e159f051c3",
+        "p_e60240498af6",
+        "p_b6ca9c2a5275"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.751,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0226",
+      "stratum": "argument",
+      "found": [
+        "p_c11d662a0f68",
+        "p_a6ea144bf78e",
+        "p_16475ab4a32d",
+        "p_dcef2800642f",
+        "p_ad90179371d8",
+        "p_fe45cc51fdab",
+        "p_06e0f10bbc66",
+        "p_29ecff5c8b87",
+        "p_a6bb91aabaa3",
+        "p_eb743cb74c84"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.683,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0227",
+      "stratum": "problem",
+      "found": [
+        "p_027add7b5bbe",
+        "p_152edbe0820c",
+        "p_3c6e58ec59a5",
+        "p_f7cf5dc51b5a",
+        "p_ed25b69cc573",
+        "p_645bcc605bab",
+        "p_1faa0b209547",
+        "p_81aa9987d23d",
+        "p_066d9c162b9c",
+        "p_8a7add5c3896"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.989,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-v1-0228",
+      "stratum": "argument",
+      "found": [
+        "p_4a8baa03f67a",
+        "p_a2e7b3b81f13",
+        "p_760400f37a98",
+        "p_51cb2c3bf56a",
+        "p_bc3eb2ab0b84",
+        "p_8f8e07229408",
+        "p_8ebf7cd460be",
+        "p_f58833bb57c1",
+        "p_c043e5372c3b",
+        "p_670e3df8e066"
+      ],
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.078,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0229",
+      "stratum": "distinction",
+      "found": [
+        "p_4a8baa03f67a",
+        "p_a2e7b3b81f13",
+        "p_60dd6f057d7a",
+        "p_ef05fee9811d",
+        "p_e17ba12e3db4",
+        "p_670e3df8e066",
+        "p_831f767717c5",
+        "p_fb635318b0e6",
+        "p_51cb2c3bf56a",
+        "p_c043e5372c3b"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.1111111111111111,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.01,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0230",
+      "stratum": "definition",
+      "found": [
+        "p_e3cc7c6cdeb1",
+        "p_b20dee2aa9e3",
+        "p_d4138745a6b0",
+        "p_28739d38eb96",
+        "p_87ed72b43fbb",
+        "p_63944ce83a1b",
+        "p_a3f6526e087e",
+        "p_a45f352785b2",
+        "p_69532dc38919",
+        "p_3603c7059ae8"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.16666666666666666,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.846,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0231",
+      "stratum": "distinction",
+      "found": [
+        "p_457fdaf9928d",
+        "p_5ed297b086b1",
+        "p_079183326a11",
+        "p_e7a9d03f6bb9",
+        "p_eb743cb74c84",
+        "p_6ff776998911",
+        "p_e2c5366699ea",
+        "p_b9d75b7b11ea",
+        "p_9939bf06cfcc",
+        "p_accf6f2d7269"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.141,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0232",
+      "stratum": "argument",
+      "found": [
+        "p_555a90104834",
+        "p_12eb61150567",
+        "p_bd056b9fd274",
+        "p_190587ae0f92",
+        "p_b042e9404c7e",
+        "p_8b6b8a3dcb9a",
+        "p_1d1c04ae02c2",
+        "p_dae223f0a02b",
+        "p_46aab7facb55",
+        "p_21bcb77224e8"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.094,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0233",
+      "stratum": "problem",
+      "found": [
+        "p_555a90104834",
+        "p_46aab7facb55",
+        "p_b9d2bc09ccaa",
+        "p_853351fc7910",
+        "p_b042e9404c7e",
+        "p_8b6b8a3dcb9a",
+        "p_1d1c04ae02c2",
+        "p_dae223f0a02b",
+        "p_12eb61150567",
+        "p_7f95105853d4"
+      ],
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.013,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0234",
+      "stratum": "application",
+      "found": [
+        "p_86b5b59c25f8",
+        "p_85d5ed80071b",
+        "p_6f2cb6695c16",
+        "p_d3468e98e39e",
+        "p_b136f2bf4b8c",
+        "p_85b8ce939d31",
+        "p_40039095e35b",
+        "p_5d0cd5172124",
+        "p_20d733092c05",
+        "p_59907036d0cb"
+      ],
+      "recall5": 0.0,
+      "mrr": 0.16666666666666666,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.922,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0235",
+      "stratum": "problem",
+      "found": [
+        "p_f682510c6b85",
+        "p_b2e180ea2e40",
+        "p_159bc3cf6abd",
+        "p_eb38bb260646",
+        "p_74c44456f3da",
+        "p_b443c645f8b4",
+        "p_2a65d737fcf7",
+        "p_e01b953b6531",
+        "p_ada477a8eac9",
+        "p_b7adacd89292"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.794,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0236",
+      "stratum": "distinction",
+      "found": [
+        "p_79223fd1823b",
+        "p_953a772c0193",
+        "p_803a5e26e01a",
+        "p_d6902eab3f03",
+        "p_08628573e4c3",
+        "p_b0a62a8c9c83",
+        "p_9c04201f6138",
+        "p_68764e5721f1",
+        "p_54cf8a0c048b",
+        "p_8cf9e6b2d344"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.801,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0237",
+      "stratum": "argument",
+      "found": [
+        "p_558e34821ea1",
+        "p_854dffcb1a4f",
+        "p_a5192ada9ffc",
+        "p_b58c2745a1be",
+        "p_7fed2ed250b7",
+        "p_631bc59effed",
+        "p_0ccb2ea79a31",
+        "p_c0dc9c31a09b",
+        "p_ba7a6281a5bd",
+        "p_0106d154a76d"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.856,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0238",
+      "stratum": "application",
+      "found": [
+        "p_51036426a2eb",
+        "p_2a3680218704",
+        "p_6db9f858fcef",
+        "p_d49e67d5161d",
+        "p_3b92cbcc8e26",
+        "p_8ba11e68af99",
+        "p_8c5cc2b09748",
+        "p_693e973edf6c",
+        "p_81d96ff71afa",
+        "p_56a762bd8274"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.691,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0239",
+      "stratum": "problem",
+      "found": [
+        "p_b443c645f8b4",
+        "p_eeb7dcea130f",
+        "p_8c5cc2b09748",
+        "p_daa66cd846d8",
+        "p_6b6d6c5fba5f",
+        "p_fe5c400af64b",
+        "p_3098eb6ff67f",
+        "p_3cad4cb1f3eb",
+        "p_6826f42120a8",
+        "p_b68d07d09198"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.75,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0240",
+      "stratum": "argument",
+      "found": [
+        "p_b7ebfaf49946",
+        "p_5e182e548250",
+        "p_e39da1ed9e85",
+        "p_eaefce1036e1",
+        "p_ff1fa49ed99d",
+        "p_d70a89168d51",
+        "p_665f211fd5bd",
+        "p_6780a254010e",
+        "p_b2097f41e02e",
+        "p_1dfd8d7e7e41"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.829,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-v1-0241",
+      "stratum": "attribution",
+      "found": [
+        "p_8c4c702c7b1a",
+        "p_cd9e1b0bf833",
+        "p_8d93811daec0",
+        "p_ff1fa49ed99d",
+        "p_68357eb7a77b",
+        "p_264df3cceae2",
+        "p_e2a7a1e85b82",
+        "p_eaefce1036e1",
+        "p_9323adfe5ce8",
+        "p_95e6e7a146e5"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.843,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-cmp-001",
+      "stratum": "comparison",
+      "found": [
+        "p_8d35c90ceafc",
+        "p_b7f05dc2494b",
+        "p_b7bc7a769bd7",
+        "p_a6ea144bf78e",
+        "p_b443c645f8b4",
+        "p_6cb4fad8960d",
+        "p_8a8d28da7517",
+        "p_33de45540c2f",
+        "p_16fee9275a38",
+        "p_df49b606544c"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.074,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-002",
+      "stratum": "comparison",
+      "found": [
+        "p_f6c851f9cfe8",
+        "p_44b31d2f38f5",
+        "p_a247904e2542",
+        "p_d3d0275cf3e1",
+        "p_5f4ab4ffd415",
+        "p_b006e56d97f3",
+        "p_272ef38e8e02",
+        "p_db3cae951f7f",
+        "p_aac491bf2ec6",
+        "p_cbe4c8eba405"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.026,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-003",
+      "stratum": "comparison",
+      "found": [
+        "p_318d727e85b6",
+        "p_dbc7cc2be731",
+        "p_ba7a6281a5bd",
+        "p_854dffcb1a4f",
+        "p_eb743cb74c84",
+        "p_068cb49b46c0",
+        "p_4577daa6eaf6",
+        "p_ab2d82ea571d",
+        "p_b79bacef41e9",
+        "p_269fffc986f7"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.848,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-004",
+      "stratum": "comparison",
+      "found": [
+        "p_41458bea8505",
+        "p_d785b39269cb",
+        "p_394b7a605754",
+        "p_cf15da639860",
+        "p_5f4ab4ffd415",
+        "p_41f0fb80dc47",
+        "p_7df8d9adb96d",
+        "p_619aa79be517",
+        "p_b19b332186d3",
+        "p_c312037813b7"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.749,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-005",
+      "stratum": "comparison",
+      "found": [
+        "p_2789bc8c45e1",
+        "p_875fa4a65d86",
+        "p_22b7547f9531",
+        "p_37347c9df3bf",
+        "p_9e07b2f7f36d",
+        "p_7c939aacb298",
+        "p_675fc118a201",
+        "p_430210d21dc0",
+        "p_f4bc6c572a7e",
+        "p_72ce2d48b974"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.836,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": false
+    },
+    {
+      "id": "core-cmp-006",
+      "stratum": "comparison",
+      "found": [
+        "p_cd9fee3238be",
+        "p_7c939aacb298",
+        "p_a3efc3dd9dcf",
+        "p_bafa983e01ce",
+        "p_bf3d20b6a61c",
+        "p_2789bc8c45e1",
+        "p_7d7ae5bb46f8",
+        "p_5d5cab09c641",
+        "p_189ba1f4c2a2",
+        "p_287755cc95bb"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.759,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-007",
+      "stratum": "comparison",
+      "found": [
+        "p_14f0182e8cb0",
+        "p_04bf6286a640",
+        "p_d83f2d113b15",
+        "p_cad9b2e357de",
+        "p_823ac815c58e",
+        "p_1ce51cda7347",
+        "p_b19b332186d3",
+        "p_6028bf7cf997",
+        "p_f54fcb799ba4",
+        "p_a43e64a97fcf"
+      ],
+      "recall5": 0.5,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.776,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-008",
+      "stratum": "comparison",
+      "found": [
+        "p_3d45c8b8e148",
+        "p_bffb37211da9",
+        "p_e80ef82c1419",
+        "p_62db872a4b49",
+        "p_f4166af06e1e",
+        "p_2828cb0abf50",
+        "p_6418e2e94bd0",
+        "p_eb743cb74c84",
+        "p_b901923c3569",
+        "p_70ea83a3cdd4"
+      ],
+      "recall5": 0.5,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 0.779,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-009",
+      "stratum": "comparison",
+      "found": [
+        "p_0782095fe8ee",
+        "p_3785de1c3630",
+        "p_a6ea144bf78e",
+        "p_8c55794f9f0d",
+        "p_b00dcff997e5",
+        "p_b72292b19171",
+        "p_953a772c0193",
+        "p_47c793ce0e0c",
+        "p_b7744232ec10",
+        "p_68e997227d76"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.676,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-010",
+      "stratum": "comparison",
+      "found": [
+        "p_20342f1e0a5d",
+        "p_5d5cab09c641",
+        "p_bf3d20b6a61c",
+        "p_b8023d6bca24",
+        "p_8a7ec3886594",
+        "p_7c939aacb298",
+        "p_181f4522a62e",
+        "p_bafa983e01ce",
+        "p_c61ce397725f",
+        "p_a3efc3dd9dcf"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.942,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-011",
+      "stratum": "comparison",
+      "found": [
+        "p_edc266a3526f",
+        "p_eeb951eb901e",
+        "p_40d5a2fb0e35",
+        "p_116954c708cc",
+        "p_bb162e35ae9a",
+        "p_c3f363eed932",
+        "p_f46157276ab4",
+        "p_1b07210bd921",
+        "p_078c5106b1df",
+        "p_bf463a676e02"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.81,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-012",
+      "stratum": "comparison",
+      "found": [
+        "p_63a2227ec03b",
+        "p_6d7a92a058ba",
+        "p_5f4ab4ffd415",
+        "p_d86091835568",
+        "p_b3dd14160dee",
+        "p_d4eae567280e",
+        "p_1296e8aede4f",
+        "p_fedd1b4d377e",
+        "p_62db872a4b49",
+        "p_a77c22a5d5cd"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 0.795,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    },
+    {
+      "id": "core-cmp-013",
+      "stratum": "comparison",
+      "found": [
+        "p_b443c645f8b4",
+        "p_a6ea144bf78e",
+        "p_aaf33a005648",
+        "p_6868a09d2068",
+        "p_f23a6944fc3f",
+        "p_72265555a764",
+        "p_8ecb16ea7d4d",
+        "p_b56287243b87",
+        "p_2433c4fcd004",
+        "p_f542fc795632"
+      ],
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.022,
+      "found_by": [
+        "semantic"
+      ],
+      "matches_s2_exact_found_set": true
+    }
+  ],
+  "total_seconds": 213.2,
+  "production_changed": false,
+  "note": "Actual Searcher.search mode=semantic_only, CPU HTTP worker (8765), Qdrant1.21 server (6333), work search DB. Coverage scroll warmed once. No ontology. This is shadow only."
+}

@@ -271,14 +271,33 @@ class Searcher:
         ограничения по главам осталось место. Оценка результата — оценка своего канала:
         косинусная близость для ``semantic``, BM25 для ``lexical``.
         """
+        by_semantic = sorted(semantic, key=lambda pid: -semantic[pid])
+        semantic_found_by: dict[str, set[str]] = {pid: {"semantic"} for pid in by_semantic}
+        started = time.perf_counter()
+        if semantic and available:
+            results = self._results(q, by_semantic, semantic, semantic_found_by)
+            if len(results) >= q.limit:
+                timings["lexical_ms"] = 0.0
+                timings["fusion_ms"] = round((time.perf_counter() - started) * 1000, 2)
+                events.emit(
+                    "search.query.completed",
+                    results=len(results),
+                    semantic_used=True,
+                    expanded=0,
+                    mode=q.mode,
+                    **timings,
+                )
+                return {"results": results, "semantic_used": True}
         started = time.perf_counter()
         lexical = self.lexical(q, base_terms)
         timings["lexical_ms"] = round((time.perf_counter() - started) * 1000, 2)
-
         started = time.perf_counter()
-        fallback = not available or len(semantic) < q.limit
-        by_semantic = sorted(semantic, key=lambda pid: -semantic[pid])
         by_lexical = sorted(lexical, key=lambda pid: -lexical[pid])
+        # Если смысловой канал сам набрал limit кандидатов, но per_chapter оставил место,
+        # добираем только абзацы без вектора и сохраняем semantic_used=True. Если же
+        # semantic-кандидатов было меньше limit (или канал недоступен) — это настоящий
+        # fail-open: semantic_used=False.
+        fallback = not available or len(semantic) < q.limit
         if not semantic:
             ranked, scores = by_lexical, dict(lexical)
         else:
@@ -289,7 +308,7 @@ class Searcher:
             ranked = by_semantic + [pid for pid in tail if pid not in semantic]
             scores = {pid: lexical[pid] for pid in tail}
             scores.update(semantic)
-        found_by: dict[str, set[str]] = {pid: {"semantic"} for pid in by_semantic}
+        found_by = semantic_found_by
         for pid in ranked:
             found_by.setdefault(pid, {"lexical"})
         results = self._results(q, ranked, scores, found_by)
