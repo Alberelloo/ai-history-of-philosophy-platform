@@ -95,6 +95,8 @@
 
 - **31.12 R2a OpenSpec:** `openspec/changes/enable-semantic-retrieval-rollout/` — добавлены proposal/design/specs/tasks/progress, validate PASS. Зафиксированы: semantic-only default-кандидат (hybrid RRF слабее), jina-v3 dim1024, fail-open lexical для19366 long docs, отдельный стабильный CPU/batch worker вместо in-process DirectML, запрет онтологии, bulk-import в Qdrant, shadow/production gates. Код, Qdrant-импорт, тесты и shadow ещё не выполнены; production не менялся. Следующий R2b — импорт/реализация на копии.
 
+- **31.12 R2b shadow Qdrant import:** [r2-qdrant-shadow-import-2026-12-31.json](../research/r2-qdrant-shadow-import-2026-12-31.json). В рабочую копию Qdrant `core-v1-semantic-work/qdrant` импортированы все **383600 chunks dim1024 Cosine** из fast_vectors_chunks (PointStruct uuid5 paragraph_id:chunk, payload paragraph_id/source_id/text_hash/active/regions/scope/lang). После импорта count=points_count=383600. Manifest переписан после безобидной ошибки сериализации CountResult; импорт успешен. Production не менялся. Запущена проверка фактического VectorStore.search на shadow Qdrant первым вопросом (локальный Qdrant грузит3.9ГБ очень медленно — это ещё один аргумент за Qdrant-сервер/стабильный worker).
+
 **R3. Production gate.** Только после R1 PASS и R2 тестов: shadow-включение semantic-only, замер latency/ошибок, отчёт; затем отдельный production gate. Онтология остаётся выключенной.
 
 **Управление:** авторасписание бесконечно, каждые15 минут в активном цикле; все содержательные решения самостоятельно; после каждого этапа — progress, коммит, push. Остановка только по завершении R1 (при FAIL зафиксировать отказ) или R2/R3 gate.

@@ -1,0 +1,19 @@
+{
+  "version": "r2-qdrant-shadow-import-v1",
+  "date": "2026-12-31",
+  "collection": "paragraphs__jina_v3",
+  "path": "sources-all/.stack/core-v1-semantic-work/qdrant",
+  "before_points": 0,
+  "imported": 383600,
+  "after_points": 383600,
+  "points_count": 383600,
+  "dimension": 1024,
+  "distance": "Cosine",
+  "status": "import completed; manifest rewritten after CountResult serialization bug",
+  "production_changed": false,
+  "notes": [
+    "Shadow work-copy Qdrant only",
+    "Imported from fast_vectors_chunks via PointStruct PointStruct ids uuid5(paragraph_id:chunk), payload paragraph_id/source_id/text_hash/active/regions/scope/lang",
+    "Import log confirms done 383600 after count=383600 points_count=383600 dim1024"
+  ]
+}
