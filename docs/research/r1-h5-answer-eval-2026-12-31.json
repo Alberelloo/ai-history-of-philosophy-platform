@@ -1,0 +1,51 @@
+{
+  "version": "r1-h5-answer-eval-v1",
+  "date": "2026-12-31",
+  "same_questions": 274,
+  "same_answerer_prompt": "yes",
+  "method": "GLM-5.4 answerer same strict prompt; lexical top10 baseline vs semantic-only top10 (coverage95.10%); GLM judge same rubric on non-refused answered; AI-only uncalibrated",
+  "lexical": {
+    "answered_answerable": 77,
+    "refused_answerable": 177,
+    "coverage": 0.3031,
+    "negative_refused": 20,
+    "answered_negative": 0,
+    "judge_n": 77,
+    "faithfulness": 0.9851,
+    "correctness": 0.9227,
+    "quality": 0.9429,
+    "citation_precision": 0.9792,
+    "coverage_weighted_correctness_over254": 0.2797
+  },
+  "semantic": {
+    "answered_answerable": 156,
+    "refused_answerable": 98,
+    "coverage": 0.6142,
+    "negative_refused": 20,
+    "answered_negative": 0,
+    "judge_n": 156,
+    "faithfulness": 0.9735,
+    "correctness": 0.8609,
+    "quality": 0.9093,
+    "citation_precision": 0.9715,
+    "coverage_weighted_correctness_over254": 0.5287
+  },
+  "deltas": {
+    "answered_answerable": 79,
+    "coverage_pp": 31.1,
+    "coverage_weighted_correctness": 0.249,
+    "conditional_faithfulness": -0.0116,
+    "conditional_correctness": -0.0618,
+    "conditional_quality": -0.0336,
+    "conditional_citation_precision": -0.0077
+  },
+  "automatic_citations": {
+    "lexical_precision_vs_gold": 0.6006,
+    "semantic_precision_vs_gold": 0.4679,
+    "lexical_recall_vs_gold": 0.7078,
+    "semantic_recall_vs_gold": 0.5994,
+    "semantic_citations_outside_retrieved": 0
+  },
+  "decision": "H5 POSITIVE for user-facing answer coverage: answered answerable doubles77→156 (30.3%→61.4%), negatives remain20/20 refused with zero hallucinated negative answers, conditional faithfulness97.35% and citation precision97.15% remain high; coverage-weighted correctness nearly doubles0.2797→0.5287. Caveat: conditional judge scores on larger harder answered subset decline modestly (correctness-0.0618, quality-0.0336, faithfulness-0.0116); not strict noninferiority. Sufficient for R2 shadow/staging, not yet production gate.",
+  "next": "R2 engineering readiness/shadow semantic-only; production gate after latency/integrity/tests."
+}

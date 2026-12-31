@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31",
+  "kind": "answer-level semantic-only H5 baseline; same GLM-5.4 answerer prompt as lexical RAG baseline",
+  "answers": 274,
+  "answerable": 254,
+  "negatives": 20,
+  "refused_answerable": 98,
+  "answered_answerable": 156,
+  "answered_negative": 0,
+  "refused_negative": 20,
+  "prompt_tokens": 4754543,
+  "completion_tokens": 48305,
+  "errors": 0,
+  "coverage_limit": "semantic vectors for95.10% docs; top10 retrieved accordingly"
+}
