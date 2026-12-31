@@ -97,6 +97,8 @@
 
 - **31.12 R2b shadow Qdrant import:** [r2-qdrant-shadow-import-2026-12-31.json](../research/r2-qdrant-shadow-import-2026-12-31.json). В рабочую копию Qdrant `core-v1-semantic-work/qdrant` импортированы все **383600 chunks dim1024 Cosine** из fast_vectors_chunks (PointStruct uuid5 paragraph_id:chunk, payload paragraph_id/source_id/text_hash/active/regions/scope/lang). После импорта count=points_count=383600. Manifest переписан после безобидной ошибки сериализации CountResult; импорт успешен. Production не менялся. Запущена проверка фактического VectorStore.search на shadow Qdrant первым вопросом (локальный Qdrant грузит3.9ГБ очень медленно — это ещё один аргумент за Qdrant-сервер/стабильный worker).
 
+- **31.12 R2b verification:** [r2-qdrant-shadow-verification-2026-12-31.json](../research/r2-qdrant-shadow-verification-2026-12-31.json). Фактический `VectorStore.search` shadow-Qdrant (limit50, scope public, region RU) по первому золотому вопросу вернул50 hits; упорядоченный top10 **точно совпал** с `semantic_found` S2. Это подтверждает корректность импорта id/payload/векторов. Локальный Qdrant на383600×1024 занял несколько минут на загрузку/поиск → для production обязателен Qdrant-сервер/stable worker. Production не менялся.
+
 **R3. Production gate.** Только после R1 PASS и R2 тестов: shadow-включение semantic-only, замер latency/ошибок, отчёт; затем отдельный production gate. Онтология остаётся выключенной.
 
 **Управление:** авторасписание бесконечно, каждые15 минут в активном цикле; все содержательные решения самостоятельно; после каждого этапа — progress, коммит, push. Остановка только по завершении R1 (при FAIL зафиксировать отказ) или R2/R3 gate.

@@ -1,0 +1,20 @@
+{
+  "version": "r2-qdrant-shadow-verification-v1",
+  "date": "2026-12-31",
+  "method": "VectorStore.search on shadow work Qdrant, first gold question, jina-v3 query vector task_id0, scope public, region RU, limit50",
+  "hits": 50,
+  "top10": [
+    "p_2863b392a9cb",
+    "p_361b010812a5",
+    "p_4706422aa4d2",
+    "p_95996fe1c312",
+    "p_c88b138a1d28",
+    "p_ff858e097539",
+    "p_011ec0bb309e",
+    "p_0a87c6e3a559",
+    "p_fe343c4c9a20",
+    "p_f7cbe7a6fb74"
+  ],
+  "matches_s2_semantic_found_top10_set": true,
+  "note": "Exact ordered top10 matched S2 semantic-only evaluation. Local Qdrant load/search took several minutes for 383600x1024, reinforcing need for Qdrant server/worker in production. Production unchanged."
+}
