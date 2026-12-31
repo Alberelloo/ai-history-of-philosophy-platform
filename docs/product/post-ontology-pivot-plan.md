@@ -107,7 +107,11 @@
 
 **I0. Аудит инфраструктуры.** Проверить Docker/Qdrant binary/сетевые порты/диск; выбрать способ поднять штатный Qdrant-сервер. Если стандартный способ недоступен — искать обход (portable Qdrant binary, Docker engine, альтернативный ANN-сервер), не менять production.
 
+- **31.12 I0 PASS:** Docker29.9.2 работает, локальный образ Qdrant1.12 найден; позднее для совместимости с клиентом1.20 скачан сервер **Qdrant1.21.0**, контейнер `philograph-qdrant-shadow`, fresh storage `sources-all/.stack/qdrant-server-shadow-v2/storage`. Production не менялся.
+
 **I1. Qdrant server shadow.** Поднять Qdrant-сервер на localhost/отдельном порту, импортировать 383600 chunks dim1024 из fast_vectors_chunks, проверить count/dim/payload/top10 parity S2. Замерить latency на10–254 запросах; цель p95≤2с/error<1%. Если медленно — настроить HNSW/on-disk/payload indexes/parallel, профилировать.
+
+- **31.12 I1 PASS:** [i1-qdrant-server-verification-2026-12-31.json](../research/i1-qdrant-server-verification-2026-12-31.json). После неудач с несовместимым Qdrant1.12 (нулевые векторы, гонки optimizer) поднят **Qdrant1.21**, чистый импорт383600 векторов через совместимый клиент1.20 завершён: points/indexed383600,dim1024,optimizer green. Проверка сохранённого вектора p_286…: norm1.0,maxdiff4e‑9. Фактический HNSW поиск на254 вопросах: mean latency **0.08с**, p50 0.06с, p95 0.1с, max2.29с (vs local12.84с); recall@5 **0.3189**, MRR0.2645, hit5 0.3740 (exact exhaustive S2 0.3228, Δ−0.0039); top10 exact-set parity206/254. HNSW небольшая аппроксимация, но всё ещё +0.126 над lexical. I1 PASS — готово к I2 stable CPU query worker/code integration.
 
 **I2. Stable embedding worker.** Реализовать/поднять отдельный CPU embedding worker для query (CPU уже даёт~0.2с/вопрос) с health/retry/queue; убедиться, что HTTP-поиск не зависит от in-process DirectML. Прогнать smoke на254 вопросах.
 

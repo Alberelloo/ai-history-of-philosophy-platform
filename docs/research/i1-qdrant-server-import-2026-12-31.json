@@ -1,0 +1,18 @@
+{
+  "version": "i1-qdrant-server-import-v1",
+  "date": "2026-12-31",
+  "url": "http://127.0.0.1:6333",
+  "collection": "paragraphs__jina_v3",
+  "imported": 383600,
+  "count_exact": 383600,
+  "points_count": 383600,
+  "dimension": 1024,
+  "distance": "Cosine",
+  "seconds": 1068.1,
+  "production_changed": false,
+  "note": "Fresh Qdrant1.21 shadow storage. Initial qdrant1.12/client1.20 attempts wrote zero vectors; replaced with latest server and clean import. Vector integrity checked norm~1.0 maxdiff4e-9; optimizer green indexed383600.",
+  "server_version": "1.21.0",
+  "client_version": "1.20.0 compatible",
+  "server_image": "qdrant/qdrant:latest sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23",
+  "storage": "sources-all/.stack/qdrant-server-shadow-v2/storage"
+}

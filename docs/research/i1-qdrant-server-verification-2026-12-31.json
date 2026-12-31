@@ -1,0 +1,32 @@
+{
+  "version": "i1-qdrant-server-verification-v1",
+  "date": "2026-12-31",
+  "server_version": "1.21.0",
+  "collection": "paragraphs__jina_v3",
+  "points_exact": 383600,
+  "indexed_vectors": 383600,
+  "dimension": 1024,
+  "optimizer_status": "green",
+  "stored_vector_integrity": {
+    "sample_paragraph": "p_2863b392a9cb",
+    "norm": 1.0,
+    "maxdiff_local_float32": 4.142112736138515e-09
+  },
+  "latency_254": {
+    "mean_seconds": 0.08,
+    "p50": 0.06,
+    "p95": 0.1,
+    "max": 2.29,
+    "total_seconds": 19.7
+  },
+  "h1_hnsw_actual": {
+    "recall5": 0.3189,
+    "mrr": 0.2645,
+    "hit5": 0.374,
+    "exact_recall5_s2": 0.3228,
+    "delta_vs_exact": -0.0039,
+    "top10_exact_set_parity": 206,
+    "n": 254
+  },
+  "verdict": "I1 PASS: Qdrant1.21 server shadow is fast (mean0.08s,p950.1s vs local12.84s), vectors correct, HNSW recall0.3189 still +0.126 vs lexical0.1929; exact parity206/254 acceptable approximation. Ready for I2 stable CPU query worker/code integration."
+}
