@@ -93,6 +93,8 @@
 
 **R2. Engineering readiness semantic.** Преобразовать исследовательский fast_vectors_chunks (383600 векторов покрытия95.10%) в штатный Qdrant/индексерт; bulk-upsert без per-doc overhead; решить DirectML нестабильность (CPU/batch/отдельный worker); checkpoint/integrity; fail-open lexical; OpenSpec до кода, тесты, shadow/staging latency. Перед production закрыть19366 long docs или явно зафиксировать fallback-политику.
 
+- **31.12 R2a OpenSpec:** `openspec/changes/enable-semantic-retrieval-rollout/` — добавлены proposal/design/specs/tasks/progress, validate PASS. Зафиксированы: semantic-only default-кандидат (hybrid RRF слабее), jina-v3 dim1024, fail-open lexical для19366 long docs, отдельный стабильный CPU/batch worker вместо in-process DirectML, запрет онтологии, bulk-import в Qdrant, shadow/production gates. Код, Qdrant-импорт, тесты и shadow ещё не выполнены; production не менялся. Следующий R2b — импорт/реализация на копии.
+
 **R3. Production gate.** Только после R1 PASS и R2 тестов: shadow-включение semantic-only, замер latency/ошибок, отчёт; затем отдельный production gate. Онтология остаётся выключенной.
 
 **Управление:** авторасписание бесконечно, каждые15 минут в активном цикле; все содержательные решения самостоятельно; после каждого этапа — progress, коммит, push. Остановка только по завершении R1 (при FAIL зафиксировать отказ) или R2/R3 gate.
