@@ -103,6 +103,20 @@
 
 **R3 production gate — NO-GO (31.12):** semantic-only H1/H5 положительные на research-стенде (recall5.3228, ответы156/254), импорт в shadow Qdrant verified, но production-готовность не достигнута: локальная latency~10–13с/запрос, DirectML нестабилен, Qdrant-сервер/stable worker не развёрнуты, код semantic-only/fail-open не внедрён,19366 long docs без векторов. Production/поиск/ассистент не меняются. Семантический rollout-цикл завершён: семантика доказала эффективность, но внедрение требует отдельного инфраструктурного этапа (Qdrant server/worker) до R3.
 
+## Инфраструктурный цикл I0–I4 (запланирован 31.12, автономно)
+
+**I0. Аудит инфраструктуры.** Проверить Docker/Qdrant binary/сетевые порты/диск; выбрать способ поднять штатный Qdrant-сервер. Если стандартный способ недоступен — искать обход (portable Qdrant binary, Docker engine, альтернативный ANN-сервер), не менять production.
+
+**I1. Qdrant server shadow.** Поднять Qdrant-сервер на localhost/отдельном порту, импортировать 383600 chunks dim1024 из fast_vectors_chunks, проверить count/dim/payload/top10 parity S2. Замерить latency на10–254 запросах; цель p95≤2с/error<1%. Если медленно — настроить HNSW/on-disk/payload indexes/parallel, профилировать.
+
+**I2. Stable embedding worker.** Реализовать/поднять отдельный CPU embedding worker для query (CPU уже даёт~0.2с/вопрос) с health/retry/queue; убедиться, что HTTP-поиск не зависит от in-process DirectML. Прогнать smoke на254 вопросах.
+
+**I3. Код semantic-only/fail-open lexical.** Реализовать в рабочей ветке по OpenSpec `enable-semantic-retrieval-rollout`: semantic-only режим, lexical fallback для19366 missing/при недоступности semantic, health/degradation, без онтологии. Добавить сценарные/нормативные тесты, ruff/lint-imports/затронутые pytest, verification/progress. Сначала shadow/staging копия, production не трогать до gate.
+
+**I4. Shadow/staging gate.** На фактическом HTTP-сервисе/semantic-only shadow прогнать254+20, сверить recall/H5, latency/error; только при PASS — production gate/включение. Если latency/worker/код не готовы — фиксировать точный blocker и не включать production.
+
+**Автономность:** расписание бесконечно/по необходимости; при сбоях делать retry, искать portable/альтернативный путь, фиксировать прогресс. Содержательные решения принимать самостоятельно, пользователя не спрашивать. Онтология выключена.
+
 **R3. Production gate.** Только после R1 PASS и R2 тестов: shadow-включение semantic-only, замер latency/ошибок, отчёт; затем отдельный production gate. Онтология остаётся выключенной.
 
 **Управление:** авторасписание бесконечно, каждые15 минут в активном цикле; все содержательные решения самостоятельно; после каждого этапа — progress, коммит, push. Остановка только по завершении R1 (при FAIL зафиксировать отказ) или R2/R3 gate.
