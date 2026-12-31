@@ -99,6 +99,10 @@
 
 - **31.12 R2b verification:** [r2-qdrant-shadow-verification-2026-12-31.json](../research/r2-qdrant-shadow-verification-2026-12-31.json). Фактический `VectorStore.search` shadow-Qdrant (limit50, scope public, region RU) по первому золотому вопросу вернул50 hits; упорядоченный top10 **точно совпал** с `semantic_found` S2. Это подтверждает корректность импорта id/payload/векторов. Локальный Qdrant на383600×1024 занял несколько минут на загрузку/поиск → для production обязателен Qdrant-сервер/stable worker. Production не менялся.
 
+- **31.12 R2c latency FAIL:** [r2c-shadow-latency-2026-12-31.json](../research/r2c-shadow-latency-2026-12-31.json) — 10 фактических shadow-Qdrant VectorStore.search: top10 parity10/10, но latency **mean12.84с** (первый запрос38.34с, последующие~9.4–10.5с) на383600×1024 local Qdrant. Для интерактивного поиска это неприемлемо; локальный Qdrant не production-ready. R2c semantic-only/fail-open код в продукте не реализовывался, т.к. R3 gate всё равно NO-GO по latency.
+
+**R3 production gate — NO-GO (31.12):** semantic-only H1/H5 положительные на research-стенде (recall5.3228, ответы156/254), импорт в shadow Qdrant verified, но production-готовность не достигнута: локальная latency~10–13с/запрос, DirectML нестабилен, Qdrant-сервер/stable worker не развёрнуты, код semantic-only/fail-open не внедрён,19366 long docs без векторов. Production/поиск/ассистент не меняются. Семантический rollout-цикл завершён: семантика доказала эффективность, но внедрение требует отдельного инфраструктурного этапа (Qdrant server/worker) до R3.
+
 **R3. Production gate.** Только после R1 PASS и R2 тестов: shadow-включение semantic-only, замер latency/ошибок, отчёт; затем отдельный production gate. Онтология остаётся выключенной.
 
 **Управление:** авторасписание бесконечно, каждые15 минут в активном цикле; все содержательные решения самостоятельно; после каждого этапа — progress, коммит, push. Остановка только по завершении R1 (при FAIL зафиксировать отказ) или R2/R3 gate.

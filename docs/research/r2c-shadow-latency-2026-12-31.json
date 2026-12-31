@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-31",
+  "n": 10,
+  "collection": "paragraphs__jina_v3",
+  "points": 383600,
+  "dim": 1024,
+  "per_query_seconds": [
+    38.34,
+    10.16,
+    9.41,
+    10.47,
+    10.11,
+    9.9,
+    9.95,
+    10.03,
+    10.02,
+    10.03
+  ],
+  "mean_seconds": 12.84,
+  "top10_parity": 10,
+  "rows": [
+    {
+      "i": 0,
+      "seconds": 38.34,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 1,
+      "seconds": 10.16,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 2,
+      "seconds": 9.41,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 3,
+      "seconds": 10.47,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 4,
+      "seconds": 10.11,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 5,
+      "seconds": 9.9,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 6,
+      "seconds": 9.95,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 7,
+      "seconds": 10.03,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 8,
+      "seconds": 10.02,
+      "hits": 50,
+      "top10_match": true
+    },
+    {
+      "i": 9,
+      "seconds": 10.03,
+      "hits": 50,
+      "top10_match": true
+    }
+  ],
+  "total_seconds": 128.5,
+  "note": "Local shadow Qdrant only, no production; latency includes local storage loading/cache effects. Not an API/service benchmark."
+}
