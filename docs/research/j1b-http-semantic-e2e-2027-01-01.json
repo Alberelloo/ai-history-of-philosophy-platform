@@ -1,0 +1,20 @@
+{
+  "version": "j1b-http-semantic-e2e-v1",
+  "date": "2027-01-01",
+  "service": "http://127.0.0.1:8102/v1/search",
+  "n": 254,
+  "latency": {
+    "mean": 0.978,
+    "p50": 0.718,
+    "p95": 2.177,
+    "max": 25.635
+  },
+  "recall5": 0.3189,
+  "mrr": 0.2645,
+  "hit5": 0.374,
+  "semantic_used_true": 253,
+  "pure_semantic_only_found_by": 253,
+  "total_seconds": 248.9,
+  "production_changed": false,
+  "note": "Actual uvicorn search service with work SQLite, Qdrant1.21 server, CPU worker /v1/embed; shadow only."
+}
