@@ -1,0 +1,2819 @@
+{
+  "version": "j1b-http-semantic-e2e-warm-v1",
+  "date": "2027-01-01",
+  "n": 254,
+  "latency": {
+    "mean": 1.798,
+    "p50": 1.775,
+    "p95": 2.078,
+    "max": 9.214
+  },
+  "latency_excluding_first10": {
+    "mean": 1.817,
+    "p95": 2.078,
+    "max": 9.214
+  },
+  "recall5": 0.3189,
+  "mrr": 0.2645,
+  "hit5": 0.374,
+  "semantic_used_true": 253,
+  "rows": [
+    {
+      "id": "core-v1-0001",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 5.713563919067383,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0002",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.435993194580078,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0003",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.243394374847412,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0004",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.101362466812134,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0005",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.181914806365967,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0006",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.0854761600494385,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0007",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 2.0535969734191895,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0008",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 2.180426836013794,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0009",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8672165870666504,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0010",
+      "recall5": 1.0,
+      "mrr": 0.2,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9602930545806885,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0011",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.883704662322998,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0012",
+      "recall5": 0.0,
+      "mrr": 0.16666666666666666,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 2.1541972160339355,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0013",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5923645496368408,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0014",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.77540922164917,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0015",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7504870891571045,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0016",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.178615093231201,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0017",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.0783956050872803,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0018",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.989577293395996,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0019",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9617462158203125,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0020",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": false,
+      "seconds": 9.214043140411377,
+      "found_by": [
+        "lexical",
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0021",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7578191757202148,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0022",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.768949270248413,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0023",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.742600679397583,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0024",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.840827226638794,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0025",
+      "recall5": 0.0,
+      "mrr": 0.14285714285714285,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.3602771759033203,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0026",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6480863094329834,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0027",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9937334060668945,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0028",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9898693561553955,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0029",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9752025604248047,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0030",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7244775295257568,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0031",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5276780128479004,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0032",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5396082401275635,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0033",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6598055362701416,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0034",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6446526050567627,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0035",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.4572718143463135,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0036",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5214545726776123,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0037",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5152170658111572,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0038",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6291000843048096,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0039",
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8177926540374756,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0040",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8521649837493896,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0041",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.521765947341919,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0042",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8086507320404053,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0043",
+      "recall5": 0.0,
+      "mrr": 0.125,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9392085075378418,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0044",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.83748459815979,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0045",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9932441711425781,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0046",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.830681562423706,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0047",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 2.0198588371276855,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0048",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.917339563369751,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0049",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.559718370437622,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0050",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.552241325378418,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0051",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5769612789154053,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0052",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4762537479400635,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0053",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4236981868743896,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0054",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5675225257873535,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0055",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4562029838562012,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0056",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7911348342895508,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0057",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8950347900390625,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0058",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.713758945465088,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0059",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8243639469146729,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0060",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4019746780395508,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0061",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5476768016815186,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0062",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6940546035766602,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0063",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8169796466827393,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0064",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7620477676391602,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0065",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8463287353515625,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0066",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8283307552337646,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0067",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5765275955200195,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0068",
+      "recall5": 0.0,
+      "mrr": 0.14285714285714285,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.570814609527588,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0069",
+      "recall5": 0.0,
+      "mrr": 0.1,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.425130844116211,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0070",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.845799207687378,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0071",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7828457355499268,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0072",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.850426197052002,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0073",
+      "recall5": 0.0,
+      "mrr": 0.1,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9004318714141846,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0074",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7408716678619385,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0075",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.819823980331421,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0076",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9998574256896973,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0077",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8245809078216553,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0078",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8500564098358154,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0079",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8526933193206787,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0080",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8720707893371582,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0081",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8750579357147217,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0082",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.726012945175171,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0083",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6356098651885986,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0084",
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.902174949645996,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0085",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7685937881469727,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0086",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7364087104797363,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0087",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5642552375793457,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0088",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.816500186920166,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0089",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9091286659240723,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0090",
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8786849975585938,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0091",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7728993892669678,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0092",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7830119132995605,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0093",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.894608736038208,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0094",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.565497636795044,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0095",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7270209789276123,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0096",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7642157077789307,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0097",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5722789764404297,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0098",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.727097988128662,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0099",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5239462852478027,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0100",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6510932445526123,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0101",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.881011724472046,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0102",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.775749921798706,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0103",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6147167682647705,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0104",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6136958599090576,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0105",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4224522113800049,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0106",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.586643934249878,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0107",
+      "recall5": 0.0,
+      "mrr": 0.125,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6691739559173584,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0108",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7552790641784668,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0109",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7983853816986084,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0110",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.790797472000122,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0111",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6787304878234863,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0112",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6916186809539795,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0113",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7139527797698975,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0114",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8931469917297363,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0115",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8629989624023438,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0116",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9799597263336182,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0117",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7094852924346924,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0118",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8287889957427979,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0119",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7144601345062256,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0120",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8838598728179932,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0121",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5773184299468994,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0122",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6641871929168701,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0123",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5127789974212646,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0124",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8267149925231934,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0125",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6609909534454346,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0126",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.887265920639038,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0127",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5022144317626953,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0128",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5712153911590576,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0129",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5550146102905273,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0130",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5323867797851562,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0131",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6248207092285156,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0132",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8277032375335693,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0133",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7286877632141113,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0134",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8347499370574951,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0135",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8537914752960205,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0136",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8720316886901855,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0137",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.854947805404663,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0138",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.979356288909912,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0139",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6699433326721191,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0140",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.2102553844451904,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0141",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6575026512145996,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0142",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8310747146606445,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0143",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.870945692062378,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0144",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8533234596252441,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0145",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.703258991241455,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0146",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7527563571929932,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0147",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9297776222229004,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0148",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.648306131362915,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0149",
+      "recall5": 1.0,
+      "mrr": 0.2,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8202977180480957,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0150",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8779854774475098,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0151",
+      "recall5": 0.0,
+      "mrr": 0.1111111111111111,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7491986751556396,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0152",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.820737600326538,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0153",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7152042388916016,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0154",
+      "recall5": 0.0,
+      "mrr": 0.1111111111111111,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9278669357299805,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0155",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8810234069824219,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0156",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8208262920379639,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0157",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5119328498840332,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0158",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4334118366241455,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0159",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.4790735244750977,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0160",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8152978420257568,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0161",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8235464096069336,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0162",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.775172472000122,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0163",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.4781718254089355,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0164",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4498701095581055,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0165",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5301549434661865,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0166",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.789154052734375,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0167",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8963396549224854,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0168",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9671268463134766,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0169",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.405663013458252,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0170",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.506964921951294,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0171",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5508849620819092,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0172",
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8073234558105469,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0173",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7859885692596436,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0174",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8709754943847656,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0175",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.4034321308135986,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0176",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.2017319202423096,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0177",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.3485126495361328,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0178",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5721893310546875,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0179",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.628741979598999,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0180",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8972949981689453,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0181",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8783817291259766,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0182",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7613656520843506,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0183",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7251133918762207,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0184",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.801724910736084,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0185",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8046443462371826,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0186",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8388941287994385,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0187",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7685394287109375,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0188",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8498051166534424,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0189",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.818159818649292,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0190",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.820070505142212,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0191",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.9081976413726807,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0192",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8050792217254639,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0193",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.518444299697876,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0194",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.433243751525879,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0195",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.409092664718628,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0196",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7180724143981934,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0197",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8424887657165527,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0198",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6171536445617676,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0199",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9005651473999023,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0200",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8864588737487793,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0201",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7028083801269531,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0202",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.822169542312622,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0203",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.3651695251464844,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0204",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5347490310668945,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0205",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.3886022567749023,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0206",
+      "recall5": 1.0,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.4907596111297607,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0207",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.649474859237671,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0208",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7949166297912598,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0209",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.790970802307129,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0210",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6640994548797607,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0211",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5265936851501465,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0212",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.384770154953003,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0213",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.2797892093658447,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0214",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.860156774520874,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0215",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.4722468852996826,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0216",
+      "recall5": 0.0,
+      "mrr": 0.125,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5354127883911133,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0217",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 3.0209128856658936,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0218",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.947385787963867,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0219",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7973995208740234,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0220",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.846576452255249,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0221",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8084447383880615,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0222",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7457706928253174,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0223",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8135392665863037,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0224",
+      "recall5": 1.0,
+      "mrr": 0.3333333333333333,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7138087749481201,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0225",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9047820568084717,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0226",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6129734516143799,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0227",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.658074140548706,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0228",
+      "recall5": 1.0,
+      "mrr": 0.25,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7056465148925781,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0229",
+      "recall5": 0.0,
+      "mrr": 0.1111111111111111,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.6105692386627197,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0230",
+      "recall5": 0.0,
+      "mrr": 0.16666666666666666,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5907337665557861,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0231",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.547175407409668,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0232",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.98036527633667,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0233",
+      "recall5": 1.0,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7750885486602783,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0234",
+      "recall5": 0.0,
+      "mrr": 0.16666666666666666,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.8095026016235352,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0235",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7331607341766357,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0236",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7536823749542236,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0237",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9961209297180176,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0238",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8921887874603271,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0239",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.957782506942749,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0240",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9810702800750732,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-v1-0241",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.021886110305786,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-001",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8299498558044434,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-002",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.8110589981079102,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-003",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.6173677444458008,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-004",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.53749418258667,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-005",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7239580154418945,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-006",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.5944852828979492,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-007",
+      "recall5": 0.5,
+      "mrr": 0.5,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.5574884414672852,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-008",
+      "recall5": 0.5,
+      "mrr": 1.0,
+      "hit5": true,
+      "semantic_used": true,
+      "seconds": 1.7023370265960693,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-009",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7069730758666992,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-010",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.16975998878479,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-011",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.7551758289337158,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-012",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 2.0018670558929443,
+      "found_by": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "core-cmp-013",
+      "recall5": 0.0,
+      "mrr": 0,
+      "hit5": false,
+      "semantic_used": true,
+      "seconds": 1.9572358131408691,
+      "found_by": [
+        "semantic"
+      ]
+    }
+  ],
+  "total_seconds": 457.4,
+  "production_changed": false
+}
