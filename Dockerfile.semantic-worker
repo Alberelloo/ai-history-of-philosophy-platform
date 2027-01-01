@@ -1,0 +1,12 @@
+# Штатный CPU embedding worker jina-v3 dim1024 для semantic-only поиска.
+# Модель не копируется в образ: она монтируется read-only в /models/jina-v3
+# (tokenizer.json, config.json, onnx/model.onnx + model.onnx_data).
+FROM python:3.13-slim
+ENV PYTHONUNBUFFERED=1 PYTHONUTF8=1 PHI_EMBED_THREADS=16 PHI_EMBED_MODEL_DIR=/models/jina-v3
+RUN pip install --no-cache-dir onnxruntime==1.31.1 fastembed==0.9.1 numpy==2.5.4 tokenizers==0.23.3
+WORKDIR /app
+COPY scripts/semantic_embed_worker.py /app/semantic_embed_worker.py
+EXPOSE 8765
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=12 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8765/v1/health',timeout=4).status == 200 else 1)"
+CMD ["python", "/app/semantic_embed_worker.py"]
