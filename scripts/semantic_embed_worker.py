@@ -122,7 +122,8 @@ if __name__ == "__main__":
             0x80000001
         )  # keep system awake while worker serves latency runs
     load()
-    embed_query(["прогрев"])
+    for warm in ("прогрев", "Что такое философия?", "философия разум познание бытие " * 40):
+        embed_query([warm])
     print("listening", PORT, flush=True)
     ThreadingHTTPServer(
         (os.environ.get("PHI_EMBED_WORKER_HOST", "0.0.0.0"), PORT), H

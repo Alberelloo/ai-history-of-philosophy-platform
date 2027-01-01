@@ -1,5 +1,5 @@
 # Staging overlay for semantic-only rollout. Use with compose.yaml; does not enable production by itself.
-# Требует смонтированную модель jina-v3 (PHI_EMBED_MODEL_DIR хоста, по умолчанию ../jina-v3)
+# Требует Docker volume philograph-jina-v3 с моделью (внутри Linux VM, не Windows bind mount)
 # и semantic-populated Qdrant volume.
 services:
   qdrant:
@@ -10,10 +10,10 @@ services:
       dockerfile: Dockerfile.semantic-worker
     restart: unless-stopped
     environment:
-      PHI_EMBED_THREADS: "16"
+      PHI_EMBED_THREADS: "8"
       PHI_EMBED_MODEL_DIR: /models/jina-v3
     volumes:
-      - "${PHI_EMBED_MODEL_DIR:-../jina-v3}:/models/jina-v3:ro"
+      - "philograph-jina-v3:/models/jina-v3:ro"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8765/v1/health',timeout=4).status == 200 else 1)"]
       interval: 10s
@@ -28,3 +28,7 @@ services:
       PHILOGRAPH_LLM_URL: http://embed-worker:8765
       PHILOGRAPH_EMBEDDING_MODEL: jina-v3
       PHILOGRAPH_EMBEDDING_DIMENSION: "1024"
+
+volumes:
+  philograph-jina-v3:
+    external: true
