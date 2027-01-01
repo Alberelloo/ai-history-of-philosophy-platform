@@ -127,6 +127,8 @@
 
 **J0. Инвентаризация штатного запуска.** Разобрать compose/env/dev_stack: какие URL embedding gateway/Qdrant используются production-сервисом, как поднять CPU worker из репозитория как штатный сервис, какая БД production, можно ли делать staging без записи в main. Составить точный чек-лист конфигурации/health/rollback.
 
+- **01.01 J0 PASS:** [j0-production-wiring-2027-01-01.json](../research/j0-production-wiring-2027-01-01.json). Compose использует Qdrant v1.12.4 и `stub-embeddings` dim8 в search; LLM gateway `embeddings` роль тоже stub. `LlmEmbedder` ходит POST `/embed` (texts/caller/operation/budget), model/dim передаются env search. Для J1 нужно обновить Qdrant image1.21+, добавить реальный CPU jina-v3 dim1024 worker в архитектуру LLM gateway/search, переключить model/dim и прогнать staging HTTP. Production не менялся; J1 не начат.
+
 **J1. Сервисная интеграция.** CPU query worker и Qdrant1.21 должны быть штатными процессами/контейнерами с health/restart; конфиг поиска указывает на них; semantic-only режим выбирается конфигом/АПИ, default production пока не менять. Добавить smoke/acceptance тесты HTTP `/search` с mode=semantic_only (semantic_used true, fallback при отключенном worker, latency p95≤2с).
 
 **J2. Staging/production gate.** В staging-копии с реальным HTTP выполнить254+20: recall@5≥0.318 (HNSW), negative controls, latency; при PASS зафиксировать отчёт и только затем переключить production config/default после backup и плана rollback. Онтологию не включать. Production DB данных не перезаписывать; деплой конфигурации/сервисов допустим после gate.

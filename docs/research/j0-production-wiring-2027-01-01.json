@@ -1,0 +1,20 @@
+{
+  "version": "j0-production-wiring-v1",
+  "date": "2027-01-01",
+  "findings": {
+    "compose_qdrant_image": "qdrant/qdrant:v1.12.4",
+    "search_qdrant_url": "http://qdrant:6333",
+    "search_embedding_model": "stub-embeddings",
+    "search_embedding_dimension": 8,
+    "llm_embedding_role": "embeddings: {provider: embeddings-stub, model: stub-embeddings}",
+    "gateway_embed_path": "LlmEmbedder POST /embed with texts/caller/operation/budget; model/dim from env"
+  },
+  "gaps": [
+    "update qdrant image to1.21+ and verify volume/data path",
+    "provide CPU jina-v3 dim1024 embedding worker integrated with LLM gateway or search config",
+    "switch search model/dimension to jina-v3/1024 and reindex/index provided",
+    "run staging HTTP semantic_only/fallback/latency and production gate with backup/rollback"
+  ],
+  "production_changed": false,
+  "j1_status": "not_started"
+}
