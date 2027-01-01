@@ -123,6 +123,18 @@
 
 **I4. Shadow/staging gate.** На фактическом HTTP-сервисе/semantic-only shadow прогнать254+20, сверить recall/H5, latency/error; только при PASS — production gate/включение. Если latency/worker/код не готовы — фиксировать точный blocker и не включать production.
 
+## Production wiring J0–J3 (следующий цикл)
+
+**J0. Инвентаризация штатного запуска.** Разобрать compose/env/dev_stack: какие URL embedding gateway/Qdrant используются production-сервисом, как поднять CPU worker из репозитория как штатный сервис, какая БД production, можно ли делать staging без записи в main. Составить точный чек-лист конфигурации/health/rollback.
+
+**J1. Сервисная интеграция.** CPU query worker и Qdrant1.21 должны быть штатными процессами/контейнерами с health/restart; конфиг поиска указывает на них; semantic-only режим выбирается конфигом/АПИ, default production пока не менять. Добавить smoke/acceptance тесты HTTP `/search` с mode=semantic_only (semantic_used true, fallback при отключенном worker, latency p95≤2с).
+
+**J2. Staging/production gate.** В staging-копии с реальным HTTP выполнить254+20: recall@5≥0.318 (HNSW), negative controls, latency; при PASS зафиксировать отчёт и только затем переключить production config/default после backup и плана rollback. Онтологию не включать. Production DB данных не перезаписывать; деплой конфигурации/сервисов допустим после gate.
+
+**J3. Monitor/rollback.** Наблюдать health semantic_used/fallback/error/latency; при деградации автоматически lexical fallback. Сохранить отчёт и коммит.
+
+**Автономность:** продолжать без вопросов пользователю; содержательные решения принимать самостоятельно; при проблемах искать обход. Остановка — после production gate с итогом или объективной невозможности.
+
 - **31.12 I3 PASS:** реализован `semantic_only` в `Searcher`/HTTP SearchBody: только cosine ranking, extra_terms/priority игнорируются, default hybrid не изменён; fail-open lexical при недоступности/недостатке semantic, uncovered docs доступны lexical-хвостом; добавлены event mode и coverage cache. Оптимизация: при полной semantic-странице lexical не считается (lazy fast path), иначе latency включала медленный lexical SQLite. `tests/search` 50 passed, ruff passed, lint-imports 3 kept/0 broken (проверки исполнителя I3; основные tests/search повторно подтверждены). Коммит `7eac217`; lazy fast path — следующий коммит.
 
 - **31.12 I4 shadow PASS:** [i4-shadow-e2e-2026-12-31.json](../research/i4-shadow-e2e-2026-12-31.json). Реальный `Searcher.search(mode='semantic_only')` + CPU worker8765 + Qdrant1.21 server6333 на work DB,254 вопроса: latency **mean0.782с**, p50 0.754, **p95 1.053с**, max2.998с (SLA p95≤2с PASS); recall@5 **0.3189**, MRR0.2645, hit5 0.3740; semantic_used true253/254, pure-semantic found_by253; exact set parity с S2 206/254; errors0. Coverage warm один раз14с (383600 scroll), затем кэш. Shadow gate PASS; production не включался: нужно подключить CPU worker/Qdrant server к сервисной конфигурации и пройти отдельный production gate. Ontology выключена.
