@@ -131,6 +131,8 @@
 
 **J1. Сервисная интеграция.** CPU query worker и Qdrant1.21 должны быть штатными процессами/контейнерами с health/restart; конфиг поиска указывает на них; semantic-only режим выбирается конфигом/АПИ, default production пока не менять. Добавить smoke/acceptance тесты HTTP `/search` с mode=semantic_only (semantic_used true, fallback при отключенном worker, latency p95≤2с).
 
+- **01.01 J1a staging overlay:** добавлен `compose.semantic-staging.yaml` (использовать с compose.yaml): qdrant image latest1.21, search PHILOGRAPH_LLM_URL=http://host.docker.internal:8765 (I2 CPU worker), model jina-v3 dim1024, extra_hosts. `docker compose -f compose.yaml -f compose.semantic-staging.yaml config` validates; вывод показывает qdrant latest, search model/dim/LLM_URL переопределены, остальные сервисы не тронуты. Overlay НЕ применялся к работающему production; production compose/env не менялись. Worker пока host-process, не контейнер; для production нужна упаковка/health/restart.
+
 **J2. Staging/production gate.** В staging-копии с реальным HTTP выполнить254+20: recall@5≥0.318 (HNSW), negative controls, latency; при PASS зафиксировать отчёт и только затем переключить production config/default после backup и плана rollback. Онтологию не включать. Production DB данных не перезаписывать; деплой конфигурации/сервисов допустим после gate.
 
 **J3. Monitor/rollback.** Наблюдать health semantic_used/fallback/error/latency; при деградации автоматически lexical fallback. Сохранить отчёт и коммит.
