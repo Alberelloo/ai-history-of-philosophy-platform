@@ -1,0 +1,41 @@
+{
+  "version": "j2-production-activation-rollback-v1",
+  "date": "2027-01-02",
+  "attempt": {
+    "services_started": [
+      "postgres",
+      "qdrant",
+      "search"
+    ],
+    "host_worker_supervised": true,
+    "search_env_default": "semantic_only",
+    "built_image": "philograph:local updated code",
+    "production_state_changed_then_restored": true
+  },
+  "finding": {
+    "production_docs": 130941,
+    "production_active_docs": 130941,
+    "semantic_qdrant_points_from_core_snapshot": 383600,
+    "production_search_with_semantic_requested_returned": "semantic_used=true but results found_by lexical only; semantic paragraph IDs absent from production Postgres",
+    "conclusion": "semantic index was built from frozen research work DB, NOT actual production corpus; activation would silently lose semantic recall and must not proceed"
+  },
+  "rollback": {
+    "search_stopped": true,
+    "search.state_restored": {
+      "active_collection": "paragraphs__demo_embeddings",
+      "active_model": "demo-embeddings"
+    },
+    "qdrant_volume_restored_from_backup": true,
+    "qdrant_restored_original_image": "qdrant/qdrant:v1.12.4 (latest1.21 panicked on old on_disk segment format)",
+    "qdrant_recovered_collection": "paragraphs__demo_embeddings 2/2 100%",
+    "containers_stopped_after_rollback": true,
+    "host_worker_stopped": true
+  },
+  "next_required": [
+    "index actual production corpus with jina-v3 dim1024 using production snapshot/work copy",
+    "validate retrieval/H1/H5 on actual production corpus",
+    "then decide upgrade Qdrant1.12->1.21 with migration or keep1.12 and use compatible vectors/client",
+    "backup and repeat production gate on actual corpus, not frozen core-v1"
+  ],
+  "note": "No production semantic activation remains. Original demo config/data runtime restored and stopped."
+}
