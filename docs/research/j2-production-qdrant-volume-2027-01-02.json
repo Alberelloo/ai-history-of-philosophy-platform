@@ -1,0 +1,28 @@
+{
+  "version": "j2-production-qdrant-volume-v1",
+  "date": "2027-01-02",
+  "backup": {
+    "path": "sources-all/.stack/backups/semantic-2027-01-02/production-qdrant-data-before-semantic.tar.gz",
+    "bytes": 20790571,
+    "sha256": "878D71A5D93B892C941F5327F09709FE0F9F0B52E4A8CADE17063C03CDFB906D",
+    "source_volume": "ai-history-of-philosophy-platform_qdrant-data",
+    "created_before_change": true
+  },
+  "migration": {
+    "from": "sources-all/.stack/qdrant-server-shadow-v2/storage",
+    "to_volume": "ai-history-of-philosophy-platform_qdrant-data",
+    "shadow_stopped_while_copying": true,
+    "bytes_on_destination": "1.9G"
+  },
+  "verification": {
+    "temporary_container": "qdrant-prod-volume-check then removed",
+    "status": "green",
+    "points_count": 383600,
+    "indexed_vectors_count": 383600,
+    "vectors_dim": 1024,
+    "distance": "Cosine"
+  },
+  "production_stack_running": false,
+  "production_search_default_changed": false,
+  "note": "Qdrant data volume for production is prepared and backup exists. Production services not started and search default remains hybrid; activation requires deployment of host semantic overlay/config and rollback gate."
+}
