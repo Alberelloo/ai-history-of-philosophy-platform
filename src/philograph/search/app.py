@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 from fastapi import APIRouter, FastAPI
@@ -17,6 +18,14 @@ from philograph.search.searching import Query, Searcher, SearchMode
 EVENTS = ("source.published", "source.unpublished", "source.deleted", "source.access_changed")
 
 
+def _default_search_mode() -> SearchMode:
+    """Режим по умолчанию из env; некорректное значение не должно тихо менять поиск."""
+    mode = os.environ.get("PHILOGRAPH_SEARCH_MODE", "hybrid")
+    if mode not in ("hybrid", "semantic_only"):
+        raise ValueError(f"PHILOGRAPH_SEARCH_MODE: неизвестный режим {mode!r}")
+    return mode
+
+
 class SearchBody(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
     sources: list[str] | None = None
@@ -29,7 +38,8 @@ class SearchBody(BaseModel):
     per_chapter: int = Field(default=3, ge=1, le=20)
     limit: int = Field(default=10, ge=1, le=50)
     region: str | None = None  # регион читателя; нет значения — неизвестный регион
-    mode: SearchMode = "hybrid"  # semantic_only — только смысл с lexical fallback, без онтологии
+    # semantic_only включает rollout-конфиг; без env сохраняется прежний hybrid.
+    mode: SearchMode = Field(default_factory=_default_search_mode)
 
 
 def build_app(searcher: Searcher, indexer: Indexer, health: Health | None = None) -> FastAPI:

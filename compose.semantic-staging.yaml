@@ -28,6 +28,7 @@ services:
       PHILOGRAPH_LLM_URL: http://embed-worker:8765
       PHILOGRAPH_EMBEDDING_MODEL: jina-v3
       PHILOGRAPH_EMBEDDING_DIMENSION: "1024"
+      PHILOGRAPH_SEARCH_MODE: semantic_only
 
 volumes:
   philograph-jina-v3:

@@ -149,6 +149,8 @@
 
 **J2 production volume prepared.** [j2-production-qdrant-volume-2027-01-02.json](../research/j2-production-qdrant-volume-2027-01-02.json): перед изменением сделан backup production volume `ai-history-of-philosophy-platform_qdrant-data` в `sources-all/.stack/backups/semantic-2027-01-02/production-qdrant-data-before-semantic.tar.gz` (20.79MB, sha256878D…906D). Shadow Qdrant остановлен; validated storage скопирован в production named volume (1.9G). Temp container validation: status green, points/indexed383600, dim1024 Cosine; temp удалён. Production stack не запущен, дефолт поиска не изменён; включение semantic default и backup/rollback gate остаются отдельным финальным шагом.
 
+**Финальный переключатель подготовлен.** SearchBody mode теперь `default_factory` читает `PHILOGRAPH_SEARCH_MODE` (по умолчанию hybrid; допустимы hybrid/semantic_only; неизвестное значение ошибка). Host/container staging overlays задают `PHILOGRAPH_SEARCH_MODE=semantic_only`. Проверка: без env default hybrid, с env semantic_only; ruff PASS; `tests/search` 50 passed. Production stack не запускался; для live activation нужно применить host overlay+supervisor и прогнать health/search smoke.
+
 **J2. Staging/production gate.** В staging-копии с реальным HTTP выполнить254+20: recall@5≥0.318 (HNSW), negative controls, latency; при PASS зафиксировать отчёт и только затем переключить production config/default после backup и плана rollback. Онтологию не включать. Production DB данных не перезаписывать; деплой конфигурации/сервисов допустим после gate.
 
 **J3. Monitor/rollback.** Наблюдать health semantic_used/fallback/error/latency; при деградации автоматически lexical fallback. Сохранить отчёт и коммит.
